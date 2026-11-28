@@ -1,6 +1,6 @@
 # Guideline Watch (monthly)
 
-Runs on the 1st of every month at 8:47 AM IST as a scheduled task, in a fresh session.
+Runs on the 4th of every month at 8:47 AM IST as a scheduled task, in a fresh session.
 
 ## Policy (owner, 28 Nov 2026)
 - Guideline changes go **straight into the topic text on main**. No pull requests, no waiting for approval.
