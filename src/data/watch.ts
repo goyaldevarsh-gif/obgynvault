@@ -4,7 +4,7 @@
  * - pending: topics updated from a new or changed guideline whose new text is NOT yet verified by a clinician.
  *   The topic shows a banner, and each changed CitedPoint carries `update` so readers see "not yet verified".
  * - FEED: what the What's new page shows, newest first.
- * Policy (Devarsh, 28 Nov 2026): the weekly job applies guideline changes straight to the topic text on main,
+ * Policy (Devarsh, 28 Nov 2026): the monthly job applies guideline changes straight to the topic text on main,
  * flags every changed line, and lists what needs verifying. Nothing waits for approval.
  */
 export interface PendingUpdate {
