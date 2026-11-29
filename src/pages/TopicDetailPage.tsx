@@ -8,6 +8,7 @@ import { getGuideline, getSource, getTopic, WATCH } from '@/data';
 import { useVault } from '@/store/VaultContext';
 import { useReviews } from '@/store/ReviewContext';
 import { TopicShareButton } from '@/components/content/ShareSheet';
+import { TOPIC_ICONS } from '@/components/content/topicIcons';
 import { formatDate } from '@/lib/format';
 import { ReadingSettingsButton } from '@/components/settings/ReadingSettings';
 import NotFoundPage from './NotFoundPage';
@@ -196,6 +197,7 @@ export default function TopicDetailPage() {
 
   if (!topic) return <NotFoundPage />;
   const sp = SPECIALTY[topic.specialty];
+  const TopicIcon = TOPIC_ICONS[topic.slug] ?? sp.icon;
   const status = statusFor(topic.slug, topic.status);
 
   return (
@@ -225,7 +227,12 @@ export default function TopicDetailPage() {
             <span className="text-xs font-semibold text-navy-500">{topic.category}</span>
             <StatusBadge status={status} />
           </div>
-          <h2 className="text-[26px] font-extrabold leading-[1.15] tracking-tight text-navy">{topic.title}</h2>
+          <div className="flex items-start gap-3">
+            <span className={`mt-0.5 grid size-11 shrink-0 place-items-center rounded-2xl ${topic.emergency ? 'bg-alert-50 text-alert' : `${sp.tint} ${sp.fg}`}`}>
+              <TopicIcon className="size-6" aria-hidden />
+            </span>
+            <h2 className="min-w-0 text-[26px] font-extrabold leading-[1.15] tracking-tight text-navy">{topic.title}</h2>
+          </div>
           <p className="mt-0.5 text-[15px] font-medium text-navy-500">{topic.subtitle}</p>
           <p className="mt-1.5 text-xs text-navy-400">Guidelines last checked {formatDate(WATCH.lastChecked)} · {guidelines.length} source documents</p>
           <div className="mt-2 flex flex-wrap gap-1.5">

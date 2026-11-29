@@ -4,10 +4,17 @@ import type { Topic } from '@/types/content';
 import { SPECIALTY } from './specialtyStyle';
 import { BookmarkButton } from './BookmarkButton';
 import { cx } from '@/lib/format';
+import { TOPIC_ICONS } from './topicIcons';
+import { getGuideline, getSource } from '@/data';
 
 export function TopicCard({ topic, showBookmark = true, highlight = false, snippet }: { topic: Topic; showBookmark?: boolean; highlight?: boolean; snippet?: { text: string; where: string; anchor?: string } }) {
   const sp = SPECIALTY[topic.specialty];
-  const Icon = topic.emergency ? Siren : sp.icon;
+  const Icon = TOPIC_ICONS[topic.slug] ?? (topic.emergency ? Siren : sp.icon);
+  // Which guideline bodies this topic draws on, as small coloured dots (FOGSI first).
+  const sources = Array.from(new Set(topic.guidelineIds.map((id) => getGuideline(id)?.sourceId).filter(Boolean) as string[]))
+    .map((id) => getSource(id as never))
+    .sort((a, b) => a.priority - b.priority)
+    .slice(0, 4);
   return (
     <Link
       to={`/topics/${topic.slug}${snippet?.anchor ? `#${snippet.anchor}` : ''}`}
@@ -21,9 +28,14 @@ export function TopicCard({ topic, showBookmark = true, highlight = false, snipp
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15px] font-bold text-navy">{topic.title}</span>
-        <span className="block truncate text-xs font-medium text-navy-500">
-          {sp.label} · {topic.category}
-        </span>
+        <span className="block truncate text-xs font-medium text-navy-500">{topic.category}</span>
+        {sources.length > 0 && (
+          <span className="mt-0.5 flex items-center gap-1.5" aria-label={`Sources: ${sources.map((x) => x.shortName).join(', ')}`}>
+            {sources.map((x) => (
+              <span key={x.id} className="text-[10.5px] font-bold tracking-wide" style={{ color: x.color }}>{x.shortName.split(' ')[0].split('/')[0]}</span>
+            ))}
+          </span>
+        )}
         {snippet && (
           <span className="mt-1 block text-[12.5px] leading-snug text-navy-600">
             <span className="font-bold text-teal-700">{snippet.where}: </span>
