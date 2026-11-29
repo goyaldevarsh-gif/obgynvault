@@ -42,6 +42,7 @@ export default defineConfig({
           { name: 'Search', short_name: 'Search', url: './search', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
           { name: 'Emergency', short_name: 'Emergency', url: './tools/emergency', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
           { name: 'Calculators', short_name: 'Calculators', url: './tools/calculators', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
+          { name: 'CTG', short_name: 'CTG', url: './tools/labour-room?tab=ctg', icons: [{ src: 'pwa-192.png', sizes: '192x192' }] },
         ],
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },

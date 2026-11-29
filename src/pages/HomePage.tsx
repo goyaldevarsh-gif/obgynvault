@@ -1,6 +1,8 @@
-import { Activity, ArrowRight, Bookmark as BookmarkIcon, CalendarDays, Gauge, HeartPulse, History, Newspaper, Pill, Siren, Timer, ClipboardList } from 'lucide-react';
+import { Moon, Sun, Activity, ArrowRight, Bookmark as BookmarkIcon, CalendarDays, Gauge, HeartPulse, History, Newspaper, Pill, Siren, Timer, ClipboardList } from 'lucide-react';
 import { TOPIC_ICONS } from '@/components/content/topicIcons';
 import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { loadPrefs, savePrefs } from '@/lib/reading';
 import { Logo } from '@/components/brand/Logo';
 import { ModuleTile, TopicCard } from '@/components/content';
 import { SampleNotice, SearchField, SectionHeader } from '@/components/ui';
@@ -54,6 +56,13 @@ export default function HomePage() {
   const { history, bookmarks } = useVault();
   const name = useName();
   const unread = useUnreadCount();
+  // Night duty: one tap to switch dark mode, without opening settings.
+  const [night, setNight] = useState(() => document.documentElement.dataset.theme === 'dark');
+  const toggleNight = () => {
+    const next = !night;
+    savePrefs({ ...loadPrefs(), theme: next ? 'dark' : 'light' });
+    setNight(next);
+  };
   const recentTopics = history.filter((h) => h.kind === 'topic').map((h) => getTopic(h.id)).filter(Boolean).slice(0, 8) as NonNullable<ReturnType<typeof getTopic>>[];
   const saved = bookmarks.filter((b) => b.kind === 'topic').map((b) => getTopic(b.id)).filter(Boolean).slice(0, 12) as NonNullable<ReturnType<typeof getTopic>>[];
   const recentGuidelines = history.filter((h) => h.kind !== 'topic').map((h) => getGuideline(h.id)).filter(Boolean).slice(0, 2);
@@ -68,6 +77,10 @@ export default function HomePage() {
       {/* Top bar */}
       <div className="flex items-center justify-between md:hidden">
         <Logo />
+        <div className="flex items-center gap-2">
+        <button type="button" onClick={toggleNight} aria-label={night ? 'Switch to day mode' : 'Switch to night mode'} className="grid size-10 place-items-center rounded-full bg-surface text-navy shadow-card ring-1 ring-navy-100/60">
+          {night ? <Sun className="size-[18px]" aria-hidden /> : <Moon className="size-[18px]" aria-hidden />}
+        </button>
         <Link to="/updates" aria-label={unread ? `What's new, ${unread} unread` : "What's new"} className="relative flex h-10 items-center gap-1.5 rounded-full bg-surface pl-3 pr-3.5 text-[13px] font-bold text-navy shadow-card ring-1 ring-navy-100/60">
           <Newspaper className="size-[18px]" aria-hidden />
           What's new
@@ -77,6 +90,7 @@ export default function HomePage() {
             </span>
           )}
         </Link>
+        </div>
       </div>
 
       {/* Greeting + search */}
