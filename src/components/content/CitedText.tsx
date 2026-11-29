@@ -138,9 +138,9 @@ export function UnverifiedUpdate({ update }: { update: NonNullable<CitedPoint['u
   );
 }
 
-export function CitedParagraph({ point }: { point: CitedPoint }) {
+export function CitedParagraph({ point, anchorId }: { point: CitedPoint; anchorId?: string }) {
   return (
-    <div className="space-y-2">
+    <div id={anchorId} className="scroll-mt-28 space-y-2">
       {point.update && <UnverifiedUpdate update={point.update} />}
       {point.heading && (
         <h4 className="flex items-center gap-2 pt-2 font-display text-[15px] font-bold text-navy">

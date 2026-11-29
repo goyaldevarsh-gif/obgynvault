@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronDown, GitCompareArrows, Image as ImageIcon, Info, ListOrdered, Table2, Workflow } from 'lucide-react';
+import { CheckCircle2, ChevronDown, GitCompareArrows, Image as ImageIcon, Info, ListOrdered, Table2, Workflow, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -32,10 +32,12 @@ export default function TopicDetailPage() {
       else next.add(id);
       return next;
     });
-  const jumpTo = (id: string) => {
+  const jumpTo = (id: string, sub?: string) => {
+    setOutlineOpen(false);
     setOpenSections((prev) => new Set(prev).add(id));
-    window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    window.setTimeout(() => document.getElementById(sub ?? id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   };
+  const [outlineOpen, setOutlineOpen] = useState(false);
   const [showJump, setShowJump] = useState(false);
   const [activeId, setActiveId] = useState('');
   const [allKeys, setAllKeys] = useState(false);
@@ -138,6 +140,58 @@ export default function TopicDetailPage() {
     [ordered],
   );
 
+  // UpToDate-style outline: numbered sections with their sub-headings (1.1, 1.2 ...).
+  const outline = useMemo(
+    () =>
+      ordered.map((sec, i) => ({
+        sec,
+        no: i + 1,
+        subs: sec.body.flatMap((p, pi) => (p.heading ? [{ id: `${sec.id}--${pi}`, title: p.heading }] : [])),
+      })),
+    [ordered],
+  );
+  const outlineList = (compact: boolean) => (
+    <ol className={compact ? 'space-y-0.5 text-[13px]' : 'space-y-1 text-[14.5px]'}>
+      <li>
+        <button type="button" onClick={() => { setOutlineOpen(false); document.getElementById('key-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="w-full rounded-lg px-2 py-1.5 text-left font-bold text-teal-800 hover:bg-teal-50 dark:text-teal-200">
+          Management in short
+        </button>
+      </li>
+      {outline.map((o, i) => (
+        <li key={o.sec.id}>
+          {groupStart.has(i) && <p className="mt-2 px-2 pb-0.5 text-[10.5px] font-bold uppercase tracking-wider text-navy-400">{groupStart.get(i)}</p>}
+          <button
+            type="button"
+            onClick={() => jumpTo(o.sec.id)}
+            className={`flex w-full gap-2 rounded-lg px-2 py-1.5 text-left font-semibold hover:bg-teal-50 ${activeId === o.sec.id ? 'bg-teal-50 text-teal-800 dark:bg-teal-900/40 dark:text-teal-100' : 'text-navy-700'}`}
+          >
+            <span className="w-5 shrink-0 tabular-nums text-navy-300">{o.no}</span>
+            <span className="min-w-0">{o.sec.title}</span>
+          </button>
+          {o.subs.length > 0 && (
+            <ol className="mb-1 ml-7 border-l border-navy-100 pl-2">
+              {o.subs.map((x, j) => (
+                <li key={x.id}>
+                  <button type="button" onClick={() => jumpTo(o.sec.id, x.id)} className="flex w-full gap-1.5 rounded-md px-1.5 py-1 text-left text-[0.92em] text-navy-500 hover:bg-teal-50 hover:text-teal-800">
+                    <span className="shrink-0 tabular-nums text-navy-300">{o.no}.{j + 1}</span>
+                    <span className="min-w-0">{x.title}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+      {topic?.positions?.length ? (
+        <li>
+          <button type="button" onClick={() => { setOutlineOpen(false); document.getElementById('positions')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="mt-2 w-full rounded-lg px-2 py-1.5 text-left font-semibold text-amber-800 hover:bg-amber-50">
+            What each guideline says
+          </button>
+        </li>
+      ) : null}
+    </ol>
+  );
+
   const sourceIds = useMemo(() => Array.from(new Set(guidelines.map((g) => g.sourceId))), [guidelines]);
 
   if (!topic) return <NotFoundPage />;
@@ -195,6 +249,9 @@ export default function TopicDetailPage() {
             <nav id="contents" aria-label="In this topic" className="scroll-mt-20 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
               <div className="flex items-center justify-between px-4 pb-1 pt-3">
                 <h3 className="text-[15px] font-extrabold text-navy">In this topic</h3>
+                <button type="button" onClick={() => setOutlineOpen(true)} className="ml-auto mr-3 text-xs font-bold text-teal-700 hover:text-teal">
+                  Full outline
+                </button>
                 <button
                   type="button"
                   onClick={() => setOpenSections(openSections.size === topic.sections.length ? new Set() : new Set(topic.sections.map((x) => x.id)))}
@@ -299,8 +356,8 @@ export default function TopicDetailPage() {
                     <p className={`border-t border-navy-100 px-4 py-2 text-[11px] font-bold uppercase tracking-wider first:border-t-0 ${idx === 0 && MGMT_ICONS.has(s.icon) ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-200' : 'bg-canvas text-navy-400'}`}>{groupStart.get(idx)}</p>
                   )}
                   <AccordionItem id={s.id} title={`${idx + 1}. ${s.title}`} icon={Icon ? <Icon className="size-5" /> : undefined} open={openSections.has(s.id)} onToggle={() => toggleSection(s.id)}>
-                    {s.body.map((p) => (
-                      <CitedParagraph key={p.text} point={p} />
+                    {s.body.map((p, pi) => (
+                      <CitedParagraph key={p.text} point={p} anchorId={p.heading ? `${s.id}--${pi}` : undefined} />
                     ))}
                   </AccordionItem>
                   </div>
@@ -308,7 +365,11 @@ export default function TopicDetailPage() {
               })}
             </section>
 
-            {topic.positions && <PositionsTable positions={topic.positions} />}
+            {topic.positions && (
+              <div id="positions" className="scroll-mt-28">
+                <PositionsTable positions={topic.positions} />
+              </div>
+            )}
 
             {topic.overview && (
               <section className="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
@@ -381,11 +442,11 @@ export default function TopicDetailPage() {
           <nav aria-label="Jump to section" className="no-scrollbar fixed inset-x-0 top-14 z-20 flex gap-2 overflow-x-auto border-b border-navy-100/70 bg-canvas/95 px-4 py-2 backdrop-blur md:left-auto md:right-auto md:mx-auto md:max-w-3xl">
             <button
               type="button"
-              onClick={() => document.getElementById('contents')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              onClick={() => setOutlineOpen(true)}
               className="flex shrink-0 items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[13px] font-bold text-white"
             >
               <ListOrdered className="size-3.5" aria-hidden />
-              Map
+              Outline
             </button>
             {ordered.map((x) => (
               <button
@@ -401,6 +462,26 @@ export default function TopicDetailPage() {
               </button>
             ))}
           </nav>
+        )}
+        {tab === 'overview' && outlineOpen && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 md:items-center" onClick={() => setOutlineOpen(false)}>
+            <div role="dialog" aria-label="Topic outline" className="max-h-[82vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-surface p-4 pb-8 shadow-xl md:rounded-3xl" onClick={(e) => e.stopPropagation()}>
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="text-[17px] font-extrabold text-navy">Outline</h3>
+                <button type="button" onClick={() => setOutlineOpen(false)} aria-label="Close outline" className="grid size-9 place-items-center rounded-full bg-canvas text-navy-500">
+                  <X className="size-5" aria-hidden />
+                </button>
+              </div>
+              {outlineList(false)}
+            </div>
+          </div>
+        )}
+
+        {tab === 'overview' && (
+          <aside aria-label="Topic outline" className="fixed right-6 top-24 hidden max-h-[calc(100vh-8rem)] w-60 overflow-y-auto rounded-2xl bg-surface p-3 shadow-card ring-1 ring-navy-100/60 2xl:block">
+            <p className="mb-1 px-2 text-xs font-bold uppercase tracking-wider text-navy-400">Outline</p>
+            {outlineList(true)}
+          </aside>
         )}
       </div>
     </div>
