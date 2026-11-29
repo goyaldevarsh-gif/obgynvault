@@ -1,4 +1,5 @@
-import { Activity, ArrowRight, Newspaper, ChevronRight, Siren } from 'lucide-react';
+import { Activity, ArrowRight, Bookmark as BookmarkIcon, CalendarDays, Gauge, HeartPulse, History, Newspaper, Pill, Siren, Timer, ClipboardList } from 'lucide-react';
+import { TOPIC_ICONS } from '@/components/content/topicIcons';
 import { Link, useNavigate } from 'react-router-dom';
 import { Logo } from '@/components/brand/Logo';
 import { ModuleTile, TopicCard } from '@/components/content';
@@ -13,12 +14,49 @@ import { GuidelineCard } from '@/components/content';
 
 const HOME_TILES = ['obstetrics', 'gynaecology', 'guidelines', 'drugs', 'calculators', 'vault'];
 
+const BEDSIDE = [
+  { label: 'Emergency', to: '/tools/emergency', icon: Siren, alert: true },
+  { label: 'CTG', to: '/tools/labour-room?tab=ctg', icon: Activity },
+  { label: 'Labour progress', to: '/tools/labour-room?tab=progress', icon: Timer },
+  { label: 'MEWS', to: '/tools/labour-room?tab=mews', icon: HeartPulse },
+  { label: 'EDD / GA', to: '/tools/calculators?c=dates', icon: CalendarDays },
+  { label: 'Shock index', to: '/tools/calculators?c=shock', icon: Gauge },
+  { label: 'Drug Vault', to: '/tools/drug-vault', icon: Pill },
+  { label: 'Labour log', to: '/tools/labour-room?tab=log', icon: ClipboardList },
+];
+
+function TopicStrip({ title, icon: Icon, to, topics }: { title: string; icon: typeof Siren; to: string; topics: NonNullable<ReturnType<typeof getTopic>>[] }) {
+  return (
+    <div>
+      <div className="mb-1.5 flex items-center justify-between">
+        <h2 className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wider text-navy-400">
+          <Icon className="size-3.5" aria-hidden /> {title}
+        </h2>
+        <Link to={to} className="text-xs font-bold text-teal-700">See all</Link>
+      </div>
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:-mx-6 md:px-6">
+        {topics.map((t) => {
+          const TI = TOPIC_ICONS[t.slug] ?? Siren;
+          return (
+            <Link key={t.slug} to={`/topics/${t.slug}`} className="flex max-w-[210px] shrink-0 items-center gap-2 rounded-xl bg-surface py-2 pl-2 pr-3 shadow-card ring-1 ring-navy-100/60 hover:ring-teal/50">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-teal-50 text-teal-700"><TI className="size-4" aria-hidden /></span>
+              <span className="truncate text-[13.5px] font-bold text-navy">{t.title}</span>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function HomePage() {
   const navigate = useNavigate();
-  const { history } = useVault();
+  const { history, bookmarks } = useVault();
   const name = useName();
   const unread = useUnreadCount();
-  const recent = history.slice(0, 3);
+  const recentTopics = history.filter((h) => h.kind === 'topic').map((h) => getTopic(h.id)).filter(Boolean).slice(0, 8) as NonNullable<ReturnType<typeof getTopic>>[];
+  const saved = bookmarks.filter((b) => b.kind === 'topic').map((b) => getTopic(b.id)).filter(Boolean).slice(0, 12) as NonNullable<ReturnType<typeof getTopic>>[];
+  const recentGuidelines = history.filter((h) => h.kind !== 'topic').map((h) => getGuideline(h.id)).filter(Boolean).slice(0, 2);
   // Featured = the newest topics and tools from the What's new feed, so Home always shows what changed last.
   const featured = FEED.filter((f) => f.kind !== 'guideline' && f.to)
     .slice(0, 5)
@@ -50,7 +88,40 @@ export default function HomePage() {
         </button>
       </section>
 
-      {/* Featured carousel */}
+      {/* Bedside: the tools used on every shift, one tap away */}
+      <section aria-label="Bedside tools">
+        <h2 className="mb-2 text-[13px] font-bold uppercase tracking-wider text-navy-400">Bedside</h2>
+        <div className="grid grid-cols-4 gap-2">
+          {BEDSIDE.map((b) => (
+            <Link
+              key={b.label}
+              to={b.to}
+              className={`flex flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-center shadow-card ring-1 transition active:scale-95 ${b.alert ? 'bg-alert text-white ring-alert' : 'bg-surface text-navy ring-navy-100/60 hover:ring-teal/50'}`}
+            >
+              <b.icon className={`size-6 ${b.alert ? 'text-white' : 'text-teal-700'}`} aria-hidden />
+              <span className="text-[11.5px] font-bold leading-tight">{b.label}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Saved and recent topics: horizontal chips, so they stay one tap away */}
+      {(saved.length > 0 || recentTopics.length > 0) && (
+        <section className="space-y-3">
+          {saved.length > 0 && <TopicStrip title="Saved" icon={BookmarkIcon} to="/vault" topics={saved} />}
+          {recentTopics.length > 0 && <TopicStrip title="Recent" icon={History} to="/vault?tab=history" topics={recentTopics} />}
+        </section>
+      )}
+
+      {/* Modules */}
+      <section aria-label="Modules" className="grid grid-cols-3 gap-2.5">
+        {HOME_TILES.map((k) => {
+          const m = getModule(k)!;
+          return <ModuleTile key={k} to={m.to} label={m.label} icon={m.icon} tint={m.tint} fg={m.fg} soon={m.phase > 1} />;
+        })}
+      </section>
+
+      {/* What's new in the app */}
       <section aria-label="Featured" className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 md:-mx-6 md:scroll-px-6 md:px-6">
         {featured.map((u) => (
           <Link
@@ -72,38 +143,6 @@ export default function HomePage() {
         ))}
       </section>
 
-      {/* Modules */}
-      <section aria-label="Modules" className="grid grid-cols-3 gap-2.5">
-        {HOME_TILES.map((k) => {
-          const m = getModule(k)!;
-          return <ModuleTile key={k} to={m.to} label={m.label} icon={m.icon} tint={m.tint} fg={m.fg} soon={m.phase > 1} />;
-        })}
-      </section>
-
-      {/* Emergency quick access */}
-      <section>
-        <SectionHeader title="Quick access" to="/tools" />
-        <Link to="/tools/emergency" className="flex items-center gap-3 rounded-2xl bg-alert-50 p-4 ring-1 ring-alert/20 transition hover:ring-alert/40">
-          <span className="grid size-11 place-items-center rounded-xl bg-surface text-alert">
-            <Siren className="size-6" aria-hidden />
-          </span>
-          <span className="flex-1">
-            <span className="block text-[15px] font-bold text-alert">Emergency protocols</span>
-            <span className="block text-xs font-medium text-navy-500">PPH · Eclampsia · Sepsis · Shoulder dystocia · Rupture · Ectopic</span>
-          </span>
-          <ChevronRight className="size-5 text-alert/60" aria-hidden />
-        </Link>
-        <Link to="/tools/labour-room" className="mt-2.5 flex items-center gap-3 rounded-2xl bg-teal-50 p-4 ring-1 ring-teal/20 transition hover:ring-teal/40">
-          <span className="grid size-11 place-items-center rounded-xl bg-surface text-teal-700">
-            <Activity className="size-6" aria-hidden />
-          </span>
-          <span className="flex-1">
-            <span className="block text-[15px] font-bold text-teal-700">Labour room</span>
-            <span className="block text-xs font-medium text-navy-500">CTG · Progress · MEWS · Checklists · Log</span>
-          </span>
-          <ChevronRight className="size-5 text-teal/60" aria-hidden />
-        </Link>
-      </section>
 
       {/* Priority sources */}
       <section>
@@ -123,33 +162,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Recently viewed / popular */}
-      <section>
-        {recent.length > 0 ? (
-          <>
-            <SectionHeader title="Continue reading" to="/vault?tab=history" />
-            <div className="space-y-2.5">
-              {recent.map((h) => {
-                if (h.kind === 'topic') {
-                  const t = getTopic(h.id);
-                  return t ? <TopicCard key={`t-${h.id}`} topic={t} /> : null;
-                }
-                const g = getGuideline(h.id);
-                return g ? <GuidelineCard key={`g-${h.id}`} guideline={g} /> : null;
-              })}
-            </div>
-          </>
-        ) : (
-          <>
-            <SectionHeader title="Popular topics" to="/library" />
-            <div className="space-y-2.5">
-              {popular.map((t) => (
-                <TopicCard key={t.slug} topic={t} />
-              ))}
-            </div>
-          </>
-        )}
-      </section>
+      {recentTopics.length === 0 && (
+        <section>
+          <SectionHeader title="Popular topics" to="/library" />
+          <div className="space-y-2.5">
+            {popular.map((t) => (
+              <TopicCard key={t.slug} topic={t} />
+            ))}
+          </div>
+        </section>
+      )}
+      {recentGuidelines.length > 0 && (
+        <section>
+          <SectionHeader title="Recent guidelines" to="/vault?tab=history" />
+          <div className="space-y-2.5">
+            {recentGuidelines.map((g) => (
+              <GuidelineCard key={g!.id} guideline={g!} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <SampleNotice compact status="draft" />
       <p className="pb-2 text-center text-[11px] text-navy-400">{TOPICS.filter((t) => t.status !== 'sample').length} draft reviews · {TOPICS.length} topics in the library</p>

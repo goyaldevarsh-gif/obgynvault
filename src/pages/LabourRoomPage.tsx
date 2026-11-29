@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Activity, AlertTriangle, ClipboardList, Copy, HeartPulse, ListChecks, Plus, RotateCcw, Timer, Trash2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CHECKLISTS } from '@/data';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CitationChips } from '@/components/content';
@@ -22,7 +22,9 @@ const TABS: { key: Tab; label: string; icon: typeof Activity }[] = [
 ];
 
 export default function LabourRoomPage() {
-  const [tab, setTab] = useState<Tab>('ctg');
+  const [params] = useSearchParams();
+  const initial = params.get('tab') as Tab | null;
+  const [tab, setTab] = useState<Tab>(initial && TABS.some((t) => t.key === initial) ? initial : 'ctg');
   return (
     <div>
       <PageHeader title="Labour room" />

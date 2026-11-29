@@ -1,5 +1,6 @@
 import { Activity, Baby, CalendarDays, Gauge, Scale, ScanSearch } from 'lucide-react';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CitationChips } from '@/components/content';
 import { cx } from '@/lib/format';
@@ -30,7 +31,12 @@ const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 
 const ga = (days: number) => `${Math.floor(days / 7)} weeks ${days % 7} days`;
 
 export default function CalculatorsPage() {
-  const [calc, setCalc] = useState<CalcKey>('dates');
+  const [params] = useSearchParams();
+  const initial = params.get('c') as CalcKey | null;
+  const [calc, setCalc] = useState<CalcKey>(initial && CALCS.some((c) => c.key === initial) ? initial : 'dates');
+  useEffect(() => {
+    document.getElementById(`calc-${calc}`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }, [calc]);
   return (
     <div>
       <PageHeader title="Calculators" />
@@ -41,6 +47,7 @@ export default function CalculatorsPage() {
             return (
               <button
                 key={c.key}
+                id={`calc-${c.key}`}
                 type="button"
                 onClick={() => setCalc(c.key)}
                 className={cx(
