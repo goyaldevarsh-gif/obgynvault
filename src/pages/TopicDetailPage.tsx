@@ -19,6 +19,8 @@ type Tab = 'overview' | 'graphics' | 'guidelines' | 'notes';
 const MGMT_ICONS = new Set(['management', 'emergency', 'drug', 'injection', 'delivery', 'fluids', 'surgery']);
 /** Theory sections: shown last, under a Background label, so management leads the page. */
 const BG_ICONS = new Set(['definition', 'epidemiology']);
+/** After management: follow-up, counselling and records. */
+const AFTER_ICONS = new Set(['followup', 'counselling', 'documentation']);
 
 export default function TopicDetailPage() {
   const { slug = '' } = useParams();
@@ -103,15 +105,17 @@ export default function TopicDetailPage() {
   // Section order on the page: management first, then other clinical sections, then background.
   const ordered = useMemo(() => {
     const secs = topic?.sections ?? [];
-    const rank = (icon: string) => (MGMT_ICONS.has(icon) ? 0 : BG_ICONS.has(icon) ? 2 : 1);
+    // Clinical reading order (Devarsh, 29 Nov 2026): background, then assessment, then management last.
+    const rank = (icon: string) => (BG_ICONS.has(icon) ? 0 : MGMT_ICONS.has(icon) ? 2 : AFTER_ICONS.has(icon) ? 3 : 1);
     return [...secs].sort((a, b) => rank(a.icon) - rank(b.icon));
   }, [topic]);
   // Sections grouped by what a clinician is looking for, so the page reads as a map, not a wall of text.
   const groups = useMemo(() => {
     const g = [
-      { key: 'mgmt', label: 'Management', secs: ordered.filter((x) => MGMT_ICONS.has(x.icon)) },
-      { key: 'clin', label: 'Assessment & other', secs: ordered.filter((x) => !MGMT_ICONS.has(x.icon) && !BG_ICONS.has(x.icon)) },
       { key: 'bg', label: 'Background', secs: ordered.filter((x) => BG_ICONS.has(x.icon)) },
+      { key: 'clin', label: 'Assessment & diagnosis', secs: ordered.filter((x) => !MGMT_ICONS.has(x.icon) && !BG_ICONS.has(x.icon) && !AFTER_ICONS.has(x.icon)) },
+      { key: 'mgmt', label: 'Management', secs: ordered.filter((x) => MGMT_ICONS.has(x.icon)) },
+      { key: 'after', label: 'Follow-up & counselling', secs: ordered.filter((x) => AFTER_ICONS.has(x.icon)) },
     ];
     return g.filter((x) => x.secs.length);
   }, [ordered]);
@@ -354,13 +358,23 @@ export default function TopicDetailPage() {
               </section>
             )}
 
+            {topic.overview && (
+              <section className="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
+                <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-navy-400">Overview</h3>
+                <p className={`prose-read text-navy-700 ${bgOpen ? '' : 'line-clamp-3'}`}>{topic.overview}</p>
+                <button type="button" onClick={() => setBgOpen(!bgOpen)} className="mt-1 text-sm font-bold text-teal-700">
+                  {bgOpen ? 'Show less' : 'Read more'}
+                </button>
+              </section>
+            )}
+
             <section className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
               {ordered.map((s, idx) => {
                 const Icon = SECTION_ICONS[s.icon];
                 return (
                   <div key={s.id} data-sec={s.id}>
                   {groupStart.has(idx) && (
-                    <p className={`border-t border-navy-100 px-4 py-2 text-[11px] font-bold uppercase tracking-wider first:border-t-0 ${idx === 0 && MGMT_ICONS.has(s.icon) ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-200' : 'bg-canvas text-navy-400'}`}>{groupStart.get(idx)}</p>
+                    <p className={`border-t border-navy-100 px-4 py-2 text-[11px] font-bold uppercase tracking-wider first:border-t-0 ${MGMT_ICONS.has(s.icon) ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-200' : 'bg-canvas text-navy-400'}`}>{groupStart.get(idx)}</p>
                   )}
                   <AccordionItem id={s.id} title={`${idx + 1}. ${s.title}`} icon={Icon ? <Icon className="size-5" /> : undefined} open={openSections.has(s.id)} onToggle={() => toggleSection(s.id)}>
                     {s.body.map((p, pi) => (
@@ -378,15 +392,6 @@ export default function TopicDetailPage() {
               </div>
             )}
 
-            {topic.overview && (
-              <section className="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
-                <h3 className="mb-1.5 text-xs font-bold uppercase tracking-wider text-navy-400">Background</h3>
-                <p className={`prose-read text-navy-700 ${bgOpen ? '' : 'line-clamp-3'}`}>{topic.overview}</p>
-                <button type="button" onClick={() => setBgOpen(!bgOpen)} className="mt-1 text-sm font-bold text-teal-700">
-                  {bgOpen ? 'Show less' : 'Read more'}
-                </button>
-              </section>
-            )}
 
             {topic.editorNote && (
               <p className="flex gap-2 rounded-xl bg-navy-100/40 p-3.5 text-[13.5px] leading-relaxed text-navy-600">
