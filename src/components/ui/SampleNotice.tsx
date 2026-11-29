@@ -13,7 +13,7 @@ export function SampleNotice({ compact = false, className, status = 'sample' }: 
       {draft ? (
         <p className="leading-snug">
           <strong className="font-bold">Draft, pending clinician verification.</strong>{' '}
-          Written from the cited guidelines but not yet checked by a clinical reviewer. Confirm against the original document before clinical use.
+          {compact ? 'Confirm against the original guideline before use.' : 'Written from the cited guidelines but not yet checked by a clinical reviewer. Confirm against the original document before clinical use.'}
         </p>
       ) : (
         <p className="leading-snug">

@@ -37,13 +37,27 @@ export default function TopicDetailPage() {
     window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   };
   const [showJump, setShowJump] = useState(false);
+  const [activeId, setActiveId] = useState('');
   const [allKeys, setAllKeys] = useState(false);
   const [bgOpen, setBgOpen] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShowJump(window.scrollY > 700);
+    const onScroll = () => {
+      const map = document.getElementById('contents');
+      setShowJump(!!map && map.getBoundingClientRect().bottom < 60);
+      // Which section is under the sticky bar: the last one whose top has passed it.
+      let cur = '';
+      document.querySelectorAll<HTMLElement>('[data-sec]').forEach((el) => {
+        if (el.getBoundingClientRect().top < 140) cur = el.dataset.sec ?? '';
+      });
+      setActiveId(cur);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+  // Keep the active chip visible in the sticky bar.
+  useEffect(() => {
+    if (activeId) document.getElementById(`chip-${activeId}`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }, [activeId]);
   const { hash } = useLocation();
   const { recordView } = useVault();
   const { statusFor } = useReviews();
@@ -89,7 +103,24 @@ export default function TopicDetailPage() {
     const rank = (icon: string) => (MGMT_ICONS.has(icon) ? 0 : BG_ICONS.has(icon) ? 2 : 1);
     return [...secs].sort((a, b) => rank(a.icon) - rank(b.icon));
   }, [topic]);
-  const firstBg = ordered.findIndex((x) => BG_ICONS.has(x.icon));
+  // Sections grouped by what a clinician is looking for, so the page reads as a map, not a wall of text.
+  const groups = useMemo(() => {
+    const g = [
+      { key: 'mgmt', label: 'Management', secs: ordered.filter((x) => MGMT_ICONS.has(x.icon)) },
+      { key: 'clin', label: 'Assessment & other', secs: ordered.filter((x) => !MGMT_ICONS.has(x.icon) && !BG_ICONS.has(x.icon)) },
+      { key: 'bg', label: 'Background', secs: ordered.filter((x) => BG_ICONS.has(x.icon)) },
+    ];
+    return g.filter((x) => x.secs.length);
+  }, [ordered]);
+  const groupStart = useMemo(() => {
+    const m = new Map<number, string>();
+    let i = 0;
+    for (const g of groups) {
+      m.set(i, g.label);
+      i += g.secs.length;
+    }
+    return m;
+  }, [groups]);
 
   // Every flowchart, table and figure in the topic, in page order (like a "Graphics" list in a textbook review).
   const graphics = useMemo(
@@ -140,10 +171,10 @@ export default function TopicDetailPage() {
             <span className="text-xs font-semibold text-navy-500">{topic.category}</span>
             <StatusBadge status={status} />
           </div>
-          <h2 className="text-[30px] font-extrabold leading-[1.15] tracking-tight text-navy">{topic.title}</h2>
-          <p className="mt-1 text-[16px] font-medium text-navy-500">{topic.subtitle}</p>
+          <h2 className="text-[26px] font-extrabold leading-[1.15] tracking-tight text-navy">{topic.title}</h2>
+          <p className="mt-0.5 text-[15px] font-medium text-navy-500">{topic.subtitle}</p>
           <p className="mt-1.5 text-xs text-navy-400">Guidelines last checked {formatDate(WATCH.lastChecked)} · {guidelines.length} source documents</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {Array.from(new Set(guidelines.map((g) => g.sourceId))).map((id) => (
               <SourceBadge key={id} id={id} />
             ))}
@@ -161,7 +192,60 @@ export default function TopicDetailPage() {
 
         {tab === 'overview' && (
           <>
-            <section className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-teal/25">
+            <nav id="contents" aria-label="In this topic" className="scroll-mt-20 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
+              <div className="flex items-center justify-between px-4 pb-1 pt-3">
+                <h3 className="text-[15px] font-extrabold text-navy">In this topic</h3>
+                <button
+                  type="button"
+                  onClick={() => setOpenSections(openSections.size === topic.sections.length ? new Set() : new Set(topic.sections.map((x) => x.id)))}
+                  className="text-xs font-bold text-teal-700 hover:text-teal"
+                >
+                  {openSections.size === topic.sections.length ? 'Collapse all' : 'Expand all'}
+                </button>
+              </div>
+              <div className="space-y-3 px-3 pb-3 pt-1">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('key-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                  className="flex w-full items-center gap-2.5 rounded-xl bg-ink px-3 py-2.5 text-left text-white dark:bg-teal-900"
+                >
+                  <CheckCircle2 className="size-5 shrink-0 fill-teal text-ink dark:text-teal-900" aria-hidden />
+                  <span className="min-w-0 flex-1 text-[14.5px] font-bold">{topic.status === 'sample' ? 'Key points' : 'Management in short'}</span>
+                  <span className="text-xs font-semibold text-teal-200">{topic.keyPoints.length} steps</span>
+                  <ChevronDown className="size-4 -rotate-90 text-teal-200" aria-hidden />
+                </button>
+                {groups.map((g) => (
+                  <div key={g.key}>
+                    <p className={`mb-1.5 px-1 text-[11px] font-bold uppercase tracking-wider ${g.key === 'mgmt' ? 'text-teal-700' : 'text-navy-400'}`}>{g.label}</p>
+                    <ul className="grid grid-cols-2 gap-1.5">
+                      {g.secs.map((x) => {
+                        const Icon = SECTION_ICONS[x.icon];
+                        const n = x.body.filter((p) => p.flow || p.table || p.figure).length;
+                        return (
+                          <li key={x.id}>
+                            <button
+                              type="button"
+                              onClick={() => jumpTo(x.id)}
+                              className={`flex h-full w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left text-[13.5px] font-semibold leading-snug ring-1 transition ${
+                                g.key === 'mgmt' ? 'bg-teal-50 text-teal-900 ring-teal/20 hover:bg-teal-100 dark:bg-teal-900/40 dark:text-teal-100' : 'bg-canvas text-navy-700 ring-navy-100 hover:bg-navy-50'
+                              }`}
+                            >
+                              {Icon && <Icon className={`mt-px size-4 shrink-0 ${g.key === 'mgmt' ? 'text-teal-700 dark:text-teal-200' : 'text-navy-400'}`} aria-hidden />}
+                              <span className="min-w-0 flex-1">
+                                {x.title}
+                                {n > 0 && <span className="mt-0.5 block text-[11px] font-medium text-navy-400">{n} {n === 1 ? 'table/chart' : 'tables/charts'}</span>}
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </nav>
+
+            <section id="key-steps" className="scroll-mt-28 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-teal/25">
               <h3 className="flex items-center gap-2 bg-ink px-4 py-3 text-[17px] font-extrabold text-white dark:bg-teal-900">
                 <CheckCircle2 className="size-5 fill-teal text-ink dark:text-teal-900" aria-hidden />
                 {topic.status === 'sample' ? 'Key points' : 'Management in short'}
@@ -206,51 +290,13 @@ export default function TopicDetailPage() {
               </section>
             )}
 
-            {mgmtIds.length > 0 && (
-              <section className="rounded-2xl bg-ink p-4 text-white shadow-card dark:bg-teal-900">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-teal-200">Management</h3>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {topic.sections
-                    .filter((x) => mgmtIds.includes(x.id))
-                    .map((x) => (
-                      <button key={x.id} type="button" onClick={() => jumpTo(x.id)} className="rounded-xl bg-white/10 px-3 py-2 text-left text-[14px] font-semibold text-white ring-1 ring-white/15 hover:bg-white/20">
-                        {x.title}
-                      </button>
-                    ))}
-                </div>
-              </section>
-            )}
-
-            <nav id="contents" aria-label="Contents" className="scroll-mt-20 rounded-2xl bg-surface p-3 shadow-card ring-1 ring-navy-100/60">
-              <div className="mb-2 flex items-center justify-between px-1">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-navy-400">Contents</h3>
-                <button
-                  type="button"
-                  onClick={() => setOpenSections(openSections.size === topic.sections.length ? new Set() : new Set(topic.sections.map((x) => x.id)))}
-                  className="text-xs font-bold text-teal-700 hover:text-teal"
-                >
-                  {openSections.size === topic.sections.length ? 'Collapse all' : 'Expand all'}
-                </button>
-              </div>
-              <ol className="grid gap-1 sm:grid-cols-2">
-                {ordered.map((x, i) => (
-                  <li key={x.id}>
-                    <button type="button" onClick={() => jumpTo(x.id)} className="flex w-full items-baseline gap-2 rounded-lg px-2 py-2 text-left text-[14.5px] font-semibold text-navy-700 hover:bg-teal-50 hover:text-teal-700">
-                      <span className="w-4 shrink-0 text-right tabular-nums text-navy-300">{i + 1}</span>
-                      {x.title}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            </nav>
-
             <section className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
               {ordered.map((s, idx) => {
                 const Icon = SECTION_ICONS[s.icon];
                 return (
-                  <div key={s.id}>
-                  {idx === firstBg && idx > 0 && (
-                    <p className="border-t border-navy-100 bg-canvas px-4 py-2 text-[11px] font-bold uppercase tracking-wider text-navy-400">Background</p>
+                  <div key={s.id} data-sec={s.id}>
+                  {groupStart.has(idx) && (
+                    <p className={`border-t border-navy-100 px-4 py-2 text-[11px] font-bold uppercase tracking-wider first:border-t-0 ${idx === 0 && MGMT_ICONS.has(s.icon) ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/40 dark:text-teal-200' : 'bg-canvas text-navy-400'}`}>{groupStart.get(idx)}</p>
                   )}
                   <AccordionItem id={s.id} title={`${idx + 1}. ${s.title}`} icon={Icon ? <Icon className="size-5" /> : undefined} open={openSections.has(s.id)} onToggle={() => toggleSection(s.id)}>
                     {s.body.map((p) => (
@@ -332,14 +378,29 @@ export default function TopicDetailPage() {
         {tab === 'notes' && <NoteEditor kind="topic" targetId={topic.slug} />}
 
         {tab === 'overview' && showJump && topic.sections.length > 1 && (
-          <button
-            type="button"
-            onClick={() => document.getElementById('contents')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="fixed bottom-24 right-4 z-30 flex items-center gap-1.5 rounded-full bg-ink px-4 py-2.5 text-sm font-bold text-white shadow-lg md:bottom-6"
-          >
-            <ListOrdered className="size-4" aria-hidden />
-            Contents
-          </button>
+          <nav aria-label="Jump to section" className="no-scrollbar fixed inset-x-0 top-14 z-20 flex gap-2 overflow-x-auto border-b border-navy-100/70 bg-canvas/95 px-4 py-2 backdrop-blur md:left-auto md:right-auto md:mx-auto md:max-w-3xl">
+            <button
+              type="button"
+              onClick={() => document.getElementById('contents')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              className="flex shrink-0 items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-[13px] font-bold text-white"
+            >
+              <ListOrdered className="size-3.5" aria-hidden />
+              Map
+            </button>
+            {ordered.map((x) => (
+              <button
+                key={x.id}
+                id={`chip-${x.id}`}
+                type="button"
+                onClick={() => jumpTo(x.id)}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold ring-1 ${
+                  activeId === x.id ? 'bg-teal text-white ring-teal' : MGMT_ICONS.has(x.icon) ? 'bg-teal-50 text-teal-800 ring-teal/20' : 'bg-surface text-navy-600 ring-navy-100'
+                }`}
+              >
+                {x.title}
+              </button>
+            ))}
+          </nav>
         )}
       </div>
     </div>
