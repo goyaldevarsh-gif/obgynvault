@@ -109,8 +109,18 @@ function CtgTool() {
   const [sel, setSel] = useState<Record<string, string>>({});
   const r = classifyCtg(sel);
   const res = CTG_RESULT[r.category];
+  // Hide the floating bar while the full result card is already on screen.
+  const [resultInView, setResultInView] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById('ctg-result');
+    if (!el) return setResultInView(false);
+    const io = new IntersectionObserver(([e]) => setResultInView(e.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [r.complete]);
   return (
     <>
+      <span id="ctg-top" className="block scroll-mt-28" />
       <Panel title="CTG classification (NICE NG229)">
         <p className="text-xs text-navy-500">Pick one finding for each of the 4 features. Colour dot = NICE grade.</p>
         {CTG_FEATURES.map((f) => (
@@ -131,7 +141,7 @@ function CtgTool() {
           </div>
         )}
         {r.complete ? (
-          <div className={cx('rounded-xl p-3 ring-1', res.tone)}>
+          <div id="ctg-result" className={cx('scroll-mt-28 rounded-xl p-3 ring-1', res.tone)}>
             <p className="text-lg font-extrabold">{res.title}</p>
             <p className="text-xs font-semibold opacity-80">
               {r.red} red · {r.amber} amber
@@ -146,6 +156,24 @@ function CtgTool() {
           Reset
         </button>
       </Panel>
+
+      {/* Live result bar: the category is visible while picking, without scrolling to the bottom. */}
+      {Object.keys(sel).length > 0 && !resultInView && (
+        <button
+          type="button"
+          onClick={() => document.getElementById(r.complete ? 'ctg-result' : 'ctg-top')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          className={cx(
+            'fixed inset-x-4 bottom-24 z-30 mx-auto flex max-w-md items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left shadow-lg ring-1 md:bottom-6',
+            r.complete ? res.tone : 'bg-ink text-white ring-ink',
+          )}
+        >
+          <span className="min-w-0">
+            <span className="block text-[11px] font-bold uppercase tracking-wider opacity-70">CTG (NICE NG229)</span>
+            <span className="block text-[16px] font-extrabold">{r.complete ? res.title : `${Object.keys(sel).length} of 4 features selected`}</span>
+          </span>
+          <span className="shrink-0 text-xs font-bold">{r.complete ? `${r.red} red · ${r.amber} amber` : 'Keep going'}</span>
+        </button>
+      )}
 
       <Panel title="Conservative measures">
         <ul className="list-disc space-y-1 pl-5 text-sm text-navy-700">

@@ -1,7 +1,9 @@
-import { ChevronRight, Siren } from 'lucide-react';
+import { ChevronDown, ChevronRight, Siren, Workflow } from 'lucide-react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { CitationChips } from '@/components/content';
+import { CitationChips, FlowDiagram } from '@/components/content';
+import { TOPIC_ICONS } from '@/components/content/topicIcons';
 import { getTopic } from '@/data';
 import type { CitedPoint } from '@/types/content';
 
@@ -21,6 +23,7 @@ const EMERGENCIES: { title: string; slug: string; keyPointIdx: number[]; section
 ];
 
 export default function EmergencyPage() {
+  const [openFlow, setOpenFlow] = useState<string | null>(null);
   return (
     <div>
       <PageHeader title="Emergency" />
@@ -41,19 +44,47 @@ export default function EmergencyPage() {
           const t = getTopic(e.slug);
           if (!t) return null;
           const points = e.keyPointIdx.map((i) => t.keyPoints[i]).filter(Boolean) as CitedPoint[];
+          const Icon = TOPIC_ICONS[e.slug] ?? Siren;
+          // The algorithm for this emergency: first flowchart in its listed sections.
+          const flowSec = e.sections.map((id) => t.sections.find((x) => x.id === id)).find((x) => x?.body.some((p) => p.flow));
+          const flowPoint = flowSec?.body.find((p) => p.flow);
           return (
-            <article key={e.slug} id={`em-${e.slug}`} className="scroll-mt-28 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
-              <h2 className="flex items-center gap-2 bg-alert-50 px-4 py-3 text-[15px] font-extrabold text-alert">
-                <Siren className="size-5" aria-hidden /> {e.title}
+            <article key={e.slug} id={`em-${e.slug}`} className="scroll-mt-28 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-alert/20">
+              <h2 className="flex items-center gap-2.5 bg-alert px-4 py-3 text-[16px] font-extrabold text-white">
+                <span className="grid size-8 place-items-center rounded-lg bg-white/15"><Icon className="size-5" aria-hidden /></span>
+                {e.title}
               </h2>
-              <ul className="space-y-2 px-4 py-3">
-                {points.map((p) => (
-                  <li key={p.text} className="text-sm leading-snug text-navy-700">
-                    {p.text}
-                    <CitationChips refs={p.refs} />
+              <ol className="divide-y divide-navy-100/70">
+                {points.map((p, i) => (
+                  <li key={p.text} className="flex gap-3 px-4 py-3">
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-alert text-[12px] font-bold text-white tabular-nums">{i + 1}</span>
+                    <div className="min-w-0 text-[14.5px] font-medium leading-snug text-navy">
+                      {p.text}
+                      <CitationChips refs={p.refs} />
+                    </div>
                   </li>
                 ))}
-              </ul>
+              </ol>
+              {flowPoint && (
+                <div className="border-t border-navy-100">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFlow(openFlow === e.slug ? null : e.slug)}
+                    aria-expanded={openFlow === e.slug}
+                    className="flex w-full items-center gap-2 px-4 py-3 text-left text-[14px] font-bold text-navy"
+                  >
+                    <Workflow className="size-4 text-alert" aria-hidden />
+                    <span className="flex-1">Flowchart: {flowPoint.heading ?? flowSec!.title}</span>
+                    <ChevronDown className={`size-4 text-navy-400 transition ${openFlow === e.slug ? 'rotate-180' : ''}`} aria-hidden />
+                  </button>
+                  {openFlow === e.slug && (
+                    <div className="space-y-2 px-3 pb-3">
+                      <FlowDiagram flow={flowPoint.flow!} />
+                      <CitationChips refs={flowPoint.refs} />
+                    </div>
+                  )}
+                </div>
+              )}
               <div className="flex flex-wrap gap-2 border-t border-navy-100 px-4 py-3">
                 {e.sections.map((id) => {
                   const s = t.sections.find((x) => x.id === id);
