@@ -154,17 +154,24 @@ export default function HomePage() {
             <span className="block text-[11.5px] font-medium leading-snug text-navy-500">CTG · Progress · MEWS · Checklists · Log</span>
           </Link>
         </div>
-        <div className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
-          {CALCULATORS.filter((c) => ['dates', 'bishop', 'oxytocin', 'shock', 'ogtt', 'iron'].includes(c.key)).map((c) => {
+      </section>
+
+      {/* Calculators */}
+      <section>
+        <SectionHeader title="Calculators" to="/tools/calculators" />
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0">
+          {CALCULATORS.filter((c) => ['dates', 'bishop', 'oxytocin', 'shock', 'efw', 'ogtt', 'iron', 'apgar'].includes(c.key)).map((c) => {
             const Icon = c.icon;
             return (
-              <Link key={c.key} to={`/tools/calculators?c=${c.key}`} className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface px-3 py-2 text-[13px] font-semibold text-navy-600 shadow-card ring-1 ring-navy-100/60 hover:ring-teal/50">
-                <Icon className="size-4 text-teal-700" aria-hidden /> {c.label}
+              <Link key={c.key} to={`/tools/calculators?c=${c.key}`} className="flex w-[104px] shrink-0 flex-col items-start gap-2 rounded-2xl bg-surface p-3 shadow-card ring-1 ring-navy-100/60 hover:ring-teal/50">
+                <span className="grid size-9 place-items-center rounded-xl bg-teal-50 text-teal-700"><Icon className="size-[18px]" aria-hidden /></span>
+                <span className="text-[12.5px] font-bold leading-tight text-navy">{c.label}</span>
               </Link>
             );
           })}
-          <Link to="/tools/calculators" className="flex shrink-0 items-center gap-1 rounded-full bg-teal-50 px-3 py-2 text-[13px] font-bold text-teal-700 ring-1 ring-teal/20">
-            All calculators <ChevronRight className="size-4" aria-hidden />
+          <Link to="/tools/calculators" className="flex w-[104px] shrink-0 flex-col items-start justify-between gap-2 rounded-2xl bg-teal-50 p-3 ring-1 ring-teal/20">
+            <span className="grid size-9 place-items-center rounded-xl bg-surface text-teal-700"><ChevronRight className="size-[18px]" aria-hidden /></span>
+            <span className="text-[12.5px] font-bold leading-tight text-teal-700">All {CALCULATORS.length} calculators</span>
           </Link>
         </div>
       </section>
