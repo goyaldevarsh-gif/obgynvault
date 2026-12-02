@@ -19,7 +19,7 @@ export const contraceptionEc: Partial<Topic> = {
   overview:
     'India’s national programme offers condoms, combined pills (Mala-N), weekly ormeloxifene (Chhaya), injectable DMPA (Antara), copper IUCDs (380A for 10 years, 375 for 5 years), emergency pills and sterilisation. Start most methods any time you are reasonably sure she is not pregnant: within the first 5 days of the cycle for pills (7 days for DMPA) no backup is needed; later, use condoms for 7 days. Check eligibility with WHO MEC: no combined pills with BP 160/100 or more, migraine with aura, current VTE, breast cancer, or smoking at 35 or older. For emergency contraception, the copper IUD is most effective (up to 5 days after sex or expected ovulation); levonorgestrel 1.5 mg works best within 72 hours (ineffective beyond 96 hours) and ulipristal 30 mg up to 120 hours, and both may be less effective at higher body weight.',
   keyPoints: [
-    { text: 'Start rules: COC within 5 days of period start, DMPA within 7 days — no backup. Later in the cycle, if reasonably not pregnant: condoms for 7 days.', refs: [{ guidelineId: W, locator: 'p.11' }, { guidelineId: D, locator: '§2.6.1' }] },
+    { text: 'Start rules: COC within 5 days of period start, DMPA (Antara 150 mg IM, or 104 mg SC, every 3 months) within 7 days — no backup. Later in the cycle, if reasonably not pregnant: condoms for 7 days.', refs: [{ guidelineId: W, locator: 'p.11' }, { guidelineId: D, locator: '§2.6.1' }, { guidelineId: D, locator: '§1.4, 2.1' }] },
     { text: 'DMPA (Antara): 150 mg IM every 3 months, with a 4-week grace period; more than 4 months late → rule out pregnancy, inject, 7 days backup. Fertility returns in about 7–10 months after the last injection.', refs: [{ guidelineId: D, locator: '§2.3.1, 6.2' }] },
     { text: 'Chhaya (ormeloxifene): twice weekly for 3 months (day 1 of period, then 3 days later), then once weekly. Over 7 days late: restart as a new user.', refs: [{ guidelineId: C, locator: 'pp.21–22' }] },
     { text: 'Missed COC (WHO): 1–2 pills, take one now and continue. 3 or more, take one now, 7 days backup, consider EC if sex in the last 5 days; if in week 3, skip the inactive pills.', refs: [{ guidelineId: W, locator: 'p.17' }] },
@@ -48,7 +48,7 @@ export const contraceptionEc: Partial<Topic> = {
                 { when: 'Yes', then: 'Start today; backup 7 days if beyond day 5 (pills) or day 7 (DMPA)' },
                 { when: 'Unsure, no test', then: 'Barrier method until next period, then start (DMPA manual)' },
               ] },
-              { title: 'Follow-up', text: 'IUCD check at 6 weeks or after the first period; DMPA every 3 months; review side effects.' },
+              { title: 'Follow-up', text: 'IUCD check at 6 weeks or after the first period; DMPA 150 mg IM every 3 months (4-week grace); review side effects.' },
             ],
           },
         },

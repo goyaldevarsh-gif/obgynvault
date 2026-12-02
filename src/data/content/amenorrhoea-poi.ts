@@ -22,7 +22,7 @@ export const amenorrhoeaPoi: Partial<Topic> = {
     { text: 'POI (ESHRE 2024): under 40, disordered cycles for at least 4 months, one FSH over 25 IU/L; repeat FSH only if uncertain. Do not diagnose on oestradiol or AMH alone.', refs: [{ guidelineId: E, locator: 'pp.512–513' }] },
     { text: 'POI tests: karyotype and FMR1 premutation in all non-iatrogenic cases; 21-hydroxylase antibodies if cause unknown; TSH at diagnosis then every 5 years.', refs: [{ guidelineId: E, locator: 'p.514' }] },
     { text: 'POI hormone therapy until the usual age of menopause: oestradiol at least 2 mg oral or 100 µg transdermal, plus progestogen if she has a uterus. HRT is not contraception.', refs: [{ guidelineId: E, locator: 'pp.514–516' }, { guidelineId: F, locator: 'Ch3' }] },
-    { text: 'Hyperprolactinaemia: dopamine agonist first; cabergoline is more effective and better tolerated than bromocriptine.', refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }] },
+    { text: 'Hyperprolactinaemia: dopamine agonist first; cabergoline (0.25 mg once or twice weekly) is more effective and better tolerated than bromocriptine (1.25 mg at bedtime, increased gradually).', refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }, { guidelineId: F }] },
   ],
   sections: [
     {

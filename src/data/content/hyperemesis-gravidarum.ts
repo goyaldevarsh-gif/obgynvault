@@ -19,7 +19,7 @@ export const hyperemesisGravidarum: Partial<Topic> = {
     { text: 'Use the PUQE score to grade severity (mild, moderate, severe) in every woman with NVP/HG.', refs: [{ guidelineId: F, locator: 'p.4, Annexure 2' }, { guidelineId: R, locator: 'Grade C' }] },
     { text: 'First line: H1 antihistamines (cyclizine, promethazine, dimenhydrinate), phenothiazines (prochlorperazine, chlorpromazine) or doxylamine–pyridoxine (10 mg/10 mg delayed release). Combine drugs if one fails.', refs: [{ guidelineId: R, locator: '5.2.1 (Grade A–B, GPP)' }, { guidelineId: F, locator: 'p.6' }] },
     { text: 'Second line: metoclopramide (max 30 mg/24 h or 0.5 mg/kg/24 h, whichever is lower; stop if extrapyramidal effects) or ondansetron.', refs: [{ guidelineId: R, locator: '5.2.1 (Grade B–C)' }, { guidelineId: F, locator: 'p.6–7' }] },
-    { text: 'Ondansetron in the first trimester: RCOG 2024 says do not discourage it if first-line drugs fail (cleft risk 11 → 14 per 10,000); FOGSI advises avoiding it in the first trimester.', refs: [{ guidelineId: R, locator: '5.2.1' }, { guidelineId: F, locator: 'p.7 (Grade B)' }] },
+    { text: 'Ondansetron (4 mg oral or IV, FOGSI) in the first trimester: RCOG 2024 says do not discourage it if first-line drugs fail (cleft risk 11 → 14 per 10,000); FOGSI advises avoiding it in the first trimester.', refs: [{ guidelineId: R, locator: '5.2.1' }, { guidelineId: F, locator: 'p.7 (Grade B)' }, { guidelineId: F, locator: 'p.7' }] },
     { text: 'Admit if: unable to keep down oral antiemetics; dehydration or weight loss over 5% despite antiemetics; or a confirmed/suspected comorbidity. Use ambulatory day care when community measures fail.', refs: [{ guidelineId: R, locator: '5.1' }, { guidelineId: F, locator: 'p.7' }] },
     { text: 'IV fluids: 0.9% saline with potassium chloride, guided by daily U&E. Do not use dextrose for rehydration. FOGSI: 1 L 0.9% saline with 20 mmol KCl over 2 hours is often appropriate.', refs: [{ guidelineId: R, locator: '6.1 (Grade C–D)' }, { guidelineId: F, locator: 'p.7' }] },
     { text: 'Thiamine for all women admitted with vomiting or very poor intake (oral 100 mg three times daily, or IV as vitamin B complex), before any glucose, to prevent Wernicke encephalopathy.', refs: [{ guidelineId: R, locator: 'Grade D' }, { guidelineId: F, locator: 'p.7' }] },
@@ -50,7 +50,7 @@ export const hyperemesisGravidarum: Partial<Topic> = {
             caption: 'NVP / HG: stepwise care (FOGSI, RCOG 2024)',
             steps: [
               { title: 'PUQE score + exclude other causes', text: 'U&E to guide fluids. Weight and hydration status.' },
-              { title: 'Mild–moderate: community', text: 'Diet advice; doxylamine–pyridoxine, antihistamine or phenothiazine; combine classes if one fails.' },
+              { title: 'Mild–moderate: community', text: 'Diet advice; doxylamine 10 mg + pyridoxine 10 mg (RCOG), antihistamine or phenothiazine; combine classes if one fails.' },
               { title: 'Second line', text: 'Metoclopramide (max 30 mg/24 h) or ondansetron (RCOG: do not discourage; FOGSI: avoid in first trimester).' },
               { title: 'Oral treatment failing?', tone: 'decision', branches: [
                 { when: 'Community measures failed, no admission criteria', then: 'Ambulatory day care (RCOG)' },

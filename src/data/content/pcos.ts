@@ -32,7 +32,7 @@ export const pcos: Partial<Topic> = {
     { text: 'Lifestyle is first line for everyone. A 5–10% weight loss in overweight women improves cycles, androgens and fertility.', refs: [{ guidelineId: F, locator: '6.1, 8.1' }, { guidelineId: I, locator: '3.1.1' }, { guidelineId: R, locator: '8.1.1' }] },
     { text: 'Low-dose COC (20–30 µg EE) is first line for irregular cycles, hirsutism and acne when pregnancy is not wanted. Metformin is for BMI ≥25 or metabolic risk. Antiandrogens only after 6 months of COC, with contraception.', refs: [{ guidelineId: F, locator: '7.1–7.3' }, { guidelineId: A }] },
     { text: 'Protect the endometrium: ensure a withdrawal bleed at least every 3–4 months if cycles are infrequent.', refs: [{ guidelineId: R, locator: '7.1' }, { guidelineId: I, locator: '1.11.4' }] },
-    { text: 'Infertility: letrozole is first line; clomiphene (± metformin), gonadotrophins or laparoscopic ovarian drilling are second line; IVF is third line, using an antagonist protocol with agonist trigger and freeze-all to prevent OHSS.', refs: [{ guidelineId: F, locator: '9.3–9.5' }, { guidelineId: FF, locator: 'Infertility p.8' }, { guidelineId: A }] },
+    { text: 'Infertility: letrozole is first line (AAFP: 2.5 mg/day for 5 days from about day 3, up to 7.5 mg; clomiphene 50 mg/day for 5 days, max 100 mg/day, up to 6 cycles); clomiphene (± metformin), gonadotrophins or laparoscopic ovarian drilling are second line; IVF is third line, using an antagonist protocol with agonist trigger and freeze-all to prevent OHSS.', refs: [{ guidelineId: F, locator: '9.3–9.5' }, { guidelineId: FF, locator: 'Infertility p.8' }, { guidelineId: A }, { guidelineId: A }] },
   ],
   sections: [
     {

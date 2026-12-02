@@ -20,9 +20,9 @@ export const stillbirthIufd: Partial<Topic> = {
     { text: 'Deliver immediately for pre-eclampsia, sepsis, abruption, ruptured membranes or DIC. If well with intact membranes, a delay of up to 48 hours is unlikely to harm; check for DIC if birth is delayed beyond 48 hours.', refs: [{ guidelineId: F, locator: 'p.9' }, { guidelineId: R, locator: '§5.1' }] },
     { text: 'Induction (unscarred uterus): mifepristone 200 mg once, then misoprostol by gestation. Misoprostol is preferred to PGE2; oxytocin is an alternative.', refs: [{ guidelineId: F, locator: 'p.10, Table 5' }, { guidelineId: R, locator: '§5.2' }] },
     { text: 'Previous caesarean: induction is not contraindicated. FOGSI: no prostaglandin or misoprostol; Foley after 28 weeks and oxytocin with counselling. RCOG: misoprostol 200 µg 4–6 hourly up to 26 weeks; insufficient evidence beyond.', refs: [{ guidelineId: F, locator: 'pp.10–11' }, { guidelineId: R, locator: '§5.3' }] },
-    { text: 'Rh negative: urgent Kleihauer and anti-D as soon as possible, ideally within 72 hours.', refs: [{ guidelineId: R, locator: '§7.3' }] },
+    { text: 'Rh negative: urgent Kleihauer and anti-D (NHS North West: 1500 IU IM if the fetal group is positive or unknown) as soon as possible, ideally within 72 hours.', refs: [{ guidelineId: R, locator: '§7.3' }, { guidelineId: NW, locator: '§5.10' }] },
     { text: 'Offer full post-mortem, placental histology and chromosomal microarray to all; offer limited autopsy or MRI if declined.', refs: [{ guidelineId: F, locator: 'pp.7–9' }, { guidelineId: R, locator: '§7.2, 7.6' }] },
-    { text: 'Lactation suppression: cabergoline (as effective as bromocriptine with fewer side effects); use with care in hypertension or pre-eclampsia.', refs: [{ guidelineId: F, locator: 'p.11' }, { guidelineId: R, locator: '§6.2' }] },
+    { text: 'Lactation suppression: cabergoline 1 mg orally, single dose (NHS North West) (as effective as bromocriptine with fewer side effects); use with care in hypertension or pre-eclampsia.', refs: [{ guidelineId: F, locator: 'p.11' }, { guidelineId: R, locator: '§6.2' }, { guidelineId: NW, locator: '§5.12' }] },
   ],
   sections: [
     {
@@ -46,7 +46,7 @@ export const stillbirthIufd: Partial<Topic> = {
                 { when: 'Yes', then: 'Senior-led plan: see "Previous caesarean" below' },
               ] },
               { title: 'Delivery delayed beyond 48 hours', text: 'Test for DIC (NHS NW: FBC and clotting twice weekly). DIC risk about 10% within 4 weeks of fetal death and rising.', tone: 'urgent' },
-              { title: 'After birth', text: 'Investigations and post-mortem consent, anti-D if Rh negative, cabergoline, VTE assessment, bereavement care, 6-week review.' },
+              { title: 'After birth', text: 'Investigations and post-mortem consent, anti-D if Rh negative, cabergoline 1 mg once, VTE assessment, bereavement care, 6-week review.' },
             ],
           },
         },

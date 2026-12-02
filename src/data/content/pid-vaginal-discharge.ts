@@ -25,7 +25,7 @@ export const pidVaginalDischarge: Partial<Topic> = {
     { text: 'IUD in situ: it does not need removal; consider removal if no improvement in 48–72 hours.', refs: [{ guidelineId: CP, locator: 'IUD' }] },
     { text: 'Partners: test and treat partners from the 60 days before symptoms (PID) and all partners at the same time (trichomonas). Routine partner treatment is not recommended for BV or candida.', refs: [{ guidelineId: CP, locator: 'Partners' }, { guidelineId: CT, locator: 'Partners' }, { guidelineId: CB }, { guidelineId: CV }] },
     { text: 'NACO Kit 2 (green, vaginitis): secnidazole 1 g × 2 tablets + fluconazole 150 mg × 1 tablet.', refs: [{ guidelineId: NK, locator: 'pp.2–4' }] },
-    { text: 'Pregnancy (CDC): BV and trichomonas: metronidazole is fine, avoid tinidazole and secnidazole; candida: topical azole for 7 days only, no oral fluconazole.', refs: [{ guidelineId: CB, locator: 'Pregnancy' }, { guidelineId: CT, locator: 'Pregnancy' }, { guidelineId: CV, locator: 'Pregnancy' }] },
+    { text: 'Pregnancy (CDC): BV and trichomonas: metronidazole (500 mg orally twice daily for 7 days) is fine, avoid tinidazole and secnidazole; candida: topical azole for 7 days only, no oral fluconazole.', refs: [{ guidelineId: CB, locator: 'Pregnancy' }, { guidelineId: CT, locator: 'Pregnancy' }, { guidelineId: CV, locator: 'Pregnancy' }, { guidelineId: CB, locator: 'Recommended regimens' }] },
   ],
   sections: [
     {

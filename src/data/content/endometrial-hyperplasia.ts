@@ -16,7 +16,7 @@ export const endometrialHyperplasia: Partial<Topic> = {
     { text: 'Use the WHO 2014 classification: hyperplasia without atypia vs atypical hyperplasia. Diagnosis requires histology.', refs: [{ guidelineId: R, locator: '§5–6' }] },
     { text: 'Without atypia: progression risk under 5% over 20 years; correct reversible risk factors (obesity, HRT). Progestogens give higher regression than observation alone; treat if no regression on observation or if there is abnormal bleeding.', refs: [{ guidelineId: R, locator: '§7.1' }] },
     { text: 'First line: LNG-IUS. If declined: continuous oral medroxyprogesterone 10–20 mg/day or norethisterone 10–15 mg/day. Do not use cyclical progestogens.', refs: [{ guidelineId: R, locator: '§7.2' }] },
-    { text: 'Treat for at least 6 months; biopsy at least 6-monthly and discharge after two consecutive negative biopsies. BMI 35 or more or oral progestogen: consider annual biopsy long term after that.', refs: [{ guidelineId: R, locator: '§7.3' }] },
+    { text: 'Treat with LNG-IUS, or continuous oral medroxyprogesterone 10–20 mg/day or norethisterone 10–15 mg/day (never cyclical), for at least 6 months; biopsy at least 6-monthly and discharge after two consecutive negative biopsies. BMI 35 or more or oral progestogen: consider annual biopsy long term after that.', refs: [{ guidelineId: R, locator: '§7.3' }, { guidelineId: R, locator: '§7.2' }] },
     { text: 'Hysterectomy (without atypia) is not first line; it is indicated, if fertility is not wanted, for progression to atypia, no regression after 12 months, relapse, persistent bleeding, or declining surveillance.', refs: [{ guidelineId: R, locator: '§7.4' }] },
     { text: 'Atypical hyperplasia: total hysterectomy, laparoscopic preferred; postmenopausal women also have BSO. No supracervical hysterectomy, no endometrial ablation, no routine frozen section or lymphadenectomy.', refs: [{ guidelineId: R, locator: '§8.1' }] },
     { text: 'Fertility-sparing for atypia: exclude invasive endometrial or coexisting ovarian cancer, discuss at MDT, use LNG-IUS (oral progestogen second best), biopsy 3-monthly until two negatives, then every 6–12 months; hysterectomy once fertility is no longer needed.', refs: [{ guidelineId: R, locator: '§8.2–8.3' }] },
@@ -35,7 +35,7 @@ export const endometrialHyperplasia: Partial<Topic> = {
             steps: [
               { title: 'Histology: hyperplasia without atypia', text: 'Counsel: under 5% progression over 20 years; most regress.' },
               { title: 'Correct risk factors', text: 'Weight loss if BMI over 30; review HRT (no unopposed oestrogen with a uterus).' },
-              { title: 'Treat with progestogen', text: 'Observation alone is possible, but treat if no regression or abnormal bleeding.', tone: 'decision', branches: [
+              { title: 'Treat with progestogen', text: 'LNG-IUS first; or MPA 10–20 mg/day or norethisterone 10–15 mg/day continuously. Observation alone is possible, but treat if no regression or abnormal bleeding.', tone: 'decision', branches: [
                 { when: 'First line', then: 'LNG-IUS (can stay up to 5 years if fertility not wanted)' },
                 { when: 'LNG-IUS declined', then: 'Continuous MPA 10–20 mg/day or norethisterone 10–15 mg/day; not cyclical' },
               ] },

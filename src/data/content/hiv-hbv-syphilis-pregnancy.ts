@@ -49,7 +49,7 @@ export const hivHbvSyphilisPregnancy: Partial<Topic> = {
                 { when: 'HBsAg positive', then: 'High-risk pregnancy; refer to CEmONC centre with vaccine and HBIG; assess for tenofovir' },
                 { when: 'All negative', then: 'Rescreen in third trimester or labour if at risk' },
               ] },
-              { title: 'Birth (CEmONC)', text: 'HIV: infant ARV within 1 hour. HBV: vaccine + HBIG in the labour room. Syphilis: RPR for the baby of every reactive mother.', tone: 'action' },
+              { title: 'Birth (CEmONC)', text: 'HIV: infant ARV within 1 hour. HBV: vaccine + HBIG 0.5 mL (100 IU) IM in the labour room. Syphilis: RPR for the baby of every reactive mother.', tone: 'action' },
               { title: 'Follow-up', text: 'HIV: DNA PCR at 6 weeks. Syphilis: titres after treatment and after delivery; infant review at 14 weeks and 6 months. HBV: infant test after 1 year.' },
             ],
           },
