@@ -93,6 +93,8 @@ export default function CalculatorsPage() {
             {calc === 'bishop' && <BishopCalc />}
             {calc === 'rmi' && <RmiCalc />}
             {calc === 'bmi' && <BmiCalc />}
+            {calc === 'efw' && <EfwCalc />}
+            {calc === 'apgar' && <ApgarCalc />}
           </>
         )}
         <p className="text-xs leading-relaxed text-navy-400">Calculators support, and do not replace, clinical judgement. Check every result before acting on it.</p>
@@ -467,6 +469,78 @@ function IronCalc() {
         Target Hb 11 g/dL. FOGSI uses pre-pregnancy weight. The two Indian sources differ in the allowance for stores: use one consistently, and split the total by the product&apos;s maximum single dose. Not in the first trimester.
         <CitationChips refs={[{ guidelineId: 'mohfw-amb-training', locator: 'p.41' }, { guidelineId: 'fogsi-ida-gcpr', locator: '2.7' }]} />
       </p>
+    </Panel>
+  );
+}
+
+/** Hadlock 1985 (Am J Obstet Gynecol 151:333, Table II). Inputs in cm, result in grams. */
+export function hadlockEfw(m: { bpd?: number; hc?: number; ac: number; fl: number }) {
+  const { bpd, hc, ac, fl } = m;
+  if (bpd && hc) return { model: 'BPD/HC/AC/FL', g: 10 ** (1.3596 - 0.00386 * ac * fl + 0.0064 * hc + 0.00061 * bpd * ac + 0.0424 * ac + 0.174 * fl) };
+  if (hc) return { model: 'HC/AC/FL', g: 10 ** (1.326 - 0.00326 * ac * fl + 0.0107 * hc + 0.0438 * ac + 0.158 * fl) };
+  if (bpd) return { model: 'BPD/AC/FL', g: 10 ** (1.335 - 0.0034 * ac * fl + 0.0316 * bpd + 0.0457 * ac + 0.1623 * fl) };
+  return { model: 'AC/FL', g: 10 ** (1.304 + 0.05281 * ac + 0.1938 * fl - 0.004 * ac * fl) };
+}
+
+function EfwCalc() {
+  const [v, setV] = useState({ bpd: '', hc: '', ac: '', fl: '' });
+  const n = (k: keyof typeof v) => (Number(v[k]) > 0 ? Number(v[k]) : undefined);
+  const ac = n('ac');
+  const fl = n('fl');
+  const r = ac && fl ? hadlockEfw({ bpd: n('bpd'), hc: n('hc'), ac, fl }) : null;
+  const fields: [keyof typeof v, string][] = [['bpd', 'BPD (cm)'], ['hc', 'HC (cm)'], ['ac', 'AC (cm) *'], ['fl', 'FL (cm) *']];
+  return (
+    <Panel title="Estimated fetal weight (Hadlock)">
+      <div className="grid grid-cols-2 gap-3">
+        {fields.map(([k, label]) => (
+          <Field key={k} label={label}>
+            <input type="number" inputMode="decimal" step="0.1" value={v[k]} onChange={(e) => setV({ ...v, [k]: e.target.value })} className={inputCls} />
+          </Field>
+        ))}
+      </div>
+      {r && <Result rows={[['Estimated fetal weight', `${Math.round(r.g)} g`], ['Model used', r.model]]} />}
+      <p className="text-xs text-navy-500">
+        Enter measurements in centimetres (divide mm by 10). AC and FL are required; adding HC and BPD uses the fuller model. Ultrasound weight estimates carry an error of roughly 10–15%. Formula: Hadlock FP et al. Am J Obstet Gynecol 1985;151:333–337, Table II.
+      </p>
+    </Panel>
+  );
+}
+
+const APGAR: [string, [string, string, string]][] = [
+  ['Appearance (colour)', ['All blue or pale', 'Pink body, blue extremities', 'All pink']],
+  ['Pulse (heart rate)', ['Absent', 'Below 100/min', 'Above 100/min']],
+  ['Grimace (reflex)', ['None', 'Grimace', 'Sneeze or cough']],
+  ['Activity (tone)', ['Limp', 'Some flexion', 'Active']],
+  ['Respiration', ['Absent', 'Slow, irregular', 'Good, crying']],
+];
+
+function ApgarCalc() {
+  const [s, setS] = useState<(number | null)[]>(APGAR.map(() => null));
+  const done = s.every((x) => x !== null);
+  const total = s.reduce<number>((a, b) => a + (b ?? 0), 0);
+  return (
+    <Panel title="Apgar score">
+      {APGAR.map(([label, opts], i) => (
+        <div key={label}>
+          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-navy-400">{label}</span>
+          <div className="grid grid-cols-3 gap-1.5">
+            {opts.map((o, j) => (
+              <button key={o} type="button" onClick={() => setS(s.map((x, k) => (k === i ? j : x)))} className={cx('rounded-xl px-2 py-2 text-[12.5px] font-semibold leading-tight', s[i] === j ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+                {o} <span className="opacity-70">({j})</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      {done && (
+        <>
+          <Result rows={[['Apgar score', `${total} / 10`]]} />
+          <p className={cx('rounded-xl px-3 py-2 text-sm font-bold', total >= 7 ? 'bg-teal-50 text-teal-700' : total >= 4 ? 'bg-amber-50 text-amber-700' : 'bg-alert-50 text-alert')}>
+            {total >= 7 ? 'Normal (7–10)' : total >= 4 ? 'Intermediate (4–6)' : 'Low (0–3)'}
+          </p>
+        </>
+      )}
+      <p className="text-xs text-navy-500">Bands as applied at 5 minutes. Do not delay resuscitation to score. The colour item may be less useful in babies with darker skin. Source: MSD Manual Professional, Apgar score table.</p>
     </Panel>
   );
 }
