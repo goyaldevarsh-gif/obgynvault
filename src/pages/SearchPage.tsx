@@ -7,6 +7,7 @@ import { Chip, EmptyState, SampleNotice, SearchField } from '@/components/ui';
 import { matchSnippet, search, TRENDING_SEARCHES } from '@/lib/search';
 import { useVault } from '@/store/VaultContext';
 import { DRUGS } from '@/data';
+import { searchCalcs } from '@/config/calculators';
 
 type Filter = 'all' | 'topic' | 'guideline';
 
@@ -44,6 +45,8 @@ export default function SearchPage() {
     if (q.length < 3 || filter === 'guideline') return [];
     return DRUGS.filter((d) => d.name.toLowerCase().includes(q) || d.terms.some((t) => t.toLowerCase().includes(q) || (t.length >= 4 && q.includes(t.toLowerCase())))).slice(0, 2);
   }, [query, filter]);
+
+  const calcHits = useMemo(() => (filter === 'guideline' ? [] : searchCalcs(query)), [query, filter]);
 
   const runSearch = (q: string) => {
     setQuery(q);
@@ -109,7 +112,7 @@ export default function SearchPage() {
               <Chip active={filter === 'guideline'} count={counts.guideline} onClick={() => setFilter('guideline')}>Guidelines</Chip>
             </div>
 
-            {visible.length === 0 ? (
+            {visible.length === 0 && drugHits.length === 0 && calcHits.length === 0 ? (
               <EmptyState icon={SearchX} title={`No results for “${query.trim()}”`}>
                 Try a broader term or an abbreviation. The sample library has {`${counts.all === 0 ? 'no' : counts.all}`} matches.
                 <button type="button" onClick={() => setQuery('')} className="mt-3 inline-flex items-center gap-1 font-semibold text-teal-700">
@@ -128,6 +131,19 @@ export default function SearchPage() {
                     <ChevronRight className="size-5 text-navy-300" aria-hidden />
                   </Link>
                 ))}
+                {calcHits.map((c) => {
+                  const CIcon = c.icon;
+                  return (
+                    <Link key={c.key} to={`/tools/calculators?c=${c.key}`} className="flex items-center gap-3 rounded-2xl bg-teal-50 p-3 ring-1 ring-teal/25">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-teal-700"><CIcon className="size-5" aria-hidden /></span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[15px] font-bold text-navy">{c.label}</span>
+                        <span className="block text-xs text-navy-500">Calculator · {c.hint}</span>
+                      </span>
+                      <ChevronRight className="size-5 text-navy-300" aria-hidden />
+                    </Link>
+                  );
+                })}
                 {visible.some((r) => r.kind === 'topic') && <h2 className="text-sm font-bold text-navy">Topics</h2>}
                 {visible.map((r, i) =>
                   r.kind === 'topic' ? (
