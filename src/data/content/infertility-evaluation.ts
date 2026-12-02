@@ -189,7 +189,7 @@ export const infertilityEvaluation: Partial<Topic> = {
         },
         { text: 'ICMR: ovulation induction with or without IUI for 3–6 cycles before moving on.', refs: [{ guidelineId: IF }] },
         { text: 'NICE IVF access: under 40, 3 full cycles (up to 3 more may be offered); 40–41, 1 full cycle.', refs: [{ guidelineId: N, locator: '1.39' }] },
-        { text: 'No source reviewed gave letrozole or clomiphene doses; see the PCOS topic.', refs: [{ guidelineId: F }] },
+        { heading: 'Ovulation induction doses', text: 'Letrozole 2.5–7.5 mg a day for 5 days from day 3 (FOGSI). Metformin, when added, 1500–2000 mg a day starting at 500 mg (FOGSI). Clomiphene 50 mg a day for 5 days, up to 100 mg, for up to 6 cycles (AAFP; see PCOS topic). Monitor follicles by ultrasound.', refs: [{ guidelineId: 'fogsi-coh-pcos-2020', locator: 'pp.2–3' }, { guidelineId: 'acog-pcos-aafp' }], update: { date: '2026-12-02', guidelineId: 'fogsi-coh-pcos-2020' } },
       ],
     },
     {

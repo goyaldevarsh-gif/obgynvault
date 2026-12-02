@@ -80,7 +80,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
         { text: 'If oxytocin is not available, give oral misoprostol. Controlled cord traction is not recommended where no skilled birth attendant is present.', refs: [{ guidelineId: M, locator: 'p.3' }] },
         { heading: 'Home births', text: 'Under the national policy, ASHAs may give misoprostol in advance to women likely to deliver at home: one 600 µg tablet by mouth with water after birth.', refs: [{ guidelineId: M, locator: 'p.8–9' }] },
         { heading: 'Other measures', text: 'WHO 2025 discourages routine episiotomy and supports perineal massage in late pregnancy.', refs: [{ guidelineId: W }] },
-        { text: 'Doses for prophylactic oxytocin and carbetocin are not yet included: the RCOG and ACOG full texts could not be accessed, and the FOGSI 2025 protocol does not cover prevention.', refs: [{ guidelineId: R }, { guidelineId: A }] },
+        { heading: 'Prevention doses', text: 'Uterotonic doses for the third stage.', refs: [{ guidelineId: 'mohfw-uterotonics-2015', locator: 'pp.2–5' }, { guidelineId: 'who-pph-quick-card', locator: 'Section 1' }], table: { columns: ['Drug', 'Dose for prevention', 'Source'], rows: [['Oxytocin (first choice)', '10 IU IM within 1 minute of birth (WHO: or IV diluted, slowly over 1–2 minutes). Never as an IV bolus (MoHFW)', 'MoHFW, WHO'], ['Carbetocin (heat-stable)', '100 µg IM or IV', 'WHO'], ['Misoprostol', '600 µg orally (MoHFW); WHO 400–600 µg orally', 'MoHFW, WHO'], ['Methylergometrine', 'Only if oxytocin and misoprostol are unavailable (MoHFW; dose not stated)', 'MoHFW']] }, update: { date: '2026-12-02', guidelineId: 'who-pph-quick-card' } },
       ],
     },
     {

@@ -45,7 +45,7 @@ export const antepartumHaemorrhage: Partial<Topic> = {
               { title: 'Scan for placental site before any digital VE', text: 'Speculum examination. CTG from 26 weeks.' },
               { title: 'Maternal or fetal compromise?', tone: 'decision', branches: [
                 { when: 'Yes', then: 'Deliver now, usually caesarean with consultant present' },
-                { when: 'No, preterm', then: 'Admit; steroids; MgSO4 if under 30+0 and delivery imminent; anti-D if Rh-negative' },
+                { when: 'No, preterm', then: 'Admit; steroids; MgSO4 4 g IV then 1 g/hour if under 30+0 and delivery imminent; anti-D if Rh-negative' },
                 { when: 'No, 37 weeks or more', then: 'Consider expediting delivery' },
               ] },
             ],
@@ -55,6 +55,7 @@ export const antepartumHaemorrhage: Partial<Topic> = {
         { heading: 'Fluids', text: 'GG&C: crystalloid up to 2 L, colloid up to 1.5 L. Frimley: 2 L Plasma-Lyte plus 1–2 L colloid; transfuse early (O-negative or group-specific, cell salvage).', refs: [{ guidelineId: GG }, { guidelineId: FR }] },
         { heading: 'Who stays in', text: 'Anything heavier than spotting, or ongoing bleeding, stays in hospital. Spotting that has stopped, with praevia excluded, can go home. After a major bleed, discharge is a consultant decision once bleeding has stopped and observations are normal for at least 24 hours.', refs: [{ guidelineId: GG }, { guidelineId: FR }] },
         { heading: 'Steroids & MgSO4', text: 'Steroids if preterm birth is expected (Frimley: 24–34+6 weeks, consider 22+3–23+6; AAFP: 24–34 weeks); do not delay emergency delivery for them. MgSO4 for fetal neuroprotection under 30+0 weeks (GG&C), without delaying delivery if the mother is compromised.', refs: [{ guidelineId: FR }, { guidelineId: AF, locator: 'SORT (A)' }, { guidelineId: GG }] },
+        { heading: 'Magnesium sulphate dose', text: 'NICE: 4 g IV over 15 minutes, then 1 g/hour until birth or for 24 hours, whichever is sooner. FIGO: 4 g IV over 20–30 minutes, then 1 g/hour; stop after 24 hours if undelivered. Monitor for toxicity at least 4-hourly.', refs: [{ guidelineId: 'nice-ng25', locator: 'Magnesium sulfate for neuroprotection' }, { guidelineId: 'figo-mgso4-2021', locator: 'Section 4' }], update: { date: '2026-12-02', guidelineId: 'figo-mgso4-2021' } },
         { heading: 'After birth', text: 'Active management of the third stage; anticipate PPH.', refs: [{ guidelineId: FR }] },
       ],
     },

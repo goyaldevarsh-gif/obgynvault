@@ -129,7 +129,7 @@ export const fetalGrowthRestriction: Partial<Topic> = {
                 { when: 'Absent end-diastolic flow', then: 'Admit; birth 32–34 weeks, caesarean (FOGSI)' },
                 { when: 'Reversed end-diastolic flow', then: 'Inpatient; birth 30–32 weeks, caesarean' },
               ] },
-              { title: 'Before birth', text: 'Steroids if under 34 weeks; magnesium sulphate if under 32 weeks.' },
+              { title: 'Before birth', text: 'Steroids if under 34 weeks; magnesium sulphate 4 g IV then 1 g/hour if under 32 weeks.' },
               { title: 'Labour', text: 'FGR alone is not an indication for caesarean; continuous fetal monitoring in labour.' },
             ],
           },
@@ -176,6 +176,7 @@ export const fetalGrowthRestriction: Partial<Topic> = {
       body: [
         { text: 'Antenatal corticosteroids if birth is anticipated before 34 weeks (SMFM: before 33+6; also at 34+0 to 36+6 if birth is likely within 7 days and no previous course). FOGSI: up to 34 weeks, ideally 1–7 days before birth.', refs: [{ guidelineId: S, locator: 'Rec 20' }, { guidelineId: F, locator: 'p.21' }, { guidelineId: I, locator: 'Grade B' }] },
         { text: 'Magnesium sulphate for fetal neuroprotection when birth is before 32 weeks (SMFM recommends; ACOG says consider). ISUOG notes local thresholds vary from below 29 to below 33 weeks.', refs: [{ guidelineId: S, locator: 'Rec 21' }, { guidelineId: A, locator: 'Level A' }, { guidelineId: F, locator: 'p.21' }, { guidelineId: I, locator: 'MgSO4' }] },
+        { heading: 'Magnesium sulphate dose', text: 'NICE: 4 g IV over 15 minutes, then 1 g/hour until birth or for 24 hours, whichever is sooner. FIGO: 4 g IV over 20–30 minutes, then 1 g/hour; stop after 24 hours if undelivered. Monitor for toxicity at least 4-hourly.', refs: [{ guidelineId: 'nice-ng25', locator: 'Magnesium sulfate for neuroprotection' }, { guidelineId: 'figo-mgso4-2021', locator: 'Section 4' }], update: { date: '2026-12-02', guidelineId: 'figo-mgso4-2021' } },
       ],
     },
     {

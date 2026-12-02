@@ -114,6 +114,7 @@ export const endometriosis: Partial<Topic> = {
           },
         },
         { text: 'ESHRE: GnRH agonists and antagonists are second line because of side effects; give combined add-back with agonists. Do not give preoperative hormones to improve surgical outcome.', refs: [{ guidelineId: E }] },
+        { heading: 'GnRH agonist depot doses', text: 'Goserelin 3.6 mg SC every 28 days, or triptorelin 3 mg IM every 4 weeks (or 11.25 mg IM every 3 months); maximum 6 months on this formulary, not repeated. Give add-back as above.', refs: [{ guidelineId: 'nhs-highland-gnrh', locator: 'Formulation and dosage details' }], update: { date: '2026-12-02', guidelineId: 'nhs-highland-gnrh' } },
         { text: 'NICE refers to its appraisals for relugolix combination therapy (TA1057) and linzagolix with add-back (TA1067).', refs: [{ guidelineId: N, locator: '1.4.7' }] },
         { text: 'Traditional Chinese medicine, herbal remedies and supplements are not supported by evidence.', refs: [{ guidelineId: N, locator: '1.8.1' }] },
       ],

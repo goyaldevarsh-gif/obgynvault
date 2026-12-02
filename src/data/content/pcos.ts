@@ -182,6 +182,7 @@ export const pcos: Partial<Topic> = {
         { heading: 'Progestogens', text: 'Lifestyle plus cyclical progestogen withdrawal is an alternative when a COC is not wanted. Endometrial protection needs a bleed at least every 3–4 months.', refs: [{ guidelineId: F, locator: '8.2' }, { guidelineId: R, locator: '7.1' }] },
         { heading: 'Antiandrogens', text: 'Spironolactone, cyproterone acetate or finasteride only if COCs are contraindicated, not tolerated or ineffective after 6 months, with endocrinologist input and reliable contraception (risk to a male fetus).', refs: [{ guidelineId: F, locator: '7.3, 8.3a (Grade B)' }, { guidelineId: A }] },
         { heading: 'Hair loss', text: 'COC or spironolactone first line with an endocrinologist; dermatology referral for minoxidil or hair transplant in severe cases.', refs: [{ guidelineId: F, locator: '8.3c' }] },
+        { heading: 'Anti-androgen dose', text: 'International PCOS guideline 2023: spironolactone 25–100 mg a day, only with effective contraception. Avoid cyproterone acetate 10 mg or more because of meningioma risk.', refs: [{ guidelineId: 'eshre-pcos', locator: 'Rec 4.6.5' }], update: { date: '2026-12-02', guidelineId: 'eshre-pcos' } },
       ],
     },
     {
@@ -199,6 +200,7 @@ export const pcos: Partial<Topic> = {
           },
         },
         { heading: 'Inositol', text: 'FOGSI: may improve metabolic markers, androgens and cycles; use when metformin causes severe GI upset. Metformin + myo-inositol beat either alone in Indian studies (e.g. metformin 500 mg + myo-inositol 600 mg; FOGSI documents differ on twice vs three times daily). International guideline: may be considered by preference, benefit limited.', refs: [{ guidelineId: F, locator: '7.5' }, { guidelineId: FF, locator: 'Obesity p.6–10, Lifestyle p.10' }, { guidelineId: I, locator: '4.7 (from summary)' }] },
+        { heading: 'Metformin dosing', text: 'Start low and add 500 mg every 1–2 weeks to reduce stomach upset; maximum 2.5 g a day in adults and 2 g in adolescents (International PCOS guideline 2023). FOGSI (ovulation induction): 1500–2000 mg a day, starting at 500 mg a day.', refs: [{ guidelineId: 'eshre-pcos', locator: 'Rec 4.3.4' }, { guidelineId: 'fogsi-coh-pcos-2020', locator: 'p.3 §3C' }], update: { date: '2026-12-02', guidelineId: 'fogsi-coh-pcos-2020' } },
         { heading: 'Anti-obesity drugs', text: 'Liraglutide, semaglutide or orlistat may be considered in adults with higher weight, alongside lifestyle change and with an endocrinologist. FOGSI Focus strongly favours GLP-1 agonists when there is glucose intolerance, diabetes or cardiovascular risk. Use contraception during treatment; do not use them in adolescents.', refs: [{ guidelineId: F, locator: '7.4' }, { guidelineId: FF, locator: 'Obesity p.8–11' }] },
       ],
     },
@@ -223,6 +225,7 @@ export const pcos: Partial<Topic> = {
           },
         },
         { text: 'Add metformin to fertility treatment in women with impaired glucose tolerance, obese women on clomiphene, clomiphene-resistant women and those at high risk of hyperstimulation.', refs: [{ guidelineId: F, locator: '9.3d (Grade A)' }] },
+        { heading: 'Letrozole dose (FOGSI)', text: 'Letrozole 2.5–7.5 mg a day for 5 days from day 3; FOGSI also describes a single 20 mg dose on day 3. AAFP: clomiphene 50 mg a day for 5 days, up to 100 mg, for up to 6 cycles.', refs: [{ guidelineId: 'fogsi-coh-pcos-2020', locator: 'p.2' }, { guidelineId: 'acog-pcos-aafp' }], update: { date: '2026-12-02', guidelineId: 'fogsi-coh-pcos-2020' } },
         { text: 'AAFP dosing (from summary, verify): letrozole 2.5 mg/day for 5 days from about day 3, increased to 5 and up to 7.5 mg; clomiphene 50 mg/day for 5 days, maximum 100 mg/day, up to 6 cycles. FOGSI documents give no doses.', refs: [{ guidelineId: A }] },
         { text: 'NICE CG156 covers ovulation induction in PCOS but could not be read for this draft.', refs: [{ guidelineId: N }] },
       ],

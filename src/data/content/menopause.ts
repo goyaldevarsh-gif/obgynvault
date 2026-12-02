@@ -140,7 +140,7 @@ export const menopause: Partial<Topic> = {
             ],
           },
         },
-        { text: 'Indian MHT doses (oestradiol valerate, dydrogesterone, oestradiol gel) were not found in the documents read; check the IMS MHT monograph.', refs: [{ guidelineId: I }] },
+        { heading: 'MHT doses (BMS)', text: 'Oestrogen dose bands and the progestogen dose needed to protect the endometrium. Higher oestrogen needs the higher progestogen dose. Indian Menopause Society doses were not read.', refs: [{ guidelineId: 'bms-hrt-prescribing-2026', locator: 'pp.1–3' }], table: { columns: ['Preparation', 'Low', 'Medium', 'High'], rows: [['Oral oestradiol', '0.5 mg daily', '1–2 mg daily', '3 mg daily'], ['Oestradiol patch (µg/24 h)', '25–37.5', '40–75', '100'], ['Oestradiol gel (Oestrogel pumps)', '1', '2–3', '4'], ['Micronised progesterone', 'Continuous 100 mg daily; sequential 200 mg', '', 'Continuous 200 mg; sequential 300 mg'], ['Dydrogesterone', 'Continuous 10 mg daily; sequential 10 mg', '', 'Sequential 20 mg'], ['Norethisterone', '5 mg (1 mg protects with low–medium oestrogen)', '', ''], ['Medroxyprogesterone', 'Continuous 2.5–5 mg; sequential 10 mg', 'Continuous 5 mg', 'Continuous 10 mg; sequential 20 mg'], ['LNG-IUS 52 mg', 'Endometrial protection up to 5 years', '', ''], ['Vaginal oestrogen', 'Oestradiol 10 µg tablet, 7.5 µg ring or 50 µg/g gel', '', '']] }, update: { date: '2026-12-02', guidelineId: 'bms-hrt-prescribing-2026' } },
       ],
     },
     {
