@@ -9,6 +9,7 @@ import { Card, Chip, EmptyState } from '@/components/ui';
 import { getGuideline, getTopic } from '@/data';
 import { useVault } from '@/store/VaultContext';
 import { relativeTime } from '@/lib/format';
+import { AppUpdateCard } from '@/components/settings/AppUpdateCard';
 import { ReadingSettingsPanel } from '@/components/settings/ReadingSettings';
 import type { BookmarkKind } from '@/types/content';
 
@@ -52,6 +53,7 @@ export default function MyVaultPage() {
           </span>
           <ChevronRight className="size-5 text-navy-300" aria-hidden />
         </Link>
+        <AppUpdateCard />
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0" role="tablist">
           <Chip role="tab" active={tab === 'saved'} count={bookmarks.length} onClick={() => setTab('saved')}>Saved</Chip>
           <Chip role="tab" active={tab === 'notes'} count={notes.length} onClick={() => setTab('notes')}>Notes</Chip>

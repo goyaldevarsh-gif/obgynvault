@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { applyUpdate, UPDATE_READY_EVENT } from '@/lib/pwaUpdate';
+import { applyUpdate, isUpdateReady, UPDATE_READY_EVENT } from '@/lib/pwaUpdate';
 
 /** Small pill shown only when a new version arrives while the app is in use. */
 export function UpdateBanner() {
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(isUpdateReady);
   useEffect(() => {
     const on = () => setReady(true);
     window.addEventListener(UPDATE_READY_EVENT, on);

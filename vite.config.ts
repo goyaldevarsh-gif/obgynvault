@@ -13,6 +13,7 @@ const singleFile = process.env.SINGLE_FILE === 'true';
 
 export default defineConfig({
   test: { environment: 'node' },
+  define: { __BUILD_TIME__: JSON.stringify(new Date().toISOString()) },
   base: singleFile ? './' : base,
   build: singleFile ? { outDir: 'dist-preview' } : undefined,
   resolve: {
