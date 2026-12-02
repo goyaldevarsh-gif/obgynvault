@@ -1,7 +1,12 @@
-import { Activity, ArrowRight, Newspaper, ChevronRight, Siren } from 'lucide-react';
+import { Activity, ArrowRight, BookOpen, Newspaper, ChevronRight, Siren } from 'lucide-react';
+import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { BookmarkButton } from '@/components/content/BookmarkButton';
+import { TOPIC_ICONS } from '@/components/content/topicIcons';
+import { SPECIALTY } from '@/components/content/specialtyStyle';
+import { cx } from '@/lib/format';
 import { Logo } from '@/components/brand/Logo';
-import { ModuleTile, TopicCard } from '@/components/content';
+import { ModuleTile } from '@/components/content';
 import { SampleNotice, SearchField, SectionHeader } from '@/components/ui';
 import { getModule } from '@/config/modules';
 import { getGuideline, getTopic, PRIORITY_SOURCES, getSource, TOPICS, FEED } from '@/data';
@@ -9,9 +14,39 @@ import { greeting } from '@/lib/format';
 import { salutation, useName } from '@/lib/profile';
 import { useUnreadCount } from '@/lib/feed';
 import { useVault } from '@/store/VaultContext';
-import { GuidelineCard } from '@/components/content';
 
 const HOME_TILES = ['obstetrics', 'gynaecology', 'guidelines', 'drugs', 'calculators', 'vault'];
+
+/** One row of the compact reading list: icon, title, bookmark, chevron. */
+function ReadRow({ kind, id }: { kind: 'topic' | 'guideline'; id: string }) {
+  if (kind === 'topic') {
+    const t = getTopic(id);
+    if (!t) return null;
+    const sp = SPECIALTY[t.specialty];
+    const Icon = TOPIC_ICONS[t.slug] ?? (t.emergency ? Siren : sp.icon);
+    return (
+      <Link to={`/topics/${t.slug}`} className="group flex items-center gap-3 px-3 py-2.5 transition hover:bg-teal-50/50">
+        <span className={cx('grid size-9 shrink-0 place-items-center rounded-xl', t.emergency ? 'bg-alert-50 text-alert' : cx(sp.tint, sp.fg))}>
+          <Icon className="size-[18px]" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-navy">{t.title}</span>
+        <BookmarkButton kind="topic" id={t.slug} label={t.title} />
+        <ChevronRight className="size-5 shrink-0 text-navy-300 group-hover:text-teal" aria-hidden />
+      </Link>
+    );
+  }
+  const g = getGuideline(id);
+  if (!g) return null;
+  return (
+    <Link to={`/guidelines/${g.id}`} className="group flex items-center gap-3 px-3 py-2.5 transition hover:bg-teal-50/50">
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy-600">
+        <BookOpen className="size-[18px]" aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-navy">{g.title}</span>
+      <ChevronRight className="size-5 shrink-0 text-navy-300 group-hover:text-teal" aria-hidden />
+    </Link>
+  );
+}
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -23,7 +58,14 @@ export default function HomePage() {
   const featured = FEED.filter((f) => f.kind !== 'guideline' && f.to)
     .slice(0, 5)
     .map((f) => ({ id: f.id, to: f.to!, label: f.kind === 'topic' ? 'New topic' : 'New in app', title: f.title.replace(/^New:\s*/, ''), subtitle: f.body }));
-  const popular = ['preeclampsia', 'postpartum-haemorrhage', 'gestational-diabetes', 'ectopic-pregnancy'].map((s) => getTopic(s)!);
+  const popular = ['preeclampsia', 'postpartum-haemorrhage', 'gestational-diabetes', 'ectopic-pregnancy'];
+  const carousel = useRef<HTMLElement>(null);
+  const [slide, setSlide] = useState(0);
+  const onScroll = () => {
+    const el = carousel.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (el && card) setSlide(Math.round(el.scrollLeft / (card.offsetWidth + 12)));
+  };
 
   return (
     <div className="space-y-6 px-4 pt-4 md:px-6 md:pt-8">
@@ -51,7 +93,8 @@ export default function HomePage() {
       </section>
 
       {/* Featured carousel */}
-      <section aria-label="Featured" className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 md:-mx-6 md:scroll-px-6 md:px-6">
+      <div>
+      <section ref={carousel} onScroll={onScroll} aria-label="Featured" className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 md:-mx-6 md:scroll-px-6 md:px-6">
         {featured.map((u) => (
           <Link
             key={u.id}
@@ -71,6 +114,14 @@ export default function HomePage() {
           </Link>
         ))}
       </section>
+      {featured.length > 1 && (
+        <div className="mt-2 flex justify-center gap-1.5" aria-hidden>
+          {featured.map((u, i) => (
+            <span key={u.id} className={cx('h-1.5 rounded-full transition-all', i === slide ? 'w-4 bg-teal' : 'w-1.5 bg-navy-200')} />
+          ))}
+        </div>
+      )}
+      </div>
 
       {/* Modules */}
       <section aria-label="Modules" className="grid grid-cols-3 gap-2.5">
@@ -83,26 +134,24 @@ export default function HomePage() {
       {/* Emergency quick access */}
       <section>
         <SectionHeader title="Quick access" to="/tools" />
-        <Link to="/tools/emergency" className="flex items-center gap-3 rounded-2xl bg-alert-50 p-4 ring-1 ring-alert/20 transition hover:ring-alert/40">
-          <span className="grid size-11 place-items-center rounded-xl bg-surface text-alert">
-            <Siren className="size-6" aria-hidden />
-          </span>
-          <span className="flex-1">
-            <span className="block text-[15px] font-bold text-alert">Emergency protocols</span>
-            <span className="block text-xs font-medium text-navy-500">PPH · Eclampsia · Sepsis · Shoulder dystocia · Rupture · Ectopic</span>
-          </span>
-          <ChevronRight className="size-5 text-alert/60" aria-hidden />
-        </Link>
-        <Link to="/tools/labour-room" className="mt-2.5 flex items-center gap-3 rounded-2xl bg-teal-50 p-4 ring-1 ring-teal/20 transition hover:ring-teal/40">
-          <span className="grid size-11 place-items-center rounded-xl bg-surface text-teal-700">
-            <Activity className="size-6" aria-hidden />
-          </span>
-          <span className="flex-1">
-            <span className="block text-[15px] font-bold text-teal-700">Labour room</span>
-            <span className="block text-xs font-medium text-navy-500">CTG · Progress · MEWS · Checklists · Log</span>
-          </span>
-          <ChevronRight className="size-5 text-teal/60" aria-hidden />
-        </Link>
+        <div className="grid grid-cols-2 gap-2.5">
+          <Link to="/tools/emergency" className="flex flex-col gap-2 rounded-2xl bg-alert-50 p-3.5 ring-1 ring-alert/20 transition hover:ring-alert/40">
+            <span className="flex items-center justify-between">
+              <span className="grid size-10 place-items-center rounded-xl bg-surface text-alert"><Siren className="size-[22px]" aria-hidden /></span>
+              <ChevronRight className="size-5 text-alert/60" aria-hidden />
+            </span>
+            <span className="block text-[15px] font-bold leading-tight text-alert">Emergency protocols</span>
+            <span className="block text-[11.5px] font-medium leading-snug text-navy-500">PPH · Eclampsia · Sepsis · Shoulder dystocia · Rupture · Ectopic</span>
+          </Link>
+          <Link to="/tools/labour-room" className="flex flex-col gap-2 rounded-2xl bg-teal-50 p-3.5 ring-1 ring-teal/20 transition hover:ring-teal/40">
+            <span className="flex items-center justify-between">
+              <span className="grid size-10 place-items-center rounded-xl bg-surface text-teal-700"><Activity className="size-[22px]" aria-hidden /></span>
+              <ChevronRight className="size-5 text-teal/60" aria-hidden />
+            </span>
+            <span className="block text-[15px] font-bold leading-tight text-teal-700">Labour room</span>
+            <span className="block text-[11.5px] font-medium leading-snug text-navy-500">CTG · Progress · MEWS · Checklists · Log</span>
+          </Link>
+        </div>
       </section>
 
       {/* Priority sources */}
@@ -125,30 +174,12 @@ export default function HomePage() {
 
       {/* Recently viewed / popular */}
       <section>
-        {recent.length > 0 ? (
-          <>
-            <SectionHeader title="Continue reading" to="/vault?tab=history" />
-            <div className="space-y-2.5">
-              {recent.map((h) => {
-                if (h.kind === 'topic') {
-                  const t = getTopic(h.id);
-                  return t ? <TopicCard key={`t-${h.id}`} topic={t} /> : null;
-                }
-                const g = getGuideline(h.id);
-                return g ? <GuidelineCard key={`g-${h.id}`} guideline={g} /> : null;
-              })}
-            </div>
-          </>
-        ) : (
-          <>
-            <SectionHeader title="Popular topics" to="/library" />
-            <div className="space-y-2.5">
-              {popular.map((t) => (
-                <TopicCard key={t.slug} topic={t} />
-              ))}
-            </div>
-          </>
-        )}
+        <SectionHeader title={recent.length > 0 ? 'Continue reading' : 'Popular topics'} to={recent.length > 0 ? '/vault?tab=history' : '/library'} />
+        <div className="divide-y divide-navy-100/70 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
+          {recent.length > 0
+            ? recent.map((h) => <ReadRow key={`${h.kind}-${h.id}`} kind={h.kind} id={h.id} />)
+            : popular.map((s) => <ReadRow key={s} kind="topic" id={s} />)}
+        </div>
       </section>
 
       <SampleNotice compact status="draft" />
