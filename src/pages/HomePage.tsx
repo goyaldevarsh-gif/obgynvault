@@ -5,6 +5,7 @@ import { BookmarkButton } from '@/components/content/BookmarkButton';
 import { TOPIC_ICONS } from '@/components/content/topicIcons';
 import { SPECIALTY } from '@/components/content/specialtyStyle';
 import { cx } from '@/lib/format';
+import { CALCULATORS } from '@/config/calculators';
 import { Logo } from '@/components/brand/Logo';
 import { ModuleTile } from '@/components/content';
 import { SampleNotice, SearchField, SectionHeader } from '@/components/ui';
@@ -151,6 +152,19 @@ export default function HomePage() {
             </span>
             <span className="block text-[15px] font-bold leading-tight text-teal-700">Labour room</span>
             <span className="block text-[11.5px] font-medium leading-snug text-navy-500">CTG · Progress · MEWS · Checklists · Log</span>
+          </Link>
+        </div>
+        <div className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
+          {CALCULATORS.filter((c) => ['dates', 'bishop', 'oxytocin', 'shock', 'ogtt', 'iron'].includes(c.key)).map((c) => {
+            const Icon = c.icon;
+            return (
+              <Link key={c.key} to={`/tools/calculators?c=${c.key}`} className="flex shrink-0 items-center gap-1.5 rounded-full bg-surface px-3 py-2 text-[13px] font-semibold text-navy-600 shadow-card ring-1 ring-navy-100/60 hover:ring-teal/50">
+                <Icon className="size-4 text-teal-700" aria-hidden /> {c.label}
+              </Link>
+            );
+          })}
+          <Link to="/tools/calculators" className="flex shrink-0 items-center gap-1 rounded-full bg-teal-50 px-3 py-2 text-[13px] font-bold text-teal-700 ring-1 ring-teal/20">
+            All calculators <ChevronRight className="size-4" aria-hidden />
           </Link>
         </div>
       </section>

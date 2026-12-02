@@ -1,28 +1,16 @@
-import { Activity, Baby, CalendarDays, Droplet, Gauge, Pill, Scale, ScanSearch, TestTube } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CitationChips } from '@/components/content';
 import { cx } from '@/lib/format';
+import { CALCULATORS, CALC_GROUPS, type CalcKey } from '@/config/calculators';
 
 /**
  * Phase 4 calculators. Only standard arithmetic or scores; any interpretation, formula or limit
  * shown is taken from a cited ObGynVault topic (oxytocin rate and Ganzoni iron are arithmetic on
  * cited regimens, not new dose advice).
  */
-type CalcKey = 'dates' | 'scan' | 'ogtt' | 'oxytocin' | 'iron' | 'shock' | 'bishop' | 'rmi' | 'bmi';
-
-const CALCS: { key: CalcKey; label: string; icon: typeof Baby }[] = [
-  { key: 'dates', label: 'EDD from LMP', icon: CalendarDays },
-  { key: 'scan', label: 'GA from scan', icon: Baby },
-  { key: 'ogtt', label: 'GDM OGTT', icon: TestTube },
-  { key: 'oxytocin', label: 'Oxytocin drip', icon: Droplet },
-  { key: 'iron', label: 'IV iron (Ganzoni)', icon: Pill },
-  { key: 'shock', label: 'Shock index', icon: Activity },
-  { key: 'bishop', label: 'Bishop score', icon: Gauge },
-  { key: 'rmi', label: 'RMI (ovarian mass)', icon: ScanSearch },
-  { key: 'bmi', label: 'BMI', icon: Scale },
-];
 
 const DAY = 86_400_000;
 const today = () => {
@@ -35,44 +23,78 @@ const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 
 const ga = (days: number) => `${Math.floor(days / 7)} weeks ${days % 7} days`;
 
 export default function CalculatorsPage() {
-  const [params] = useSearchParams();
-  const initial = params.get('c') as CalcKey | null;
-  const [calc, setCalc] = useState<CalcKey>(initial && CALCS.some((c) => c.key === initial) ? initial : 'dates');
+  const [params, setParams] = useSearchParams();
+  const c = params.get('c') as CalcKey | null;
+  const calc = c && CALCULATORS.some((x) => x.key === c) ? c : null;
+  const open = (k: CalcKey | null) => setParams(k ? { c: k } : {}, { replace: !!calc && !!k });
   useEffect(() => {
-    document.getElementById(`calc-${calc}`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    if (calc) document.getElementById(`calc-${calc}`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }, [calc]);
   return (
     <div>
       <PageHeader title="Calculators" />
       <div className="space-y-4 px-4 md:px-6">
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-          {CALCS.map((c) => {
-            const Icon = c.icon;
-            return (
-              <button
-                key={c.key}
-                id={`calc-${c.key}`}
-                type="button"
-                onClick={() => setCalc(c.key)}
-                className={cx(
-                  'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold transition',
-                  calc === c.key ? 'bg-teal text-white' : 'bg-surface text-navy-600 ring-1 ring-navy-100',
-                )}
-              >
-                <Icon className="size-4" aria-hidden /> {c.label}
-              </button>
-            );
-          })}
-        </div>
-        {calc === 'dates' && <DatesCalc />}
-        {calc === 'scan' && <ScanCalc />}
-        {calc === 'ogtt' && <OgttCalc />}
-        {calc === 'oxytocin' && <OxytocinCalc />}
-        {calc === 'iron' && <IronCalc />}
-        {calc === 'shock' && <ShockCalc />}
-        {calc === 'bishop' && <BishopCalc />}
-        {calc === 'rmi' && <RmiCalc />}
-        {calc === 'bmi' && <BmiCalc />}
+        {!calc ? (
+          <>
+            <p className="-mt-2 text-sm text-navy-500">Quick bedside maths, each linked to its guideline source.</p>
+            {CALC_GROUPS.map((g) => (
+              <section key={g}>
+                <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-navy-400">{g}</h2>
+                <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
+                  {CALCULATORS.filter((x) => x.group === g).map((x) => {
+                    const Icon = x.icon;
+                    return (
+                      <button key={x.key} type="button" onClick={() => open(x.key)} className="group flex flex-col gap-2.5 rounded-2xl bg-surface p-3.5 text-left shadow-card ring-1 ring-navy-100/60 transition hover:ring-teal/50">
+                        <span className="flex items-center justify-between">
+                          <span className="grid size-10 place-items-center rounded-xl bg-teal-50 text-teal-700"><Icon className="size-5" aria-hidden /></span>
+                          <ChevronRight className="size-4 text-navy-300 group-hover:text-teal" aria-hidden />
+                        </span>
+                        <span>
+                          <span className="block text-[14.5px] font-bold leading-tight text-navy">{x.label}</span>
+                          <span className="mt-0.5 block text-xs text-navy-500">{x.hint}</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </>
+        ) : (
+          <>
+            <button type="button" onClick={() => open(null)} className="-mt-1 flex items-center gap-1 text-sm font-bold text-teal-700">
+              <ChevronLeft className="size-4" aria-hidden /> All calculators
+            </button>
+            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
+              {CALCULATORS.map((x) => {
+                const Icon = x.icon;
+                return (
+                  <button
+                    key={x.key}
+                    id={`calc-${x.key}`}
+                    type="button"
+                    onClick={() => open(x.key)}
+                    className={cx(
+                      'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold transition',
+                      calc === x.key ? 'bg-teal text-white' : 'bg-surface text-navy-600 ring-1 ring-navy-100',
+                    )}
+                  >
+                    <Icon className="size-4" aria-hidden /> {x.label}
+                  </button>
+                );
+              })}
+            </div>
+            {calc === 'dates' && <DatesCalc />}
+            {calc === 'scan' && <ScanCalc />}
+            {calc === 'ogtt' && <OgttCalc />}
+            {calc === 'oxytocin' && <OxytocinCalc />}
+            {calc === 'iron' && <IronCalc />}
+            {calc === 'shock' && <ShockCalc />}
+            {calc === 'bishop' && <BishopCalc />}
+            {calc === 'rmi' && <RmiCalc />}
+            {calc === 'bmi' && <BmiCalc />}
+          </>
+        )}
         <p className="text-xs leading-relaxed text-navy-400">Calculators support, and do not replace, clinical judgement. Check every result before acting on it.</p>
       </div>
     </div>

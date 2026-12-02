@@ -12,6 +12,7 @@ import { TOPIC_ICONS } from '@/components/content/topicIcons';
 import { formatDate } from '@/lib/format';
 import { ReadingSettingsButton } from '@/components/settings/ReadingSettings';
 import NotFoundPage from './NotFoundPage';
+import { calcsForTopic } from '@/config/calculators';
 
 type Tab = 'overview' | 'graphics' | 'guidelines' | 'notes';
 
@@ -366,6 +367,19 @@ export default function TopicDetailPage() {
                   {bgOpen ? 'Show less' : 'Read more'}
                 </button>
               </section>
+            )}
+
+            {calcsForTopic(topic.slug).length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {calcsForTopic(topic.slug).map((c) => {
+                  const CIcon = c.icon;
+                  return (
+                    <Link key={c.key} to={`/tools/calculators?c=${c.key}`} className="flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-2 text-[13px] font-bold text-teal-700 ring-1 ring-teal/20 hover:ring-teal/50">
+                      <CIcon className="size-4" aria-hidden /> {c.label} calculator
+                    </Link>
+                  );
+                })}
+              </div>
             )}
 
             <section className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
