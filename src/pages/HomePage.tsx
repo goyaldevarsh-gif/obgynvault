@@ -102,6 +102,7 @@ export default function HomePage() {
             className="relative flex min-h-32 w-[84%] shrink-0 snap-start flex-col justify-between gap-4 overflow-hidden rounded-2xl bg-gradient-to-br from-ink via-ink-800 to-teal-700 p-4 text-white shadow-card sm:w-[60%]"
           >
             <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-36 rounded-full bg-white/5" />
+            <img src={`${import.meta.env.BASE_URL}home-uterus.webp`} alt="" aria-hidden className="pointer-events-none absolute right-1 top-3 w-32 opacity-70 mix-blend-screen" style={{ maskImage: "radial-gradient(closest-side, #000 70%, transparent)", WebkitMaskImage: "radial-gradient(closest-side, #000 70%, transparent)" }} />
             <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide">
               {u.label}
             </span>
