@@ -160,6 +160,22 @@ export const postpartumHaemorrhage: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'Drugs (ICMR India, Dec 2025)',
+          text: 'ICMR Standard Treatment Workflow for atonic PPH. Repeat limits matter: stop at the stated maximum.',
+          refs: [{ guidelineId: 'icmr-stw-pph-2025', locator: 'Pharmacotherapy box, atonic PPH' }],
+          table: {
+            columns: ['Agent', 'Dose', 'Maximum'],
+            rows: [
+              ['Oxytocin', '10 IU IM if not given after delivery; infusion 20 IU in 500 mL RL/NS at 40–60 drops/min, then 5–10 IU/h (10–20 IU/h with bimanual compression)', '100 IU in 24 hours'],
+              ['Methylergometrine', '0.2 mg IM or slow IV; repeat after 15 minutes', '5 doses (1 mg)'],
+              ['Carboprost', '250 µg IM; repeat every 20 minutes', '8 doses (2 mg)'],
+              ['Misoprostol', '800 µg rectally or sublingually', '—'],
+              ['Tranexamic acid', '1 g slow IV; repeat after 30 minutes if bleeding persists', '2 doses'],
+            ],
+          },
+          update: { date: '2026-12-03', guidelineId: 'icmr-stw-pph-2025' },
+        },
         { heading: 'Resuscitation', text: 'Lie the woman flat; give oxygen 10–15 L/min; secure IV access; give crystalloid (2 L, or 500 mL over 30 min then 500 mL over an hour), or use permissive hypotension with haemostatic resuscitation; give tranexamic acid 1 g IV over 10 min if not already given; transfuse 2 units of O-negative RBC as required; insert a urinary catheter and keep an input/output chart.', refs: [{ guidelineId: F, locator: 'Fluids & resuscitation' }] },
         {
           heading: 'Escalation zones',
