@@ -32,11 +32,10 @@ export default function CalculatorsPage() {
   }, [calc]);
   return (
     <div>
-      <PageHeader title="Calculators" />
+      <PageHeader title="Calculators" subtitle={calc ? undefined : 'Quick bedside maths, each linked to its guideline source.'} />
       <div className="space-y-4 px-4 md:px-6">
         {!calc ? (
           <>
-            <p className="-mt-2 text-sm text-navy-500">Quick bedside maths, each linked to its guideline source.</p>
             {CALC_GROUPS.map((g) => (
               <section key={g}>
                 <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-navy-400">{g}</h2>
@@ -62,7 +61,7 @@ export default function CalculatorsPage() {
           </>
         ) : (
           <>
-            <button type="button" onClick={() => open(null)} className="-mt-1 flex items-center gap-1 text-sm font-bold text-teal-700">
+            <button type="button" onClick={() => open(null)} className="flex items-center gap-1 text-sm font-bold text-teal-700">
               <ChevronLeft className="size-4" aria-hidden /> All calculators
             </button>
             <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
