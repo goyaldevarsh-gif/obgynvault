@@ -1,4 +1,4 @@
-import { Activity, Baby, CalendarDays, Gauge, Scale, ScanSearch } from 'lucide-react';
+import { Activity, Baby, CalendarDays, Droplet, Gauge, Pill, Scale, ScanSearch, TestTube } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -6,14 +6,18 @@ import { CitationChips } from '@/components/content';
 import { cx } from '@/lib/format';
 
 /**
- * Phase 4 calculators. Only standard arithmetic or scores; any interpretation shown is taken
- * from a cited ObGynVault topic. No drug-dose calculators.
+ * Phase 4 calculators. Only standard arithmetic or scores; any interpretation, formula or limit
+ * shown is taken from a cited ObGynVault topic (oxytocin rate and Ganzoni iron are arithmetic on
+ * cited regimens, not new dose advice).
  */
-type CalcKey = 'dates' | 'scan' | 'shock' | 'bishop' | 'rmi' | 'bmi';
+type CalcKey = 'dates' | 'scan' | 'ogtt' | 'oxytocin' | 'iron' | 'shock' | 'bishop' | 'rmi' | 'bmi';
 
 const CALCS: { key: CalcKey; label: string; icon: typeof Baby }[] = [
   { key: 'dates', label: 'EDD from LMP', icon: CalendarDays },
   { key: 'scan', label: 'GA from scan', icon: Baby },
+  { key: 'ogtt', label: 'GDM OGTT', icon: TestTube },
+  { key: 'oxytocin', label: 'Oxytocin drip', icon: Droplet },
+  { key: 'iron', label: 'IV iron (Ganzoni)', icon: Pill },
   { key: 'shock', label: 'Shock index', icon: Activity },
   { key: 'bishop', label: 'Bishop score', icon: Gauge },
   { key: 'rmi', label: 'RMI (ovarian mass)', icon: ScanSearch },
@@ -62,6 +66,9 @@ export default function CalculatorsPage() {
         </div>
         {calc === 'dates' && <DatesCalc />}
         {calc === 'scan' && <ScanCalc />}
+        {calc === 'ogtt' && <OgttCalc />}
+        {calc === 'oxytocin' && <OxytocinCalc />}
+        {calc === 'iron' && <IronCalc />}
         {calc === 'shock' && <ShockCalc />}
         {calc === 'bishop' && <BishopCalc />}
         {calc === 'rmi' && <RmiCalc />}
@@ -98,20 +105,30 @@ function Result({ rows }: { rows: [string, ReactNode][] }) {
       {rows.map(([k, v]) => (
         <div key={k} className="flex items-baseline justify-between gap-3 px-3 py-2.5">
           <dt className="text-sm text-navy-600">{k}</dt>
-          <dd className="text-right text-[15px] font-extrabold text-navy">{v}</dd>
+          <dd className="whitespace-nowrap text-right text-[15px] font-extrabold text-navy">{v}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
+function OnDate({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <Field label="POG on date (leave blank for today)">
+      <input type="date" value={value} onChange={(e) => onChange(e.target.value)} className={inputCls} />
+    </Field>
+  );
+}
+
 function DatesCalc() {
   const [lmp, setLmp] = useState('');
   const [cycle, setCycle] = useState('28');
+  const [on, setOn] = useState('');
+  const ref = parse(on) ?? today();
   const d = parse(lmp);
   const adj = Math.max(-7, Math.min(14, (Number(cycle) || 28) - 28));
   const edd = d ? new Date(d.getTime() + (280 + adj) * DAY) : null;
-  const days = d ? Math.round((today().getTime() - d.getTime()) / DAY) - adj : 0;
+  const days = d ? Math.round((ref.getTime() - d.getTime()) / DAY) - adj : 0;
   return (
     <Panel title="Due date from last menstrual period">
       <div className="grid gap-3 sm:grid-cols-2">
@@ -122,11 +139,12 @@ function DatesCalc() {
           <input type="number" inputMode="numeric" min={21} max={42} value={cycle} onChange={(e) => setCycle(e.target.value)} className={inputCls} />
         </Field>
       </div>
+      <OnDate value={on} onChange={setOn} />
       {edd && (
         <Result
           rows={[
             ['Expected date of delivery', fmt(edd)],
-            ['Gestational age today', days >= 0 && days < 315 ? ga(days) : '—'],
+            [on ? `POG on ${fmt(ref)}` : 'POG today', days >= 0 && days < 315 ? ga(days) : '—'],
             ['37 weeks (term) on', fmt(new Date(edd.getTime() - 21 * DAY))],
           ]}
         />
@@ -140,10 +158,12 @@ function ScanCalc() {
   const [date, setDate] = useState('');
   const [w, setW] = useState('');
   const [dd, setDd] = useState('0');
+  const [on, setOn] = useState('');
+  const ref = parse(on) ?? today();
   const d = parse(date);
   const gaDays = Number(w) * 7 + Number(dd || 0);
   const valid = d && w !== '' && gaDays > 0 && gaDays < 300;
-  const now = valid ? Math.round((today().getTime() - d!.getTime()) / DAY) + gaDays : 0;
+  const now = valid ? Math.round((ref.getTime() - d!.getTime()) / DAY) + gaDays : 0;
   const edd = valid ? new Date(d!.getTime() + (280 - gaDays) * DAY) : null;
   return (
     <Panel title="Gestational age from a dating scan">
@@ -158,7 +178,8 @@ function ScanCalc() {
           <input type="number" inputMode="numeric" min={0} max={6} value={dd} onChange={(e) => setDd(e.target.value)} className={inputCls} />
         </Field>
       </div>
-      {edd && <Result rows={[['Gestational age today', now >= 0 && now < 315 ? ga(now) : '—'], ['Expected date of delivery', fmt(edd)]]} />}
+      <OnDate value={on} onChange={setOn} />
+      {edd && <Result rows={[[on ? `POG on ${fmt(ref)}` : 'POG today', now >= 0 && now < 315 ? ga(now) : '—'], ['Expected date of delivery', fmt(edd)]]} />}
     </Panel>
   );
 }
@@ -305,6 +326,124 @@ function RmiCalc() {
       <p className="text-xs text-navy-500">
         RMI I = U × M × CA-125. U = 0 (no features), 1 (one feature) or 3 (two or more). Any IOTA M-rule feature needs gynae-oncology referral whatever the RMI.
         <CitationChips refs={[{ guidelineId: 'nhs-ggc-549' }, { guidelineId: 'nice-cg122', locator: 'Ch. 1' }, { guidelineId: 'rcog-gtg-62', locator: '5.1–5.2' }]} />
+      </p>
+    </Panel>
+  );
+}
+
+function OgttCalc() {
+  const [v, setV] = useState('');
+  const n = Number(v);
+  const ok = v !== '' && n > 0;
+  return (
+    <Panel title="GDM: 75 g OGTT (single step, India)">
+      <Field label="2-hour plasma glucose (mg/dL)">
+        <input type="number" inputMode="numeric" value={v} onChange={(e) => setV(e.target.value)} className={inputCls} />
+      </Field>
+      {ok && (
+        <p className={cx('rounded-xl px-3 py-2 text-sm font-bold', n >= 140 ? 'bg-alert-50 text-alert' : 'bg-teal-50 text-teal-700')}>
+          {n >= 140 ? 'GDM (2-h ≥140 mg/dL): start MNT and exercise; see the GDM topic' : 'Not GDM by this test. If tested at the first visit, repeat at 24–28 weeks'}
+        </p>
+      )}
+      <p className="text-xs text-navy-500">
+        75 g glucose in the fasting or non-fasting state; venous plasma glucose 2 hours later. Targets once diagnosed: fasting under 95, 1-h after meals under 140, 2-h under 120 mg/dL.
+        <CitationChips refs={[{ guidelineId: 'mohfw-gdm', locator: '§4.4–4.5, p.4–5' }, { guidelineId: 'fogsi-gdm', locator: 'p.6–7' }]} />
+      </p>
+    </Panel>
+  );
+}
+
+function OxytocinCalc() {
+  const [iu, setIu] = useState('5');
+  const [ml, setMl] = useState('500');
+  const [df, setDf] = useState('20');
+  const [mode, setMode] = useState<'mu' | 'drops'>('mu');
+  const [val, setVal] = useState('');
+  const conc = Number(iu) > 0 && Number(ml) > 0 ? (Number(iu) * 1000) / Number(ml) : 0; // mU per mL
+  const v = Number(val);
+  const ok = conc > 0 && Number(df) > 0 && val !== '' && v > 0;
+  const mu = mode === 'mu' ? v : (v / Number(df)) * conc; // mU/min
+  const mlh = (mu / conc) * 60;
+  const dpm = (mu / conc) * Number(df);
+  return (
+    <Panel title="Oxytocin infusion rate">
+      <div className="grid grid-cols-3 gap-3">
+        <Field label="Oxytocin (IU)">
+          <input type="number" inputMode="decimal" value={iu} onChange={(e) => setIu(e.target.value)} className={inputCls} />
+        </Field>
+        <Field label="In fluid (mL)">
+          <input type="number" inputMode="numeric" value={ml} onChange={(e) => setMl(e.target.value)} className={inputCls} />
+        </Field>
+        <Field label="Drops per mL">
+          <select value={df} onChange={(e) => setDf(e.target.value)} className={inputCls}>
+            <option value="20">20</option>
+            <option value="15">15</option>
+            <option value="60">60 micro</option>
+          </select>
+        </Field>
+      </div>
+      <div className="flex gap-2">
+        {(['mu', 'drops'] as const).map((m) => (
+          <button key={m} type="button" onClick={() => { setMode(m); setVal(''); }} className={cx('flex-1 rounded-xl py-2 text-sm font-semibold', mode === m ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+            {m === 'mu' ? 'I know mU/min' : 'I know drops/min'}
+          </button>
+        ))}
+      </div>
+      <Field label={mode === 'mu' ? 'Dose (mU/min)' : 'Drip rate (drops/min)'}>
+        <input type="number" inputMode="decimal" value={val} onChange={(e) => setVal(e.target.value)} className={inputCls} />
+      </Field>
+      {ok && (
+        <>
+          <Result
+            rows={[
+              ['Concentration', `${conc.toFixed(1)} mU/mL`],
+              ['Dose', `${mu.toFixed(1)} mU/min`],
+              ['Drip rate', `${dpm.toFixed(0)} drops/min`],
+              ['Pump rate', `${mlh.toFixed(1)} mL/h`],
+            ]}
+          />
+          {mu > 40 && <p className="rounded-xl bg-alert-50 px-3 py-2 text-sm font-bold text-alert">Above the FOGSI upper limit of 40 mU/min</p>}
+        </>
+      )}
+      <p className="text-xs text-navy-500">
+        Arithmetic only. FOGSI: low dose 1–2 mU/min, increase by 1–2 mU every 30 min; high dose 4–6 mU/min; upper limit 40 mU/min. MoHFW: 2.5 IU in 500 mL at 10 drops/min, increase by 10 drops every 30 min. Check your drip set&apos;s drop factor.
+        <CitationChips refs={[{ guidelineId: 'fogsi-iol-gcpr', locator: '§6.1' }, { guidelineId: 'mohfw-uterotonics-2015', locator: 'pp. 7–8' }]} />
+      </p>
+    </Panel>
+  );
+}
+
+function IronCalc() {
+  const [wt, setWt] = useState('');
+  const [hb, setHb] = useState('');
+  const w = Number(wt);
+  const h = Number(hb);
+  const ok = w > 0 && h > 0 && h < 11;
+  const base = 2.4 * w * (11 - h);
+  const mohfw = base + (w < 35 ? 15 * w : 500);
+  const fogsi = base + 1000;
+  return (
+    <Panel title="Total iron dose (Ganzoni)">
+      <div className="grid grid-cols-2 gap-3">
+        <Field label="Weight (kg)">
+          <input type="number" inputMode="decimal" value={wt} onChange={(e) => setWt(e.target.value)} className={inputCls} />
+        </Field>
+        <Field label="Haemoglobin (g/dL)">
+          <input type="number" inputMode="decimal" step="0.1" value={hb} onChange={(e) => setHb(e.target.value)} className={inputCls} />
+        </Field>
+      </div>
+      {ok && (
+        <Result
+          rows={[
+            ['MoHFW: wt × (11 − Hb) × 2.4 + ' + (w < 35 ? '15 mg/kg' : '500 mg'), `${Math.round(mohfw)} mg`],
+            ['FOGSI: 2.4 × (11 − Hb) × wt + 1000 mg', `${Math.round(fogsi)} mg`],
+          ]}
+        />
+      )}
+      {h >= 11 && <p className="rounded-xl bg-teal-50 px-3 py-2 text-sm font-bold text-teal-700">Hb is 11 g/dL or more: no iron deficit by this formula</p>}
+      <p className="text-xs text-navy-500">
+        Target Hb 11 g/dL. FOGSI uses pre-pregnancy weight. The two Indian sources differ in the allowance for stores: use one consistently, and split the total by the product&apos;s maximum single dose. Not in the first trimester.
+        <CitationChips refs={[{ guidelineId: 'mohfw-amb-training', locator: 'p.41' }, { guidelineId: 'fogsi-ida-gcpr', locator: '2.7' }]} />
       </p>
     </Panel>
   );
