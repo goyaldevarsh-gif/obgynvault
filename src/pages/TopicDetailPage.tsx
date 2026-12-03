@@ -465,7 +465,7 @@ export default function TopicDetailPage() {
         {tab === 'notes' && <NoteEditor kind="topic" targetId={topic.slug} />}
 
         {tab === 'overview' && showJump && topic.sections.length > 1 && (
-          <nav aria-label="Jump to section" className="no-scrollbar fixed inset-x-0 top-14 z-20 flex gap-2 overflow-x-auto border-b border-navy-100/70 bg-canvas/95 px-4 py-2 backdrop-blur md:left-auto md:right-auto md:mx-auto md:max-w-3xl">
+          <nav aria-label="Jump to section" className="no-scrollbar fixed inset-x-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-20 flex gap-2 overflow-x-auto border-b border-navy-100/70 bg-canvas/95 px-4 py-2 backdrop-blur md:left-auto md:right-auto md:mx-auto md:max-w-3xl">
             <button
               type="button"
               onClick={() => setOutlineOpen(true)}

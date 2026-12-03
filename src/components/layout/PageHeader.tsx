@@ -8,7 +8,7 @@ export function PageHeader({ title, back = true, actions, subtitle }: { title: s
   const goBack = () => (window.history.length > 1 ? navigate(-1) : navigate('/'));
   return (
     <>
-    <header className="sticky top-0 z-30 flex items-center gap-2 bg-canvas/90 px-3 py-3 backdrop-blur md:px-6">
+    <header className="sticky top-[env(safe-area-inset-top)] z-30 flex items-center gap-2 bg-canvas/95 px-3 py-3 backdrop-blur md:px-6">
       {back && (
         <button type="button" onClick={goBack} aria-label="Go back" className="grid size-9 place-items-center rounded-full text-navy hover:bg-surface">
           <ArrowLeft className="size-5" />

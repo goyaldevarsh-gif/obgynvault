@@ -16,9 +16,11 @@ export function AppShell() {
   return (
     <div className="flex min-h-dvh">
       <SideNav />
-      <main className="min-w-0 flex-1 pb-24 md:pb-10">
+      <main className="min-w-0 flex-1 pt-[env(safe-area-inset-top)] pb-24 md:pb-10">
+        {/* Solid band behind the iPhone status bar so content never scrolls (or blurs) under it. */}
+        <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[env(safe-area-inset-top)] bg-canvas" />
         {!online && (
-          <div role="status" className="sticky top-0 z-40 flex items-center justify-center gap-2 bg-ink px-4 py-1.5 text-xs font-semibold text-white">
+          <div role="status" className="sticky top-[env(safe-area-inset-top)] z-40 flex items-center justify-center gap-2 bg-ink px-4 py-1.5 text-xs font-semibold text-white">
             <WifiOff className="size-3.5" aria-hidden /> You are offline. All topics, tools and your vault still work.
           </div>
         )}
