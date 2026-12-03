@@ -32,6 +32,20 @@ const AiAssistantPage = lazy(() => import('@/pages/AiAssistantPage'));
 const LabourRoomPage = lazy(() => import('@/pages/LabourRoomPage'));
 const DrugVaultPage = lazy(() => import('@/pages/DrugVaultPage'));
 
+// Fetch every screen in the background after the first paint, so opening a page later never flashes a loader.
+if (typeof window !== 'undefined') {
+  const warm = () =>
+    [
+      () => import('@/pages/SearchPage'), () => import('@/pages/LibraryPage'), () => import('@/pages/SpecialtyLibraryPage'),
+      () => import('@/pages/GuidelinesLibraryPage'), () => import('@/pages/GuidelineDetailPage'), () => import('@/pages/TopicDetailPage'),
+      () => import('@/pages/MyVaultPage'), () => import('@/pages/ToolsPage'), () => import('@/pages/CalculatorsPage'),
+      () => import('@/pages/EmergencyPage'), () => import('@/pages/UpdatesPage'), () => import('@/pages/LabourRoomPage'),
+      () => import('@/pages/DrugVaultPage'), () => import('@/pages/AboutPage'), () => import('@/pages/ComparePage'),
+    ].forEach((f) => void f().catch(() => {}));
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void) => void }).requestIdleCallback;
+  window.addEventListener('load', () => (ric ? ric(warm) : setTimeout(warm, 1500)), { once: true });
+}
+
 const s = (el: React.ReactNode) => <Suspense fallback={<PageSkeleton />}>{el}</Suspense>;
 
 // Hash routing is used only for the single-file preview build, where the page has no server routes.

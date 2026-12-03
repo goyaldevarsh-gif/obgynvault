@@ -45,6 +45,24 @@
   html {
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
+    /* Anchors land below the iPhone status bar as well as the sticky header. */
+    scroll-padding-top: env(safe-area-inset-top);
+    /* Never let anything drag the whole app sideways. */
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+  /* iPhone zooms the page when a field under 16px gets focus; keep fields at 16px on touch screens. */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
   }
   body {
     @apply bg-canvas text-navy font-sans antialiased;
@@ -166,4 +184,21 @@
 @keyframes onb-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@utility page-in {
+  animation: page-in 0.18s ease-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }

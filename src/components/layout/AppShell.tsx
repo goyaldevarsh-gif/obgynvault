@@ -1,5 +1,4 @@
-import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import { BottomNav } from './BottomNav';
 import { SideNav } from './SideNav';
 import { AppFooter } from './AppFooter';
@@ -9,9 +8,6 @@ import { useOnline } from '@/hooks/useOnline';
 export function AppShell() {
   const { pathname } = useLocation();
   const online = useOnline();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
 
   return (
     <div className="flex min-h-dvh">
@@ -25,11 +21,15 @@ export function AppShell() {
           </div>
         )}
         <div className="mx-auto w-full max-w-3xl">
-          <Outlet />
+          {/* Keyed by path so each screen fades in; Back restores the previous scroll position. */}
+          <div key={pathname} className="page-in">
+            <Outlet />
+          </div>
           <AppFooter />
         </div>
       </main>
       <BottomNav />
+      <ScrollRestoration />
     </div>
   );
 }
