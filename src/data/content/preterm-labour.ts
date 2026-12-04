@@ -13,7 +13,7 @@ const F = 'fogsi-ptl-algorithms';
 const FF = 'fogsi-focus-ptl';
 const N = 'nice-ng25';
 const A = 'acog-ptl-aafp';
-const R = 'rcog-gtg-74';
+const H = 'hse-acs-2024';
 
 export const pretermLabour: Partial<Topic> = {
   status: 'draft',
@@ -213,7 +213,9 @@ export const pretermLabour: Partial<Topic> = {
         },
         { text: 'Regimens: betamethasone 12 mg IM, two doses 24 hours apart, or dexamethasone 6 mg IM, four doses 12 hours apart.', refs: [{ guidelineId: A, locator: 'Corticosteroids' }, { guidelineId: F, locator: 'p.12' }] },
         { text: 'Repeat course (NICE): consider one more course only if under 34+0 weeks, more than 7 days since the first course, and birth is very likely within 48 hours. No more than two courses in total. FOGSI: not routine; weigh the interval, gestation and likelihood of birth within 7 days.', refs: [{ guidelineId: N, locator: 'Maternal corticosteroids' }, { guidelineId: F, locator: 'p.12' }] },
-        { text: 'RCOG Green-top Guideline 74 (2022) covers antenatal corticosteroids, but its recommendations could not be accessed for this draft.', refs: [{ guidelineId: R }] },
+        { heading: 'Irish national guideline (HSE/IOG 2024)', text: 'Strongly recommend a course at 24+0 to 34+6 weeks (singleton or multiple), offer from 23+0 if birth is likely within 7 days, and consider from 22+5 if active neonatal care is planned. Not routine at 35+0 to 36+6 (shared decision) or before planned caesarean at 37+0 to 38+6. Start even if birth is expected within 24 hours.', refs: [{ guidelineId: H, locator: 'Rec 1–7, 10, 20' }] },
+        { text: 'HSE 2024 regimen: dexamethasone 12 mg IM, two doses 24 hours apart (second dose after 12 hours if birth is imminent); betamethasone 12 mg × 2 is the alternative. One repeat 12 mg dose may be considered if more than 7–14 days have passed and birth is imminent before 34+6.', refs: [{ guidelineId: H, locator: 'Rec 16–17, 22' }] },
+        { text: 'Diabetes (pre-existing or GDM): give steroids in the same windows, monitor glucose closely for the next few days and add insulin per protocol. PPROM 23+0–34+6: give with prophylactic antibiotics. Do not delay an indicated delivery for chorioamnionitis or systemic infection.', refs: [{ guidelineId: H, locator: 'Rec 12–15, 18' }] },
         { text: 'Steroids apply whether membranes are intact or ruptured.', refs: [{ guidelineId: A, locator: 'Corticosteroids' }, { guidelineId: F, locator: 'p.12' }] },
       ],
     },

@@ -227,7 +227,7 @@ export const pcos: Partial<Topic> = {
         { text: 'Add metformin to fertility treatment in women with impaired glucose tolerance, obese women on clomiphene, clomiphene-resistant women and those at high risk of hyperstimulation.', refs: [{ guidelineId: F, locator: '9.3d (Grade A)' }] },
         { heading: 'Letrozole dose (FOGSI)', text: 'Letrozole 2.5–7.5 mg a day for 5 days from day 3; FOGSI also describes a single 20 mg dose on day 3. AAFP: clomiphene 50 mg a day for 5 days, up to 100 mg, for up to 6 cycles.', refs: [{ guidelineId: 'fogsi-coh-pcos-2020', locator: 'p.2' }, { guidelineId: 'acog-pcos-aafp' }], update: { date: '2026-12-02', guidelineId: 'fogsi-coh-pcos-2020' } },
         { text: 'AAFP dosing (from summary, verify): letrozole 2.5 mg/day for 5 days from about day 3, increased to 5 and up to 7.5 mg; clomiphene 50 mg/day for 5 days, maximum 100 mg/day, up to 6 cycles. FOGSI documents give no doses.', refs: [{ guidelineId: A }] },
-        { text: 'NICE CG156 covers ovulation induction in PCOS but could not be read for this draft.', refs: [{ guidelineId: N }] },
+        { text: 'NICE: CG156 has been replaced by NG257 (March 2026), which removed its PCOS ovulation-induction section (1.31) because a separate NICE PCOS guideline is being developed. NG257 still applies to gonadotrophin ovulation induction: warn about multiple pregnancy and OHSS before starting, and monitor follicle size and number by ultrasound throughout.', refs: [{ guidelineId: 'nice-ng257', locator: '1.31, 1.33.1–1.33.2' }] },
       ],
     },
     {

@@ -12,6 +12,7 @@ const F = 'fogsi-ectopic';
 const N = 'nice-ng126';
 const A = 'acog-ectopic-aafp';
 const R = 'rcog-gtg-21';
+const H = 'hse-ectopic-2024';
 
 export const ectopicPregnancy: Partial<Topic> = {
   status: 'draft',
@@ -199,7 +200,21 @@ export const ectopicPregnancy: Partial<Topic> = {
             ],
           },
         },
-        { text: 'RCOG GTG 21 also covers these sites, but its recommendations could not be read for this draft.', refs: [{ guidelineId: R }] },
+        {
+          text: 'Irish national guideline (HSE/IOG 2024) by site. Involve a consultant in every decision; caesarean scar pregnancy goes to a multidisciplinary team.',
+          refs: [{ guidelineId: H, locator: 'Rec 22–37' }],
+          table: {
+            columns: ['Site', 'HSE 2024 recommendation'],
+            rows: [
+              ['Interstitial', 'TVUS first line; serum β-hCG at diagnosis. Expectant only with caution (falling β-hCG, non-viable). IM or local methotrexate (50 mg/m²) if asymptomatic. Surgery (laparoscopic where expertise exists) if ruptured or chosen; follow β-hCG to <5 U/L. Next caesarean generally after 37 weeks.'],
+              ['Cervical', 'Suspect with sac below the internal os, no sliding sign and Doppler flow. Methotrexate (systemic, or local intra-sac ± KCl if cardiac activity), surgery or uterine artery embolisation. Methotrexate works best under 9 weeks.'],
+              ['Caesarean scar', 'High-resolution TVUS. MDT decision. Options: US-guided local methotrexate (single dose ~74% success, ~89% with a second dose), US-guided vacuum aspiration or laparoscopic resection. Avoid sharp curettage. If treatment is declined, manage as placenta accreta spectrum.'],
+              ['Ovarian', 'Mass on the ovary with negative sliding sign, separate from the corpus luteum. Surgery is the treatment of choice, conserving healthy ovary; methotrexate if surgical risk is high. Weekly β-hCG to <5 U/L if ovary retained.'],
+              ['Rudimentary horn', 'Excise the horn by laparoscopy or laparotomy.'],
+            ],
+          },
+        },
+        { text: 'After surgical management, give anti-D to non-sensitised RhD-negative women, review at 6–9 weeks, and offer an early scan at 6 weeks in every future pregnancy.', refs: [{ guidelineId: H, locator: 'Rec 38, 39, 42' }] },
       ],
     },
     {

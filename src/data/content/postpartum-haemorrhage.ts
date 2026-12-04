@@ -14,6 +14,7 @@ const W = 'who-pph-2025';
 const M = 'mohfw-pph';
 const R = 'rcog-gtg-52';
 const A = 'acog-pb-183';
+const G = 'ggc-pph-2022';
 
 export const postpartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
@@ -236,6 +237,30 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       ],
     },
     {
+      id: 'secondary-pph',
+      title: 'Secondary PPH',
+      icon: 'emergency',
+      body: [
+        { text: 'Abnormal or excessive vaginal bleeding from 24 hours to 12 weeks after birth. Main causes: endometritis, retained products of conception (RPOC) and subinvolution of the placental site.', refs: [{ guidelineId: G, locator: 'Severe secondary PPH' }] },
+        {
+          text: 'Stepwise management (NHS GGC, based on RCOG GTG 52):',
+          refs: [{ guidelineId: G, locator: 'Severe secondary PPH' }],
+          flow: {
+            caption: 'Secondary PPH',
+            steps: [
+              { title: 'Assess', text: 'Temperature, pulse, respiratory rate, BP; estimate loss. If unstable, resuscitate and treat as primary PPH.', tone: 'start' },
+              { title: 'Investigate', text: 'Two IV lines; FBC, cross-match 4 units, coagulation, U&E, blood cultures; CRP and lactate if febrile; high vaginal and endocervical swabs. Pelvic ultrasound can help, but diagnosis of RPOC on scan is unreliable.' },
+              { title: 'Treat', text: 'IV antibiotics (local policy; for Indian NCDC endometritis regimens see the Intrapartum Fever & Sepsis topic). Uterotonics: ergometrine 500 µg (not if hypertensive or cardiac disease) plus oxytocin infusion 40 units in 500 mL saline at 125 mL/h.' },
+              { title: 'Retained products?', tone: 'decision', branches: [
+                { when: 'Yes, or bleeding continues', then: 'Evacuation performed or supervised by a senior obstetrician; inform the consultant. Risks: perforation and Asherman syndrome.' },
+                { when: 'No', then: 'Continue antibiotics and uterotonics; review if bleeding or fever persists.' },
+              ] },
+            ],
+          },
+        },
+      ],
+    },
+    {
       id: 'complications',
       title: 'Complications',
       icon: 'complications',
@@ -250,7 +275,6 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       body: [
         { text: 'Monitor temperature, pulse, respiration, BP, SpO2 and urine output, and repeat labs (Hb, platelets, coagulation, fibrinogen, blood gas, calcium). Provide pain relief and watch for complications.', refs: [{ guidelineId: F, locator: 'Monitoring' }] },
         { text: 'Correct anaemia after PPH with iron and folate; use IV iron when rapid correction is needed.', refs: [{ guidelineId: W }] },
-        { text: 'Secondary PPH (24 hours to 12 weeks after birth) is not covered yet. The RCOG and ACOG full texts that address it could not be accessed.', refs: [{ guidelineId: R }, { guidelineId: A }] },
       ],
     },
     {
