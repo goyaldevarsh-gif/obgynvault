@@ -136,6 +136,9 @@
   --color-teal-600: #4cc7bb;
   --color-teal-100: #1b4440;
   --color-teal-50: #132e2c;
+  /* Text shades used on light chips must stay readable on dark. */
+  --color-teal-800: #8fe3da;
+  --color-amber-800: #f3c98d;
   --color-amber-700: #f0c07e;
   --color-amber-100: #3d2f18;
   --color-amber-50: #2a2213;

@@ -169,7 +169,7 @@ export default function TopicDetailPage() {
           <button
             type="button"
             onClick={() => jumpTo(o.sec.id)}
-            className={`flex w-full gap-2 rounded-lg px-2 py-1.5 text-left font-semibold hover:bg-teal-50 ${activeId === o.sec.id ? 'bg-teal-50 text-teal-800 dark:bg-teal-900/40 dark:text-teal-100' : 'text-navy-700'}`}
+            className={`flex w-full gap-2 rounded-lg px-2 py-1.5 text-left font-semibold hover:bg-teal-50 ${activeId === o.sec.id ? 'bg-teal-50 text-teal-800 dark:bg-teal-900/40 dark:text-white' : 'text-navy-700'}`}
           >
             <span className="w-5 shrink-0 tabular-nums text-navy-300">{o.no}</span>
             <span className="min-w-0">{o.sec.title}</span>
@@ -296,7 +296,7 @@ export default function TopicDetailPage() {
                               type="button"
                               onClick={() => jumpTo(x.id)}
                               className={`flex h-full w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left text-[13.5px] font-semibold leading-snug ring-1 transition ${
-                                g.key === 'mgmt' ? 'bg-teal-50 text-teal-900 ring-teal/20 hover:bg-teal-100 dark:bg-teal-900/40 dark:text-teal-100' : 'bg-canvas text-navy-700 ring-navy-100 hover:bg-navy-50'
+                                g.key === 'mgmt' ? 'bg-teal-50 text-teal-900 ring-teal/20 hover:bg-teal-100 dark:bg-teal-900/40 dark:text-white' : 'bg-canvas text-navy-700 ring-navy-100 hover:bg-navy-50'
                               }`}
                             >
                               {Icon && <Icon className={`mt-px size-4 shrink-0 ${g.key === 'mgmt' ? 'text-teal-700 dark:text-teal-200' : 'text-navy-400'}`} aria-hidden />}
