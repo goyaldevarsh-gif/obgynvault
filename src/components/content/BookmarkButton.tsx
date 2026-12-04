@@ -6,15 +6,17 @@ import type { BookmarkKind } from '@/types/content';
 import { cx } from '@/lib/format';
 
 export function BookmarkButton({ kind, id, className, label }: { kind: BookmarkKind; id: string; className?: string; label?: string }) {
-  const { isBookmarked, toggleBookmark } = useVault();
+  const { isBookmarked, toggleBookmark, bookmarks, restore } = useVault();
   const toast = useToast();
   const saved = isBookmarked(kind, id);
 
   const onClick = (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    // Undo restores the exact list from before the tap (a re-toggle would read a stale list and do nothing).
+    const before = bookmarks;
     const now = toggleBookmark(kind, id);
-    toast(now ? 'Saved. Find it in Profile → Saved' : 'Removed from saved', { undo: () => toggleBookmark(kind, id) });
+    toast(now ? 'Saved. Find it in Menu → Saved' : 'Removed from saved', { undo: () => restore({ bookmarks: before }) });
   };
 
   return (

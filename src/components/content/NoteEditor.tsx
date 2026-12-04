@@ -37,7 +37,7 @@ export function NoteEditor({ kind, targetId }: { kind: BookmarkKind; targetId: s
           onClick={() => {
             const before = existing?.text ?? '';
             saveNote(kind, targetId, text);
-            toast(text.trim() ? 'Note saved. Find it in Profile → Notes' : 'Note removed', { undo: () => saveNote(kind, targetId, before) });
+            toast(text.trim() ? 'Note saved. Find it in Menu → Notes' : 'Note removed', { undo: () => saveNote(kind, targetId, before) });
           }}
           className="rounded-xl bg-teal px-4 py-2 text-sm font-bold text-white transition enabled:hover:bg-teal-600 disabled:opacity-40"
         >

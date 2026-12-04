@@ -1,0 +1,155 @@
+import { ChevronRight, CloudOff, CheckCircle2, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { Logo } from '@/components/brand/Logo';
+import { useOnline } from '@/hooks/useOnline';
+import { useUnreadCount } from '@/lib/feed';
+import { cx } from '@/lib/format';
+import { salutation, useName } from '@/lib/profile';
+import { useAuth } from '@/store/AuthContext';
+import { menu, useMenuOpen } from './menuStore';
+import { NAV_GROUPS, isNavActive } from './navItems';
+
+/**
+ * The ☰ menu: one place for every screen (UpToDate-style), sliding in from the right on phones and desktop.
+ * Rendered in a portal on <body> so no page wrapper can trap it; closes on route change, Esc or backdrop tap.
+ */
+export function NavDrawer() {
+  const open = useMenuOpen();
+  const { pathname, search, key } = useLocation();
+  const unread = useUnreadCount();
+  const online = useOnline();
+  const name = useName();
+  const { role, email } = useAuth();
+  const isStaff = role === 'admin' || role === 'editor';
+  const panel = useRef<HTMLDivElement>(null);
+  const opener = useRef<Element | null>(null);
+
+  // Keep the closed panel out of the tab order and away from screen readers.
+  useEffect(() => {
+    panel.current?.toggleAttribute('inert', !open);
+  }, [open]);
+
+  // Any navigation closes the menu.
+  useEffect(() => menu.close(), [key]);
+
+  useEffect(() => {
+    if (!open) return;
+    opener.current = document.activeElement;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') menu.close();
+      if (e.key === 'Tab' && panel.current) {
+        const f = panel.current.querySelectorAll<HTMLElement>('a, button');
+        const first = f[0];
+        const last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    panel.current?.querySelector<HTMLElement>('[data-autofocus]')?.focus({ preventScroll: true });
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+      (opener.current as HTMLElement | null)?.focus?.({ preventScroll: true });
+    };
+  }, [open]);
+
+  return createPortal(
+    <div className={cx('fixed inset-0 z-[60]', open ? 'pointer-events-auto' : 'pointer-events-none')} aria-hidden={!open}>
+      <div
+        className={cx('absolute inset-0 bg-ink/40 transition-opacity duration-200', open ? 'opacity-100' : 'opacity-0')}
+        onClick={() => menu.close()}
+      />
+      <div
+        ref={panel}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className={cx(
+          'absolute inset-y-0 right-0 flex w-[min(86vw,340px)] flex-col bg-surface shadow-float transition-transform duration-200 ease-out motion-reduce:transition-none',
+          open ? 'translate-x-0' : 'translate-x-full',
+        )}
+      >
+        <div className="flex items-center justify-between gap-2 border-b border-navy-100 px-4 pb-3 pt-[calc(env(safe-area-inset-top)+0.875rem)]">
+          <span className="min-w-0">
+            <Logo size="sm" />
+            <span className="mt-0.5 block truncate text-xs font-medium text-navy-500">{email ? email : salutation(name)}</span>
+          </span>
+          <button type="button" data-autofocus onClick={() => menu.close()} aria-label="Close menu" className="grid size-10 shrink-0 place-items-center rounded-full text-navy-500 hover:bg-canvas">
+            <X className="size-5" />
+          </button>
+        </div>
+        <nav aria-label="All screens" className="flex-1 overflow-y-auto overscroll-contain px-2 pb-4">
+          {NAV_GROUPS.map((g, gi) => {
+            const items = g.items.filter((i) => !i.staffOnly || isStaff);
+            if (!items.length) return null;
+            return (
+              <div key={gi} className={cx(gi > 0 && 'mt-1 border-t border-navy-100/70 pt-1')}>
+                {g.label && <p className="px-3 pb-1 pt-3 text-[11px] font-bold uppercase tracking-wider text-navy-400">{g.label}</p>}
+                <ul>
+                  {items.map((item) => {
+                    const active = isNavActive(pathname, search, item);
+                    const Icon = item.icon;
+                    return (
+                      <li key={item.to}>
+                        <Link
+                          to={item.to}
+                          aria-current={active ? 'page' : undefined}
+                          onClick={() => menu.close()}
+                          className={cx(
+                            'flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 transition',
+                            active ? 'bg-teal-50 text-teal-700 dark:text-white' : 'text-navy hover:bg-canvas',
+                          )}
+                        >
+                          <Icon
+                            className={cx('size-5 shrink-0', item.tone === 'alert' ? 'text-alert' : item.tone === 'ai' ? 'text-teal' : active ? 'text-teal-700 dark:text-white' : 'text-navy-500')}
+                            aria-hidden
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className={cx('block text-[15px] font-semibold leading-tight', item.tone === 'alert' && 'text-alert')}>{item.label}</span>
+                            {item.hint && <span className="mt-0.5 block text-xs font-medium text-navy-400">{item.hint}</span>}
+                          </span>
+                          {item.badge === 'unread' && unread > 0 && (
+                            <span className="rounded-full bg-amber px-1.5 text-[11px] font-bold leading-[18px] text-white">{unread}</span>
+                          )}
+                          <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </nav>
+        <p className="flex items-center gap-1.5 border-t border-navy-100 px-5 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 text-xs font-medium text-navy-400">
+          {online ? <CheckCircle2 className="size-3.5 text-teal" aria-hidden /> : <CloudOff className="size-3.5" aria-hidden />}
+          {online ? 'Works offline: all topics and tools are saved on this device' : 'Offline: everything still works'}
+        </p>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+/** The ☰ button used in every header. */
+export function MenuButton({ className }: { className?: string }) {
+  const open = useMenuOpen();
+  return (
+    <button
+      type="button"
+      onClick={() => menu.open()}
+      aria-label="Open menu"
+      aria-expanded={open}
+      className={cx('grid size-10 shrink-0 place-items-center rounded-full text-navy hover:bg-surface', className)}
+    >
+      <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  );
+}

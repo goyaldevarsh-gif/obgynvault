@@ -208,3 +208,26 @@
     animation: none;
   }
 }
+
+/* Ask AI: the one element on Home allowed to glow. A slow teal/amber ring, calm, with a soft halo. */
+@property --ai-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@utility ai-glow {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+    conic-gradient(from var(--ai-angle), var(--color-teal), #7fd9cf, var(--color-amber), var(--color-teal)) border-box;
+  box-shadow: 0 6px 24px -8px rgb(32 166 154 / 0.45);
+  animation: ai-spin 6s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes ai-spin {
+  to {
+    --ai-angle: 360deg;
+  }
+}

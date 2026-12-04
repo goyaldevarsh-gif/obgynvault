@@ -12,7 +12,7 @@ export default function ToolsPage() {
   const tools = TOOL_MODULES.filter((m) => m.phase === 1 && (m.key !== 'admin' || isStaff));
   return (
     <div>
-      <PageHeader title="Clinical Tools" back={false} />
+      <PageHeader title="Clinical Tools" />
       <div className="space-y-2.5 px-4 md:px-6">
         {tools.map((m) => {
           const Icon = m.icon;

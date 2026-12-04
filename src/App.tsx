@@ -62,6 +62,7 @@ const router = createRouter(
         { path: 'search', element: s(<SearchPage />) },
         { path: 'library', element: s(<LibraryPage />) },
         { path: 'library/:specialty', element: s(<SpecialtyLibraryPage />) },
+        { path: 'library/:specialty/:category', element: s(<SpecialtyLibraryPage />) },
         { path: 'guidelines', element: s(<GuidelinesLibraryPage />) },
         { path: 'guidelines/:id', element: s(<GuidelineDetailPage />) },
         { path: 'topics/:slug', element: s(<TopicDetailPage />) },

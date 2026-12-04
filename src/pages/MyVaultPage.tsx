@@ -65,7 +65,7 @@ export default function MyVaultPage() {
 
   return (
     <div>
-      <PageHeader title="My Profile" back={false} subtitle="Saved topics, notes, reading history and app settings." />
+      <PageHeader title="My Profile" subtitle="Saved topics, notes, reading history and app settings." />
       <div className="space-y-4 px-4 md:px-6">
         <AccountCard />
 
@@ -151,7 +151,7 @@ export default function MyVaultPage() {
         {tab === 'saved' &&
           (bookmarks.length === 0 ? (
             <EmptyState compact icon={Bookmark} title="Nothing saved yet">
-              Tap the bookmark icon on any topic or guideline to keep it here. <Link to="/library" className="font-semibold text-teal-700">Browse the library</Link>
+              Tap the bookmark icon on any topic or guideline to keep it here. <Link to="/library" className="font-semibold text-teal-700">Open Contents</Link>
             </EmptyState>
           ) : (
             <div className="space-y-2.5">
