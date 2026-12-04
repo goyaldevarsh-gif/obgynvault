@@ -376,38 +376,76 @@ function OgttCalc() {
   );
 }
 
+const DROP_SETS = [
+  { df: '20', name: 'Standard', sub: '20 drops/mL' },
+  { df: '15', name: 'Macro', sub: '15 drops/mL' },
+  { df: '60', name: 'Micro', sub: '60 drops/mL' },
+] as const;
+
+const OXY_MIXES = [
+  { iu: '2.5', ml: '500' },
+  { iu: '5', ml: '500' },
+  { iu: '10', ml: '500' },
+] as const;
+
 function OxytocinCalc() {
   const [iu, setIu] = useState('5');
   const [ml, setMl] = useState('500');
   const [df, setDf] = useState('20');
   const [mode, setMode] = useState<'mu' | 'drops'>('mu');
   const [val, setVal] = useState('');
+  const d = Number(df);
   const conc = Number(iu) > 0 && Number(ml) > 0 ? (Number(iu) * 1000) / Number(ml) : 0; // mU per mL
   const v = Number(val);
-  const ok = conc > 0 && Number(df) > 0 && val !== '' && v > 0;
-  const mu = mode === 'mu' ? v : (v / Number(df)) * conc; // mU/min
-  const mlh = (mu / conc) * 60;
-  const dpm = (mu / conc) * Number(df);
+  const ok = conc > 0 && d > 0 && val !== '' && v > 0;
+  // mL/min = drops/min ÷ drop factor; mU/min = mL/min × mU/mL
+  const mu = mode === 'mu' ? v : (v / d) * conc;
+  const mlMin = mu / conc;
+  const mlh = mlMin * 60;
+  const dpm = mlMin * d;
+  const perDrop = conc > 0 && d > 0 ? conc / d : 0; // mU/min added by each 1 drop/min
+  const fmt = (n: number) => (n >= 10 ? n.toFixed(0) : n.toFixed(1).replace(/\.0$/, ''));
   return (
     <Panel title="Oxytocin infusion rate">
-      <div className="grid grid-cols-3 gap-3">
+      <div>
+        <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-navy-400">Quick mix (IU / mL)</span>
+        <div className="grid grid-cols-3 gap-1.5">
+          {OXY_MIXES.map((m) => {
+            const on = iu === m.iu && ml === m.ml;
+            return (
+              <button key={m.iu} type="button" onClick={() => { setIu(m.iu); setMl(m.ml); }} className={cx('h-9 rounded-full text-[13px] font-bold', on ? 'bg-navy text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+                {m.iu} IU / {m.ml}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <div className="grid grid-cols-2 items-end gap-3">
         <Field label="Oxytocin (IU)">
           <input type="number" inputMode="decimal" value={iu} onChange={(e) => setIu(e.target.value)} className={inputCls} />
         </Field>
-        <Field label="In fluid (mL)">
+        <Field label="Fluid (mL)">
           <input type="number" inputMode="numeric" value={ml} onChange={(e) => setMl(e.target.value)} className={inputCls} />
         </Field>
-        <Field label="Drops per mL">
-          <select value={df} onChange={(e) => setDf(e.target.value)} className={inputCls}>
-            <option value="20">20</option>
-            <option value="15">15</option>
-            <option value="60">60 micro</option>
-          </select>
-        </Field>
       </div>
-      <div className="flex gap-2">
+      <div>
+        <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-navy-400">IV set drop factor</span>
+        <div className="grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="IV set drop factor">
+          {DROP_SETS.map((s) => {
+            const on = df === s.df;
+            return (
+              <button key={s.df} type="button" role="radio" aria-checked={on} onClick={() => setDf(s.df)} className={cx('flex h-14 flex-col items-center justify-center rounded-xl leading-tight', on ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+                <span className="text-sm font-extrabold">{s.sub}</span>
+                <span className={cx('text-[11px] font-semibold', on ? 'text-white/85' : 'text-navy-400')}>{s.name}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-1.5 text-xs text-navy-500">Printed on the drip-set pack. Most adult sets are 20; micro (burette) sets are 60.</p>
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
         {(['mu', 'drops'] as const).map((m) => (
-          <button key={m} type="button" onClick={() => { setMode(m); setVal(''); }} className={cx('flex-1 rounded-xl py-2 text-sm font-semibold', mode === m ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+          <button key={m} type="button" onClick={() => { setMode(m); setVal(''); }} className={cx('h-10 rounded-xl text-sm font-semibold', mode === m ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
             {m === 'mu' ? 'I know mU/min' : 'I know drops/min'}
           </button>
         ))}
@@ -419,17 +457,23 @@ function OxytocinCalc() {
         <>
           <Result
             rows={[
-              ['Concentration', `${conc.toFixed(1)} mU/mL`],
-              ['Dose', `${mu.toFixed(1)} mU/min`],
-              ['Drip rate', `${dpm.toFixed(0)} drops/min`],
+              ['Dose', `${fmt(mu)} mU/min`],
+              ['Drip rate', `${fmt(dpm)} drops/min`],
               ['Pump rate', `${mlh.toFixed(1)} mL/h`],
+              ['Concentration', `${fmt(conc)} mU/mL`],
             ]}
           />
           {mu > 40 && <p className="rounded-xl bg-alert-50 px-3 py-2 text-sm font-bold text-alert">Above the FOGSI upper limit of 40 mU/min</p>}
         </>
       )}
+      {perDrop > 0 && (
+        <p className="rounded-xl bg-bg px-3 py-2 text-sm text-navy-600 ring-1 ring-navy-100">
+          With this mix and set, <b className="text-navy">1 drop/min = {Number(perDrop.toFixed(2))} mU/min</b>
+          {d === 60 && <> (on a micro set, drops/min = mL/h)</>}.
+        </p>
+      )}
       <p className="text-xs text-navy-500">
-        Arithmetic only. FOGSI: low dose 1–2 mU/min, increase by 1–2 mU every 30 min; high dose 4–6 mU/min; upper limit 40 mU/min. MoHFW: 2.5 IU in 500 mL at 10 drops/min, increase by 10 drops every 30 min. Check your drip set&apos;s drop factor.
+        Arithmetic only: drops/min = mU/min ÷ mU per mL × drop factor. FOGSI: low dose 1–2 mU/min, increase by 1–2 mU every 30 min; high dose 4–6 mU/min; upper limit 40 mU/min. MoHFW: 2.5 IU in 500 mL at 10 drops/min, increase by 10 drops every 30 min.
         <CitationChips refs={[{ guidelineId: 'fogsi-iol-gcpr', locator: '§6.1' }, { guidelineId: 'mohfw-uterotonics-2015', locator: 'pp. 7–8' }]} />
       </p>
     </Panel>
