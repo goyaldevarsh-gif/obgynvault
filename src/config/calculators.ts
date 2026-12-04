@@ -1,6 +1,6 @@
-import { Activity, Baby, HeartPulse, Ruler, CalendarDays, Droplet, Droplets, FlaskConical, Gauge, ListTree, Pill, Scale, ScanSearch, Syringe, TrendingUp, type LucideIcon } from 'lucide-react';
+import { Activity, ClipboardCheck, Microscope, Baby, HeartPulse, Ruler, CalendarDays, Droplet, Droplets, FlaskConical, Gauge, ListTree, Pill, Scale, ScanSearch, Syringe, TrendingUp, type LucideIcon } from 'lucide-react';
 
-export type CalcKey = 'dates' | 'scan' | 'oxytocin' | 'iron' | 'shock' | 'bishop' | 'rmi' | 'bmi' | 'efw' | 'apgar' | 'vte' | 'antid' | 'hcg' | 'mgso4' | 'robson';
+export type CalcKey = 'dates' | 'scan' | 'oxytocin' | 'iron' | 'shock' | 'bishop' | 'rmi' | 'bmi' | 'efw' | 'apgar' | 'vte' | 'antid' | 'hcg' | 'mgso4' | 'robson' | 'ivf' | 'gestosis';
 
 export interface CalcInfo {
   key: CalcKey;
@@ -15,8 +15,9 @@ export interface CalcInfo {
 }
 
 export const CALCULATORS: CalcInfo[] = [
-  { key: 'dates', label: 'POG / EDD from LMP', hint: 'EDD and POG on any date', icon: CalendarDays, group: 'Pregnancy dating', terms: ['pog', 'edd', 'lmp', 'gestational age', 'due date', 'period of gestation', 'naegele', 'dates'], topics: [] },
-  { key: 'scan', label: 'POG from scan', hint: 'From a dating scan', icon: Baby, group: 'Pregnancy dating', terms: ['pog', 'gestational age', 'dating scan', 'crl', 'usg', 'scan'], topics: [] },
+  { key: 'dates', label: 'POG / EDD from LMP', hint: 'Or from a known EDD, with key dates', icon: CalendarDays, group: 'Pregnancy dating', terms: ['pog', 'edd', 'lmp', 'gestational age', 'due date', 'period of gestation', 'naegele', 'dates'], topics: ['antenatal-care'] },
+  { key: 'scan', label: 'POG from scan', hint: 'Scan vs LMP: which EDD to keep', icon: Baby, group: 'Pregnancy dating', terms: ['pog', 'gestational age', 'dating scan', 'crl', 'usg', 'scan', 'redate', 'redating'], topics: ['antenatal-care'] },
+  { key: 'ivf', label: 'EDD after IVF', hint: 'From embryo transfer date', icon: Microscope, group: 'Pregnancy dating', terms: ['ivf', 'art', 'icsi', 'embryo transfer', 'blastocyst', 'fet', 'edd ivf'], topics: ['infertility-evaluation'] },
   { key: 'efw', label: 'Fetal weight (EFW)', hint: 'Hadlock, from scan biometry', icon: Ruler, group: 'Fetal & newborn', terms: ['efw', 'fetal weight', 'foetal weight', 'hadlock', 'fgr', 'iugr', 'biometry'], topics: ['fetal-growth-restriction'] },
   { key: 'apgar', label: 'Apgar score', hint: 'At 1 and 5 minutes', icon: HeartPulse, group: 'Fetal & newborn', terms: ['apgar', 'newborn', 'neonate'], topics: [] },
   { key: 'bishop', label: 'Bishop score', hint: 'Cervical favourability', icon: Gauge, group: 'Labour & delivery', terms: ['bishop', 'induction', 'iol', 'cervix'], topics: ['induction-of-labour'] },
@@ -24,6 +25,7 @@ export const CALCULATORS: CalcInfo[] = [
   { key: 'oxytocin', label: 'Oxytocin drip', hint: 'mU/min ⇄ drops/min', icon: Droplet, group: 'Labour & delivery', terms: ['oxytocin', 'pitocin', 'syntocinon', 'drip', 'infusion'], topics: ['induction-of-labour'] },
   { key: 'mgso4', label: 'MgSO4 doses', hint: 'Pritchard / Zuspan in mL', icon: FlaskConical, group: 'Labour & delivery', terms: ['magnesium', 'mgso4', 'magsulf', 'pritchard', 'zuspan', 'eclampsia', 'preeclampsia', 'pre-eclampsia'], topics: ['preeclampsia'] },
   { key: 'shock', label: 'Shock index', hint: 'PPH severity', icon: Activity, group: 'Labour & delivery', terms: ['shock index', 'shock', 'pph', 'haemorrhage', 'hemorrhage'], topics: ['postpartum-haemorrhage', 'antepartum-haemorrhage'] },
+  { key: 'gestosis', label: 'HDP Gestosis score', hint: 'FOGSI preeclampsia risk, aspirin', icon: ClipboardCheck, group: 'Medical', terms: ['gestosis', 'hdp', 'preeclampsia risk', 'pre-eclampsia risk', 'aspirin', 'pih', 'hypertension risk'], topics: ['preeclampsia', 'antenatal-care'] },
   { key: 'vte', label: 'VTE risk score', hint: 'RCOG score + LMWH dose', icon: Syringe, group: 'Medical', terms: ['vte', 'dvt', 'thrombo', 'thromboprophylaxis', 'lmwh', 'enoxaparin', 'clexane', 'heparin', 'rcog score'], topics: ['vte-in-pregnancy', 'caesarean-section'] },
   { key: 'antid', label: 'Anti-D for big FMH', hint: 'Dose from Kleihauer', icon: Droplets, group: 'Medical', terms: ['anti-d', 'anti d', 'antid', 'rh negative', 'kleihauer', 'fmh', 'fetomaternal', 'rhogam'], topics: ['rh-isoimmunisation'] },
   { key: 'iron', label: 'IV iron (Ganzoni)', hint: 'Total iron dose', icon: Pill, group: 'Medical', terms: ['iron', 'ganzoni', 'ferric', 'iron sucrose', 'fcm', 'anaemia', 'anemia'], topics: ['anaemia-in-pregnancy'] },

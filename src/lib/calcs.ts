@@ -161,3 +161,56 @@ export const mlFor = (grams: number, percent: number) => grams / (percent / 100)
 
 /** Pump rate (mL/h) to give `gPerHour` from `grams` in `totalMl`. */
 export const infusionRate = (gPerHour: number, grams: number, totalMl: number) => (grams > 0 && totalMl > 0 ? (gPerHour * totalMl) / grams : null);
+
+// ---------------------------------------------------------------------------------------------
+// HDP Gestosis score: FOGSI–Gestosis–ICOG HDP GCPR 3rd ed. 2026, Table 2 (p.12). Total ≥3 = "At Risk"
+// for preeclampsia. Age, BMI and ART are each one choice (the higher band replaces the lower).
+// ---------------------------------------------------------------------------------------------
+export interface GestosisFactor {
+  id: string;
+  label: string;
+  points: 1 | 2 | 3;
+}
+
+export const GESTOSIS_FACTORS: GestosisFactor[] = [
+  { id: 'primi', label: 'Primigravida', points: 1 },
+  { id: 'anaemia', label: 'Maternal anaemia', points: 1 },
+  { id: 'cohab', label: 'Short duration of sperm exposure (cohabitation)', points: 1 },
+  { id: 'sga', label: 'Woman herself born small for gestational age', points: 1 },
+  { id: 'fhCvd', label: 'Family history of cardiovascular disease', points: 1 },
+  { id: 'pcos', label: 'Polycystic ovary syndrome', points: 1 },
+  { id: 'interval', label: 'Interpregnancy interval more than 5 years', points: 1 },
+  { id: 'map', label: 'MAP more than 85 mmHg', points: 1 },
+  { id: 'lipid', label: 'Chronic vascular disease (dyslipidaemia)', points: 1 },
+  { id: 'weightGain', label: 'Excessive weight gain in pregnancy', points: 1 },
+  { id: 'hypothyroid', label: 'Maternal hypothyroidism', points: 2 },
+  { id: 'fhPe', label: 'Family history of preeclampsia', points: 2 },
+  { id: 'gdm', label: 'Gestational diabetes', points: 2 },
+  { id: 'multiple', label: 'Multifetal pregnancy', points: 2 },
+  { id: 'prevHdp', label: 'Hypertensive disease in a previous pregnancy', points: 2 },
+  { id: 'pregestDm', label: 'Pregestational diabetes', points: 3 },
+  { id: 'chtn', label: 'Chronic hypertension', points: 3 },
+  { id: 'mental', label: 'Mental disorder', points: 3 },
+  { id: 'thrombophilia', label: 'Inherited or acquired thrombophilia', points: 3 },
+  { id: 'ckd', label: 'Chronic kidney disease', points: 3 },
+  { id: 'autoimmune', label: 'Autoimmune disease (SLE, APS, RA)', points: 3 },
+];
+
+export type GestosisAge = 'none' | 'over35' | 'under19';
+export type GestosisBmi = 'none' | 'over30' | 'over35';
+export type GestosisArt = 'none' | 'ivf' | 'donor';
+
+export const GESTOSIS_BANDS = {
+  age: { none: 0, over35: 1, under19: 1 },
+  bmi: { none: 0, over30: 1, over35: 2 },
+  art: { none: 0, ivf: 1, donor: 3 },
+} as const;
+
+export function gestosisScore(picked: Iterable<string>, age: GestosisAge = 'none', bmi: GestosisBmi = 'none', art: GestosisArt = 'none') {
+  const set = new Set(picked);
+  const factors = GESTOSIS_FACTORS.filter((f) => set.has(f.id)).reduce((a, f) => a + f.points, 0);
+  return factors + GESTOSIS_BANDS.age[age] + GESTOSIS_BANDS.bmi[bmi] + GESTOSIS_BANDS.art[art];
+}
+
+/** Mean arterial pressure = (SBP + 2 × DBP) ÷ 3. */
+export const meanArterialPressure = (sbp: number, dbp: number) => (sbp > 0 && dbp > 0 && sbp > dbp ? (sbp + 2 * dbp) / 3 : null);

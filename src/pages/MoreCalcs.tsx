@@ -15,6 +15,12 @@ import {
   robsonGroup,
   mlFor,
   infusionRate,
+  GESTOSIS_FACTORS,
+  gestosisScore,
+  meanArterialPressure,
+  type GestosisAge,
+  type GestosisBmi,
+  type GestosisArt,
   type BmiBand,
   type VtePhase,
   type RobsonInput,
@@ -380,6 +386,102 @@ export function RobsonCalc() {
         <CitationChips refs={[{ guidelineId: 'who-robson-2017', locator: 'Tables 1–3, pp.11–17, 36–47' }]} />
       </Note>
       <Link to="/topics/caesarean-section" className="block text-sm font-bold text-teal-700">Open Caesarean Section topic →</Link>
+    </Panel>
+  );
+}
+
+// ----------------------------------------------------------------------------------- HDP Gestosis score
+
+interface GestosisState {
+  age: GestosisAge;
+  bmi: GestosisBmi;
+  art: GestosisArt;
+  picked: string[];
+  sbp: string;
+  dbp: string;
+}
+
+export function GestosisCalc() {
+  const s = useClearable<GestosisState>({ age: 'none', bmi: 'none', art: 'none', picked: [], sbp: '', dbp: '' });
+  const v = s.value;
+  const set = (p: Partial<GestosisState>) => s.set((o) => ({ ...o, ...p }));
+  const map = meanArterialPressure(Number(v.sbp), Number(v.dbp));
+  // When BP is entered, the MAP item follows it; otherwise it is ticked by hand.
+  const picked = map === null ? v.picked : [...v.picked.filter((x) => x !== 'map'), ...(map > 85 ? ['map'] : [])];
+  const toggle = (id: string) => set({ picked: v.picked.includes(id) ? v.picked.filter((x) => x !== id) : [...v.picked, id] });
+  const score = gestosisScore(picked, v.age, v.bmi, v.art);
+  const atRisk = score >= 3;
+  const dirty = v.picked.length > 0 || v.age !== 'none' || v.bmi !== 'none' || v.art !== 'none' || v.sbp !== '' || v.dbp !== '';
+  const verdict = (
+    <span className={cx('rounded-full px-3 py-1 text-xs font-extrabold', atRisk ? 'bg-alert-50 text-alert' : 'bg-teal-50 text-teal-700 dark:text-white')}>
+      Score {score} · {atRisk ? 'At risk' : 'Below 3'}
+    </span>
+  );
+  return (
+    <Panel title="HDP Gestosis score (FOGSI)">
+      <div className="flex items-center justify-between gap-2">
+        {verdict}
+        <ClearUndo dirty={dirty} onClear={s.clear} onUndo={s.undo} canUndo={s.canUndo} />
+      </div>
+      <Note>Tick every risk factor present. Score at the first visit, then at every antenatal visit until 32 weeks (at least once each trimester) and whenever a new risk factor appears.</Note>
+      <Chips label="Age" value={v.age} onChange={(age) => set({ age })} options={[['none', '19–35'], ['under19', 'Under 19 (1)'], ['over35', 'Over 35 (1)']]} />
+      <Chips label="BMI (kg/m²)" value={v.bmi} onChange={(bmi) => set({ bmi })} options={[['none', '30 or less'], ['over30', 'Over 30 (1)'], ['over35', 'Over 35 (2)']]} />
+      <Chips label="Conceived by ART" value={v.art} onChange={(art) => set({ art })} options={[['none', 'No'], ['ivf', 'IVF / ICSI (1)'], ['donor', 'Ovum donation / surrogacy (3)']]} />
+      {([1, 2, 3] as const).map((pts) => (
+        <div key={pts}>
+          <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-navy-400">
+            {pts === 1 ? 'Mild' : pts === 2 ? 'Moderate' : 'Severe'} risk factors · {pts} point{pts > 1 ? 's' : ''} each
+          </p>
+          <div className="space-y-1.5">
+            {GESTOSIS_FACTORS.filter((f) => f.points === pts).map((f) => {
+              const on = picked.includes(f.id);
+              const fromBp = f.id === 'map' && map !== null;
+              return (
+                <div key={f.id}>
+                  <button
+                    type="button"
+                    aria-pressed={on}
+                    disabled={fromBp}
+                    onClick={() => toggle(f.id)}
+                    className={cx('flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-semibold leading-snug', on ? 'bg-teal text-white' : 'bg-bg text-navy-700 ring-1 ring-navy-100', fromBp && 'cursor-default')}
+                  >
+                    <span>
+                      {f.label}
+                      {fromBp && <span className="block text-xs font-bold opacity-80">From BP below: MAP {map!.toFixed(0)}</span>}
+                    </span>
+                    <span className={cx('shrink-0 rounded-md px-1.5 text-xs font-extrabold', on ? 'bg-white/20' : 'bg-navy-100/60 text-navy-500')}>{f.points}</span>
+                  </button>
+                  {f.id === 'map' && (
+                    <div className="mt-1.5 grid grid-cols-[1fr_1fr_auto] items-end gap-2 pl-3">
+                      <Field label="SBP">
+                        <input type="number" inputMode="numeric" value={v.sbp} onChange={(e) => set({ sbp: e.target.value })} className={inputCls} />
+                      </Field>
+                      <Field label="DBP">
+                        <input type="number" inputMode="numeric" value={v.dbp} onChange={(e) => set({ dbp: e.target.value })} className={inputCls} />
+                      </Field>
+                      <p className="pb-3 text-xs font-bold text-navy-500">{map !== null ? `MAP ${map.toFixed(0)}` : 'MAP = (S + 2D) ÷ 3'}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+      <Result rows={[['HDP Gestosis score', String(score)]]} />
+      <div className={cx('rounded-xl px-3 py-2.5', atRisk ? 'bg-alert-50' : 'bg-teal-50')}>
+        <p className={cx('text-sm font-extrabold', atRisk ? 'text-alert' : 'text-teal-700 dark:text-white')}>{atRisk ? 'Score 3 or more: “At risk” for preeclampsia' : 'Score under 3: not in the at-risk group today'}</p>
+        <p className="mt-1 text-[13px] leading-relaxed text-navy-700 dark:text-white/85">
+          {atRisk
+            ? 'FOGSI: start aspirin 75 mg once daily at bedtime as early as possible, ideally before 16 weeks (can be started up to 20 weeks); continue at least until 36 completed weeks. Aim for more than 90% compliance. 150 mg/day may be offered after a positive multimodal screen.'
+            : 'Repeat the score at every visit until 32 weeks and whenever a new risk factor appears.'}
+        </p>
+      </div>
+      <Note>
+        Scoring table and cut-off from the FOGSI–Gestosis–ICOG HDP recommendations (3rd ed. 2026, Table 2). Calcium 1.5–2 g elemental per day is advised for prevention in general, not only for a positive score.
+        <CitationChips refs={[{ guidelineId: 'fogsi-hdp', locator: 'Table 2, p.12; aspirin and calcium p.14' }]} />
+      </Note>
+      <Link to="/topics/preeclampsia" className="block text-sm font-bold text-teal-700">Open Preeclampsia topic →</Link>
     </Panel>
   );
 }

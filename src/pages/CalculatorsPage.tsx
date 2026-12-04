@@ -6,23 +6,14 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { CitationChips } from '@/components/content';
 import { cx } from '@/lib/format';
 import { CALCULATORS, CALC_GROUPS, type CalcKey } from '@/config/calculators';
-import { VteCalc, AntiDCalc, HcgCalc, MgCalc, RobsonCalc } from '@/pages/MoreCalcs';
+import { VteCalc, AntiDCalc, HcgCalc, MgCalc, RobsonCalc, GestosisCalc } from '@/pages/MoreCalcs';
+import { DatesCalc, ScanCalc, IvfCalc } from '@/pages/DateCalcs';
 
 /**
  * Phase 4 calculators. Only standard arithmetic or scores; any interpretation, formula or limit
  * shown is taken from a cited ObGynVault topic (oxytocin rate and Ganzoni iron are arithmetic on
  * cited regimens, not new dose advice).
  */
-
-const DAY = 86_400_000;
-const today = () => {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  return d;
-};
-const parse = (s: string) => (s ? new Date(s + 'T00:00:00') : null);
-const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-const ga = (days: number) => `${Math.floor(days / 7)} weeks ${days % 7} days`;
 
 export default function CalculatorsPage() {
   const [params, setParams] = useSearchParams();
@@ -100,6 +91,8 @@ export default function CalculatorsPage() {
             {calc === 'hcg' && <HcgCalc />}
             {calc === 'mgso4' && <MgCalc />}
             {calc === 'robson' && <RobsonCalc />}
+            {calc === 'ivf' && <IvfCalc />}
+            {calc === 'gestosis' && <GestosisCalc />}
           </>
         )}
         <p className="text-xs leading-relaxed text-navy-400">Calculators support, and do not replace, clinical judgement. Check every result before acting on it.</p>
@@ -138,78 +131,6 @@ export function Result({ rows }: { rows: [string, ReactNode][] }) {
         </div>
       ))}
     </dl>
-  );
-}
-
-function OnDate({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  return (
-    <Field label="POG on date (leave blank for today)">
-      <input type="date" value={value} onChange={(e) => onChange(e.target.value)} className={inputCls} />
-    </Field>
-  );
-}
-
-function DatesCalc() {
-  const [lmp, setLmp] = useState('');
-  const [cycle, setCycle] = useState('28');
-  const [on, setOn] = useState('');
-  const ref = parse(on) ?? today();
-  const d = parse(lmp);
-  const adj = Math.max(-7, Math.min(14, (Number(cycle) || 28) - 28));
-  const edd = d ? new Date(d.getTime() + (280 + adj) * DAY) : null;
-  const days = d ? Math.round((ref.getTime() - d.getTime()) / DAY) - adj : 0;
-  return (
-    <Panel title="Due date from last menstrual period">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="First day of LMP">
-          <input type="date" value={lmp} onChange={(e) => setLmp(e.target.value)} className={inputCls} />
-        </Field>
-        <Field label="Usual cycle length (days)">
-          <input type="number" inputMode="numeric" min={21} max={42} value={cycle} onChange={(e) => setCycle(e.target.value)} className={inputCls} />
-        </Field>
-      </div>
-      <OnDate value={on} onChange={setOn} />
-      {edd && (
-        <Result
-          rows={[
-            ['Expected date of delivery', fmt(edd)],
-            [on ? `POG on ${fmt(ref)}` : 'POG today', days >= 0 && days < 315 ? ga(days) : '—'],
-            ['37 weeks (term) on', fmt(new Date(edd.getTime() - 21 * DAY))],
-          ]}
-        />
-      )}
-      <p className="text-xs text-navy-500">Naegele&apos;s rule: LMP + 280 days, adjusted by (cycle length − 28) days. An early dating scan, when available, is more accurate.</p>
-    </Panel>
-  );
-}
-
-function ScanCalc() {
-  const [date, setDate] = useState('');
-  const [w, setW] = useState('');
-  const [dd, setDd] = useState('0');
-  const [on, setOn] = useState('');
-  const ref = parse(on) ?? today();
-  const d = parse(date);
-  const gaDays = Number(w) * 7 + Number(dd || 0);
-  const valid = d && w !== '' && gaDays > 0 && gaDays < 300;
-  const now = valid ? Math.round((ref.getTime() - d!.getTime()) / DAY) + gaDays : 0;
-  const edd = valid ? new Date(d!.getTime() + (280 - gaDays) * DAY) : null;
-  return (
-    <Panel title="Gestational age from a dating scan">
-      <Field label="Date of scan">
-        <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} />
-      </Field>
-      <div className="grid grid-cols-2 gap-3">
-        <Field label="GA on scan: weeks">
-          <input type="number" inputMode="numeric" min={4} max={42} value={w} onChange={(e) => setW(e.target.value)} className={inputCls} />
-        </Field>
-        <Field label="+ days">
-          <input type="number" inputMode="numeric" min={0} max={6} value={dd} onChange={(e) => setDd(e.target.value)} className={inputCls} />
-        </Field>
-      </div>
-      <OnDate value={on} onChange={setOn} />
-      {edd && <Result rows={[[on ? `POG on ${fmt(ref)}` : 'POG today', now >= 0 && now < 315 ? ga(now) : '—'], ['Expected date of delivery', fmt(edd)]]} />}
-    </Panel>
   );
 }
 
