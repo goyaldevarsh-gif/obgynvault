@@ -33,7 +33,7 @@ const FEATURES: Step[] = [
   { icon: Pill, title: 'Drug Vault', text: 'For each drug, what each topic and guideline in the app says about it, with links back to the source line.', to: '/tools/drug-vault', link: 'Open Drug Vault' },
   { icon: Newspaper, title: "What's new", text: 'New topics and guideline changes, newest first. Guidelines are checked every month and changes are added to topics straight away.', to: '/updates', link: "Open What's new" },
   { icon: Bookmark, title: 'My Profile', text: 'Bookmark topics and guidelines, keep your own notes (e.g. local protocol), and see your reading history. Sign in to sync across devices.', to: '/vault', link: 'Open Profile' },
-  { icon: Type, title: 'Text size and theme', text: 'Profile tab → "Text & theme" sets font size, spacing and light or dark mode.', to: '/vault?tab=display', link: 'Change display' },
+  { icon: Type, title: 'Text size and theme', text: 'Profile → Settings → "Text & theme" sets font size, spacing and light or dark mode.', to: '/vault?tab=display', link: 'Change display' },
   { icon: Download, title: 'Install as an app', text: 'Android (Chrome): menu ⋮ → "Add to Home screen" or "Install app". iPhone (Safari): Share → "Add to Home Screen". The app then opens full screen and updates itself.' },
   { icon: WifiOff, title: 'Works offline', text: 'Pages you have opened once stay available without internet, which helps in labour rooms and OTs with poor signal.' },
 ];

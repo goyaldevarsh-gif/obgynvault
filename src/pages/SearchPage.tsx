@@ -23,7 +23,7 @@ export default function SearchPage() {
   const toast = useToast();
 
   useEffect(() => {
-    if ((location.state as { focus?: boolean } | null)?.focus || !urlQuery) inputRef.current?.focus();
+    if ((location.state as { focus?: boolean } | null)?.focus || !urlQuery) inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   // Keep URL in sync (shareable/back-button friendly), debounced.
@@ -61,6 +61,7 @@ export default function SearchPage() {
       <PageHeader title="Clinical Search" />
       <div className="space-y-4 px-4 md:px-6">
         <form
+          className="pt-1"
           role="search"
           onSubmit={(e) => {
             e.preventDefault();

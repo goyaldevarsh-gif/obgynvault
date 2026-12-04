@@ -1,11 +1,12 @@
-import { Bookmark, ChevronRight, CircleHelp, History, NotebookPen, PlayCircle, Trash2 } from 'lucide-react';
+import { Bookmark, ChevronDown, ChevronRight, CircleHelp, History, NotebookPen, Palette, PlayCircle, Trash2, UserRound } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { showGettingStarted } from '@/components/onboarding/GettingStarted';
 import { saveName, useName } from '@/lib/profile';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { AccountCard } from '@/components/account/AccountCard';
 import { GuidelineCard, TopicCard } from '@/components/content';
-import { Card, Chip, EmptyState } from '@/components/ui';
+import { Card, EmptyState } from '@/components/ui';
 import { getGuideline, getTopic } from '@/data';
 import { useVault } from '@/store/VaultContext';
 import { useToast } from '@/store/ToastContext';
@@ -14,7 +15,7 @@ import { AppUpdateCard } from '@/components/settings/AppUpdateCard';
 import { ReadingSettingsPanel } from '@/components/settings/ReadingSettings';
 import type { BookmarkKind } from '@/types/content';
 
-type Tab = 'saved' | 'notes' | 'history' | 'display';
+type Tab = 'saved' | 'notes' | 'history';
 
 function targetInfo(kind: BookmarkKind, id: string) {
   if (kind === 'topic') {
@@ -36,41 +37,46 @@ function ItemCard({ kind, id }: { kind: BookmarkKind; id: string }) {
 
 export default function MyVaultPage() {
   const [params, setParams] = useSearchParams();
-  const tab = (params.get('tab') as Tab) || 'saved';
+  const raw = params.get('tab');
+  // Old links (?tab=display, e.g. from Help) open the Text & theme settings instead of a tab.
+  const tab: Tab = raw === 'notes' || raw === 'history' ? raw : 'saved';
   const setTab = (t: Tab) => setParams(t === 'saved' ? {} : { tab: t }, { replace: true });
   const { bookmarks, notes, history, deleteNote, clearHistory, restore } = useVault();
   const toast = useToast();
+  const [displayOpen, setDisplayOpen] = useState(raw === 'display');
+  const settingsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (raw === 'display') window.setTimeout(() => settingsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  }, [raw]);
+
+  const tabs: { key: Tab; label: string; count?: number }[] = [
+    { key: 'saved', label: 'Saved', count: bookmarks.length },
+    { key: 'notes', label: 'Notes', count: notes.length },
+    { key: 'history', label: 'History' },
+  ];
 
   return (
     <div>
-      <PageHeader title="My Profile" back={false} subtitle="Sign in, saved topics, notes, reading history and app settings." />
+      <PageHeader title="My Profile" back={false} subtitle="Saved topics, notes, reading history and app settings." />
       <div className="space-y-4 px-4 md:px-6">
         <AccountCard />
-        <Link to="/about" className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-card ring-1 ring-navy-100/60 transition hover:ring-teal/50">
-          <span className="grid size-10 place-items-center rounded-xl bg-teal-50 text-teal-700"><CircleHelp className="size-5" aria-hidden /></span>
-          <span className="flex-1">
-            <span className="block text-[15px] font-bold text-navy">Help &amp; About</span>
-            <span className="block text-xs text-navy-500">How to use the app, FAQ, disclaimer</span>
-          </span>
-          <ChevronRight className="size-5 text-navy-300" aria-hidden />
-        </Link>
-        <AppUpdateCard />
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0" role="tablist">
-          <Chip role="tab" active={tab === 'saved'} count={bookmarks.length} onClick={() => setTab('saved')}>Saved</Chip>
-          <Chip role="tab" active={tab === 'notes'} count={notes.length} onClick={() => setTab('notes')}>Notes</Chip>
-          <Chip role="tab" active={tab === 'history'} onClick={() => setTab('history')}>History</Chip>
-          <Chip role="tab" active={tab === 'display'} onClick={() => setTab('display')}>Text &amp; theme</Chip>
-        </div>
 
-        {tab === 'display' && (
-          <section className="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
-            <NameField />
-            <ReadingSettingsPanel />
-            <button type="button" onClick={showGettingStarted} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-navy-100 py-3 text-sm font-semibold text-navy-600">
-              <PlayCircle className="size-4 text-teal" /> Show the welcome tour again
+        {/* Three equal segments: always fit the screen width, nothing cut off at the edge. */}
+        <div role="tablist" aria-label="My reading" className="grid grid-cols-3 gap-1 rounded-2xl bg-surface p-1 shadow-card ring-1 ring-navy-100/60">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.key}
+              onClick={() => setTab(t.key)}
+              className={`rounded-xl py-2.5 text-[14px] font-bold transition ${tab === t.key ? 'bg-teal text-white shadow-sm' : 'text-navy-600 hover:bg-canvas'}`}
+            >
+              {t.label}
+              {t.count !== undefined && <span className={`ml-1 text-xs font-semibold ${tab === t.key ? 'text-white/80' : 'text-navy-400'}`}>({t.count})</span>}
             </button>
-          </section>
-        )}
+          ))}
+        </div>
 
         {tab === 'saved' &&
           (bookmarks.length === 0 ? (
@@ -150,6 +156,50 @@ export default function MyVaultPage() {
             </>
           ))}
         <p className="text-center text-[11px] text-navy-400">Saved on this device. Sign in to keep it on all your devices.</p>
+
+        <section ref={settingsRef} aria-label="Settings" className="scroll-mt-24 space-y-2.5 pt-2">
+          <h2 className="px-1 text-[11px] font-bold uppercase tracking-wider text-navy-400">Settings</h2>
+          <div className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
+            <button
+              type="button"
+              onClick={() => setDisplayOpen((o) => !o)}
+              aria-expanded={displayOpen}
+              className="flex w-full items-center gap-3 p-3 text-left hover:bg-canvas"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700"><Palette className="size-5" aria-hidden /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-bold text-navy">Text &amp; theme</span>
+                <span className="block text-xs text-navy-500">Text size, font, spacing, light or dark mode</span>
+              </span>
+              <ChevronDown className={`size-5 shrink-0 text-navy-300 transition ${displayOpen ? 'rotate-180' : ''}`} aria-hidden />
+            </button>
+            {displayOpen && (
+              <div className="border-t border-navy-100 p-4">
+                <ReadingSettingsPanel />
+              </div>
+            )}
+            <div className="border-t border-navy-100 p-3">
+              <NameField />
+            </div>
+            <button type="button" onClick={showGettingStarted} className="flex w-full items-center gap-3 border-t border-navy-100 p-3 text-left hover:bg-canvas">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700"><PlayCircle className="size-5" aria-hidden /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-bold text-navy">Welcome tour</span>
+                <span className="block text-xs text-navy-500">See the quick introduction again</span>
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-navy-300" aria-hidden />
+            </button>
+            <Link to="/about" className="flex items-center gap-3 border-t border-navy-100 p-3 hover:bg-canvas">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700"><CircleHelp className="size-5" aria-hidden /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15px] font-bold text-navy">Help &amp; About</span>
+                <span className="block text-xs text-navy-500">How to use the app, FAQ, disclaimer</span>
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-navy-300" aria-hidden />
+            </Link>
+          </div>
+          <AppUpdateCard />
+        </section>
       </div>
     </div>
   );
@@ -157,16 +207,25 @@ export default function MyVaultPage() {
 
 function NameField() {
   const name = useName();
+  const toast = useToast();
   return (
-    <label className="mb-5 block">
-      <span className="mb-1.5 block text-sm font-bold text-navy">Your name</span>
-      <input
-        defaultValue={name}
-        onBlur={(e) => saveName(e.target.value)}
-        placeholder="Used for your greeting on Home"
-        autoComplete="name"
-        className="w-full rounded-xl bg-canvas px-3.5 py-3 text-[15px] font-medium text-navy ring-1 ring-navy-100 outline-none placeholder:text-navy-300 focus:ring-2 focus:ring-teal"
-      />
+    <label className="flex items-center gap-3">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700"><UserRound className="size-5" aria-hidden /></span>
+      <span className="min-w-0 flex-1">
+        <span className="mb-1 block text-[15px] font-bold text-navy">Your name</span>
+        <input
+          defaultValue={name}
+          onBlur={(e) => {
+            const v = e.target.value.trim();
+            if (v === name) return;
+            saveName(v);
+            toast(v ? 'Name saved' : 'Name removed', { undo: () => { saveName(name); e.target.value = name; } });
+          }}
+          placeholder="Used for your greeting on Home"
+          autoComplete="name"
+          className="w-full rounded-xl bg-canvas px-3 py-2 text-[15px] font-medium text-navy ring-1 ring-navy-100 outline-none placeholder:text-navy-300 focus:ring-2 focus:ring-teal"
+        />
+      </span>
     </label>
   );
 }

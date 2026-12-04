@@ -122,7 +122,7 @@ export default function HomePage() {
             <span>
               <span className="block font-display text-lg font-extrabold leading-tight">{u.title}</span>
               <span className="mt-1 flex items-center justify-between gap-2 text-[12.5px] font-medium text-white/75">
-                <span className="line-clamp-1">{u.subtitle}</span> <ArrowRight className="size-4 shrink-0" />
+                <span className="line-clamp-2">{u.subtitle}</span> <ArrowRight className="size-4 shrink-0" />
               </span>
             </span>
           </Link>

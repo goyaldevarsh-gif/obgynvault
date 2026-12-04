@@ -28,7 +28,7 @@ export default function EmergencyPage() {
     <div>
       <PageHeader title="Emergency" />
       <div className="space-y-3 px-4 md:px-6">
-        <nav aria-label="Jump to emergency" className="no-scrollbar sticky top-[calc(4rem+env(safe-area-inset-top))] md:top-[3.75rem] z-20 -mx-4 flex gap-2 overflow-x-auto bg-canvas/95 px-4 py-2 backdrop-blur md:mx-0 md:flex-wrap md:px-0">
+        <nav aria-label="Jump to emergency" className="no-scrollbar sticky top-[calc(4rem+env(safe-area-inset-top))] md:top-[3.75rem] z-20 -mx-4 flex gap-2 overflow-x-auto bg-canvas px-4 py-2 md:mx-0 md:flex-wrap md:px-0">
           {EMERGENCIES.map((e) => (
             <button
               key={e.slug}

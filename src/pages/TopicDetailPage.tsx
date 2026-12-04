@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronDown, ShieldCheck, GitCompareArrows, Image as ImageIcon, Info, ListOrdered, Table2, Workflow, X } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronRight, ListTree, ShieldCheck, GitCompareArrows, Image as ImageIcon, Info, ListOrdered, Table2, Workflow, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -303,12 +303,15 @@ export default function TopicDetailPage() {
 
         {tab === 'overview' && (
           <>
-            <nav id="contents" aria-label="In this topic" className="scroll-mt-20 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
-              <div className="flex items-center justify-between px-4 pb-1 pt-3">
-                <h3 className="text-[15px] font-extrabold text-navy">In this topic</h3>
-                <button type="button" onClick={() => setOutlineOpen(true)} className="-my-1 ml-auto rounded-full px-3 py-2 text-xs font-bold text-teal-700 hover:bg-teal-50 hover:text-teal">
-                  Full outline
-                </button>
+            {/* Contents panel: a clearly separate navigation menu (navy header, list rows with chevrons),
+                so readers see at once that it jumps to sections and is not part of the topic text. */}
+            <nav id="contents" aria-label="In this topic" className="scroll-mt-20 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-200/70 dark:ring-navy-100">
+              <div className="flex items-center gap-2.5 bg-ink px-4 py-3 text-white dark:bg-teal-100">
+                <ListOrdered className="size-5 shrink-0 text-teal-200" aria-hidden />
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-[15px] font-extrabold leading-tight">Jump to section</h3>
+                  <p className="text-[11.5px] font-medium text-white/70">{topic.sections.length} sections · tap to go there</p>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
@@ -317,51 +320,68 @@ export default function TopicDetailPage() {
                     // The sections sit below this card: take the reader there so the tap visibly does something.
                     if (!all) window.setTimeout(() => document.getElementById(ordered[0]?.id ?? '')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
                   }}
-                  className="-my-1 -mr-2 rounded-full px-3 py-2 text-xs font-bold text-teal-700 hover:bg-teal-50 hover:text-teal"
+                  className="shrink-0 rounded-full bg-white/12 px-3 py-1.5 text-xs font-bold text-white ring-1 ring-white/25 hover:bg-white/20"
                 >
                   {openSections.size === topic.sections.length ? 'Collapse all' : 'Expand all'}
                 </button>
               </div>
-              <div className="space-y-3 px-3 pb-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => document.getElementById('key-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-                  className="flex w-full items-center gap-2.5 rounded-xl bg-ink px-3 py-2.5 text-left text-white dark:bg-teal-900"
-                >
-                  <CheckCircle2 className="size-5 shrink-0 fill-teal text-ink dark:text-teal-900" aria-hidden />
-                  <span className="min-w-0 flex-1 text-[14.5px] font-bold">{topic.status === 'sample' ? 'Key points' : 'Management in short'}</span>
-                  <span className="text-xs font-semibold text-teal-200">{topic.keyPoints.length} steps</span>
-                  <ChevronDown className="size-4 -rotate-90 text-teal-200" aria-hidden />
-                </button>
-                {groups.map((g) => (
-                  <div key={g.key}>
-                    <p className={`mb-1.5 px-1 text-[11px] font-bold uppercase tracking-wider ${g.key === 'mgmt' ? 'text-teal-700' : 'text-navy-400'}`}>{g.label}</p>
-                    <ul className="grid grid-cols-2 gap-1.5">
-                      {g.secs.map((x) => {
-                        const Icon = SECTION_ICONS[x.icon];
-                        const n = x.body.filter((p) => p.flow || p.table || p.figure).length;
-                        return (
-                          <li key={x.id}>
-                            <button
-                              type="button"
-                              onClick={() => jumpTo(x.id)}
-                              className={`flex h-full w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left text-[13.5px] font-semibold leading-snug ring-1 transition ${
-                                g.key === 'mgmt' ? 'bg-teal-50 text-teal-900 ring-teal/20 hover:bg-teal-100 dark:bg-teal-900/40 dark:text-white' : 'bg-canvas text-navy-700 ring-navy-100 hover:bg-navy-50'
-                              }`}
-                            >
-                              {Icon && <Icon className={`mt-px size-4 shrink-0 ${g.key === 'mgmt' ? 'text-teal-700 dark:text-teal-200' : 'text-navy-400'}`} aria-hidden />}
-                              <span className="min-w-0 flex-1">
-                                {x.title}
-                                {n > 0 && <span className="mt-0.5 block text-[11px] font-medium text-navy-400">{n} {n === 1 ? 'table/chart' : 'tables/charts'}</span>}
+              <button
+                type="button"
+                onClick={() => document.getElementById('key-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                className="flex w-full items-center gap-3 border-b border-navy-100 bg-teal-50 px-4 py-3 text-left hover:bg-teal-100 dark:bg-teal-900/40"
+              >
+                <CheckCircle2 className="size-5 shrink-0 fill-teal text-white dark:text-ink" aria-hidden />
+                <span className="min-w-0 flex-1 text-[14.5px] font-bold text-teal-900 dark:text-white">{topic.status === 'sample' ? 'Key points' : 'Management in short'}</span>
+                <span className="rounded-full bg-teal px-2 py-0.5 text-[11px] font-bold text-white">{topic.keyPoints.length} steps</span>
+                <ChevronRight className="size-4 shrink-0 text-teal-700 dark:text-teal-200" aria-hidden />
+              </button>
+              {groups.map((g) => (
+                <div key={g.key}>
+                  <p
+                    className={`flex items-center gap-2 bg-canvas/70 px-4 pb-1.5 pt-3 text-[11px] font-bold uppercase tracking-wider ${
+                      g.key === 'mgmt' ? 'text-teal-700 dark:text-teal-200' : 'text-navy-500'
+                    }`}
+                  >
+                    <span className={`h-3 w-1 rounded-full ${g.key === 'mgmt' ? 'bg-teal' : g.key === 'after' ? 'bg-amber' : 'bg-navy-300'}`} aria-hidden />
+                    {g.label}
+                  </p>
+                  <ul className="divide-y divide-navy-100">
+                    {g.secs.map((x) => {
+                      const Icon = SECTION_ICONS[x.icon];
+                      const n = x.body.filter((p) => p.flow || p.table || p.figure).length;
+                      const mgmt = g.key === 'mgmt';
+                      return (
+                        <li key={x.id}>
+                          <button
+                            type="button"
+                            onClick={() => jumpTo(x.id)}
+                            className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-navy-50 active:bg-navy-50"
+                          >
+                            <span className={`grid size-7 shrink-0 place-items-center rounded-lg ${mgmt ? 'bg-teal-50 text-teal-700 dark:text-teal-200' : 'bg-navy-50 text-navy-500'}`}>
+                              {Icon && <Icon className="size-4" aria-hidden />}
+                            </span>
+                            <span className={`min-w-0 flex-1 text-[14px] font-semibold leading-snug ${mgmt ? 'text-teal-900 dark:text-white' : 'text-navy-700'}`}>{x.title}</span>
+                            {n > 0 && (
+                              <span className="flex shrink-0 items-center gap-1 text-[11px] font-semibold text-navy-400" title={`${n} ${n === 1 ? 'table/chart' : 'tables/charts'}`}>
+                                <Table2 className="size-3.5" aria-hidden />
+                                {n}
                               </span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+                            )}
+                            <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+              <button
+                type="button"
+                onClick={() => setOutlineOpen(true)}
+                className="flex w-full items-center justify-center gap-1.5 border-t border-navy-100 px-4 py-2.5 text-[13px] font-bold text-teal-700 hover:bg-teal-50 dark:text-teal-200"
+              >
+                <ListTree className="size-4" aria-hidden /> Full outline with sub-headings
+              </button>
             </nav>
 
             {keySteps}
@@ -522,7 +542,7 @@ export default function TopicDetailPage() {
         {tab === 'notes' && <NoteEditor kind="topic" targetId={topic.slug} />}
 
         {tab === 'overview' && showJump && topic.sections.length > 1 && (
-          <nav aria-label="Jump to section" className="no-scrollbar fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] md:top-[3.75rem] z-20 flex gap-2 overflow-x-auto border-b border-navy-100/70 bg-canvas/95 px-4 py-2 backdrop-blur md:left-auto md:right-auto md:mx-auto md:max-w-3xl">
+          <nav aria-label="Jump to section" className="no-scrollbar fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] md:top-[3.75rem] z-20 flex gap-2 overflow-x-auto border-b border-navy-100/70 bg-canvas px-4 py-2 shadow-[0_6px_12px_-8px_rgb(16_42_67/0.18)] md:left-auto md:right-auto md:mx-auto md:max-w-3xl">
             <button
               type="button"
               onClick={() => setOutlineOpen(true)}
