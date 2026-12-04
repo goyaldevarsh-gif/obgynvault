@@ -8,6 +8,7 @@ import { GuidelineCard, TopicCard } from '@/components/content';
 import { Card, Chip, EmptyState } from '@/components/ui';
 import { getGuideline, getTopic } from '@/data';
 import { useVault } from '@/store/VaultContext';
+import { useToast } from '@/store/ToastContext';
 import { relativeTime } from '@/lib/format';
 import { AppUpdateCard } from '@/components/settings/AppUpdateCard';
 import { ReadingSettingsPanel } from '@/components/settings/ReadingSettings';
@@ -37,7 +38,8 @@ export default function MyVaultPage() {
   const [params, setParams] = useSearchParams();
   const tab = (params.get('tab') as Tab) || 'saved';
   const setTab = (t: Tab) => setParams(t === 'saved' ? {} : { tab: t }, { replace: true });
-  const { bookmarks, notes, history, deleteNote, clearHistory } = useVault();
+  const { bookmarks, notes, history, deleteNote, clearHistory, restore } = useVault();
+  const toast = useToast();
 
   return (
     <div>
@@ -103,7 +105,11 @@ export default function MyVaultPage() {
                       ) : (
                         <span className="text-sm text-navy-400">Item no longer available</span>
                       )}
-                      <button type="button" onClick={() => deleteNote(n.id)} aria-label="Delete note" className="rounded-full p-1.5 text-navy-400 hover:bg-alert-50 hover:text-alert">
+                      <button type="button" onClick={() => {
+                          const before = notes;
+                          deleteNote(n.id);
+                          toast('Note deleted', { undo: () => restore({ notes: before }) });
+                        }} aria-label="Delete note" className="rounded-full p-1.5 text-navy-400 hover:bg-alert-50 hover:text-alert">
                         <Trash2 className="size-4" />
                       </button>
                     </div>
@@ -120,7 +126,11 @@ export default function MyVaultPage() {
           ) : (
             <>
               <div className="flex justify-end">
-                <button type="button" onClick={clearHistory} className="text-xs font-semibold text-navy-400 hover:text-navy">Clear history</button>
+                <button type="button" onClick={() => {
+                  const before = history;
+                  clearHistory();
+                  toast('History cleared', { undo: () => restore({ history: before }) });
+                }} className="text-xs font-semibold text-navy-400 hover:text-navy">Clear history</button>
               </div>
               <Card className="divide-y divide-navy-100">
                 {history.map((h) => {
@@ -129,7 +139,7 @@ export default function MyVaultPage() {
                     <Link key={`${h.kind}-${h.id}`} to={info.to} className="flex items-center gap-3 px-4 py-3 hover:bg-canvas">
                       <History className="size-4 shrink-0 text-navy-400" aria-hidden />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold text-navy">{info.title}</span>
+                        <span className="block line-clamp-2 text-sm font-semibold text-navy">{info.title}</span>
                         <span className="text-xs text-navy-400">{info.meta}</span>
                       </span>
                       <span className="shrink-0 text-xs text-navy-400">{relativeTime(h.viewedAt)}</span>

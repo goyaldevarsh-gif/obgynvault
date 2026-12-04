@@ -189,18 +189,18 @@
   to { opacity: 1; transform: none; }
 }
 
+/* Opacity only, and no fill after it ends: a transform (even a finished, filled one) turns the page into the
+   containing block for position:fixed children, so sheets, outline and sticky bars opened off-screen. */
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 @utility page-in {
-  animation: page-in 0.18s ease-out both;
+  animation: page-in 0.18s ease-out backwards;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

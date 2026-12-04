@@ -14,7 +14,7 @@ export function BookmarkButton({ kind, id, className, label }: { kind: BookmarkK
     e.preventDefault();
     e.stopPropagation();
     const now = toggleBookmark(kind, id);
-    toast(now ? 'Saved. Find it in Profile → Saved' : 'Removed from saved');
+    toast(now ? 'Saved. Find it in Profile → Saved' : 'Removed from saved', { undo: () => toggleBookmark(kind, id) });
   };
 
   return (

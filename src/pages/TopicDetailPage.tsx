@@ -306,13 +306,18 @@ export default function TopicDetailPage() {
             <nav id="contents" aria-label="In this topic" className="scroll-mt-20 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
               <div className="flex items-center justify-between px-4 pb-1 pt-3">
                 <h3 className="text-[15px] font-extrabold text-navy">In this topic</h3>
-                <button type="button" onClick={() => setOutlineOpen(true)} className="ml-auto mr-3 text-xs font-bold text-teal-700 hover:text-teal">
+                <button type="button" onClick={() => setOutlineOpen(true)} className="-my-1 ml-auto rounded-full px-3 py-2 text-xs font-bold text-teal-700 hover:bg-teal-50 hover:text-teal">
                   Full outline
                 </button>
                 <button
                   type="button"
-                  onClick={() => setOpenSections(openSections.size === topic.sections.length ? new Set() : new Set(topic.sections.map((x) => x.id)))}
-                  className="text-xs font-bold text-teal-700 hover:text-teal"
+                  onClick={() => {
+                    const all = openSections.size === topic.sections.length;
+                    setOpenSections(all ? new Set() : new Set(topic.sections.map((x) => x.id)));
+                    // The sections sit below this card: take the reader there so the tap visibly does something.
+                    if (!all) window.setTimeout(() => document.getElementById(ordered[0]?.id ?? '')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+                  }}
+                  className="-my-1 -mr-2 rounded-full px-3 py-2 text-xs font-bold text-teal-700 hover:bg-teal-50 hover:text-teal"
                 >
                   {openSections.size === topic.sections.length ? 'Collapse all' : 'Expand all'}
                 </button>

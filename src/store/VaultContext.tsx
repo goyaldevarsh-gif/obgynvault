@@ -32,6 +32,8 @@ interface VaultApi extends VaultState {
   clearHistory: () => void;
   addRecentSearch: (q: string) => void;
   clearRecentSearches: () => void;
+  /** Put back a snapshot taken before an action (used by Undo). */
+  restore: (snapshot: Partial<VaultState>) => void;
 }
 
 const KEY = 'obgynvault.vault.v1';
@@ -166,10 +168,11 @@ export function VaultProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const clearRecentSearches = useCallback(() => setState((s) => ({ ...s, recentSearches: [] })), []);
+  const restore = useCallback((snap: Partial<VaultState>) => setState((s) => ({ ...s, ...snap })), []);
 
   const api = useMemo<VaultApi>(
-    () => ({ ...state, sync, syncError, isBookmarked, toggleBookmark, removeBookmark, saveNote, deleteNote, noteFor, recordView, clearHistory, addRecentSearch, clearRecentSearches }),
-    [state, sync, syncError, isBookmarked, toggleBookmark, removeBookmark, saveNote, deleteNote, noteFor, recordView, clearHistory, addRecentSearch, clearRecentSearches],
+    () => ({ ...state, sync, syncError, isBookmarked, toggleBookmark, removeBookmark, saveNote, deleteNote, noteFor, recordView, clearHistory, addRecentSearch, clearRecentSearches, restore }),
+    [state, sync, syncError, isBookmarked, toggleBookmark, removeBookmark, saveNote, deleteNote, noteFor, recordView, clearHistory, addRecentSearch, clearRecentSearches, restore],
   );
 
   return <VaultCtx.Provider value={api}>{children}</VaultCtx.Provider>;

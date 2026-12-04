@@ -30,7 +30,7 @@ function ReadRow({ kind, id }: { kind: 'topic' | 'guideline'; id: string }) {
         <span className={cx('grid size-9 shrink-0 place-items-center rounded-xl', t.emergency ? 'bg-alert-50 text-alert' : cx(sp.tint, sp.fg))}>
           <Icon className="size-[18px]" aria-hidden />
         </span>
-        <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-navy">{t.title}</span>
+        <span className="min-w-0 flex-1 line-clamp-2 text-[15px] font-bold leading-snug text-navy">{t.title}</span>
         <BookmarkButton kind="topic" id={t.slug} label={t.title} />
         <ChevronRight className="size-5 shrink-0 text-navy-300 group-hover:text-teal" aria-hidden />
       </Link>
@@ -43,7 +43,7 @@ function ReadRow({ kind, id }: { kind: 'topic' | 'guideline'; id: string }) {
       <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy-600">
         <BookOpen className="size-[18px]" aria-hidden />
       </span>
-      <span className="min-w-0 flex-1 truncate text-[15px] font-bold text-navy">{g.title}</span>
+      <span className="min-w-0 flex-1 line-clamp-2 text-[15px] font-bold leading-snug text-navy">{g.title}</span>
       <ChevronRight className="size-5 shrink-0 text-navy-300 group-hover:text-teal" aria-hidden />
     </Link>
   );

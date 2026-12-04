@@ -27,7 +27,7 @@ export function TopicCard({ topic, showBookmark = true, highlight = false, snipp
         <Icon className="size-5" aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-bold text-navy">{topic.title}</span>
+        <span className="block line-clamp-2 text-[15px] font-bold leading-snug text-navy">{topic.title}</span>
         <span className="block truncate text-xs font-medium text-navy-500">{topic.category}</span>
         {sources.length > 0 && (
           <span className="mt-0.5 flex items-center gap-1.5" aria-label={`Sources: ${sources.map((x) => x.shortName).join(', ')}`}>

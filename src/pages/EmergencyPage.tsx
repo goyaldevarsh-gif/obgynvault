@@ -11,15 +11,15 @@ import type { CitedPoint } from '@/types/content';
  * Phase 4 emergency quick access. Each card shows the cited summary points for the emergency and
  * opens the exact section of the topic review in one tap. Nothing here is written separately from the reviews.
  */
-const EMERGENCIES: { title: string; slug: string; keyPointIdx: number[]; sections: string[] }[] = [
-  { title: 'Postpartum haemorrhage', slug: 'postpartum-haemorrhage', keyPointIdx: [2, 4, 5, 6], sections: ['recognition', 'first-response', 'mechanical-surgical', 'blood-products'] },
-  { title: 'Eclampsia & severe hypertension', slug: 'preeclampsia', keyPointIdx: [3, 4], sections: ['antihypertensives', 'magnesium-eclampsia', 'hellp'] },
-  { title: 'Preterm labour (before 34 weeks)', slug: 'preterm-labour', keyPointIdx: [2, 3, 4], sections: ['steroids', 'magnesium', 'tocolysis', 'pprom'] },
-  { title: 'Shoulder dystocia', slug: 'shoulder-dystocia', keyPointIdx: [0, 1, 2, 3], sections: ['management', 'avoid'] },
-  { title: 'Maternal sepsis & fever in labour', slug: 'intrapartum-fever-sepsis', keyPointIdx: [4, 5, 6], sections: ['recognition', 'sepsis-management', 'chorioamnionitis'] },
-  { title: 'Uterine rupture (VBAC)', slug: 'vbac', keyPointIdx: [5], sections: ['rupture', 'labour'] },
-  { title: 'Ruptured / suspected ectopic', slug: 'ectopic-pregnancy', keyPointIdx: [0, 5], sections: ['presentation', 'diagnosis', 'surgery'] },
-  { title: 'Acute heavy uterine bleeding', slug: 'abnormal-uterine-bleeding', keyPointIdx: [4], sections: ['acute', 'adolescents'] },
+const EMERGENCIES: { title: string; chip: string; slug: string; keyPointIdx: number[]; sections: string[] }[] = [
+  { title: 'Postpartum haemorrhage', chip: 'Postpartum haemorrhage', slug: 'postpartum-haemorrhage', keyPointIdx: [2, 4, 5, 6], sections: ['recognition', 'first-response', 'mechanical-surgical', 'blood-products'] },
+  { title: 'Eclampsia & severe hypertension', chip: 'Eclampsia / severe BP', slug: 'preeclampsia', keyPointIdx: [3, 4], sections: ['antihypertensives', 'magnesium-eclampsia', 'hellp'] },
+  { title: 'Preterm labour (before 34 weeks)', chip: 'Preterm labour', slug: 'preterm-labour', keyPointIdx: [2, 3, 4], sections: ['steroids', 'magnesium', 'tocolysis', 'pprom'] },
+  { title: 'Shoulder dystocia', chip: 'Shoulder dystocia', slug: 'shoulder-dystocia', keyPointIdx: [0, 1, 2, 3], sections: ['management', 'avoid'] },
+  { title: 'Maternal sepsis & fever in labour', chip: 'Sepsis / fever in labour', slug: 'intrapartum-fever-sepsis', keyPointIdx: [4, 5, 6], sections: ['recognition', 'sepsis-management', 'chorioamnionitis'] },
+  { title: 'Uterine rupture (VBAC)', chip: 'Uterine rupture', slug: 'vbac', keyPointIdx: [5], sections: ['rupture', 'labour'] },
+  { title: 'Ruptured / suspected ectopic pregnancy', chip: 'Ruptured ectopic pregnancy', slug: 'ectopic-pregnancy', keyPointIdx: [0, 5], sections: ['presentation', 'diagnosis', 'surgery'] },
+  { title: 'Acute heavy uterine bleeding', chip: 'Acute heavy uterine bleeding', slug: 'abnormal-uterine-bleeding', keyPointIdx: [4], sections: ['acute', 'adolescents'] },
 ];
 
 export default function EmergencyPage() {
@@ -36,7 +36,7 @@ export default function EmergencyPage() {
               onClick={() => document.getElementById(`em-${e.slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
               className="shrink-0 rounded-full bg-alert-50 px-3 py-1.5 text-[13px] font-bold text-alert ring-1 ring-alert/20"
             >
-              {e.title.split(/ [(&/]| \(/)[0]}
+              {e.chip}
             </button>
           ))}
         </nav>
@@ -51,8 +51,8 @@ export default function EmergencyPage() {
           return (
             <article key={e.slug} id={`em-${e.slug}`} className="scroll-mt-28 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-alert/20">
               <h2 className="flex items-center gap-2.5 bg-alert px-4 py-3 text-[16px] font-extrabold text-white">
-                <span className="grid size-8 place-items-center rounded-lg bg-white/15"><Icon className="size-5" aria-hidden /></span>
-                {e.title}
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/15"><Icon className="size-5" aria-hidden /></span>
+                <span className="min-w-0 flex-1 leading-snug">{e.title}</span>
               </h2>
               <ol className="divide-y divide-navy-100/70">
                 {points.map((p, i) => (

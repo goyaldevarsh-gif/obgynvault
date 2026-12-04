@@ -2,6 +2,7 @@ import { Type, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "@/lib/format";
+import { useToast } from "@/store/ToastContext";
 import {
   loadPrefs,
   savePrefs,
@@ -149,6 +150,7 @@ function Row<K extends keyof ReadingPrefs>({
 /** The settings themselves, usable inline (My Vault) or inside the sheet. */
 export function ReadingSettingsPanel() {
   const [prefs, setPrefs] = useState<ReadingPrefs>(loadPrefs);
+  const toast = useToast();
   const set = (p: ReadingPrefs) => {
     setPrefs(p);
     savePrefs(p);
@@ -181,7 +183,11 @@ export function ReadingSettingsPanel() {
       />
       <button
         type="button"
-        onClick={() => set(DEFAULT_PREFS)}
+        onClick={() => {
+          const before = prefs;
+          set(DEFAULT_PREFS);
+          toast("Text and theme reset to default", { undo: () => set(before) });
+        }}
         className="text-xs font-bold text-teal-700"
       >
         Reset to default

@@ -17,7 +17,7 @@ export function ModuleTile({ to, label, icon: Icon, tint, fg, soon }: Props) {
       <span className={cx('grid size-10 place-items-center rounded-xl', tint)}>
         <Icon className={cx('size-5', fg)} strokeWidth={2} aria-hidden />
       </span>
-      <span className="w-full truncate text-center text-[12.5px] font-semibold text-navy">{label}</span>
+      <span className="w-full line-clamp-2 text-center text-[12.5px] font-semibold leading-tight text-navy">{label}</span>
       {soon && <span className="absolute right-2 top-2 rounded-full bg-navy-100 px-1.5 py-px text-[9px] font-bold uppercase text-navy-500">Soon</span>}
     </Link>
   );

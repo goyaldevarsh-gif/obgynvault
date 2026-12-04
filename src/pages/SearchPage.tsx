@@ -6,6 +6,7 @@ import { GuidelineCard, TopicCard } from '@/components/content';
 import { Chip, EmptyState, SampleNotice, SearchField } from '@/components/ui';
 import { matchSnippet, search, TRENDING_SEARCHES } from '@/lib/search';
 import { useVault } from '@/store/VaultContext';
+import { useToast } from '@/store/ToastContext';
 import { DRUGS } from '@/data';
 import { searchCalcs } from '@/config/calculators';
 
@@ -18,7 +19,8 @@ export default function SearchPage() {
   const [query, setQuery] = useState(urlQuery);
   const [filter, setFilter] = useState<Filter>('all');
   const inputRef = useRef<HTMLInputElement>(null);
-  const { recentSearches, addRecentSearch, clearRecentSearches } = useVault();
+  const { recentSearches, addRecentSearch, clearRecentSearches, restore } = useVault();
+  const toast = useToast();
 
   useEffect(() => {
     if ((location.state as { focus?: boolean } | null)?.focus || !urlQuery) inputRef.current?.focus();
@@ -75,7 +77,11 @@ export default function SearchPage() {
               <section>
                 <div className="mb-2 flex items-center justify-between">
                   <h2 className="text-sm font-bold text-navy">Recent searches</h2>
-                  <button type="button" onClick={clearRecentSearches} className="text-xs font-semibold text-navy-400 hover:text-navy">
+                  <button type="button" onClick={() => {
+                      const before = recentSearches;
+                      clearRecentSearches();
+                      toast('Recent searches cleared', { undo: () => restore({ recentSearches: before }) });
+                    }} className="text-xs font-semibold text-navy-400 hover:text-navy">
                     Clear
                   </button>
                 </div>

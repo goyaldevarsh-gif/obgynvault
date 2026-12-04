@@ -110,6 +110,7 @@ const CTG_RESULT: Record<CtgCategory, { title: string; tone: string; action: str
 
 function CtgTool() {
   const [sel, setSel] = useState<Record<string, string>>({});
+  const ctgUndo = useUndoable(sel, setSel);
   const r = classifyCtg(sel);
   const res = CTG_RESULT[r.category];
   // Hide the floating bar while the full result card is already on screen.
@@ -155,7 +156,7 @@ function CtgTool() {
         ) : (
           <p className="rounded-xl bg-bg px-3 py-2.5 text-sm text-navy-500">Select all 4 features to see the category.</p>
         )}
-        <button type="button" onClick={() => setSel({})} className="text-sm font-semibold text-teal-700">
+        <button type="button" onClick={() => ctgUndo.change({}, 'CTG selections cleared')} className="text-sm font-semibold text-teal-700">
           Reset
         </button>
       </Panel>
