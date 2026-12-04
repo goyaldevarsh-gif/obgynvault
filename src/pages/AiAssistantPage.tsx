@@ -2,6 +2,7 @@ import { ArrowUp, BookOpen, Loader2, RotateCcw, Search, Sparkles, TriangleAlert 
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { VoiceButton } from '@/components/ui';
 import { getBackend } from '@/lib/backend';
 import { AI_SYSTEM, buildAiContext } from '@/lib/aiContext';
 import { useAuth } from '@/store/AuthContext';
@@ -72,6 +73,7 @@ export default function AiAssistantPage() {
                 placeholder="Ask a clinical question…"
                 className="min-h-12 flex-1 resize-none bg-transparent px-2 py-1.5 text-[15px] text-navy outline-none placeholder:text-navy-300"
               />
+              <VoiceButton size="lg" onInterim={setQ} onText={setQ} />
               <button type="submit" disabled={busy || !q.trim()} aria-label="Ask" className="grid size-10 place-items-center rounded-xl bg-teal-solid text-white disabled:opacity-40">
                 {busy ? <Loader2 className="size-5 animate-spin" /> : <ArrowUp className="size-5" />}
               </button>

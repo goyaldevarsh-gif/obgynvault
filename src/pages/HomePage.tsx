@@ -1,7 +1,8 @@
 import { Activity, ChevronRight, Search, Siren, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Logo } from '@/components/brand/Logo';
+import { LogoMark, Wordmark } from '@/components/brand/Logo';
+import { VoiceButton } from '@/components/ui';
 import { BookmarkButton } from '@/components/content/BookmarkButton';
 import { MenuButton } from '@/components/layout/NavDrawer';
 import { locateTopic } from '@/config/contents';
@@ -52,58 +53,63 @@ export default function HomePage() {
 
   return (
     <div className="px-4 md:px-6">
-      {/* Top bar */}
-      <div className="flex items-center justify-between gap-2 pb-2 pt-3 md:pt-6">
-        <Logo />
-        <div className="flex items-center gap-1">
-          <Link
-            to="/updates"
-            aria-label={unread ? `What's new, ${unread} unread` : "What's new"}
-            className="relative flex h-9 items-center rounded-full px-3 text-[13px] font-bold text-navy-600 ring-1 ring-navy-100 hover:bg-surface"
-          >
-            What's new
-            {unread > 0 && (
-              <span className="absolute -right-1 -top-1 grid min-w-[18px] place-items-center rounded-full bg-amber px-1 text-[10px] font-bold leading-[18px] text-[#102a43] ring-2 ring-canvas">{unread}</span>
-            )}
-          </Link>
-          <MenuButton />
-        </div>
+      {/* Top bar: just the menu; the brand sits centred below, UpToDate-style */}
+      <div className="flex justify-end pt-3 md:pt-5">
+        <MenuButton dot={unread > 0} />
       </div>
 
       <div className="mx-auto max-w-xl">
-        {/* Search first */}
-        <section className="pb-5 pt-8 text-center md:pt-14">
-          <h1 className="text-[22px] font-extrabold leading-tight tracking-tight text-navy md:text-[26px]">Clinical answers for ObGyn</h1>
-          <p className="mt-1 text-[13.5px] font-medium text-navy-500">Guideline-based management from FOGSI, RCOG, NICE, ACOG and WHO</p>
-          <button
-            type="button"
-            onClick={() => navigate('/search', { state: { focus: true } })}
-            className="mt-6 flex w-full items-center gap-3 rounded-2xl bg-surface px-4 py-4 text-left shadow-card ring-1 ring-navy-100 transition hover:ring-teal/60"
-          >
-            <Search className="size-[22px] shrink-0 text-teal" aria-hidden />
-            <span className="flex-1 text-[16px] font-medium text-navy-400">Search topics, drugs, calculators…</span>
-          </button>
-          <Link to="/tools/ai-assistant" className="ai-glow mt-3 flex items-center gap-3 rounded-2xl px-4 py-3.5 text-left">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-solid text-white shadow-[0_0_18px_rgb(32_166_154/0.45)]">
-              <Sparkles className="size-5" aria-hidden />
+        {/* Brand, then search as the hero */}
+        <section className="pb-5 pt-2 text-center md:pt-8">
+          <h1 className="flex flex-col items-center gap-2">
+            <LogoMark className="size-16" />
+            <Wordmark className="text-[32px] leading-none md:text-[36px]" />
+          </h1>
+          <p className="mt-2 text-[14px] font-medium text-navy-500">Guideline-based answers for ObGyn</p>
+          <div className="mt-6 flex w-full items-center gap-1 rounded-2xl bg-surface py-1.5 pl-4 pr-2 shadow-card ring-1 ring-navy-100 transition focus-within:ring-2 focus-within:ring-teal hover:ring-teal/60">
+            <button type="button" onClick={() => navigate('/search', { state: { focus: true } })} className="flex min-h-12 flex-1 items-center gap-3 text-left">
+              <Search className="size-[22px] shrink-0 text-teal" aria-hidden />
+              <span className="flex-1 text-[16px] font-medium text-navy-400">Search topics, drugs, tools</span>
+            </button>
+            <VoiceButton size="lg" onText={(t) => navigate(`/search?q=${encodeURIComponent(t)}`)} />
+          </div>
+          <Link to="/tools/ai-assistant" className="ai-glow mt-3 flex items-center gap-3 rounded-2xl px-4 py-3 text-left">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-teal-solid text-white shadow-[0_0_18px_rgb(32_166_154/0.45)]">
+              <Sparkles className="size-[18px]" aria-hidden />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[16px] font-extrabold text-navy">Ask ObGynVault AI</span>
-              <span className="block text-[12.5px] font-medium leading-snug text-navy-500">Answers drawn from the app's cited topics</span>
+              <span className="block text-[15.5px] font-extrabold text-navy">Ask ObGynVault AI</span>
+              <span className="block text-[12.5px] font-medium leading-snug text-navy-500">Answers from the app's cited topics</span>
             </span>
             <ChevronRight className="size-5 shrink-0 text-teal" aria-hidden />
           </Link>
         </section>
 
-        {/* Bedside shortcuts */}
-        <section aria-label="Bedside" className="grid grid-cols-2 gap-2.5">
-          <Link to="/tools/emergency" className="flex items-center gap-2.5 rounded-xl px-3.5 py-3 ring-1 ring-alert/30 transition hover:bg-alert-50">
-            <Siren className="size-5 shrink-0 text-alert" aria-hidden />
-            <span className="text-[14.5px] font-bold leading-tight text-alert">Emergency</span>
+        {/* Bedside shortcuts: big, unmistakable, one tap */}
+        <section aria-label="Bedside" className="grid grid-cols-2 gap-3">
+          <Link to="/tools/emergency" className="group flex flex-col gap-2.5 rounded-2xl bg-alert-50 p-3.5 ring-1 ring-alert/25 transition hover:ring-alert/50">
+            <span className="flex items-center justify-between">
+              <span className="grid size-10 place-items-center rounded-xl bg-alert-solid text-white shadow-[0_4px_12px_-4px_rgb(200_30_30/0.6)]">
+                <Siren className="size-5" aria-hidden />
+              </span>
+              <ChevronRight className="size-4 text-alert/70" aria-hidden />
+            </span>
+            <span>
+              <span className="block text-[16px] font-extrabold leading-tight text-alert">Emergency</span>
+              <span className="mt-0.5 block text-[12px] font-medium leading-snug text-navy-600">PPH, eclampsia, dystocia: first steps</span>
+            </span>
           </Link>
-          <Link to="/tools/labour-room" className="flex items-center gap-2.5 rounded-xl px-3.5 py-3 ring-1 ring-teal/35 transition hover:bg-teal-50">
-            <Activity className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden />
-            <span className="text-[14.5px] font-bold leading-tight text-teal-700 dark:text-white">Labour room</span>
+          <Link to="/tools/labour-room" className="group flex flex-col gap-2.5 rounded-2xl bg-teal-50 p-3.5 ring-1 ring-teal/30 transition hover:ring-teal/60">
+            <span className="flex items-center justify-between">
+              <span className="grid size-10 place-items-center rounded-xl bg-teal-solid text-white shadow-[0_4px_12px_-4px_rgb(26_127_117/0.6)]">
+                <Activity className="size-5" aria-hidden />
+              </span>
+              <ChevronRight className="size-4 text-teal-700/70 dark:text-teal-200/70" aria-hidden />
+            </span>
+            <span>
+              <span className="block text-[16px] font-extrabold leading-tight text-teal-800 dark:text-white">Labour room</span>
+              <span className="mt-0.5 block text-[12px] font-medium leading-snug text-navy-600">CTG, partograph, MEWS, checklists</span>
+            </span>
           </Link>
         </section>
 

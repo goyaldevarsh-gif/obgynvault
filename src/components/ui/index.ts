@@ -11,3 +11,4 @@ export * from './InfoTip';
 export * from './UndoBar';
 export * from './Sheet';
 export * from './Picker';
+export * from './VoiceButton';

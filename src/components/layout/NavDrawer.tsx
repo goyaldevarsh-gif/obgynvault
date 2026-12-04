@@ -151,19 +151,20 @@ export function NavDrawer() {
 }
 
 /** The ☰ button used in every header. */
-export function MenuButton({ className }: { className?: string }) {
+export function MenuButton({ className, dot }: { className?: string; /** Small amber dot, e.g. unread What's new items. */ dot?: boolean }) {
   const open = useMenuOpen();
   return (
     <button
       type="button"
       onClick={() => menu.open()}
-      aria-label="Open menu"
+      aria-label={dot ? 'Open menu, new updates' : 'Open menu'}
       aria-expanded={open}
-      className={cx('grid size-10 shrink-0 place-items-center rounded-full text-navy hover:bg-surface', className)}
+      className={cx('relative grid size-10 shrink-0 place-items-center rounded-full text-navy hover:bg-surface', className)}
     >
       <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
         <path d="M4 7h16M4 12h16M4 17h16" />
       </svg>
+      {dot && <span className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-amber ring-2 ring-canvas" aria-hidden />}
     </button>
   );
 }

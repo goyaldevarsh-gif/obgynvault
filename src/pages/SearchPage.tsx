@@ -3,7 +3,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from '
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { BookmarkButton } from '@/components/content';
-import { Chip, SampleNotice, SearchField, StatusBadge } from '@/components/ui';
+import { Chip, SampleNotice, SearchField, StatusBadge, VoiceButton } from '@/components/ui';
 import { matchSnippet, search, searchTools, sectionHits, suggestSpelling, TRENDING_SEARCHES, type ToolHit } from '@/lib/search';
 import { useVault } from '@/store/VaultContext';
 import { useToast } from '@/store/ToastContext';
@@ -185,7 +185,9 @@ export default function SearchPage() {
               inputRef.current?.blur();
             }}
           >
-            <SearchField ref={inputRef} value={query} onChange={setQuery} placeholder="Topics, drugs, calculators, guidelines…" aria-label="Search ObGynVault" enterKeyHint="search" />
+            <SearchField ref={inputRef} value={query} onChange={setQuery} placeholder="Topics, drugs, calculators, guidelines…" aria-label="Search ObGynVault" enterKeyHint="search"
+              trailing={<VoiceButton className="-my-1.5 -mr-1.5" onInterim={setQuery} onText={(t) => { setQuery(t); addRecentSearch(t); }} />}
+            />
           </form>
         }
       />

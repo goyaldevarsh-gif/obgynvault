@@ -1,14 +1,17 @@
 import { Search, X } from 'lucide-react';
 import { forwardRef, type InputHTMLAttributes } from 'react';
+import type React from 'react';
 import { cx } from '@/lib/format';
 
 interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   value: string;
   onChange: (v: string) => void;
   onClear?: () => void;
+  /** Extra control at the right end, e.g. the voice button. */
+  trailing?: React.ReactNode;
 }
 
-export const SearchField = forwardRef<HTMLInputElement, Props>(function SearchField({ value, onChange, onClear, className, ...rest }, ref) {
+export const SearchField = forwardRef<HTMLInputElement, Props>(function SearchField({ value, onChange, onClear, trailing, className, ...rest }, ref) {
   return (
     <label className={cx('flex items-center gap-2.5 rounded-2xl bg-surface px-4 py-3 shadow-card ring-1 ring-navy-100 focus-within:ring-2 focus-within:ring-teal', className)}>
       <Search className="size-5 shrink-0 text-navy-400" aria-hidden />
@@ -25,6 +28,7 @@ export const SearchField = forwardRef<HTMLInputElement, Props>(function SearchFi
           <X className="size-3.5" />
         </button>
       )}
+      {trailing}
     </label>
   );
 });
