@@ -4,19 +4,21 @@ import type { Topic } from '@/types/content';
  * DRAFT, pending clinician verification.
  * Written 2026-11-27 from:
  *  - RCOG GTG 42 (2nd edn, 2012), read in full from a third-party mirror -> rcog-gtg-42
+ *  - RCOG GTG 42 (3rd edn, Sept 2026), landing page only (4 Dec 2026)      -> rcog-gtg-42-2026
  *  - AAFP 2020 review citing ACOG (read in full)                         -> acog-sd-aafp
  *  - ACOG PB 178 (2017), abstract only                                   -> acog-pb-178
  *  - NICE NG235 Intrapartum care, read to rec 1.9.4                      -> nice-ng235
  *  No FOGSI, ICOG or MoHFW protocol text on shoulder dystocia was found.
  */
 const R = 'rcog-gtg-42';
+const R3 = 'rcog-gtg-42-2026';
 const A = 'acog-sd-aafp';
 const AP = 'acog-pb-178';
 const N = 'nice-ng235';
 
 export const shoulderDystocia: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-04',
   overview:
     'Shoulder dystocia is a delivery that needs additional obstetric manoeuvres after the head has delivered and gentle traction has failed. It complicates roughly 0.6–0.7% of vaginal births and is largely unpredictable: risk factors such as macrosomia and diabetes have poor predictive value, and about half of affected babies weigh under 4 kg. Management is a team drill. Recognise it, call for help and say "shoulder dystocia" out loud, and start timing. McRoberts position with suprapubic pressure is first line. If that fails, deliver the posterior arm or use internal rotation; all-fours is an alternative. Third-line measures are rarely needed. Never use fundal pressure, and avoid downward, lateral or jerky traction. Document every step and have the baby examined by a neonatal clinician.',
   keyPoints: [
@@ -35,7 +37,8 @@ export const shoulderDystocia: Partial<Topic> = {
       title: 'Definition & Incidence',
       icon: 'definition',
       body: [
-        { text: 'A vaginal cephalic delivery that requires additional obstetric manoeuvres to deliver the body after the head has delivered and gentle traction has failed. A head-to-body interval over 60 seconds has been proposed as an objective definition.', refs: [{ guidelineId: R, locator: '1' }, { guidelineId: A }] },
+        { text: 'A vaginal cephalic birth that needs additional manoeuvres to release the impacted shoulder after the head is born, when routine traction has failed. Usually the anterior shoulder impacts on the symphysis; much less often the posterior shoulder on the sacral promontory. A head-to-body interval over 60 seconds has been proposed as an objective definition, but these data are not routinely collected.', refs: [{ guidelineId: R3, locator: 'Introduction' }, { guidelineId: R, locator: '1' }, { guidelineId: A }], update: { date: '2026-12-04', guidelineId: R3 } },
+        { text: 'RCOG published the third edition of GTG 42 in September 2026, replacing the 2012 edition. It covers skills training but does not describe the manoeuvres in detail, because they need practical training. Its full recommendations are not yet read here, so the steps below still follow the 2012 edition.', refs: [{ guidelineId: R3, locator: 'Introduction, scope' }], update: { date: '2026-12-04', guidelineId: R3 } },
         { text: 'Incidence: 0.58–0.70% of vaginal deliveries (RCOG); 0.3–3% in the US literature (AAFP).', refs: [{ guidelineId: R, locator: '1' }, { guidelineId: A }] },
         { text: 'ACOG calls it an unpredictable and unpreventable obstetric emergency.', refs: [{ guidelineId: AP, locator: 'Abstract' }] },
         { text: 'No FOGSI, ICOG or MoHFW protocol on shoulder dystocia was found for this review. The steps below come from RCOG and ACOG.', refs: [{ guidelineId: R }] },
@@ -119,7 +122,7 @@ export const shoulderDystocia: Partial<Topic> = {
       body: [
         { heading: 'Baby', text: 'Brachial plexus injury in 2.3–16% of shoulder dystocia deliveries (RCOG; up to 20% transient, AAFP); under 10% are permanent. Some brachial plexus injuries occur without shoulder dystocia, even after caesarean. Also humeral and clavicle fractures and hypoxic injury.', refs: [{ guidelineId: R, locator: '1' }, { guidelineId: A }] },
         { text: 'The baby should be examined for injury by a neonatal clinician.', refs: [{ guidelineId: R, locator: '6.4' }] },
-        { heading: 'Mother', text: 'Postpartum haemorrhage in about 11% and third- or fourth-degree tears in 3.8%. Examine the perineum and vagina carefully.', refs: [{ guidelineId: R, locator: '1' }] },
+        { heading: 'Mother', text: 'Postpartum haemorrhage in about 11% and third- or fourth-degree tears in 3.8%; these rates do not change with the number or type of manoeuvres used. Examine the perineum and vagina carefully.', refs: [{ guidelineId: R3, locator: 'Introduction' }, { guidelineId: R, locator: '1' }], update: { date: '2026-12-04', guidelineId: R3 } },
       ],
     },
     {
@@ -164,5 +167,5 @@ export const shoulderDystocia: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Sources read on 27 Nov 2026: RCOG GTG 42 (2nd edition, 2012) in full from a third-party mirror, not rcog.org.uk; whether a newer edition exists was not confirmed. ACOG Practice Bulletin 178 (2017) is paywalled, so only its abstract was read and ACOG positions come from the 2020 AAFP review; its reaffirmation was not confirmed. NICE NG235 was read only up to recommendation 1.9.4. No FOGSI, ICOG or MoHFW shoulder dystocia protocol was found; the MoHFW Labour Room Guidelines were partly read with no relevant content, and Dakshata/LaQshya documents were not opened. The how-to wording for each manoeuvre and the list of who to call are standard technique descriptions, not quoted from the sources. Check all figures against the original documents.',
+    'Update 4 Dec 2026 (monthly guideline check): RCOG published GTG 42 third edition (Lattey et al., BJOG, September 2026). Only the RCOG landing page was read; the Wiley full text could not be opened, so only the definition, scope and maternal morbidity lines were updated (flagged). A secondary commentary (S. Wickham, Oct 2026) reports that the new edition redefines LGA (EFW above the 90th centile or over 4000 g from 36 weeks), does not support routine induction at 38 weeks for suspected LGA, quotes lower McRoberts success (26–56%) and favours earlier internal manoeuvres, and adds pool exit and out-of-hospital sections. None of this is in the topic yet: it must be confirmed from the full guideline before the prevention, management and position sections are rewritten. Sources read on 27 Nov 2026: RCOG GTG 42 (2nd edition, 2012) in full from a third-party mirror, not rcog.org.uk. ACOG Practice Bulletin 178 (2017) is paywalled, so only its abstract was read and ACOG positions come from the 2020 AAFP review; its reaffirmation was not confirmed. NICE NG235 was read only up to recommendation 1.9.4. No FOGSI, ICOG or MoHFW shoulder dystocia protocol was found; the MoHFW Labour Room Guidelines were partly read with no relevant content, and Dakshata/LaQshya documents were not opened. The how-to wording for each manoeuvre and the list of who to call are standard technique descriptions, not quoted from the sources. Check all figures against the original documents.',
 };

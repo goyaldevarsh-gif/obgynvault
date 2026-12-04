@@ -25,11 +25,23 @@ export interface FeedItem {
 }
 
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
-  lastChecked: '2026-11-27',
-  pending: {},
+  lastChecked: '2026-12-04',
+  pending: {
+    'shoulder-dystocia': {
+      guidelineId: 'rcog-gtg-42-2026',
+      note: 'RCOG GTG 42 third edition (Sept 2026) replaces 2012; definition, scope and maternal morbidity lines updated from the RCOG page; full text not yet read.',
+      detected: '2026-12-04',
+      changes: [
+        'Definition: impacted shoulder after the head is born; head-to-body >60 s proposed but not routinely collected',
+        'New note: 3rd edition published Sept 2026; manoeuvre steps still follow the 2012 edition',
+        'Mother: PPH ~11% and OASI 3.8%, unchanged by number or type of manoeuvres',
+      ],
+    },
+  },
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'guideline-rcog-gtg42-2026-12-04', date: '2026-12-04', kind: 'guideline', title: 'RCOG Shoulder Dystocia GTG 42: 3rd edition', body: 'RCOG replaced the 2012 guideline in September 2026. Definition and morbidity lines updated (not yet verified); full recommendations to follow once read.', to: '/topics/shoulder-dystocia' },
   { id: 'topic-ecov-2026-11-28', date: '2026-11-28', kind: 'topic', title: 'New: Endometrial & Ovarian Cancer', body: 'FIGO 2023 molecular staging, ESGO 2025 risk groups, ICMR pathways, ovarian cytoreduction vs NACT, BRCA testing and PARP maintenance.', to: '/topics/endometrial-ovarian-cancer' },
   { id: 'topic-cxvu-2026-11-28', date: '2026-11-28', kind: 'topic', title: 'New: Cervical & Vulval Cancer', body: 'FIGO 2018 cervical staging, treatment by stage (ICMR and FIGO), chemoradiation, LACC, and ESGO 2023 vulval groin-node rules.', to: '/topics/cervical-vulval-cancer' },
   { id: 'topic-ui-2026-11-28', date: '2026-11-28', kind: 'topic', title: 'New: Urinary Incontinence', body: 'FOGSI 2024 urogynae GCPR with NICE and EAU: assessment, PFMT, OAB drugs, botulinum toxin, and stress incontinence surgery compared.', to: '/topics/urinary-incontinence' },

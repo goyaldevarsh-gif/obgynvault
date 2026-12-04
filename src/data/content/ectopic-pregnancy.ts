@@ -239,5 +239,5 @@ export const ectopicPregnancy: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Sources read on 27 Nov 2026: FOGSI GCPR on Ectopic Pregnancy (2020) in full; NICE NG126 recommendations. ACOG positions come from the 2020 AAFP review because Practice Bulletin 193 could not be accessed; some AAFP details came from a partial summary. RCOG GTG 21 recommendations (Wiley) could not be accessed, so only its summary is cited. All doses are quoted from the source for clinician review.',
+    'NICE NG126 lists a June 2026 update with new anti-D recommendations [2026]; on 4 Dec 2026 the NICE recommendations page still showed the 2012 anti-D wording, so the anti-D lines here are unchanged until the new text can be read. Sources read on 27 Nov 2026: FOGSI GCPR on Ectopic Pregnancy (2020) in full; NICE NG126 recommendations. ACOG positions come from the 2020 AAFP review because Practice Bulletin 193 could not be accessed; some AAFP details came from a partial summary. RCOG GTG 21 recommendations (Wiley) could not be accessed, so only its summary is cited. All doses are quoted from the source for clinician review.',
 };
