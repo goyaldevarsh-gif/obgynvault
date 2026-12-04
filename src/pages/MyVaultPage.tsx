@@ -61,103 +61,7 @@ export default function MyVaultPage() {
       <div className="space-y-4 px-4 md:px-6">
         <AccountCard />
 
-        {/* Three equal segments: always fit the screen width, nothing cut off at the edge. */}
-        <div role="tablist" aria-label="My reading" className="grid grid-cols-3 gap-1 rounded-2xl bg-surface p-1 shadow-card ring-1 ring-navy-100/60">
-          {tabs.map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              role="tab"
-              aria-selected={tab === t.key}
-              onClick={() => setTab(t.key)}
-              className={`rounded-xl py-2.5 text-[14px] font-bold transition ${tab === t.key ? 'bg-teal text-white shadow-sm' : 'text-navy-600 hover:bg-canvas'}`}
-            >
-              {t.label}
-              {t.count !== undefined && <span className={`ml-1 text-xs font-semibold ${tab === t.key ? 'text-white/80' : 'text-navy-400'}`}>({t.count})</span>}
-            </button>
-          ))}
-        </div>
-
-        {tab === 'saved' &&
-          (bookmarks.length === 0 ? (
-            <EmptyState icon={Bookmark} title="Nothing saved yet">
-              Tap the bookmark icon on any topic or guideline to keep it here. <Link to="/library" className="font-semibold text-teal-700">Browse the library</Link>
-            </EmptyState>
-          ) : (
-            <div className="space-y-2.5">
-              {bookmarks.map((b) => (
-                <ItemCard key={`${b.kind}-${b.id}`} kind={b.kind} id={b.id} />
-              ))}
-            </div>
-          ))}
-
-        {tab === 'notes' &&
-          (notes.length === 0 ? (
-            <EmptyState icon={NotebookPen} title="No notes yet">
-              Open a topic or guideline and use “My notes” to add teaching points or local protocol reminders.
-            </EmptyState>
-          ) : (
-            <div className="space-y-2.5">
-              {notes.map((n) => {
-                const info = targetInfo(n.kind, n.targetId);
-                return (
-                  <Card key={n.id} className="p-4">
-                    <div className="mb-1.5 flex items-start justify-between gap-2">
-                      {info ? (
-                        <Link to={info.to} className="text-sm font-bold text-navy hover:text-teal-700">
-                          {info.title}
-                          <span className="block text-xs font-medium text-navy-400">{info.meta} · {relativeTime(n.updatedAt)}</span>
-                        </Link>
-                      ) : (
-                        <span className="text-sm text-navy-400">Item no longer available</span>
-                      )}
-                      <button type="button" onClick={() => {
-                          const before = notes;
-                          deleteNote(n.id);
-                          toast('Note deleted', { undo: () => restore({ notes: before }) });
-                        }} aria-label="Delete note" className="rounded-full p-1.5 text-navy-400 hover:bg-alert-50 hover:text-alert">
-                        <Trash2 className="size-4" />
-                      </button>
-                    </div>
-                    <p className="whitespace-pre-wrap text-sm text-navy-600">{n.text}</p>
-                  </Card>
-                );
-              })}
-            </div>
-          ))}
-
-        {tab === 'history' &&
-          (history.length === 0 ? (
-            <EmptyState icon={History} title="No history yet">Topics and guidelines you open will appear here.</EmptyState>
-          ) : (
-            <>
-              <div className="flex justify-end">
-                <button type="button" onClick={() => {
-                  const before = history;
-                  clearHistory();
-                  toast('History cleared', { undo: () => restore({ history: before }) });
-                }} className="text-xs font-semibold text-navy-400 hover:text-navy">Clear history</button>
-              </div>
-              <Card className="divide-y divide-navy-100">
-                {history.map((h) => {
-                  const info = targetInfo(h.kind, h.id);
-                  return info ? (
-                    <Link key={`${h.kind}-${h.id}`} to={info.to} className="flex items-center gap-3 px-4 py-3 hover:bg-canvas">
-                      <History className="size-4 shrink-0 text-navy-400" aria-hidden />
-                      <span className="min-w-0 flex-1">
-                        <span className="block line-clamp-2 text-sm font-semibold text-navy">{info.title}</span>
-                        <span className="text-xs text-navy-400">{info.meta}</span>
-                      </span>
-                      <span className="shrink-0 text-xs text-navy-400">{relativeTime(h.viewedAt)}</span>
-                    </Link>
-                  ) : null;
-                })}
-              </Card>
-            </>
-          ))}
-        <p className="text-center text-[11px] text-navy-400">Saved on this device. Sign in to keep it on all your devices.</p>
-
-        <section ref={settingsRef} aria-label="Settings" className="scroll-mt-24 space-y-2.5 pt-2">
+        <section ref={settingsRef} aria-label="Settings" className="scroll-mt-24 space-y-2.5">
           <h2 className="px-1 text-[11px] font-bold uppercase tracking-wider text-navy-400">Settings</h2>
           <div className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
             <button
@@ -200,6 +104,105 @@ export default function MyVaultPage() {
           </div>
           <AppUpdateCard />
         </section>
+
+        <h2 className="px-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-navy-400">My reading</h2>
+
+        {/* Three equal segments: always fit the screen width, nothing cut off at the edge. */}
+        <div role="tablist" aria-label="My reading" className="grid grid-cols-3 gap-1 rounded-2xl bg-surface p-1 shadow-card ring-1 ring-navy-100/60">
+          {tabs.map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              role="tab"
+              aria-selected={tab === t.key}
+              onClick={() => setTab(t.key)}
+              className={`rounded-xl py-2.5 text-[14px] font-bold transition ${tab === t.key ? 'bg-teal text-white shadow-sm' : 'text-navy-600 hover:bg-canvas'}`}
+            >
+              {t.label}
+              {t.count !== undefined && <span className={`ml-1 text-xs font-semibold ${tab === t.key ? 'text-white/80' : 'text-navy-400'}`}>({t.count})</span>}
+            </button>
+          ))}
+        </div>
+
+        {tab === 'saved' &&
+          (bookmarks.length === 0 ? (
+            <EmptyState compact icon={Bookmark} title="Nothing saved yet">
+              Tap the bookmark icon on any topic or guideline to keep it here. <Link to="/library" className="font-semibold text-teal-700">Browse the library</Link>
+            </EmptyState>
+          ) : (
+            <div className="space-y-2.5">
+              {bookmarks.map((b) => (
+                <ItemCard key={`${b.kind}-${b.id}`} kind={b.kind} id={b.id} />
+              ))}
+            </div>
+          ))}
+
+        {tab === 'notes' &&
+          (notes.length === 0 ? (
+            <EmptyState compact icon={NotebookPen} title="No notes yet">
+              Open a topic or guideline and use “My notes” to add teaching points or local protocol reminders.
+            </EmptyState>
+          ) : (
+            <div className="space-y-2.5">
+              {notes.map((n) => {
+                const info = targetInfo(n.kind, n.targetId);
+                return (
+                  <Card key={n.id} className="p-4">
+                    <div className="mb-1.5 flex items-start justify-between gap-2">
+                      {info ? (
+                        <Link to={info.to} className="text-sm font-bold text-navy hover:text-teal-700">
+                          {info.title}
+                          <span className="block text-xs font-medium text-navy-400">{info.meta} · {relativeTime(n.updatedAt)}</span>
+                        </Link>
+                      ) : (
+                        <span className="text-sm text-navy-400">Item no longer available</span>
+                      )}
+                      <button type="button" onClick={() => {
+                          const before = notes;
+                          deleteNote(n.id);
+                          toast('Note deleted', { undo: () => restore({ notes: before }) });
+                        }} aria-label="Delete note" className="rounded-full p-1.5 text-navy-400 hover:bg-alert-50 hover:text-alert">
+                        <Trash2 className="size-4" />
+                      </button>
+                    </div>
+                    <p className="whitespace-pre-wrap text-sm text-navy-600">{n.text}</p>
+                  </Card>
+                );
+              })}
+            </div>
+          ))}
+
+        {tab === 'history' &&
+          (history.length === 0 ? (
+            <EmptyState compact icon={History} title="No history yet">Topics and guidelines you open will appear here.</EmptyState>
+          ) : (
+            <>
+              <div className="flex justify-end">
+                <button type="button" onClick={() => {
+                  const before = history;
+                  clearHistory();
+                  toast('History cleared', { undo: () => restore({ history: before }) });
+                }} className="text-xs font-semibold text-navy-400 hover:text-navy">Clear history</button>
+              </div>
+              <Card className="divide-y divide-navy-100">
+                {history.map((h) => {
+                  const info = targetInfo(h.kind, h.id);
+                  return info ? (
+                    <Link key={`${h.kind}-${h.id}`} to={info.to} className="flex items-center gap-3 px-4 py-3 hover:bg-canvas">
+                      <History className="size-4 shrink-0 text-navy-400" aria-hidden />
+                      <span className="min-w-0 flex-1">
+                        <span className="block line-clamp-2 text-sm font-semibold text-navy">{info.title}</span>
+                        <span className="text-xs text-navy-400">{info.meta}</span>
+                      </span>
+                      <span className="shrink-0 text-xs text-navy-400">{relativeTime(h.viewedAt)}</span>
+                    </Link>
+                  ) : null;
+                })}
+              </Card>
+            </>
+          ))}
+        <p className="text-center text-[11px] text-navy-400">Saved on this device. Sign in to keep it on all your devices.</p>
+
       </div>
     </div>
   );
