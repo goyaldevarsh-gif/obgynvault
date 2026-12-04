@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, CircleCheck, TriangleAlert } from 'lucide-react';
 import { CitationChips } from '@/components/content';
 import { DateField } from '@/components/calc/DateField';
 import { InfoLabel } from '@/components/ui/InfoTip';
 import { cx } from '@/lib/format';
-import { Panel, Result, inputCls } from '@/pages/CalculatorsPage';
+import { Result, inputCls } from '@/pages/CalculatorsPage';
+import { ClearUndo, useClearable } from '@/pages/MoreCalcs';
 import {
   ACOG_CO700,
   addDays,
@@ -139,155 +140,190 @@ export function KeyDates({ edd, on }: { edd: string; on: string }) {
   );
 }
 
-function CycleField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+
+function Card({ id, title, n, action, children, highlight }: { id: string; title: string; n: number; action?: ReactNode; children: ReactNode; highlight?: boolean }) {
+  return (
+    <section id={id} className={cx('scroll-mt-24 space-y-3 rounded-2xl bg-surface p-4 shadow-card ring-1 transition', highlight ? 'ring-teal/60' : 'ring-navy-100/60')}>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-[15px] font-extrabold leading-tight text-navy">
+          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-teal-50 text-xs font-extrabold text-teal-700 dark:text-teal-200">{n}</span>
+          {title}
+        </h2>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function CycleSlider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
   return (
     <div>
-      <InfoLabel label="Cycle length (days)" info="Naegele's rule assumes a 28-day cycle. For a longer or shorter regular cycle the EDD moves by the difference (e.g. 35-day cycle: +7 days). Irregular cycles: rely on the dating scan." />
-      <input type="number" inputMode="numeric" min={21} max={42} value={value} onChange={(e) => onChange(e.target.value)} className={cx(inputCls, 'mt-1')} />
+      <div className="flex items-center justify-between">
+        <InfoLabel label="Cycle length" info="Naegele's rule assumes a 28-day cycle. For a longer or shorter regular cycle the EDD moves by the difference (e.g. 35-day cycle: +7 days). Irregular cycles: rely on the dating scan." />
+        <span className="text-sm font-extrabold text-navy tabular-nums">{value} days</span>
+      </div>
+      <div className="mt-1 flex items-center gap-2">
+        <button type="button" aria-label="One day shorter" onClick={() => onChange(Math.max(21, value - 1))} className="grid size-9 shrink-0 place-items-center rounded-lg bg-bg text-lg font-bold text-navy-600 ring-1 ring-navy-100">−</button>
+        <input type="range" min={21} max={42} value={value} onChange={(e) => onChange(Number(e.target.value))} aria-label="Cycle length in days" className="h-9 w-full accent-[#20A69A]" />
+        <button type="button" aria-label="One day longer" onClick={() => onChange(Math.min(42, value + 1))} className="grid size-9 shrink-0 place-items-center rounded-lg bg-bg text-lg font-bold text-navy-600 ring-1 ring-navy-100">+</button>
+      </div>
     </div>
   );
 }
 
-function OnDateField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  return <DateField label="POG on date" value={value} onChange={onChange} today info="Today, unless you pick another day" />;
-}
+type Source = 'lmp' | 'edd' | 'scan' | 'ivf';
+const SOURCE_LABEL: Record<Source, string> = { lmp: 'LMP', edd: 'Known EDD', scan: 'Scan', ivf: 'IVF' };
 
-// ----------------------------------------------------------------------------------- From LMP / EDD
-
-export function DatesCalc() {
-  const [mode, setMode] = useState<'lmp' | 'edd'>('lmp');
-  const [lmp, setLmp] = useState('');
-  const [eddIn, setEddIn] = useState('');
-  const [cycle, setCycle] = useState('28');
+/**
+ * All dating on ONE screen (Devarsh, 2026-12-04, after showing a bedside dating app): stacked cards that
+ * each answer one question, each with its own Clear (+Undo), results filling in as you type (no
+ * Calculate button). One "POG on date" at the top drives every card; one Key dates list at the end.
+ * Tiles 'dates', 'scan' and 'ivf' all open this page and scroll to their card.
+ */
+export function DatingPage({ focus }: { focus: 'dates' | 'scan' | 'ivf' }) {
   const [on, setOn] = useState(todayIso());
-  const cyc = Number(cycle) || 28;
-  const adj = cycleAdjust(cyc);
-  const edd = mode === 'lmp' ? (lmp ? eddFromLmp(lmp, cyc) : null) : eddIn || null;
-  const lmpBack = mode === 'edd' && eddIn ? lmpFromEdd(eddIn, cyc) : null;
   const ref = on || todayIso();
+  const L = useClearable({ lmp: '', cycle: 28 });
+  const E = useClearable({ edd: '' });
+  const S = useClearable({ date: '', w: '', d: '0', lmp: '' });
+  const I = useClearable({ et: '', day: '5' as '3' | '5' });
+  const [last, setLast] = useState<Source | null>(null);
+  const touch = (src: Source) => setLast(src);
+
+  const lmpEdd = L.value.lmp ? eddFromLmp(L.value.lmp, L.value.cycle) : null;
+  const adj = cycleAdjust(L.value.cycle);
+  const eddKnown = E.value.edd || null;
+  const scanGa = Number(S.value.w) * 7 + Number(S.value.d || 0);
+  const scanEdd = S.value.date && S.value.w !== '' && scanGa > 0 && scanGa < 300 ? eddFromScan(S.value.date, scanGa) : null;
+  const scanLmpEdd = S.value.lmp ? eddFromLmp(S.value.lmp) : null;
+  const cmp = scanEdd && scanLmpEdd ? compareLmpScan(scanLmpEdd, scanEdd, scanGa) : null;
+  const ivfDay = Number(I.value.day) as 3 | 5;
+  const ivfEdd = I.value.et ? eddFromTransfer(I.value.et, ivfDay) : null;
+
+  const edds: Partial<Record<Source, string>> = { lmp: lmpEdd ?? undefined, edd: eddKnown ?? undefined, scan: scanEdd ?? undefined, ivf: ivfEdd ?? undefined };
+  const available = (Object.keys(edds) as Source[]).filter((k) => edds[k]);
+  const [pick, setPick] = useState<Source | null>(null);
+  const keySrc = pick && edds[pick] ? pick : last && edds[last] ? last : available[0];
+
+  const focusId = focus === 'dates' ? 'card-lmp' : focus === 'scan' ? 'card-scan' : 'card-ivf';
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current && focus === 'dates') {
+      first.current = false;
+      return;
+    }
+    first.current = false;
+    document.getElementById(focusId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [focusId, focus]);
+
   return (
-    <Panel title="EDD and POG from LMP">
-      <Seg value={mode} onChange={setMode} options={[['lmp', 'I know the LMP'], ['edd', 'I know the EDD']]} />
-      <div className="grid gap-3 sm:grid-cols-2">
-        {mode === 'lmp' ? <DateField label="First day of LMP" value={lmp} onChange={setLmp} /> : <DateField label="EDD on the card" value={eddIn} onChange={setEddIn} />}
-        <CycleField value={cycle} onChange={setCycle} />
+    <div className="space-y-3">
+      <div className="rounded-2xl bg-surface px-4 pb-2 pt-3 shadow-card ring-1 ring-navy-100/60">
+        <DateField label="POG calculated on" value={on} onChange={setOn} today info="Today, unless you pick another day (used by every card below)" />
       </div>
-      <OnDateField value={on} onChange={setOn} />
-      {edd && (
-        <>
-          <DatingResult edd={edd} on={ref} extra={lmpBack ? [['LMP (worked back)', fmtIso(lmpBack)]] : []} />
-          <Working>
-            {mode === 'lmp' ? (
-              <>
-                LMP {fmtIso(lmp)} + 280 days{adj !== 0 ? ` ${adj > 0 ? '+' : '−'} ${Math.abs(adj)} days for a ${cyc}-day cycle` : ''} = {fmtIso(edd)}. POG = days since LMP{adj !== 0 ? ` ${adj > 0 ? '−' : '+'} ${Math.abs(adj)}` : ''}, in weeks + days.
-              </>
-            ) : (
-              <>
-                POG = 280 days − days left until the EDD ({fmtIso(edd)}). LMP = EDD − 280 days{adj !== 0 ? ` ${adj > 0 ? '−' : '+'} ${Math.abs(adj)} for the ${cyc}-day cycle` : ''}.
-              </>
+
+      <Card id="card-lmp" n={1} title="From LMP" highlight={focus === 'dates'} action={<ClearUndo dirty={!!L.value.lmp || L.value.cycle !== 28} onClear={L.clear} onUndo={L.undo} canUndo={L.canUndo} />}>
+        <DateField label="First day of LMP" value={L.value.lmp} onChange={(lmp) => { L.set((o) => ({ ...o, lmp })); touch('lmp'); }} />
+        <CycleSlider value={L.value.cycle} onChange={(cycle) => { L.set((o) => ({ ...o, cycle })); touch('lmp'); }} />
+        {lmpEdd && (
+          <>
+            <DatingResult edd={lmpEdd} on={ref} />
+            <Working>
+              LMP {fmtIso(L.value.lmp)} + 280 days{adj !== 0 ? ` ${adj > 0 ? '+' : '−'} ${Math.abs(adj)} days for a ${L.value.cycle}-day cycle` : ''} = {fmtIso(lmpEdd)}.
+            </Working>
+          </>
+        )}
+      </Card>
+
+      <Card id="card-edd" n={2} title="From a known EDD" action={<ClearUndo dirty={!!E.value.edd} onClear={E.clear} onUndo={E.undo} canUndo={E.canUndo} />}>
+        <DateField label="EDD on the card" value={E.value.edd} onChange={(edd) => { E.set({ edd }); touch('edd'); }} info="Gives POG and the LMP it was worked from" />
+        {eddKnown && (
+          <>
+            <DatingResult edd={eddKnown} on={ref} extra={[['LMP (EDD − 280 days)', fmtIso(lmpFromEdd(eddKnown)!)]]} />
+          </>
+        )}
+      </Card>
+
+      <Card id="card-scan" n={3} title="From a scan" highlight={focus === 'scan'} action={<ClearUndo dirty={!!S.value.date || S.value.w !== '' || !!S.value.lmp} onClear={S.clear} onUndo={S.undo} canUndo={S.canUndo} />}>
+        <DateField label="Date of scan" value={S.value.date} onChange={(date) => { S.set((o) => ({ ...o, date })); touch('scan'); }} today />
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <InfoLabel label="GA on scan: weeks" info="Gestational age the report gives for that day. CRL up to 13+6 weeks is the most accurate (ACOG CO 700)." />
+            <input type="number" inputMode="numeric" min={4} max={42} value={S.value.w} onChange={(e) => { S.set((o) => ({ ...o, w: e.target.value })); touch('scan'); }} className={cx(inputCls, 'mt-1')} />
+          </div>
+          <div>
+            <p className="mb-1 flex h-6 items-center text-xs font-bold uppercase tracking-wide text-navy-400">+ days</p>
+            <input type="number" inputMode="numeric" min={0} max={6} value={S.value.d} onChange={(e) => S.set((o) => ({ ...o, d: e.target.value }))} className={inputCls} />
+          </div>
+        </div>
+        <DateField label="LMP (optional: to compare)" value={S.value.lmp} onChange={(lmp) => S.set((o) => ({ ...o, lmp }))} info="Add it to see whether the scan should change the due date" />
+        {scanEdd && (
+          <>
+            <DatingResult edd={scanEdd} on={ref} extra={scanLmpEdd ? [['EDD by LMP', fmtIso(scanLmpEdd)]] : []} />
+            {cmp && (
+              <div className={cx('rounded-xl px-3 py-2.5 ring-1', cmp.useScan ? 'bg-amber-50 ring-amber-200' : 'bg-teal-50 ring-teal/20')}>
+                <p className={cx('flex items-start gap-2 text-sm font-extrabold', cmp.useScan ? 'text-amber-800' : 'text-teal-800 dark:text-white')}>
+                  {cmp.useScan ? <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> : <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />}
+                  {cmp.useScan ? `Use the scan EDD (${fmtIso(scanEdd)})` : `Keep the LMP EDD (${fmtIso(scanLmpEdd!)})`}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-navy-600 dark:text-white/80">
+                  Scan and LMP differ by {Math.abs(cmp.diff)} day{Math.abs(cmp.diff) === 1 ? '' : 's'}{cmp.diff !== 0 ? ` (scan ${cmp.diff > 0 ? 'later' : 'earlier'})` : ''}. At {cmp.window}, ACOG changes the due date only if they differ by more than {cmp.limit} days.
+                  <CitationChips refs={[ACOG_CO700]} />
+                </p>
+              </div>
             )}
-          </Working>
-          <KeyDates edd={edd} on={ref} />
-        </>
-      )}
-      <p className="text-xs text-navy-500">An early dating scan is more accurate than LMP. Have a scan? Use &ldquo;POG from scan&rdquo; and add the LMP there to see which EDD to keep.</p>
-    </Panel>
-  );
-}
-
-// ----------------------------------------------------------------------------------- From scan (+ LMP check)
-
-export function ScanCalc() {
-  const [date, setDate] = useState('');
-  const [w, setW] = useState('');
-  const [dd, setDd] = useState('0');
-  const [lmp, setLmp] = useState('');
-  const [on, setOn] = useState(todayIso());
-  const gaDays = Number(w) * 7 + Number(dd || 0);
-  const valid = !!date && w !== '' && gaDays > 0 && gaDays < 300;
-  const edd = valid ? eddFromScan(date, gaDays) : null;
-  const lmpEdd = lmp ? eddFromLmp(lmp) : null;
-  const cmp = edd && lmpEdd ? compareLmpScan(lmpEdd, edd, gaDays) : null;
-  const ref = on || todayIso();
-  return (
-    <Panel title="POG from a scan">
-      <DateField label="Date of scan" value={date} onChange={setDate} today />
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <InfoLabel label="GA on scan: weeks" info="Gestational age the scan report gives for that day (CRL up to 13+6 weeks is the most accurate; ACOG CO 700). Enter weeks here and days in the next box." />
-          <input type="number" inputMode="numeric" min={4} max={42} value={w} onChange={(e) => setW(e.target.value)} className={cx(inputCls, 'mt-1')} />
-        </div>
-        <div>
-          <p className="mb-1 flex h-6 items-center text-xs font-bold uppercase tracking-wide text-navy-400">+ days</p>
-          <input type="number" inputMode="numeric" min={0} max={6} value={dd} onChange={(e) => setDd(e.target.value)} className={inputCls} />
-        </div>
-      </div>
-      <DateField label="LMP (optional: to compare)" value={lmp} onChange={setLmp} info="Add it to see whether the scan should change the due date" />
-      <OnDateField value={on} onChange={setOn} />
-      {edd && (
-        <>
-          <DatingResult edd={edd} on={ref} extra={lmpEdd ? [['EDD by LMP', fmtIso(lmpEdd)]] : []} />
-          {cmp && (
-            <div className={cx('rounded-xl px-3 py-2.5 ring-1', cmp.useScan ? 'bg-amber-50 ring-amber-200' : 'bg-teal-50 ring-teal/20')}>
-              <p className={cx('flex items-start gap-2 text-sm font-extrabold', cmp.useScan ? 'text-amber-800' : 'text-teal-800 dark:text-white')}>
-                {cmp.useScan ? <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> : <CircleCheck className="mt-0.5 size-4 shrink-0" aria-hidden />}
-                {cmp.useScan ? `Use the scan EDD (${fmtIso(edd)})` : `Keep the LMP EDD (${fmtIso(lmpEdd!)})`}
+            {scanGa >= 22 * 7 && (
+              <p className="rounded-xl bg-bg px-3 py-2 text-xs leading-relaxed text-navy-600 ring-1 ring-navy-100">
+                If this is the first scan: ACOG calls a pregnancy without a scan before 22+0 weeks <b>suboptimally dated</b>.
+                <CitationChips refs={[{ guidelineId: 'acog-co-700', locator: 'Recommendations' }]} />
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-navy-600 dark:text-white/80">
-                Scan and LMP differ by {Math.abs(cmp.diff)} day{Math.abs(cmp.diff) === 1 ? '' : 's'} (scan {cmp.diff > 0 ? 'later' : cmp.diff < 0 ? 'earlier' : 'same'}). At {cmp.window}, ACOG changes the due date only if they differ by more than {cmp.limit} days.
-                <CitationChips refs={[ACOG_CO700]} />
-              </p>
+            )}
+            <Working>
+              Scan {fmtIso(S.value.date)} at {gaShort(scanGa)} weeks: EDD = scan date + (280 − {scanGa}) days = {fmtIso(scanEdd)}.{scanLmpEdd ? ' LMP EDD uses a 28-day cycle.' : ''}
+            </Working>
+          </>
+        )}
+      </Card>
+
+      <Card id="card-ivf" n={4} title="After IVF (embryo transfer)" highlight={focus === 'ivf'} action={<ClearUndo dirty={!!I.value.et || I.value.day !== '5'} onClear={I.clear} onUndo={I.undo} canUndo={I.canUndo} />}>
+        <DateField label="Date of embryo transfer" value={I.value.et} onChange={(et) => { I.set((o) => ({ ...o, et })); touch('ivf'); }} />
+        <div>
+          <InfoLabel label="Embryo age at transfer" info="Day 3 = cleavage-stage embryo; Day 5 = blastocyst. Same for fresh and frozen transfers: what counts is the embryo's age on the day it was replaced." />
+          <div className="mt-1">
+            <Seg value={I.value.day} onChange={(day) => I.set((o) => ({ ...o, day }))} options={[['3', 'Day 3 embryo'], ['5', 'Day 5 blastocyst']]} />
+          </div>
+        </div>
+        {ivfEdd && (
+          <>
+            <DatingResult edd={ivfEdd} on={ref} extra={[['LMP-equivalent date', fmtIso(addDays(ivfEdd, -280)!)]]} />
+            <Working>Transfer {fmtIso(I.value.et)} + {266 - ivfDay} days (Day-{ivfDay} embryo) = {fmtIso(ivfEdd)}.</Working>
+          </>
+        )}
+        <p className="text-xs leading-relaxed text-navy-500">
+          ACOG: when pregnancy follows ART, use the ART-derived gestational age to assign the due date (Day 5 embryo: transfer + 261 days; Day 3: + 263 days).
+          <CitationChips refs={[{ guidelineId: 'acog-co-700', locator: 'ART' }]} />
+        </p>
+      </Card>
+
+      {keySrc && edds[keySrc] && (
+        <section className="space-y-2">
+          {available.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wide text-navy-400">Key dates using</span>
+              {available.map((k) => (
+                <button key={k} type="button" aria-pressed={keySrc === k} onClick={() => setPick(k)} className={cx('rounded-full px-3 py-1 text-xs font-bold', keySrc === k ? 'bg-teal text-white' : 'bg-surface text-navy-600 ring-1 ring-navy-100')}>
+                  {SOURCE_LABEL[k]}
+                </button>
+              ))}
             </div>
           )}
-          {gaDays >= 22 * 7 && (
-            <p className="rounded-xl bg-bg px-3 py-2 text-xs leading-relaxed text-navy-600 ring-1 ring-navy-100">
-              If this is the first scan: ACOG calls a pregnancy without a scan before 22+0 weeks <b>suboptimally dated</b>.
-              <CitationChips refs={[{ guidelineId: 'acog-co-700', locator: 'Recommendations' }]} />
-            </p>
-          )}
-          <Working>
-            Scan {fmtIso(date)} at {gaShort(gaDays)} weeks: EDD = scan date + (280 − {gaDays}) days = {fmtIso(edd)}.
-            {lmpEdd ? ' LMP EDD uses a 28-day cycle.' : ''}
-          </Working>
-          <KeyDates edd={edd} on={ref} />
-        </>
+          <div className="rounded-2xl bg-surface shadow-card">
+            <KeyDates edd={edds[keySrc]!} on={ref} />
+          </div>
+        </section>
       )}
-    </Panel>
-  );
-}
-
-// ----------------------------------------------------------------------------------- IVF
-
-export function IvfCalc() {
-  const [et, setEt] = useState('');
-  const [day, setDay] = useState<'3' | '5'>('5');
-  const [on, setOn] = useState(todayIso());
-  const d = Number(day) as 3 | 5;
-  const edd = et ? eddFromTransfer(et, d) : null;
-  const ref = on || todayIso();
-  return (
-    <Panel title="EDD after IVF (embryo transfer)">
-      <DateField label="Date of embryo transfer" value={et} onChange={setEt} />
-      <div>
-        <InfoLabel label="Embryo age at transfer" info="Day 3 = cleavage-stage embryo; Day 5 = blastocyst. Same rule for fresh and frozen transfers: what counts is the embryo's age on the day it was replaced." />
-        <div className="mt-1">
-          <Seg value={day} onChange={setDay} options={[['3', 'Day 3 embryo'], ['5', 'Day 5 blastocyst']]} />
-        </div>
-      </div>
-      <OnDateField value={on} onChange={setOn} />
-      {edd && (
-        <>
-          <DatingResult edd={edd} on={ref} extra={[['LMP-equivalent date', fmtIso(addDays(edd, -280)!)]]} />
-          <Working>
-            Transfer {fmtIso(et)} + {266 - d} days (Day-{d} embryo) = {fmtIso(edd)}.
-          </Working>
-          <KeyDates edd={edd} on={ref} />
-        </>
-      )}
-      <p className="text-xs leading-relaxed text-navy-500">
-        ACOG: when pregnancy follows ART, use the ART-derived gestational age to assign the due date (Day 5 embryo: transfer + 261 days; Day 3: + 263 days).
-        <CitationChips refs={[{ guidelineId: 'acog-co-700', locator: 'ART' }]} />
-      </p>
-    </Panel>
+      <p className="text-xs text-navy-500">An early dating scan (CRL up to 13+6 weeks) is the most accurate way to date a pregnancy; after IVF, use the transfer date.</p>
+    </div>
   );
 }

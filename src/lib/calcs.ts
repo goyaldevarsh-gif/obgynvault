@@ -214,3 +214,41 @@ export function gestosisScore(picked: Iterable<string>, age: GestosisAge = 'none
 
 /** Mean arterial pressure = (SBP + 2 × DBP) ÷ 3. */
 export const meanArterialPressure = (sbp: number, dbp: number) => (sbp > 0 && dbp > 0 && sbp > dbp ? (sbp + 2 * dbp) / 3 : null);
+
+// ---------------------------------------------------------------------------------------------
+// Biophysical profile (ACOG PB 9 via AAFP 2000): 5 items × 2 or 0. 8–10 normal, 6 equivocal, ≤4 abnormal.
+// ---------------------------------------------------------------------------------------------
+export function bppBand(score: number) {
+  if (score >= 8) return 'normal' as const;
+  if (score === 6) return 'equivocal' as const;
+  return 'abnormal' as const;
+}
+
+// ---------------------------------------------------------------------------------------------
+// FIGO 2000 / modified WHO prognostic score for GTN (FIGO 2021 update Table 2; GTD topic).
+// ≤6 low risk, ≥7 high risk, ≥13 ultra-high risk.
+// ---------------------------------------------------------------------------------------------
+export const gtnAgePoints = (age: number) => (age >= 40 ? 1 : 0);
+export const gtnIntervalPoints = (months: number) => (months < 4 ? 0 : months <= 6 ? 1 : months <= 12 ? 2 : 4);
+export const gtnHcgPoints = (iu: number) => (iu < 1e3 ? 0 : iu < 1e4 ? 1 : iu < 1e5 ? 2 : 4);
+export function gtnRisk(total: number) {
+  if (total >= 13) return { level: 'high' as const, text: 'Ultra-high risk (13 or more): danger of early death. GTD centre; FIGO gives induction etoposide + cisplatin before EMA-CO' };
+  if (total >= 7) return { level: 'high' as const, text: 'High risk (7 or more): EMA-CO in a specialist centre' };
+  return { level: 'low' as const, text: 'Low risk (6 or less): single-agent methotrexate or actinomycin D' };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Swede score (Strander 2005, as printed in Rev Bras Ginecol Obstet 2022): 5 items × 0–2.
+// ---------------------------------------------------------------------------------------------
+export const SWEDE_ITEMS: { id: string; label: string; options: [string, string, string] }[] = [
+  { id: 'aceto', label: 'Aceto uptake', options: ['Zero or transparent', 'Milky', 'Opaque white'] },
+  { id: 'margins', label: 'Margins / surface', options: ['Diffuse', 'Sharp, geographical; satellites', 'Sharp and even, surface level difference'] },
+  { id: 'vessels', label: 'Vessels', options: ['Fine and regular', 'Absent', 'Coarse or atypical'] },
+  { id: 'size', label: 'Lesion size', options: ['Under 5 mm', '5–15 mm or 2 quadrants', 'Over 15 mm or 3–4 quadrants'] },
+  { id: 'iodine', label: 'Iodine staining', options: ['Brown', 'Yellow (faint or patchy)', 'Distinct yellow'] },
+];
+export function swedeBand(total: number) {
+  if (total >= 8) return { level: 'high' as const, text: '8 or more: high-grade (CIN2+) very likely; see-and-treat is used at this level in some programmes' };
+  if (total >= 5) return { level: 'intermediate' as const, text: '5–7: suspicious for high-grade: biopsy' };
+  return { level: 'low' as const, text: '0–4: low-grade or normal more likely' };
+}

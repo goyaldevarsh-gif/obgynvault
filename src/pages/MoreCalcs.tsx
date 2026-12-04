@@ -49,7 +49,7 @@ function Chips<T extends string | number | boolean>({ label, value, options, onC
 }
 
 /** "Clear" that turns into "Undo" so a mis-tap never loses what was entered. */
-function ClearUndo({ dirty, onClear, onUndo, canUndo }: { dirty: boolean; onClear: () => void; onUndo: () => void; canUndo: boolean }) {
+export function ClearUndo({ dirty, onClear, onUndo, canUndo }: { dirty: boolean; onClear: () => void; onUndo: () => void; canUndo: boolean }) {
   if (canUndo)
     return (
       <button type="button" onClick={onUndo} className="flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700 ring-1 ring-amber-200">
@@ -64,7 +64,7 @@ function ClearUndo({ dirty, onClear, onUndo, canUndo }: { dirty: boolean; onClea
   );
 }
 
-function useClearable<T>(initial: T) {
+export function useClearable<T>(initial: T) {
   const [value, setValue] = useState<T>(initial);
   const [saved, setSaved] = useState<T | null>(null);
   return {

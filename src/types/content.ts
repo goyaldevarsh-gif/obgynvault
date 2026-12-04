@@ -6,7 +6,7 @@
 export type Specialty = 'obstetrics' | 'gynaecology';
 
 /** Guideline-issuing bodies. Priority order for display: FOGSI, ACOG, RCOG, NICE, then the rest. */
-export type SourceId = 'FOGSI' | 'ACOG' | 'RCOG' | 'NICE' | 'WHO' | 'FIGO' | 'MOHFW' | 'ESHRE' | 'ASRM' | 'BSH' | 'SMFM' | 'ISUOG' | 'ICMR' | 'AAFP' | 'NHS' | 'USPSTF' | 'ASCCP' | 'IMS' | 'NAMS' | 'IMSI' | 'CDC' | 'RANZCOG' | 'ATA' | 'EOTTD' | 'ESC' | 'BMS' | 'HSE' | 'ENDO' | 'EAU' | 'ESGO' | 'IUGA' | 'LOCAL';
+export type SourceId = 'FOGSI' | 'ACOG' | 'RCOG' | 'NICE' | 'WHO' | 'FIGO' | 'MOHFW' | 'ESHRE' | 'ASRM' | 'BSH' | 'SMFM' | 'ISUOG' | 'ICMR' | 'AAFP' | 'NHS' | 'USPSTF' | 'ASCCP' | 'IMS' | 'NAMS' | 'IMSI' | 'CDC' | 'RANZCOG' | 'ATA' | 'EOTTD' | 'ESC' | 'BMS' | 'HSE' | 'ENDO' | 'EAU' | 'ESGO' | 'IUGA' | 'LIT' | 'LOCAL';
 
 export interface GuidelineSource {
   id: SourceId;

@@ -1,6 +1,6 @@
-import { Activity, ClipboardCheck, Microscope, Baby, HeartPulse, Ruler, CalendarDays, Droplet, Droplets, FlaskConical, Gauge, ListTree, Pill, Scale, ScanSearch, Syringe, TrendingUp, type LucideIcon } from 'lucide-react';
+import { Activity, ClipboardCheck, Microscope, Waves, Grid3x3, Focus, Baby, HeartPulse, Ruler, CalendarDays, Droplet, Droplets, FlaskConical, Gauge, ListTree, Pill, Scale, ScanSearch, Syringe, TrendingUp, type LucideIcon } from 'lucide-react';
 
-export type CalcKey = 'dates' | 'scan' | 'oxytocin' | 'iron' | 'shock' | 'bishop' | 'rmi' | 'bmi' | 'efw' | 'apgar' | 'vte' | 'antid' | 'hcg' | 'mgso4' | 'robson' | 'ivf' | 'gestosis';
+export type CalcKey = 'dates' | 'scan' | 'oxytocin' | 'iron' | 'shock' | 'bishop' | 'rmi' | 'bmi' | 'efw' | 'apgar' | 'vte' | 'antid' | 'hcg' | 'mgso4' | 'robson' | 'ivf' | 'gestosis' | 'bpp' | 'gtn' | 'swede';
 
 export interface CalcInfo {
   key: CalcKey;
@@ -19,6 +19,7 @@ export const CALCULATORS: CalcInfo[] = [
   { key: 'scan', label: 'POG from scan', hint: 'Scan vs LMP: which EDD to keep', icon: Baby, group: 'Pregnancy dating', terms: ['pog', 'gestational age', 'dating scan', 'crl', 'usg', 'scan', 'redate', 'redating'], topics: ['antenatal-care'] },
   { key: 'ivf', label: 'EDD after IVF', hint: 'From embryo transfer date', icon: Microscope, group: 'Pregnancy dating', terms: ['ivf', 'art', 'icsi', 'embryo transfer', 'blastocyst', 'fet', 'edd ivf'], topics: ['infertility-evaluation'] },
   { key: 'efw', label: 'Fetal weight (EFW)', hint: 'Hadlock, from scan biometry', icon: Ruler, group: 'Fetal & newborn', terms: ['efw', 'fetal weight', 'foetal weight', 'hadlock', 'fgr', 'iugr', 'biometry'], topics: ['fetal-growth-restriction'] },
+  { key: 'bpp', label: 'Biophysical profile', hint: 'BPP score out of 10', icon: Waves, group: 'Fetal & newborn', terms: ['bpp', 'biophysical', 'manning', 'fetal wellbeing', 'nst', 'afv', 'amniotic fluid'], topics: ['fetal-growth-restriction'] },
   { key: 'apgar', label: 'Apgar score', hint: 'At 1 and 5 minutes', icon: HeartPulse, group: 'Fetal & newborn', terms: ['apgar', 'newborn', 'neonate'], topics: [] },
   { key: 'bishop', label: 'Bishop score', hint: 'Cervical favourability', icon: Gauge, group: 'Labour & delivery', terms: ['bishop', 'induction', 'iol', 'cervix'], topics: ['induction-of-labour'] },
   { key: 'robson', label: 'Robson group', hint: '10-group CS audit', icon: ListTree, group: 'Labour & delivery', terms: ['robson', 'caesarean audit', 'cs audit', 'laqshya', 'ten group'], topics: ['caesarean-section'] },
@@ -31,6 +32,8 @@ export const CALCULATORS: CalcInfo[] = [
   { key: 'iron', label: 'IV iron (Ganzoni)', hint: 'Total iron dose', icon: Pill, group: 'Medical', terms: ['iron', 'ganzoni', 'ferric', 'iron sucrose', 'fcm', 'anaemia', 'anemia'], topics: ['anaemia-in-pregnancy'] },
   { key: 'bmi', label: 'BMI', hint: 'Weight ÷ height²', icon: Scale, group: 'Medical', terms: ['bmi', 'obesity', 'body mass'], topics: [] },
   { key: 'hcg', label: 'hCG change', hint: '48-h trend, post-methotrexate', icon: TrendingUp, group: 'Gynaecology', terms: ['hcg', 'beta hcg', 'b-hcg', 'pul', 'ectopic', 'methotrexate', 'pregnancy of unknown location'], topics: ['ectopic-pregnancy', 'miscarriage-rpl'] },
+  { key: 'gtn', label: 'GTN score (FIGO/WHO)', hint: 'Low or high risk', icon: Grid3x3, group: 'Gynaecology', terms: ['gtn', 'gtd', 'choriocarcinoma', 'mole', 'molar', 'figo score', 'who score', 'trophoblastic', 'prognostic score'], topics: ['gestational-trophoblastic-disease'] },
+  { key: 'swede', label: 'Swede score', hint: 'Colposcopy, out of 10', icon: Focus, group: 'Gynaecology', terms: ['swede', 'colposcopy', 'cin', 'reid', 'acetowhite', 'via'], topics: ['cervical-screening'] },
   { key: 'rmi', label: 'RMI', hint: 'Ovarian mass risk', icon: ScanSearch, group: 'Gynaecology', terms: ['rmi', 'ovarian', 'ca-125', 'ca125', 'adnexal'], topics: ['ovarian-cyst-adnexal-mass', 'endometrial-ovarian-cancer'] },
 ];
 

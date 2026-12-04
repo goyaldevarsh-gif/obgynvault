@@ -64,3 +64,32 @@ describe('HDP Gestosis score (FOGSI 2026 Table 2)', () => {
     expect(meanArterialPressure(70, 120)).toBeNull();
   });
 });
+
+import { bppBand, gtnHcgPoints, gtnIntervalPoints, gtnRisk, swedeBand, SWEDE_ITEMS } from '@/lib/calcs';
+describe('BPP, GTN, Swede', () => {
+  it('BPP bands', () => {
+    expect(bppBand(10)).toBe('normal');
+    expect(bppBand(8)).toBe('normal');
+    expect(bppBand(6)).toBe('equivocal');
+    expect(bppBand(4)).toBe('abnormal');
+  });
+  it('GTN bins and risk', () => {
+    expect(gtnHcgPoints(999)).toBe(0);
+    expect(gtnHcgPoints(1000)).toBe(1);
+    expect(gtnHcgPoints(50_000)).toBe(2);
+    expect(gtnHcgPoints(200_000)).toBe(4);
+    expect(gtnIntervalPoints(3)).toBe(0);
+    expect(gtnIntervalPoints(6)).toBe(1);
+    expect(gtnIntervalPoints(12)).toBe(2);
+    expect(gtnIntervalPoints(13)).toBe(4);
+    expect(gtnRisk(6).level).toBe('low');
+    expect(gtnRisk(7).level).toBe('high');
+    expect(gtnRisk(13).text).toMatch(/Ultra/);
+  });
+  it('Swede', () => {
+    expect(SWEDE_ITEMS).toHaveLength(5);
+    expect(swedeBand(4).level).toBe('low');
+    expect(swedeBand(5).level).toBe('intermediate');
+    expect(swedeBand(8).level).toBe('high');
+  });
+});

@@ -7,7 +7,8 @@ import { CitationChips } from '@/components/content';
 import { cx } from '@/lib/format';
 import { CALCULATORS, CALC_GROUPS, type CalcKey } from '@/config/calculators';
 import { VteCalc, AntiDCalc, HcgCalc, MgCalc, RobsonCalc, GestosisCalc } from '@/pages/MoreCalcs';
-import { DatesCalc, ScanCalc, IvfCalc } from '@/pages/DateCalcs';
+import { DatingPage } from '@/pages/DateCalcs';
+import { BppCalc, GtnCalc, SwedeCalc } from '@/pages/ScoreCalcs';
 
 /**
  * Phase 4 calculators. Only standard arithmetic or scores; any interpretation, formula or limit
@@ -76,8 +77,7 @@ export default function CalculatorsPage() {
                 );
               })}
             </div>
-            {calc === 'dates' && <DatesCalc />}
-            {calc === 'scan' && <ScanCalc />}
+            {(calc === 'dates' || calc === 'scan' || calc === 'ivf') && <DatingPage focus={calc} />}
             {calc === 'oxytocin' && <OxytocinCalc />}
             {calc === 'iron' && <IronCalc />}
             {calc === 'shock' && <ShockCalc />}
@@ -91,8 +91,10 @@ export default function CalculatorsPage() {
             {calc === 'hcg' && <HcgCalc />}
             {calc === 'mgso4' && <MgCalc />}
             {calc === 'robson' && <RobsonCalc />}
-            {calc === 'ivf' && <IvfCalc />}
             {calc === 'gestosis' && <GestosisCalc />}
+            {calc === 'bpp' && <BppCalc />}
+            {calc === 'gtn' && <GtnCalc />}
+            {calc === 'swede' && <SwedeCalc />}
           </>
         )}
         <p className="text-xs leading-relaxed text-navy-400">Calculators support, and do not replace, clinical judgement. Check every result before acting on it.</p>
