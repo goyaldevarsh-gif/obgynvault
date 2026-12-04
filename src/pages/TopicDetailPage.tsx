@@ -13,7 +13,9 @@ import { formatDate } from '@/lib/format';
 import { ReadingSettingsButton } from '@/components/settings/ReadingSettings';
 import NotFoundPage from './NotFoundPage';
 import { calcsForTopic } from '@/config/calculators';
+import { readJSON, writeJSON } from '@/lib/storage';
 
+const JUMP_KEY = 'obgynvault.jumpMenuOpen';
 type Tab = 'short' | 'overview' | 'graphics' | 'guidelines' | 'notes';
 
 /** Section types that hold management: shown first in a quick bar and the first one opens by default. */
@@ -42,6 +44,12 @@ export default function TopicDetailPage() {
     window.setTimeout(() => document.getElementById(sub ?? id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   };
   const [outlineOpen, setOutlineOpen] = useState(false);
+  // "Jump to section" menu: closed by default so the topic starts compact; the choice is remembered.
+  const [jumpOpen, setJumpOpen] = useState(() => readJSON<boolean>(JUMP_KEY, false));
+  const toggleJump = (o: boolean) => {
+    setJumpOpen(o);
+    writeJSON(JUMP_KEY, o);
+  };
   const [showJump, setShowJump] = useState(false);
   const [activeId, setActiveId] = useState('');
   const [allKeys, setAllKeys] = useState(false);
@@ -305,13 +313,21 @@ export default function TopicDetailPage() {
           <>
             {/* Contents panel: a clearly separate navigation menu (navy header, list rows with chevrons),
                 so readers see at once that it jumps to sections and is not part of the topic text. */}
-            <nav id="contents" aria-label="In this topic" className="scroll-mt-20 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-200/70 dark:ring-navy-100">
-              <div className="flex items-center gap-2.5 bg-ink px-4 py-3 text-white dark:bg-teal-100">
-                <ListOrdered className="size-5 shrink-0 text-teal-200" aria-hidden />
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-[15px] font-extrabold leading-tight">Jump to section</h3>
-                  <p className="text-[11.5px] font-medium text-white/70">{topic.sections.length} sections · tap to go there</p>
-                </div>
+            <nav id="contents" aria-label="In this topic" className="scroll-mt-20 overflow-hidden rounded-2xl bg-teal-50/70 ring-1 ring-teal/25 dark:bg-teal-50 dark:ring-teal/30">
+              <div className="flex items-center gap-2 py-1.5 pl-1.5 pr-3">
+                <button
+                  type="button"
+                  onClick={() => toggleJump(!jumpOpen)}
+                  aria-expanded={jumpOpen}
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-2 py-1.5 text-left"
+                >
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-teal text-white"><ListOrdered className="size-4" aria-hidden /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[14.5px] font-extrabold leading-tight text-teal-900 dark:text-white">Jump to section</span>
+                    <span className="block text-[11.5px] font-medium text-teal-700 dark:text-teal-200">{topic.sections.length} · {jumpOpen ? 'tap one to go there' : 'tap to open'}</span>
+                  </span>
+                  <ChevronDown className={`size-5 shrink-0 text-teal-700 transition dark:text-teal-200 ${jumpOpen ? 'rotate-180' : ''}`} aria-hidden />
+                </button>
                 <button
                   type="button"
                   onClick={() => {
@@ -320,11 +336,13 @@ export default function TopicDetailPage() {
                     // The sections sit below this card: take the reader there so the tap visibly does something.
                     if (!all) window.setTimeout(() => document.getElementById(ordered[0]?.id ?? '')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
                   }}
-                  className="shrink-0 rounded-full bg-white/12 px-3 py-1.5 text-xs font-bold text-white ring-1 ring-white/25 hover:bg-white/20"
+                  className="shrink-0 rounded-full bg-surface px-3 py-1.5 text-xs font-bold text-teal-700 ring-1 ring-teal/30 dark:text-teal-200"
                 >
                   {openSections.size === topic.sections.length ? 'Collapse all' : 'Expand all'}
                 </button>
               </div>
+              {jumpOpen && (
+              <div className="border-t border-teal/20 bg-surface">
               <button
                 type="button"
                 onClick={() => document.getElementById('key-steps')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
@@ -382,6 +400,8 @@ export default function TopicDetailPage() {
               >
                 <ListTree className="size-4" aria-hidden /> Full outline with sub-headings
               </button>
+              </div>
+              )}
             </nav>
 
             {keySteps}

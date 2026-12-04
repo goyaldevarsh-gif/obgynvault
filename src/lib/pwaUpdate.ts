@@ -17,16 +17,45 @@ let registration: ServiceWorkerRegistration | undefined;
 let pending = false;
 let applyWhenReady = false;
 
+let applying = false;
+
+/**
+ * Switch to the new version and reload. iOS sometimes never activates the waiting worker after the
+ * normal "skip waiting" message (the app then sat on "Updating…" forever), so this has fallbacks:
+ * reload as soon as the new worker takes control; re-send skip-waiting after 2.5 s; and after 6 s
+ * drop the old worker and caches and reload from the network, which always lands on the latest version.
+ */
 export function applyUpdate() {
-  if (apply) void apply(true);
-  else window.location.reload();
+  if (applying) return;
+  applying = true;
+  let reloaded = false;
+  const reload = () => {
+    if (reloaded) return;
+    reloaded = true;
+    window.location.reload();
+  };
+  navigator.serviceWorker?.addEventListener('controllerchange', reload);
+  if (apply) void apply(true).catch(() => {});
+  else reload();
+  window.setTimeout(() => {
+    if (!reloaded) registration?.waiting?.postMessage({ type: 'SKIP_WAITING' });
+  }, 2500);
+  window.setTimeout(() => {
+    if (!reloaded) {
+      reloaded = true;
+      void forceReload();
+    }
+  }, 6000);
 }
+
+const withTimeout = <T,>(p: Promise<T>, ms: number) =>
+  Promise.race([p, new Promise<never>((_, rej) => window.setTimeout(() => rej(new Error('timeout')), ms))]);
 
 export function isUpdateReady() {
   return pending;
 }
 
-export type CheckResult = 'updating' | 'latest' | 'offline' | 'unsupported';
+export type CheckResult = 'updating' | 'latest' | 'offline' | 'failed' | 'unsupported';
 
 /** Manual check from Profile. Applies a new version straight away if one is found. */
 export async function checkForUpdate(): Promise<CheckResult> {
@@ -38,21 +67,23 @@ export async function checkForUpdate(): Promise<CheckResult> {
   }
   applyWhenReady = true;
   try {
-    await registration.update();
+    // iOS can leave update() pending forever: never wait more than 10 s.
+    await withTimeout(registration.update(), 10000);
   } catch {
     applyWhenReady = false;
-    return 'offline';
+    return navigator.onLine ? 'failed' : 'offline';
   }
-  // A new worker may still be downloading: give it a few seconds.
-  for (let i = 0; i < 16; i++) {
+  // A new worker may still be downloading: wait while it installs (up to ~10 s).
+  for (let i = 0; i < 20; i++) {
     if (pending || registration.waiting) {
       applyUpdate();
       return 'updating';
     }
-    if (!registration.installing && i >= 3) break;
+    if (!registration.installing && i >= 4) break;
     await new Promise((r) => setTimeout(r, 500));
   }
-  applyWhenReady = false;
+  // Still apply a version that finishes downloading a little later, without another tap.
+  window.setTimeout(() => (applyWhenReady = false), 30000);
   return 'latest';
 }
 
