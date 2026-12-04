@@ -17,6 +17,7 @@ const N195 = 'nice-ng195';
 const A = 'acog-co-712';
 const R = 'rcog-gtg-64b';
 const R24 = 'rcog-gtg-64';
+const G = 'nhs-ggc-sepsis-572';
 const NT16 = 'ncdc-ntg-2016';
 const NT25 = 'ncdc-ntg-2025';
 const W17 = 'who-maternal-sepsis-2017';
@@ -103,7 +104,23 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
         { heading: '4. Fluids and oxygen', text: 'Lactate over 4 mmol/L or systolic BP 90 or less: crystalloid bolus of 500 mL (sodium 130–154 mmol/L) and refer to critical care. Target oxygen saturation 94–98%.', refs: [{ guidelineId: N255, locator: '1.7.4, 1.9.2, 1.10.1' }] },
         { heading: '5. Escalate', text: 'Moderate–high risk with 2 or more criteria: clinician review within 1 hour; senior decision on antibiotics within 3 hours. Involve the obstetrician and surgical team early to control the source.', refs: [{ guidelineId: N255, locator: '1.7.10–1.7.14, 1.11.4' }] },
         { text: 'Avoid NSAIDs in sepsis (RCOG 2012). Treat any group A streptococcus aggressively.', refs: [{ guidelineId: R, locator: '7, 17' }] },
-        { text: 'RCOG GTG 64 (2024) replaces 64a/64b and stresses "think sepsis", rapid broad-spectrum antibiotics and senior review; its full text could not be read.', refs: [{ guidelineId: R24 }] },
+        { text: 'RCOG GTG 64 (December 2024) replaces 64a/64b: "think sepsis" early in any unwell pregnant or recently pregnant woman, start broad-spectrum antibiotics rapidly, get senior review, and involve infection and critical care specialists early.', refs: [{ guidelineId: R24, locator: 'Summary' }] },
+        {
+          heading: 'Practical steps from a UK unit guideline that follows GTG 64 (NHS GGC 2025)',
+          text: 'Beyond the first hour:',
+          refs: [{ guidelineId: G }],
+          table: {
+            columns: ['Area', 'What to do'],
+            rows: [
+              ['Source control', 'Evacuate the uterus, or drain breast, wound or pelvic abscesses, or excise necrotic tissue when that is the focus.'],
+              ['Fetus', 'CTG at diagnosis from 26+0 weeks; continuous monitoring in labour. Consultant obstetrician decides timing and mode of birth; caution with fetal blood sampling.'],
+              ['Escalate', 'Consultant if no response within 1 hour. Critical care for hypotension needing vasopressors, lactate over 4 mmol/L, pulmonary oedema, renal replacement or reduced consciousness.'],
+              ['VTE', 'Sepsis is a VTE risk factor: give prophylactic LMWH by current weight once platelets are known.'],
+              ['Baby and GAS', 'Inform paediatrics of any baby born to a mother with suspected sepsis and of positive maternal cultures. Invasive Group A strep postpartum: treat mother and baby, barrier nursing.'],
+              ['Avoid', 'No high-dose corticosteroids. Give fluid boluses cautiously in preeclampsia.'],
+            ],
+          },
+        },
       ],
     },
     {

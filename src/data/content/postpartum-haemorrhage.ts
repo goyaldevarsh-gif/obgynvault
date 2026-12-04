@@ -15,6 +15,7 @@ const M = 'mohfw-pph';
 const R = 'rcog-gtg-52';
 const A = 'acog-pb-183';
 const G = 'ggc-pph-2022';
+const V = 'scv-secondary-pph-2018';
 
 export const postpartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
@@ -250,11 +251,22 @@ export const postpartumHaemorrhage: Partial<Topic> = {
             steps: [
               { title: 'Assess', text: 'Temperature, pulse, respiratory rate, BP; estimate loss. If unstable, resuscitate and treat as primary PPH.', tone: 'start' },
               { title: 'Investigate', text: 'Two IV lines; FBC, cross-match 4 units, coagulation, U&E, blood cultures; CRP and lactate if febrile; high vaginal and endocervical swabs. Pelvic ultrasound can help, but diagnosis of RPOC on scan is unreliable.' },
-              { title: 'Treat', text: 'IV antibiotics (local policy; for Indian NCDC endometritis regimens see the Intrapartum Fever & Sepsis topic). Uterotonics: ergometrine 500 µg (not if hypertensive or cardiac disease) plus oxytocin infusion 40 units in 500 mL saline at 125 mL/h.' },
+              { title: 'Treat', text: 'Antibiotics (regimens below; Indian NCDC endometritis regimens are in the Intrapartum Fever & Sepsis topic). Uterotonics: ergometrine 500 µg (not if hypertensive or cardiac disease) plus oxytocin infusion 40 units in 500 mL saline at 125 mL/h.' },
               { title: 'Retained products?', tone: 'decision', branches: [
                 { when: 'Yes, or bleeding continues', then: 'Evacuation performed or supervised by a senior obstetrician; inform the consultant. Risks: perforation and Asherman syndrome.' },
                 { when: 'No', then: 'Continue antibiotics and uterotonics; review if bleeding or fever persists.' },
               ] },
+            ],
+          },
+        },
+        {
+          text: 'Antibiotic regimens (Safer Care Victoria; check against your hospital policy). Admit every woman with secondary PPH after caesarean birth.',
+          refs: [{ guidelineId: V }],
+          table: {
+            columns: ['Situation', 'Regimen', 'Penicillin allergy'],
+            rows: [
+              ['Febrile or septic: IV', 'Ampicillin 2 g stat, then 1 g 6-hourly + metronidazole 500 mg 12-hourly ± gentamicin 5 mg/kg daily; switch to oral after 48 h afebrile', 'Clindamycin 900 mg 8-hourly ± gentamicin 5 mg/kg daily'],
+              ['Not febrile: oral, 7 days', 'Amoxicillin-clavulanate 875/125 mg 12-hourly + metronidazole 400 mg 8-hourly', 'Ciprofloxacin 500 mg 12-hourly + metronidazole 400 mg 12-hourly'],
             ],
           },
         },

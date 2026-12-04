@@ -21,6 +21,7 @@ const B = 'bsh-antid-aide';
 const BR = 'bsh-red-cell-2025';
 const N = 'nice-ta156';
 const NG = 'nice-htg420';
+const K = 'akron-mfm-alloimm-2024';
 
 export const rhIsoimmunisation: Partial<Topic> = {
   status: 'draft',
@@ -166,7 +167,21 @@ export const rhIsoimmunisation: Partial<Topic> = {
         { text: 'Refer to specialist obstetric or fetal medicine care. BSH 2025: refer immune anti-K at first detection whatever the titre, and offer paternal and fetal genotyping.', refs: [{ guidelineId: F, locator: 'Sensitised women' }, { guidelineId: BR, locator: 'Fig. 1' }] },
         { text: 'ACOG: determine the father\'s red cell antigen status as part of initial management. Antibody titres are not appropriate for monitoring Kell sensitisation, and serial titres are not useful after a previously affected fetus or baby.', refs: [{ guidelineId: AM, locator: 'Level A' }] },
         { text: 'Middle cerebral artery peak systolic velocity Doppler, in a centre with trained staff, is the standard non-invasive test for fetal anaemia.', refs: [{ guidelineId: AM, locator: 'Level A' }] },
-        { text: 'Critical titres, MCA cut-offs, intrauterine transfusion criteria and delivery timing could not be verified from the full guideline texts for this draft and are not quoted. Follow your fetal medicine unit\'s protocol.', refs: [{ guidelineId: BR }, { guidelineId: AM }] },
+        { text: 'BSH 2025: offer paternal and fetal genotyping for any clinically significant antibody (cell-free fetal DNA for RHD, RHCE and KEL; timing depends on the method and gestation, so ask the laboratory). Anti-K titre thresholds are uncertain (≥32 versus ≥4 are both used), which is why anti-K is referred at any titre.', refs: [{ guidelineId: BR, locator: '4.6, 6.2 (via Lifeblood summary)' }] },
+        {
+          heading: 'Typical fetal medicine protocol (US MFM unit; follow your own FMU)',
+          text: 'No FOGSI, RCOG or ACOG full text with numeric cut-offs could be read, so these working thresholds come from a hospital MFM protocol that follows ACOG PB 192:',
+          refs: [{ guidelineId: K, locator: 'pp.1–3' }],
+          table: {
+            columns: ['Step', 'Practice'],
+            rows: [
+              ['Titres', 'Every 4 weeks until critical titre (8–32 by laboratory; 16 most used). Use the same laboratory each time. Not for anti-K or after a previously affected pregnancy.'],
+              ['Start MCA Doppler', 'Once titre is critical: MCA PSV every 1–2 weeks. From 18 weeks with anti-K or a previously affected baby; as early as 15 weeks in very high-risk women.'],
+              ['MCA PSV over 1.5 MoM', 'Repeat within 24 hours. If still raised: under 32 weeks fetal blood sampling and intrauterine transfusion; 32–35 weeks individualise; over 35 weeks deliver.'],
+              ['From 32 weeks', 'Add weekly biophysical profile to MCA Doppler.'],
+            ],
+          },
+        },
       ],
     },
   ],
