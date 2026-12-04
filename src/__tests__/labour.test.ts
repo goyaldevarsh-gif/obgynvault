@@ -60,8 +60,13 @@ import { cervixPlateaus, lcgEntryAlerts, partographSummary } from '@/lib/labour'
 describe('Partograph (WHO LCG + NICE)', () => {
   const h = 3_600_000;
   it('flags LCG alert values', () => {
-    expect(lcgEntryAlerts({ t: 0, fhr: 165, pulse: 80, temp: 37.5 })).toEqual(['FHR', 'Temperature']);
+    expect(lcgEntryAlerts({ t: 0, fhr: 165, pulse: 80, temp: 37.5 })).toEqual(['Baseline FHR', 'Temperature']);
     expect(lcgEntryAlerts({ t: 0, fhr: 140, ctx: 4 })).toEqual([]);
+    expect(lcgEntryAlerts({ t: 0, companion: 'N', posture: 'SP', decel: 'L', fluid: 'M+++', position: 'T', caput: '+++', moulding: '++' })).toEqual([
+      'Companion', 'Posture', 'FHR deceleration', 'Amniotic fluid', 'Fetal position', 'Caput',
+    ]);
+    expect(lcgEntryAlerts({ t: 0, urineP: '++', urineA: '+', ctx: 2, ctxDur: 61, dbp: 90 })).toEqual(['Diastolic BP', 'Urine protein', 'Contractions /10 min', 'Contraction duration']);
+    expect(lcgEntryAlerts({ t: 0, companion: 'D', pain: 'Y', fluid: 'M++', urineP: 'Tr', ctx: 5, ctxDur: 60, temp: 37.4 })).toEqual([]);
   });
   it('clock starts when a dilatation is FIRST found and stops at progress', () => {
     const p = cervixPlateaus([{ t: 0, cm: 5 }, { t: 2 * h, cm: 6 }, { t: 4 * h, cm: 6 }], 7 * h);
@@ -82,10 +87,13 @@ describe('Partograph (WHO LCG + NICE)', () => {
   it('second stage (WHO) from full dilatation and NICE pushing milestones', () => {
     const s = partographSummary([{ t: 0, cm: 9 }, { t: h, cm: 10 }, { t: 2 * h, push: true }], 'nulliparous', 4 * h);
     expect(s.current).toBeNull();
-    expect(s.second).toMatchObject({ since: h, limit: 3, alertAt: 4 * h, alert: true });
+    // LCG: from the start of the active second stage = 'P' when marked
+    expect(s.second).toMatchObject({ since: 2 * h, from: 'push', limit: 3, alertAt: 5 * h, alert: false });
+    expect(partographSummary([{ t: 0, cm: 10 }], 'nulliparous', 3 * h).second).toMatchObject({ since: 0, from: 'full', alert: true });
     expect(s.pushing).toMatchObject({ reassessAt: 3 * h, seniorAt: 4 * h });
     const m = partographSummary([{ t: 0, cm: 10 }, { t: 0, push: true }], 'multiparous', h);
     expect(m.second?.limit).toBe(2);
+    expect(m.second?.alertAt).toBe(2 * h);
     expect(m.pushing?.reassessAt).toBe(0.5 * h);
   });
   it('NICE suspected delay: less than 2 cm in 4 h, repeat VE in 2 h', () => {
@@ -122,5 +130,19 @@ describe('Modified WHO partograph (MoHFW Dakshata)', () => {
     expect(m.zoneAtExam).toBe('alert');
     expect(m.zoneNow).toBe('action');
     expect(modifiedPartograph([{ t: 0, cm: 3 }], h)).toBeNull();
+  });
+});
+
+import { dueChecks } from '@/lib/lcg';
+describe('LCG reassessment intervals', () => {
+  const m = 60_000;
+  it('first stage: FHR 30 min, vitals 4 h; second stage: FHR 5 min, no VE timer', () => {
+    const e = [{ t: 0, fhr: 140, pulse: 80, cm: 6 }];
+    const first = dueChecks(e, 31 * m, false);
+    expect(first.find((d) => d.label === 'FHR')).toMatchObject({ dueAt: 30 * m, overdue: true });
+    expect(first.find((d) => d.label === 'Pulse / BP')).toMatchObject({ dueAt: 240 * m, overdue: false });
+    const second = dueChecks(e, 0, true);
+    expect(second.find((d) => d.label === 'FHR')?.every).toBe(5);
+    expect(second.some((d) => d.label.startsWith('VE'))).toBe(false);
   });
 });

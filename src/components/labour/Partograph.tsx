@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, CheckCircle2, ChevronDown, Clock3, Copy, Plus, Trash2 } from 'lucide-react';
 import { CitationChips } from '@/components/content';
 import { InfoLabel, useUndoable } from '@/components/ui';
@@ -6,11 +6,14 @@ import { cx } from '@/lib/format';
 import {
   LCG_DILATATION_LIMIT, LCG_SECOND_STAGE_LIMIT, NICE_PUSHING, lcgEntryAlerts, modifiedPartograph, partographSummary, type Parity, type PartoEntry,
 } from '@/lib/labour';
+import {
+  FIELD, LCG_FIELDS, LCG_SECTIONS, PLAN_EXAMPLES, dueChecks, fieldAlert, lcgAlerts, type LcgField, type LcgObs, type LcgSection, type ObsKey,
+} from '@/lib/lcg';
 
 /**
- * Digital partograph built on the WHO Labour Care Guide (2020), the current WHO partograph.
- * Cervix (X) and descent (O) are plotted against hours of active labour; each dilatation shows its LCG
- * "time at dilatation" window. NICE NG235 delay and pushing checks are shown alongside.
+ * Digital partograph built on the WHO Labour Care Guide (2020) User's Manual: all 7 sections, the Alert column
+ * (Tables 3–7), Assess → Record → Check → Plan, and the paper layout as a sheet. Cervix (X) and descent (O) are
+ * plotted against hours of active labour with each dilatation's lag-time window. NICE NG235 checks alongside.
  */
 const KEY = 'obgynvault.labour-log.v1'; // same key as the old labour log, so existing entries carry over
 const H = 3_600_000;
@@ -21,11 +24,16 @@ interface State {
   entries: PartoEntry[];
   /** Also draw the older (modified WHO) partograph's alert and action lines, as on the MoHFW/Dakshata form. */
   oldLines?: boolean;
+  // LCG Section 1
+  onset?: 'spontaneous' | 'induced';
+  /** datetime-local string, or 'U' for unknown time. */
+  rom?: string;
+  risk?: string;
 }
 function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '') as Partial<State>;
-    return { label: s.label ?? '', parity: s.parity ?? 'nulliparous', entries: Array.isArray(s.entries) ? s.entries : [], oldLines: !!s.oldLines };
+    return { ...s, label: s.label ?? '', parity: s.parity ?? 'nulliparous', entries: Array.isArray(s.entries) ? s.entries : [], oldLines: !!s.oldLines };
   } catch {
     return { label: '', parity: 'nulliparous', entries: [] };
   }
@@ -46,14 +54,6 @@ function timeFromInput(v: string, now: number) {
   return t;
 }
 
-const VITALS: { key: 'fhr' | 'ctx' | 'pulse' | 'sbp' | 'dbp' | 'temp'; label: string; step?: number }[] = [
-  { key: 'fhr', label: 'FHR' },
-  { key: 'ctx', label: 'Contr./10 min' },
-  { key: 'pulse', label: 'Pulse' },
-  { key: 'sbp', label: 'Systolic' },
-  { key: 'dbp', label: 'Diastolic' },
-  { key: 'temp', label: 'Temp °C', step: 0.1 },
-];
 const input = 'h-11 w-full rounded-xl bg-canvas px-3 text-[15px] font-semibold text-navy ring-1 ring-navy-100 outline-none focus:ring-teal';
 
 function Card({ title, info, children }: { title: string; info?: ReactNode; children: ReactNode }) {
@@ -69,23 +69,128 @@ function Card({ title, info, children }: { title: string; info?: ReactNode; chil
   );
 }
 
-function Chips<T extends string | number>({ options, value, onChange, render }: { options: T[]; value: T | undefined; onChange: (v: T | undefined) => void; render: (v: T) => ReactNode }) {
+/** Field label with its LCG "Alert" column value beside it. */
+function FieldHead({ f, extra }: { f: LcgField; extra?: ReactNode }) {
   return (
-    <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
-      {options.map((o) => (
-        <button
-          key={o}
-          type="button"
-          aria-pressed={value === o}
-          onClick={() => onChange(value === o ? undefined : o)}
-          className={cx('rounded-xl py-2.5 text-sm font-extrabold transition', value === o ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}
-        >
-          {render(o)}
-        </button>
-      ))}
+    <span className="mb-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12px] font-bold text-navy-600">
+      <span>
+        {f.label}
+        {f.unit && <span className="font-semibold text-navy-400"> ({f.unit})</span>}
+        {extra}
+      </span>
+      {f.alertText && <span className="rounded bg-alert-50 px-1.5 py-0.5 text-[10px] font-extrabold text-alert">Alert {f.alertText}</span>}
+    </span>
+  );
+}
+
+function PlanHint({ f, v }: { f: LcgField; v: unknown }) {
+  if (!fieldAlert(f, v)) return null;
+  return (
+    <p className="mt-1 flex gap-1.5 text-[12px] font-semibold leading-snug text-alert">
+      <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden /> {f.plan}
+    </p>
+  );
+}
+
+function ChoiceField({ f, value, onChange }: { f: LcgField; value?: string; onChange: (v: string | undefined) => void }) {
+  const opts = f.options!;
+  return (
+    <div>
+      <FieldHead f={f} />
+      <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${opts.length}, minmax(0, 1fr))` }}>
+        {opts.map((o) => {
+          const on = value === o.v;
+          const bad = fieldAlert(f, o.v);
+          return (
+            <button
+              key={o.v}
+              type="button"
+              aria-pressed={on}
+              title={o.hint}
+              onClick={() => onChange(on ? undefined : o.v)}
+              className={cx(
+                'flex min-h-10 flex-col items-center justify-center rounded-xl px-1 py-1.5 text-[13px] font-extrabold leading-tight transition',
+                on ? (bad ? 'bg-alert text-white' : 'bg-teal text-white') : cx('bg-canvas ring-1', bad ? 'text-alert ring-alert/30' : 'text-navy-600 ring-navy-100'),
+              )}
+            >
+              {o.label}
+              {o.hint && opts.length <= 4 && <span className={cx('text-[9px] font-semibold', on ? 'text-white/85' : 'text-navy-400')}>{o.hint}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <PlanHint f={f} v={value} />
     </div>
   );
 }
+
+function NumField({ f, value, onChange }: { f: LcgField; value?: string; onChange: (v: string) => void }) {
+  const n = value === undefined || value === '' ? undefined : Number(value);
+  const bad = fieldAlert(f, n);
+  return (
+    <label className="block">
+      <FieldHead f={f} />
+      <input
+        type="number"
+        inputMode="decimal"
+        step={f.step ?? 1}
+        value={value ?? ''}
+        onChange={(e) => onChange(e.target.value)}
+        className={cx(input, bad && 'text-alert ring-2 ring-alert')}
+      />
+      <PlanHint f={f} v={n} />
+    </label>
+  );
+}
+
+function Group({ n, title, info, open, onToggle, filled, alerts, children }: { n: number; title: string; info: ReactNode; open: boolean; onToggle: () => void; filled: number; alerts: number; children: ReactNode }) {
+  return (
+    <div className="rounded-xl ring-1 ring-navy-100">
+      <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left">
+        <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-teal-50 text-[11px] font-extrabold text-teal-700 dark:text-teal-200">{n}</span>
+        <span className="flex-1 text-[14px] font-extrabold text-navy">{title}</span>
+        {alerts > 0 && <span className="rounded-full bg-alert px-2 py-0.5 text-[10px] font-extrabold text-white">{alerts} alert</span>}
+        {filled > 0 && alerts === 0 && <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-extrabold text-teal-700 dark:text-teal-200">{filled} filled</span>}
+        <ChevronDown className={cx('size-4 text-navy-400 transition-transform', open && 'rotate-180')} aria-hidden />
+      </button>
+      {open && (
+        <div className="space-y-3 border-t border-navy-100 px-3 pb-3 pt-2.5">
+          <InfoLabel label="How often and what to do" info={info} />
+          {children}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const GROUP_INFO: Record<LcgSection, ReactNode> = {
+  progress: 'Contractions and their duration every 30 min in the first stage, at least every 15 min in the second. Cervix (X) and descent (O) at each vaginal examination, every 4 h unless indicated; descent by abdominal palpation before the VE. Mark P when pushing begins. Alert for the cervix: time at the current dilatation reaches its limit with no progress.',
+  baby: 'FHR for at least 1 minute, during a contraction and for 30 s after: every 30 min in the first stage, every 5 min in the second (record the most significant value in each 15 min). Liquor, position, caput and moulding at each VE (every 4 h unless indicated).',
+  woman: 'Pulse, BP and temperature every 4 h if normal. Urine protein and acetone every 4 h or each time she voids.',
+  supportive: 'Offered continuously; recorded every hour. Companion, pain relief and oral fluid: Y yes, N no (alert), D she declines. Posture: SP supine (alert), MO mobile or any non-supine position.',
+  medication: 'Oxytocin: units per litre and drops per minute, recorded every 60 min while running (leave empty = N). Medicine: name, dose and route (e.g. pethidine 50 mg IM). IV fluids are not routine; only if indicated.',
+  decision: 'After each assessment, record the overall assessment and the plan agreed with the woman. Any observation in the Alert column: alert the senior midwife or doctor and record the assessment and action taken.',
+};
+
+type Draft = Partial<Record<ObsKey, string>>;
+
+function parseDraft(d: Draft, push: boolean, t: number): PartoEntry {
+  const e: PartoEntry = { t };
+  for (const f of LCG_FIELDS) {
+    const v = d[f.key];
+    if (v === undefined || v === '') continue;
+    if (f.kind === 'num') {
+      const n = Number(v);
+      if (!Number.isNaN(n)) (e as unknown as Record<string, unknown>)[f.key] = n;
+    } else if (f.kind === 'text') {
+      if (v.trim()) (e as unknown as Record<string, unknown>)[f.key] = v.trim();
+    } else (e as unknown as Record<string, unknown>)[f.key] = v;
+  }
+  if (push) e.push = true;
+  return e;
+}
+
+const showVal = (k: ObsKey, v: unknown) => (k === 'cm' ? `X ${v}` : k === 'descent' ? `O ${v}/5` : String(v));
 
 export function Partograph() {
   const [st, setStRaw] = useState<State>(load);
@@ -105,49 +210,65 @@ export function Partograph() {
 
   const sum = useMemo(() => partographSummary(st.entries, st.parity, now), [st.entries, st.parity, now]);
   const mp = useMemo(() => (st.oldLines ? modifiedPartograph(st.entries, now) : null), [st.oldLines, st.entries, now]);
-  const fullReached = !!sum.second;
-  const pushed = !!sum.pushing;
+  const due = useMemo(() => dueChecks(st.entries, now, !!sum.second), [st.entries, now, sum.second]);
+  /** Latest value of every field, and which of them meet the Alert column. */
+  const latestAlerts = useMemo(() => {
+    const latest: Partial<LcgObs> = { t: 0 };
+    for (const e of [...st.entries].sort((a, b) => a.t - b.t)) for (const f of LCG_FIELDS) if (e[f.key] !== undefined) (latest as Record<string, unknown>)[f.key] = e[f.key];
+    return lcgAlerts(latest);
+  }, [st.entries]);
 
   // ---- entry form ----
   const [time, setTime] = useState(''); // '' = now
-  const [cm, setCm] = useState<number | undefined>();
-  const [descent, setDescent] = useState<number | undefined>();
+  const [d, setD] = useState<Draft>({});
   const [push, setPush] = useState(false);
-  const [vit, setVit] = useState<Record<string, string>>({});
-  const [note, setNote] = useState('');
-  const [more, setMore] = useState(false);
-  const canSave = cm !== undefined || descent !== undefined || push || note.trim() !== '' || Object.values(vit).some((v) => v !== '');
+  const [open, setOpen] = useState<LcgSection | null>('progress');
+  const set = (k: ObsKey) => (v: string | undefined) => setD((p) => ({ ...p, [k]: v }));
+  const draftEntry = parseDraft(d, push, 0);
+  const canSave = Object.keys(draftEntry).length > 1;
+  const fullReached = !!sum.second;
 
   const save = () => {
     const n = Date.now();
-    const e: PartoEntry = { t: time ? timeFromInput(time, n) : n };
-    if (cm !== undefined) e.cm = cm;
-    if (descent !== undefined) e.descent = descent;
-    if (push) e.push = true;
-    for (const f of VITALS) if (vit[f.key] && !Number.isNaN(Number(vit[f.key]))) e[f.key] = Number(vit[f.key]);
-    if (note.trim()) e.note = note.trim();
+    const e = parseDraft(d, push, time ? timeFromInput(time, n) : n);
     change({ ...st, entries: [...st.entries, e].sort((a, b) => a.t - b.t) }, `Added at ${hhmm(e.t)}`);
     setTime('');
-    setCm(undefined);
-    setDescent(undefined);
+    setD({});
     setPush(false);
-    setVit({});
-    setNote('');
     setNow(n);
   };
 
+  const sectionStats = (sec: LcgSection) => {
+    const fs = LCG_FIELDS.filter((f) => f.section === sec);
+    return { filled: fs.filter((f) => d[f.key] !== undefined && d[f.key] !== '').length + (sec === 'progress' && push ? 1 : 0), alerts: fs.filter((f) => fieldAlert(f, draftEntry[f.key])).length };
+  };
+  const fieldsOf = (sec: LcgSection) => LCG_FIELDS.filter((f) => f.section === sec);
+  const renderField = (f: LcgField) =>
+    f.kind === 'choice' ? (
+      <ChoiceField key={f.key} f={f} value={d[f.key]} onChange={set(f.key)} />
+    ) : f.kind === 'num' ? (
+      <NumField key={f.key} f={f} value={d[f.key]} onChange={set(f.key)} />
+    ) : (
+      <label key={f.key} className="block">
+        <FieldHead f={f} />
+        <input value={d[f.key] ?? ''} onChange={(e) => set(f.key)(e.target.value)} className={input} />
+      </label>
+    );
+
   const copy = async () => {
     const lines = st.entries.map((e) => {
-      const parts = [
-        e.cm !== undefined && `Cx ${e.cm} cm`,
-        e.descent !== undefined && `descent ${e.descent}/5`,
-        e.push && 'P (pushing)',
-        ...VITALS.filter((f) => e[f.key] !== undefined).map((f) => `${f.label} ${e[f.key]}`),
-      ].filter(Boolean);
-      return `${hhmm(e.t)}  ${parts.join(', ')}${e.note ? `; ${e.note}` : ''}`;
+      const parts = LCG_FIELDS.filter((f) => e[f.key] !== undefined).map((f) => `${f.label} ${showVal(f.key, e[f.key])}${fieldAlert(f, e[f.key]) ? ' (ALERT)' : ''}`);
+      if (e.push) parts.push('P (pushing began)');
+      return `${hhmm(e.t)}  ${parts.join(', ')}`;
     });
+    const head = [
+      `WHO Labour Care Guide${st.label ? ` · ${st.label}` : ''} · ${st.parity}${st.onset ? ` · onset ${st.onset}` : ''}`,
+      st.rom ? `Ruptured membranes: ${st.rom === 'U' ? 'unknown time' : st.rom.replace('T', ' ')}` : '',
+      st.risk ? `Risk factors: ${st.risk}` : '',
+      sum.activeStart ? `Active labour diagnosis: ${new Date(sum.activeStart).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' })}` : '',
+    ].filter(Boolean);
     try {
-      await navigator.clipboard.writeText([`Partograph (WHO LCG)${st.label ? ` · ${st.label}` : ''} · ${st.parity}`, ...lines].join('\n'));
+      await navigator.clipboard.writeText([...head, ...lines].join('\n'));
     } catch {
       /* ignore */
     }
@@ -155,15 +276,15 @@ export function Partograph() {
 
   return (
     <>
-      {/* ---- who / parity ---- */}
+      {/* ---- Section 1 ---- */}
       <section className="space-y-3 rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
         <InfoLabel
-          label="How this partograph works"
+          label="1 · Woman & labour at admission"
           info={
             <>
-              This is the <b>WHO Labour Care Guide</b> (2020), WHO's current partograph. It has no alert/action lines. Instead, each dilatation has a time limit: if the
-              cervix stays at the same cm for that long with no progress, it alerts. Start at the first exam that finds <b>5 cm or more</b> (active first stage).
-              Saved only on this phone; use a bed number, not a name.
+              This is the <b>WHO Labour Care Guide</b> (2020), WHO's current partograph, laid out in its 7 sections. Start it when active labour is diagnosed (<b>5 cm or
+              more</b>), whatever the parity or membranes. Each observation has an <b>Alert</b> value: when one is met, the app marks it red (the paper form says circle it),
+              alert the senior midwife or doctor and record the assessment and action. Saved only on this phone; use a bed number, not a name.
             </>
           }
         />
@@ -171,25 +292,34 @@ export function Partograph() {
           <input value={st.label} onChange={(e) => setStRaw({ ...st, label: e.target.value })} placeholder="Bed / label (e.g. Bed 4)" className={input} />
           <div className="grid grid-cols-2 gap-1 rounded-xl bg-canvas p-1 ring-1 ring-navy-100">
             {(['nulliparous', 'multiparous'] as const).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setStRaw({ ...st, parity: p })}
-                className={cx('rounded-lg px-2.5 text-[13px] font-bold', st.parity === p ? 'bg-teal text-white' : 'text-navy-600')}
-              >
+              <button key={p} type="button" onClick={() => setStRaw({ ...st, parity: p })} className={cx('rounded-lg px-2.5 text-[13px] font-bold', st.parity === p ? 'bg-teal text-white' : 'text-navy-600')}>
                 {p === 'nulliparous' ? 'Primi' : 'Multi'}
               </button>
             ))}
           </div>
         </div>
+        <div className="grid grid-cols-2 gap-1 rounded-xl bg-canvas p-1 ring-1 ring-navy-100">
+          {(['spontaneous', 'induced'] as const).map((o) => (
+            <button key={o} type="button" onClick={() => setStRaw({ ...st, onset: st.onset === o ? undefined : o })} className={cx('rounded-lg py-2 text-[13px] font-bold', st.onset === o ? 'bg-teal text-white' : 'text-navy-600')}>
+              {o === 'spontaneous' ? 'Spontaneous onset' : 'Induced'}
+            </button>
+          ))}
+        </div>
+        <div className="grid grid-cols-[1fr_auto] items-end gap-2">
+          <label className="block">
+            <span className="mb-1 block text-[12px] font-bold text-navy-600">Ruptured membranes (date, time)</span>
+            <input type="datetime-local" value={st.rom && st.rom !== 'U' ? st.rom : ''} onChange={(e) => setStRaw({ ...st, rom: e.target.value || undefined })} className={input} />
+          </label>
+          <button type="button" onClick={() => setStRaw({ ...st, rom: st.rom === 'U' ? undefined : 'U' })} className={cx('h-11 rounded-xl px-3 text-sm font-bold', st.rom === 'U' ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+            U
+          </button>
+        </div>
+        <input value={st.risk ?? ''} onChange={(e) => setStRaw({ ...st, risk: e.target.value || undefined })} placeholder="Risk factors (e.g. anaemia, previous stillbirth)" className={input} />
+        <p className="text-[12px] text-navy-500">
+          Active labour diagnosis: <b className="text-navy">{sum.activeStart ? new Date(sum.activeStart).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'set by the first exam at ≥5 cm'}</b>
+        </p>
         <div className="flex items-start gap-2.5 rounded-xl bg-canvas p-3 ring-1 ring-navy-100">
-          <input
-            id="old-lines"
-            type="checkbox"
-            checked={!!st.oldLines}
-            onChange={(e) => setStRaw({ ...st, oldLines: e.target.checked })}
-            className="mt-0.5 size-5 shrink-0 accent-teal"
-          />
+          <input id="old-lines" type="checkbox" checked={!!st.oldLines} onChange={(e) => setStRaw({ ...st, oldLines: e.target.checked })} className="mt-0.5 size-5 shrink-0 accent-teal" />
           <div className="min-w-0 flex-1">
             <label htmlFor="old-lines" className="text-sm font-bold text-navy">Also show old partograph lines (alert / action)</label>
             <InfoLabel
@@ -200,7 +330,7 @@ export function Partograph() {
                   Most Indian labour rooms still use the older (modified WHO) partograph. Turning this on adds its lines to the same chart, and lets you plot from 4 cm: the
                   first record sits <b>on the alert line</b>, which rises 1 cm per hour; the <b>action line</b> is 4 h to its right. On or left of the alert line is normal;
                   crossing it to the right means slow progress (Dakshata: refer to an FRU if you are not at one); birth should happen before the action line is crossed.
-                  WHO (2018) no longer recommends the 1 cm/h rule, so the LCG limits stay the main guide.
+                  The LCG manual notes many women progress slower than 1 cm/h and still have normal births, so the LCG limits stay the main guide.
                 </>
               }
             />
@@ -210,40 +340,51 @@ export function Partograph() {
 
       {/* ---- status ---- */}
       <Status sum={sum} parity={st.parity} now={now} hasEntries={st.entries.length > 0} />
-      {mp && (
-        <Row
-          tone={mp.zoneAtExam === 'action' ? 'alert' : mp.zoneAtExam === 'alert' || mp.zoneNow !== 'left' ? 'warn' : 'ok'}
-          title={
-            mp.zoneAtExam === 'left'
-              ? 'Old partograph: last exam on or left of the alert line'
-              : mp.zoneAtExam === 'alert'
-                ? `Old partograph: ${mp.maxCm} cm plotted right of the alert line`
-                : `Old partograph: ${mp.maxCm} cm plotted past the action line`
-          }
-        >
-          {mp.maxCm === 10
-            ? 'Full dilatation reached.'
-            : mp.zoneNow === mp.zoneAtExam
-              ? mp.zoneNow === 'left'
-                ? `If still ${mp.maxCm} cm, it crosses the alert line at ${hhmm(mp.crossesAlertAt)} and the action line at ${hhmm(mp.crossesActionAt)}.`
-                : mp.zoneNow === 'alert'
-                  ? `Slow progress (Dakshata: refer to an FRU if not at one). Action line at ${hhmm(mp.crossesActionAt)} if still ${mp.maxCm} cm.`
-                  : 'Dakshata: birth should happen before the action line is crossed. Senior decision now.'
-              : `If still ${mp.maxCm} cm now, it is past the ${mp.zoneNow} line (since ${hhmm(mp.zoneNow === 'action' ? mp.crossesActionAt : mp.crossesAlertAt)}). Re-examine.`}
-        </Row>
+      {mp && <OldRow mp={mp} />}
+
+      {latestAlerts.length > 0 && (
+        <section className="space-y-2 rounded-2xl bg-alert-50 p-4 ring-1 ring-alert/30">
+          <p className="flex items-center gap-2 text-[14px] font-extrabold text-alert">
+            <AlertTriangle className="size-4" aria-hidden /> Latest values in the Alert column
+          </p>
+          <ul className="space-y-1.5 text-[13px] text-navy-700">
+            {latestAlerts.map((a) => (
+              <li key={a.key}>
+                <b className="text-alert">
+                  {a.label} {showVal(a.key, a.value)}:
+                </b>{' '}
+                {a.plan}
+              </li>
+            ))}
+          </ul>
+          <p className="text-[12px] font-semibold text-navy-600">Alert the senior midwife or doctor and record the assessment and action (section 7).</p>
+        </section>
+      )}
+
+      {due.length > 0 && (
+        <section className="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
+          <InfoLabel
+            label="Next checks"
+            info="From the LCG Plan column: when the last value was normal, how soon to reassess. FHR every 30 min (5 min in second stage), contractions every 30 min (15 min in second stage), supportive care hourly, pulse/BP/temperature/urine and VE every 4 h unless indicated. Only items you have recorded at least once are tracked."
+          />
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {due.map((x) => (
+              <span key={x.label} className={cx('rounded-full px-2.5 py-1 text-[12px] font-bold', x.overdue ? 'bg-amber-50 text-amber-700 ring-1 ring-amber/40' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+                {x.label} {x.overdue ? `due since ${hhmm(x.dueAt)}` : `at ${hhmm(x.dueAt)}`}
+              </span>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* ---- chart ---- */}
       {(sum.activeStart !== null || mp) && <Chart entries={st.entries} sum={sum} now={now} mp={mp} />}
 
-      {/* ---- add exam ---- */}
-      <Card title="Add exam / observation">
+      {/* ---- add assessment ---- */}
+      <Card title="Add assessment" info="Assess → Record → Check → Plan. Fill only what you assessed at this time; every field is optional. Red chips and the red badge beside each item are the LCG Alert values.">
         <div className="grid grid-cols-[1fr_auto] items-end gap-2">
           <label className="block">
-            <InfoLabel
-              label="Time of exam"
-              info="Enter the time the exam was actually done (so a VE done at 14:30 and written at 15:10 goes in at 14:30). Leave it empty for now. A time later than now is taken as yesterday."
-            />
+            <InfoLabel label="Time" info="The time the assessment was actually done (a VE at 14:30 written at 15:10 goes in at 14:30). Empty = now. A time later than now is taken as yesterday." />
             <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={cx(input, 'mt-1')} />
           </label>
           <button type="button" onClick={() => setTime('')} className={cx('h-11 rounded-xl px-4 text-sm font-bold', time === '' ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
@@ -251,62 +392,91 @@ export function Partograph() {
           </button>
         </div>
 
-        <div className="space-y-1.5">
-          <InfoLabel
-            label="Cervix (cm) · X"
-            info="Plot from 5 cm (WHO LCG). Under 5 cm is the latent phase: the LCG is not started and these limits do not apply (NICE counts established labour from 4 cm; the old partograph also starts at 4 cm, so 4 cm appears when old lines are on). The number under each cm is the LCG time limit at that dilatation."
-          />
-          <div className={cx('grid gap-1.5', st.oldLines ? 'grid-cols-7' : 'grid-cols-6')}>
-            {(st.oldLines ? [4, 5, 6, 7, 8, 9, 10] : [5, 6, 7, 8, 9, 10]).map((c) => (
-              <button
-                key={c}
-                type="button"
-                aria-pressed={cm === c}
-                onClick={() => setCm(cm === c ? undefined : c)}
-                className={cx('flex flex-col items-center rounded-xl py-2 transition', cm === c ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}
-              >
-                <span className="text-[15px] font-extrabold">{c}</span>
-                <span className={cx('text-[10px] font-semibold', cm === c ? 'text-white/85' : 'text-navy-400')}>{LCG_DILATATION_LIMIT[c] ? `${LCG_DILATATION_LIMIT[c]} h` : c === 10 ? 'full' : 'old'}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <InfoLabel
-            label="Descent (fifths palpable) · O"
-            info="Abdominal palpation before the VE: how many fifths of the head are above the pelvic brim. 5/5 = whole head above; 0/5 = none palpable. No alert value; it shows whether the head is coming down."
-          />
-          <Chips options={[5, 4, 3, 2, 1, 0]} value={descent} onChange={setDescent} render={(d) => `${d}/5`} />
-        </div>
-
-        {(fullReached || cm === 10) && !pushed && (
-          <label className="flex items-start gap-2.5 rounded-xl bg-canvas p-3 text-sm font-medium text-navy-700 ring-1 ring-navy-100">
-            <input type="checkbox" checked={push} onChange={(e) => setPush(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-teal" />
-            <span>
-              <b>Pushing started</b> at this time (P on the LCG). Starts the NICE active-pushing clock.
-            </span>
-          </label>
-        )}
-
-        <button type="button" onClick={() => setMore((m) => !m)} aria-expanded={more} className="flex w-full items-center justify-between rounded-xl px-1 text-sm font-bold text-teal-700 dark:text-teal-200">
-          FHR, contractions, vitals, note
-          <ChevronDown className={cx('size-4 transition-transform', more && 'rotate-180')} aria-hidden />
-        </button>
-        {more && (
-          <>
-            <div className="grid grid-cols-3 gap-2">
-              {VITALS.map((f) => (
-                <label key={f.key} className="block">
-                  <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-navy-400">{f.label}</span>
-                  <input type="number" inputMode="decimal" step={f.step ?? 1} value={vit[f.key] ?? ''} onChange={(e) => setVit({ ...vit, [f.key]: e.target.value })} className={input} />
-                </label>
-              ))}
-            </div>
-            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note (liquor, oxytocin, plan…)" className={input} />
-            <p className="text-xs text-navy-500">Flagged against the LCG alert values (FHR &lt;110 or ≥160; contractions ≤2 or &gt;5/10 min; pulse &lt;60 or ≥120; SBP &lt;80 or ≥140; DBP ≥90; temp &lt;35 or ≥37.5 °C).</p>
-          </>
-        )}
+        {(['progress', 'baby', 'woman', 'supportive', 'medication', 'decision'] as LcgSection[]).map((sec) => {
+          const meta = LCG_SECTIONS.find((x) => x.key === sec)!;
+          const { filled, alerts } = sectionStats(sec);
+          return (
+            <Group key={sec} n={meta.n} title={meta.title} info={GROUP_INFO[sec]} open={open === sec} onToggle={() => setOpen(open === sec ? null : sec)} filled={filled} alerts={alerts}>
+              {sec === 'progress' && (
+                <>
+                  <div className="grid grid-cols-2 items-end gap-2">{fieldsOf('progress').filter((f) => f.key === 'ctx' || f.key === 'ctxDur').map(renderField)}</div>
+                  <div>
+                    <FieldHead f={FIELD.cm} extra={<span className="font-semibold text-navy-400"> · alert time at each cm</span>} />
+                    <div className={cx('grid gap-1', st.oldLines ? 'grid-cols-7' : 'grid-cols-6')}>
+                      {(st.oldLines ? [4, 5, 6, 7, 8, 9, 10] : [5, 6, 7, 8, 9, 10]).map((c) => {
+                        const on = d.cm === String(c);
+                        return (
+                          <button key={c} type="button" aria-pressed={on} onClick={() => set('cm')(on ? undefined : String(c))} className={cx('flex flex-col items-center rounded-xl py-2 transition', on ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+                            <span className="text-[15px] font-extrabold">{c}</span>
+                            <span className={cx('text-[10px] font-semibold', on ? 'text-white/85' : 'text-navy-400')}>{LCG_DILATATION_LIMIT[c] ? `≥${LCG_DILATATION_LIMIT[c]} h` : c === 10 ? 'full' : 'old'}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <div>
+                    <FieldHead f={FIELD.descent} extra={<span className="font-semibold text-navy-400"> · fifths above the brim, no alert value</span>} />
+                    <div className="grid grid-cols-6 gap-1">
+                      {[5, 4, 3, 2, 1, 0].map((x) => {
+                        const on = d.descent === String(x);
+                        return (
+                          <button key={x} type="button" aria-pressed={on} onClick={() => set('descent')(on ? undefined : String(x))} className={cx('rounded-xl py-2.5 text-sm font-extrabold', on ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+                            {x}/5
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  {(fullReached || d.cm === '10') && !sum.pushing && (
+                    <label className="flex items-start gap-2.5 rounded-xl bg-canvas p-3 text-sm font-medium text-navy-700 ring-1 ring-navy-100">
+                      <input type="checkbox" checked={push} onChange={(e) => setPush(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-teal" />
+                      <span>
+                        <b>P: pushing began</b> at this time. Starts the LCG active second stage clock ({LCG_SECOND_STAGE_LIMIT[st.parity]} h) and the NICE pushing clock.
+                      </span>
+                    </label>
+                  )}
+                </>
+              )}
+              {sec === 'baby' && (
+                <>
+                  {renderField(FIELD.fhr)}
+                  {fieldsOf('baby').filter((f) => f.key !== 'fhr').map(renderField)}
+                </>
+              )}
+              {sec === 'woman' && (
+                <>
+                  <div className="grid grid-cols-2 items-end gap-2">{fieldsOf('woman').filter((f) => f.kind === 'num').map(renderField)}</div>
+                  {fieldsOf('woman').filter((f) => f.kind === 'choice').map(renderField)}
+                </>
+              )}
+              {sec === 'supportive' && fieldsOf('supportive').map(renderField)}
+              {sec === 'medication' && (
+                <>
+                  <div className="grid grid-cols-2 items-end gap-2">{[FIELD.oxyU, FIELD.oxyDrops].map(renderField)}</div>
+                  {renderField(FIELD.medicine)}
+                  {renderField(FIELD.iv)}
+                </>
+              )}
+              {sec === 'decision' && (
+                <>
+                  {renderField(FIELD.note)}
+                  <div>
+                    <FieldHead f={FIELD.plan} />
+                    <div className="mb-1.5 flex flex-wrap gap-1.5">
+                      {PLAN_EXAMPLES.map((p) => (
+                        <button key={p} type="button" onClick={() => set('plan')(d.plan === p ? '' : p)} className={cx('rounded-full px-2.5 py-1 text-[12px] font-bold', d.plan === p ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+                          {p}
+                        </button>
+                      ))}
+                    </div>
+                    <input value={d.plan ?? ''} onChange={(e) => set('plan')(e.target.value)} className={input} placeholder="Plan agreed with the woman" />
+                  </div>
+                  {renderField(FIELD.initials)}
+                </>
+              )}
+            </Group>
+          );
+        })}
 
         <button
           type="button"
@@ -316,60 +486,164 @@ export function Partograph() {
         >
           <Plus className="size-5" aria-hidden /> Add {time ? `at ${time}` : 'now'}
         </button>
+        <CitationChips refs={[{ guidelineId: 'who-lcg-2020', locator: 'Tables 1, 3–8' }]} />
       </Card>
 
-      {/* ---- entries ---- */}
-      {st.entries.length > 0 && (
-        <Card title={`Entries (${st.entries.length})`}>
-          <ol className="space-y-2">
-            {[...st.entries].reverse().map((e) => {
-              const alerts = lcgEntryAlerts(e);
-              const parts = [
-                e.cm !== undefined && (e.cm < 5 ? `Cx ${e.cm} cm (latent, not plotted)` : `Cx ${e.cm} cm`),
-                e.descent !== undefined && `Descent ${e.descent}/5`,
-                e.push && 'P: pushing started',
-                ...VITALS.filter((f) => e[f.key] !== undefined).map((f) => `${f.label} ${e[f.key]}`),
-              ].filter(Boolean);
-              return (
-                <li key={`${e.t}-${parts.join()}`} className={cx('flex items-start gap-2 rounded-xl p-3 text-sm ring-1', alerts.length ? 'bg-alert-50 ring-alert/30' : 'bg-canvas ring-navy-100')}>
-                  <div className="min-w-0 flex-1">
-                    <p className="flex flex-wrap items-center gap-x-2 font-bold text-navy">
-                      <span>{hhmm(e.t)}</span>
-                      {alerts.length > 0 && <span className="text-xs font-bold text-alert">Alert: {alerts.join(', ')}</span>}
-                    </p>
-                    <p className="mt-0.5 text-navy-600">{parts.join(' · ')}</p>
-                    {e.note && <p className="mt-0.5 text-navy-500">{e.note}</p>}
-                  </div>
-                  <button
-                    type="button"
-                    aria-label={`Delete entry at ${hhmm(e.t)}`}
-                    onClick={() => change({ ...st, entries: st.entries.filter((x) => x !== e) }, `Deleted ${hhmm(e.t)} entry`)}
-                    className="rounded-lg p-1.5 text-navy-400 hover:bg-alert-50 hover:text-alert"
-                  >
-                    <Trash2 className="size-4" aria-hidden />
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={copy} className="flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-navy ring-1 ring-navy-100">
-              <Copy className="size-4" aria-hidden /> Copy as text
-            </button>
-            <button
-              type="button"
-              onClick={() => change({ label: '', parity: st.parity, entries: [] }, 'Cleared for a new labour')}
-              className="flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-alert ring-1 ring-alert/30"
-            >
-              <Trash2 className="size-4" aria-hidden /> New labour
-            </button>
-          </div>
-        </Card>
-      )}
+      {st.entries.length > 0 && <Sheet st={st} sum={sum} onDelete={(e) => change({ ...st, entries: st.entries.filter((x) => x !== e) }, `Deleted ${hhmm(e.t)} entry`)} onCopy={copy} onClear={() => change({ label: '', parity: st.parity, entries: [], oldLines: st.oldLines }, 'Cleared for a new labour')} />}
 
       <Limits parity={st.parity} />
       {bar}
     </>
+  );
+}
+
+function OldRow({ mp }: { mp: NonNullable<ReturnType<typeof modifiedPartograph>> }) {
+  return (
+    <Row
+      tone={mp.zoneAtExam === 'action' ? 'alert' : mp.zoneAtExam === 'alert' || mp.zoneNow !== 'left' ? 'warn' : 'ok'}
+      title={
+        mp.zoneAtExam === 'left'
+          ? 'Old partograph: last exam on or left of the alert line'
+          : mp.zoneAtExam === 'alert'
+            ? `Old partograph: ${mp.maxCm} cm plotted right of the alert line`
+            : `Old partograph: ${mp.maxCm} cm plotted past the action line`
+      }
+    >
+      {mp.maxCm === 10
+        ? 'Full dilatation reached.'
+        : mp.zoneNow === mp.zoneAtExam
+          ? mp.zoneNow === 'left'
+            ? `If still ${mp.maxCm} cm, it crosses the alert line at ${hhmm(mp.crossesAlertAt)} and the action line at ${hhmm(mp.crossesActionAt)}.`
+            : mp.zoneNow === 'alert'
+              ? `Slow progress (Dakshata: refer to an FRU if not at one). Action line at ${hhmm(mp.crossesActionAt)} if still ${mp.maxCm} cm.`
+              : 'Dakshata: birth should happen before the action line is crossed. Senior decision now.'
+          : `If still ${mp.maxCm} cm now, it is past the ${mp.zoneNow} line (since ${hhmm(mp.zoneNow === 'action' ? mp.crossesActionAt : mp.crossesAlertAt)}). Re-examine.`}
+    </Row>
+  );
+}
+
+// ---------------- LCG sheet (the paper layout: rows by section, one column per assessment) ----------------
+function Sheet({ st, sum, onDelete, onCopy, onClear }: { st: State; sum: ReturnType<typeof partographSummary>; onDelete: (e: PartoEntry) => void; onCopy: () => void; onClear: () => void }) {
+  const [sel, setSel] = useState<number | null>(null);
+  const cols = [...st.entries].sort((a, b) => a.t - b.t);
+  const origin = sum.activeStart;
+  const rows = LCG_SECTIONS.map((s) => ({ s, fields: LCG_FIELDS.filter((f) => f.section === s.key && cols.some((e) => e[f.key] !== undefined)) }));
+  const anyPush = cols.some((e) => e.push);
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth;
+  }, [cols.length]);
+  const selected = sel === null ? null : cols[sel];
+  const inSecond = (t: number) => !!sum.second && t >= (sum.plateaus.find((p) => p.cm === 10)?.from ?? Infinity);
+  return (
+    <section className="space-y-3 rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
+      <InfoLabel
+        label={`Labour Care Guide sheet (${cols.length})`}
+        info="Same layout as the paper LCG: each row shows its Alert value on the left, then one column per assessment. Red circled = meets the Alert value. Shaded columns = second stage. Tap a time to delete that assessment (you can undo)."
+      />
+      <div ref={scroller} className="overflow-x-auto">
+        <table className="border-separate border-spacing-0 text-[12px]">
+          <thead>
+            <tr>
+              <th className="sticky left-0 z-10 w-[8.5rem] min-w-[8.5rem] bg-surface pr-2 shadow-[1px_0_0_var(--color-navy-100)] text-left text-[10px] font-bold uppercase text-navy-400">
+                Time <span className="text-alert">· Alert value</span>
+              </th>
+              {cols.map((e, i) => (
+                <th key={i} className={cx('px-0.5', inSecond(e.t) && 'bg-teal-50')}>
+                  <button type="button" onClick={() => setSel(sel === i ? null : i)} className={cx('min-w-11 rounded-lg px-1 py-1 text-[11px] font-extrabold', sel === i ? 'bg-teal text-white' : 'text-navy')}>
+                    {hhmm(e.t)}
+                  </button>
+                </th>
+              ))}
+            </tr>
+            {origin !== null && (
+              <tr>
+                <th className="sticky left-0 z-10 w-[8.5rem] min-w-[8.5rem] bg-surface pr-2 shadow-[1px_0_0_var(--color-navy-100)] text-left text-[10px] font-bold uppercase text-navy-400">Hours</th>
+                {cols.map((e, i) => (
+                  <th key={i} className={cx('text-[10px] font-semibold text-navy-400', inSecond(e.t) && 'bg-teal-50')}>
+                    {e.t >= origin ? ((e.t - origin) / H).toFixed(1) : '–'}
+                  </th>
+                ))}
+              </tr>
+            )}
+          </thead>
+          <tbody>
+            {rows.map(({ s, fields }) => {
+              const extra = s.key === 'progress' && anyPush;
+              if (!fields.length && !extra) return null;
+              return (
+                <Fragment key={s.key}>
+                  <tr>
+                    <td className="sticky left-0 z-10 w-[8.5rem] min-w-[8.5rem] bg-surface pr-2 shadow-[1px_0_0_var(--color-navy-100)] pb-0.5 pt-3 text-[10px] font-extrabold uppercase tracking-wide text-teal-700 dark:text-teal-200">
+                      {s.n} · {s.title}
+                    </td>
+                    <td colSpan={cols.length} />
+                  </tr>
+                  {fields.map((f) => (
+                    <tr key={f.key}>
+                      <td className="sticky left-0 z-10 w-[8.5rem] min-w-[8.5rem] bg-surface pr-2 shadow-[1px_0_0_var(--color-navy-100)] border-t border-navy-100 py-1 leading-tight">
+                        <span className="block font-bold text-navy">{f.label}</span>
+                        {(f.alertText || f.key === 'cm') && <span className="block text-[10px] font-extrabold text-alert">{f.key === 'cm' ? 'time at cm (see chart)' : f.alertText}</span>}
+                      </td>
+                      {cols.map((e, i) => {
+                        const v = e[f.key];
+                        const bad = fieldAlert(f, v);
+                        return (
+                          <td key={i} className={cx('border-t border-navy-100 px-0.5 py-1 text-center', inSecond(e.t) && 'bg-teal-50', sel === i && 'bg-teal-50')}>
+                            {v !== undefined && (
+                              <span className={cx('inline-block max-w-24 truncate rounded-full px-1.5 font-bold', bad ? 'text-alert ring-2 ring-alert' : 'text-navy')}>
+                                {showVal(f.key, v)}
+                              </span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                  {extra && (
+                    <tr>
+                      <td className="sticky left-0 z-10 w-[8.5rem] min-w-[8.5rem] bg-surface pr-2 shadow-[1px_0_0_var(--color-navy-100)] border-t border-navy-100 py-1 leading-tight">
+                        <span className="block font-bold text-navy">Pushing (P)</span>
+                        <span className="block text-[10px] font-extrabold text-alert">≥{LCG_SECOND_STAGE_LIMIT[st.parity]}h not born</span>
+                      </td>
+                      {cols.map((e, i) => (
+                        <td key={i} className={cx('border-t border-navy-100 text-center font-extrabold text-teal-700 dark:text-teal-200', inSecond(e.t) && 'bg-teal-50')}>
+                          {e.push ? 'P' : ''}
+                        </td>
+                      ))}
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {selected && (
+        <div className="flex items-center justify-between gap-2 rounded-xl bg-canvas px-3 py-2 ring-1 ring-navy-100">
+          <span className="text-sm font-bold text-navy">Assessment at {hhmm(selected.t)}</span>
+          <button
+            type="button"
+            onClick={() => {
+              onDelete(selected);
+              setSel(null);
+            }}
+            className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-bold text-alert ring-1 ring-alert/30"
+          >
+            <Trash2 className="size-4" aria-hidden /> Delete
+          </button>
+        </div>
+      )}
+      <p className="text-[11px] text-navy-500">If labour goes beyond 12 h, the paper LCG says to continue on a new form; here the sheet simply continues.</p>
+      <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={onCopy} className="flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-navy ring-1 ring-navy-100">
+          <Copy className="size-4" aria-hidden /> Copy as text
+        </button>
+        <button type="button" onClick={onClear} className="flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-alert ring-1 ring-alert/30">
+          <Trash2 className="size-4" aria-hidden /> New labour
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -427,14 +701,19 @@ function Status({ sum, parity, now, hasEntries }: { sum: ReturnType<typeof parto
       )}
       {sum.nextVeAt && !sum.niceDelay && <Row tone="info" title={`Next VE due about ${hhmm(sum.nextVeAt)}`}>Every 4 h unless indicated sooner (WHO LCG, NICE).</Row>}
       {sum.second && (
-        <Row tone={sum.second.alert ? 'alert' : 'ok'} title={`Second stage: ${dur(sum.second.hours)} since full dilatation (${hhmm(sum.second.since)})`}>
-          {sum.second.alert ? `WHO LCG alert: not born within ${sum.second.limit} h. Senior review.` : `WHO LCG alert at ${hhmm(sum.second.alertAt)} (${sum.second.limit} h, ${parity}).`}
+        <Row
+          tone={sum.second.alert ? 'alert' : 'ok'}
+          title={`Second stage: ${dur(sum.second.hours)} since ${sum.second.from === 'push' ? 'pushing began (P)' : 'full dilatation'} (${hhmm(sum.second.since)})`}
+        >
+          {sum.second.alert
+            ? `WHO LCG alert: birth not completed ${sum.second.limit} h from the start of the active second stage. Alert a senior; record assessment and plan.`
+            : `WHO LCG alert at ${hhmm(sum.second.alertAt)} (${sum.second.limit} h, ${parity}).${sum.second.from === 'full' ? ' Counted from full dilatation until you mark P; the LCG counts from the start of the active second stage.' : ''}`}
           {!sum.second.alert && <Bar frac={sum.second.hours / sum.second.limit} alert={false} />}
         </Row>
       )}
       {sum.second && !sum.pushing && (
         <Row tone="info" title="Pushing not marked yet">
-          Mark “Pushing started” in a new entry to start the NICE clock. With an epidural, NICE allows a passive stage of up to {m.passiveEpidural} h first.
+          Mark P (pushing began) in a new entry: it starts the LCG active second stage clock and the NICE pushing clock. With an epidural, NICE allows a passive stage of up to {m.passiveEpidural} h first.
         </Row>
       )}
       {sum.pushing && (
@@ -484,7 +763,7 @@ function Chart({ entries, sum, now, mp }: { entries: PartoEntry[]; sum: ReturnTy
 
   const cxPts = entries.filter((e) => e.cm !== undefined && e.cm >= minCm && e.t >= origin);
   const dPts = entries.filter((e) => e.descent !== undefined && e.t >= origin - H);
-  const obs = entries.filter((e) => e.t >= origin && (['fhr', 'ctx', 'pulse', 'sbp', 'dbp', 'temp'] as const).some((k) => e[k] !== undefined));
+  const obs = entries.filter((e) => e.t >= origin && LCG_FIELDS.some((f) => f.key !== 'cm' && f.key !== 'descent' && e[f.key] !== undefined));
   const push = entries.find((e) => e.push);
   const clipX = (t: number) => Math.min(x(t), L + hours * W);
 
@@ -605,9 +884,9 @@ function Chart({ entries, sum, now, mp }: { entries: PartoEntry[]; sum: ReturnTy
         </svg>
       </div>
       <p className="mt-2 px-1 text-[11px] leading-snug text-navy-500">
-        Hour 0 = first exam at ≥5 cm{mp ? ' (or 4 cm with old lines on)' : ''}. Numbers beside each cm = LCG time allowed there. Obs dots turn red when a vital sign meets an LCG alert value. Shaded = second stage.
+        Hour 0 = first exam at ≥5 cm{mp ? ' (or 4 cm with old lines on)' : ''}. Numbers beside each cm = LCG time allowed there. Obs dots = other assessments; red when anything meets the LCG Alert column. Shaded = second stage.
       </p>
-      <CitationChips refs={[{ guidelineId: 'who-lcg-2020', locator: 'Section 5; Labour progress' }]} />
+      <CitationChips refs={[{ guidelineId: 'who-lcg-2020', locator: 'Table 6; Fig. 7' }]} />
     </section>
   );
 }
@@ -646,11 +925,16 @@ function Limits({ parity }: { parity: Parity }) {
                 </tr>
                 <tr>
                   <td className="px-2.5 py-2 font-bold text-navy">VE</td>
-                  <td className="px-2.5 py-2" colSpan={2}>Every 4 h unless indicated sooner</td>
+                  <td className="px-2.5 py-2" colSpan={2}>Every 4 h unless indicated sooner (LCG: an earlier VE only if it will add to the decision)</td>
+                </tr>
+                <tr>
+                  <td className="px-2.5 py-2 font-bold text-navy">FHR / contractions</td>
+                  <td className="px-2.5 py-2">FHR every 30 min (2nd stage every 5 min); contractions every 30 min (2nd stage at least every 15 min)</td>
+                  <td className="px-2.5 py-2">–</td>
                 </tr>
                 <tr>
                   <td className="px-2.5 py-2 font-bold text-navy">2nd stage ({parity === 'nulliparous' ? 'primi' : 'multi'})</td>
-                  <td className="px-2.5 py-2">Alert if not born by {LCG_SECOND_STAGE_LIMIT[parity]} h of the active second stage (this app counts from the first exam at 10 cm)</td>
+                  <td className="px-2.5 py-2">Alert if birth not completed {LCG_SECOND_STAGE_LIMIT[parity]} h from the start of the active second stage (the app counts from P; from 10 cm until P is marked)</td>
                   <td className="px-2.5 py-2">
                     From active pushing: reassess at {dur(m.reassess)}; senior review if birth not imminent at {dur(m.senior)}; most born within {m.expected} h. Epidural: passive stage up to {m.passiveEpidural} h may come first
                   </td>
@@ -669,7 +953,7 @@ function Limits({ parity }: { parity: Parity }) {
           </p>
           <CitationChips
             refs={[
-              { guidelineId: 'who-lcg-2020', locator: 'Section 5' },
+              { guidelineId: 'who-lcg-2020', locator: 'Tables 4 and 6' },
               { guidelineId: 'who-intrapartum-2018', locator: 'Executive summary' },
               { guidelineId: 'mohfw-dakshata-2015', locator: 'Session 1.11' },
               { guidelineId: 'nice-ng235', locator: 'Rec 1.8.1, 1.8.19, 1.8.42–1.8.49, 1.9.25–1.9.28, 1.10.20' },

@@ -1,3 +1,4 @@
+import { lcgAlerts, type LcgObs } from './lcg';
 /**
  * Labour room decision aids. Pure functions so they can be unit tested.
  * Every threshold here is taken from a cited guideline (see the Labour Room page); nothing is invented.
@@ -150,7 +151,7 @@ export function mewsLevel(total: number, concern: boolean): MewsLevel {
   return order[i];
 }
 
-// ---------- Labour log: WHO LCG alert values (Sections 3–5) ----------
+// ---------- Labour log: WHO LCG alert values (all sections, see lib/lcg.ts) ----------
 export interface LogEntry {
   t: number; // epoch ms
   cm?: number;
@@ -163,26 +164,15 @@ export interface LogEntry {
   note?: string;
 }
 
-/** Alert labels for one entry, using the WHO Labour Care Guide alert values. */
-export function lcgEntryAlerts(e: LogEntry): string[] {
-  const a: string[] = [];
-  if (e.fhr !== undefined && (e.fhr < 110 || e.fhr >= 160)) a.push('FHR');
-  if (e.ctx !== undefined && (e.ctx <= 2 || e.ctx > 5)) a.push('Contractions');
-  if (e.pulse !== undefined && (e.pulse < 60 || e.pulse >= 120)) a.push('Pulse');
-  if (e.sbp !== undefined && (e.sbp < 80 || e.sbp >= 140)) a.push('Systolic BP');
-  if (e.dbp !== undefined && e.dbp >= 90) a.push('Diastolic BP');
-  if (e.temp !== undefined && (e.temp < 35 || e.temp >= 37.5)) a.push('Temperature');
-  return a;
+/** Alert labels for one entry, using the WHO Labour Care Guide "Alert" column (all sections). */
+export function lcgEntryAlerts(e: Partial<LcgObs>): string[] {
+  return lcgAlerts(e).map((a) => a.label);
 }
 
 // ---------- Partograph: WHO Labour Care Guide (2020) Section 5 + NICE NG235 ----------
 export type Parity = 'nulliparous' | 'multiparous';
-export interface PartoEntry extends LogEntry {
-  /** Fifths of the head palpable above the brim (5 = whole head, 0 = none). */
-  descent?: number;
-  /** 'P' on the LCG: pushing began at this time. */
-  push?: boolean;
-}
+/** One LCG assessment (all seven sections; see lib/lcg.ts). */
+export type PartoEntry = LcgObs;
 
 const H = 3_600_000;
 
@@ -244,8 +234,11 @@ export interface PartoSummary {
   activeStart: number | null;
   plateaus: Plateau[];
   current: Plateau | null;
-  /** WHO LCG second stage clock, counted from the first exam at full dilatation. */
-  second: Clock | null;
+  /**
+   * WHO LCG second stage clock: "birth is not completed by 3 hours from the start of the active second stage"
+   * (nulliparous; 2 h multiparous). Counted from 'P' (pushing began) when marked, otherwise from the first exam at 10 cm.
+   */
+  second: (Clock & { from: 'push' | 'full' }) | null;
   /** NICE active pushing clock, from the 'P' entry. */
   pushing: { since: number; hours: number; reassessAt: number; seniorAt: number } | null;
   /** NICE NG235 rec 1.8.42/1.8.45: less than 2 cm in about 4 h (≥3.75 h between exams). */
@@ -259,13 +252,15 @@ export function partographSummary(entries: PartoEntry[], parity: Parity, now: nu
   const activeStart = plateaus[0]?.from ?? null;
   const last = plateaus[plateaus.length - 1] ?? null;
   const full = plateaus.find((p) => p.cm === 10);
-  let second: Clock | null = null;
+  const p = entries.filter((e) => e.push).sort((a, b) => a.t - b.t)[0];
+  let second: PartoSummary['second'] = null;
   if (full) {
     const limit = LCG_SECOND_STAGE_LIMIT[parity];
-    const alertAt = full.from + limit * H;
-    second = { since: full.from, hours: (now - full.from) / H, limit, alertAt, alert: now >= alertAt };
+    const fromPush = p && p.t >= full.from;
+    const since = fromPush ? p.t : full.from;
+    const alertAt = since + limit * H;
+    second = { since, from: fromPush ? 'push' : 'full', hours: (now - since) / H, limit, alertAt, alert: now >= alertAt };
   }
-  const p = entries.filter((e) => e.push).sort((a, b) => a.t - b.t)[0];
   const m = NICE_PUSHING[parity];
   const pushing = p ? { since: p.t, hours: (now - p.t) / H, reassessAt: p.t + m.reassess * H, seniorAt: p.t + m.senior * H } : null;
 
