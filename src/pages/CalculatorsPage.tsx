@@ -5,6 +5,7 @@ import { useToast } from '@/store/ToastContext';
 import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CitationChips } from '@/components/content';
+import { Picker } from '@/components/ui';
 import { cx } from '@/lib/format';
 import { CALCULATORS, CALC_GROUPS, type CalcKey } from '@/config/calculators';
 import { VteCalc, AntiDCalc, HcgCalc, MgCalc, RobsonCalc, GestosisCalc } from '@/pages/MoreCalcs';
@@ -22,9 +23,6 @@ export default function CalculatorsPage() {
   const c = params.get('c') as CalcKey | null;
   const calc = c && CALCULATORS.some((x) => x.key === c) ? c : null;
   const open = (k: CalcKey | null) => setParams(k ? { c: k } : {}, { replace: !!calc && !!k });
-  useEffect(() => {
-    if (calc) document.getElementById(`calc-${calc}`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
-  }, [calc]);
   return (
     <div>
       <PageHeader title="Calculators" subtitle={calc ? undefined : 'Quick bedside maths, each linked to its guideline source.'} />
@@ -59,25 +57,7 @@ export default function CalculatorsPage() {
             <button type="button" onClick={() => open(null)} className="flex items-center gap-1 text-sm font-bold text-teal-700">
               <ChevronLeft className="size-4" aria-hidden /> All calculators
             </button>
-            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-              {CALCULATORS.map((x) => {
-                const Icon = x.icon;
-                return (
-                  <button
-                    key={x.key}
-                    id={`calc-${x.key}`}
-                    type="button"
-                    onClick={() => open(x.key)}
-                    className={cx(
-                      'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold transition',
-                      calc === x.key ? 'bg-teal-solid text-white' : 'bg-surface text-navy-600 ring-1 ring-navy-100',
-                    )}
-                  >
-                    <Icon className="size-4" aria-hidden /> {x.label}
-                  </button>
-                );
-              })}
-            </div>
+            <Picker label="Calculator" value={calc} onChange={(v) => open(v as CalcKey)} options={[...CALCULATORS].sort((a, b) => CALC_GROUPS.indexOf(a.group) - CALC_GROUPS.indexOf(b.group)).map((x) => ({ value: x.key, label: x.label, hint: x.hint, group: x.group }))} />
             {calc === 'dates' || calc === 'scan' || calc === 'ivf' ? (
               <DatingPage focus={calc} />
             ) : (

@@ -79,7 +79,7 @@ export default function AboutPage() {
     <div>
       <PageHeader title="Help & About" />
       <div className="space-y-4 px-4 pb-6 md:px-6">
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0" role="group" aria-label="Help sections">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Help sections">
           {TABS.map((t) => (
             <Chip key={t.key} active={tab === t.key} onClick={() => setTab(t.key)}>{t.label}</Chip>
           ))}

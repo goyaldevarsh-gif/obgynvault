@@ -33,7 +33,7 @@ export default function GuidelinesLibraryPage() {
       <PageHeader title="Guidelines library" />
       <div className="space-y-4 px-4 md:px-6">
         <SearchField value={q} onChange={setQ} placeholder="Filter by title or reference (e.g. NG133)" aria-label="Filter guidelines" />
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
+        <div className="flex flex-wrap gap-2">
           <Chip active={!source} onClick={() => setSource(null)}>All sources</Chip>
           {sourcesWithDocs.map((s) => (
             <Chip key={s.id} active={source === s.id} onClick={() => setSource(s.id)}>

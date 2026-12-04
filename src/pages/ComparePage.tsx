@@ -1,9 +1,10 @@
 import { ArrowRight, GitCompareArrows } from 'lucide-react';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { SourceBadge } from '@/components/content';
-import { Chip, SampleNotice } from '@/components/ui';
+import { Chip, Picker, SampleNotice } from '@/components/ui';
+import { CONTENTS, locateTopic } from '@/config/contents';
 import { getGuideline, getSource, TOPICS } from '@/data';
 import type { SourceId } from '@/types/content';
 
@@ -21,10 +22,6 @@ export default function ComparePage() {
     topic?.positions?.forEach((p) => p.entries.forEach((e) => ids.add(getGuideline(e.guidelineId)!.sourceId)));
     return [...ids].sort((a, b) => getSource(a).priority - getSource(b).priority);
   }, [topic]);
-
-  useEffect(() => {
-    document.querySelector('[data-active-topic="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }, [topic?.slug]);
 
   const hidden = new Set((params.get('hide') ?? '').split(',').filter(Boolean));
   const shown = sources.filter((s) => !hidden.has(s));
@@ -56,13 +53,17 @@ export default function ComparePage() {
       <div className="space-y-4 px-4 md:px-6">
         <section>
           <h2 className="mb-2 text-xs font-bold uppercase tracking-wider text-navy-400">Topic</h2>
-          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-            {comparable.map((t) => (
-              <Chip key={t.slug} data-active-topic={t.slug === topic.slug} active={t.slug === topic.slug} onClick={() => update({ topic: t.slug, hide: null })}>
-                {t.title}
-              </Chip>
-            ))}
-          </div>
+          <Picker
+            label="Topic"
+            value={topic.slug}
+            onChange={(v) => update({ topic: v, hide: null })}
+            options={comparable
+              .map((t) => {
+                const at = locateTopic(t.slug);
+                return { value: t.slug, label: t.title, group: at ? `${at.specialty.label} › ${at.category.label}` : undefined, order: at ? CONTENTS.indexOf(at.specialty) * 100 + at.specialty.categories.indexOf(at.category) : 999 };
+              })
+              .sort((a, b) => a.order - b.order || a.label.localeCompare(b.label))}
+          />
         </section>
 
         <section>

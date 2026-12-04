@@ -20,6 +20,7 @@ const FIGURES = TOPICS.flatMap((t) =>
  */
 export default function LibraryPage() {
   const [filter, setFilter] = useState('');
+  const [allFigs, setAllFigs] = useState(false);
   const f = filter.trim().toLowerCase();
   const matches = useMemo(
     () =>
@@ -91,12 +92,12 @@ export default function LibraryPage() {
                 <h2 className="mb-2 flex items-center gap-1.5 px-1 text-[11.5px] font-bold uppercase tracking-wider text-navy-400">
                   <Images className="size-3.5" aria-hidden /> Figures in the library
                 </h2>
-                <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 lg:grid-cols-4">
-                  {FIGURES.map((x) => (
+                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+                  {(allFigs ? FIGURES : FIGURES.slice(0, 4)).map((x) => (
                     <Link
                       key={x.src}
                       to={`/topics/${x.slug}#${x.sec}`}
-                      className="group w-[46%] shrink-0 snap-start overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70 transition hover:ring-teal/50 sm:w-[30%] md:w-auto"
+                      className="group overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70 transition hover:ring-teal/50"
                     >
                       <span className="block aspect-[4/3] bg-white p-1.5">
                         <img src={`${import.meta.env.BASE_URL}figures/${x.src}`} alt={x.alt} loading="lazy" className="size-full object-contain" />
@@ -108,6 +109,11 @@ export default function LibraryPage() {
                     </Link>
                   ))}
                 </div>
+                {FIGURES.length > 4 && (
+                  <button type="button" onClick={() => setAllFigs(!allFigs)} className="mt-2 inline-flex min-h-10 items-center px-1 text-[13.5px] font-bold text-teal-700 dark:text-teal-200">
+                    {allFigs ? 'Show fewer' : `Show all ${FIGURES.length} figures`}
+                  </button>
+                )}
               </section>
             )}
 

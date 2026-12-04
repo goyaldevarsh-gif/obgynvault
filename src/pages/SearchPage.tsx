@@ -236,7 +236,7 @@ export default function SearchPage() {
           </div>
         ) : (
           <>
-            <div role="group" aria-label="Result type" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
+            <div role="group" aria-label="Result type" className="flex flex-wrap gap-2">
               <Chip active={filter === 'all'} count={total} onClick={() => setFilter('all')}>All</Chip>
               <Chip active={filter === 'topic'} count={topics.length} onClick={() => setFilter('topic')}>Topics</Chip>
               <Chip active={filter === 'tool'} count={tools.length} onClick={() => setFilter('tool')}>Tools &amp; drugs</Chip>
