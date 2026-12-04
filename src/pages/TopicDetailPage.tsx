@@ -46,6 +46,7 @@ export default function TopicDetailPage() {
   const [activeId, setActiveId] = useState('');
   const [allKeys, setAllKeys] = useState(false);
   const [bgOpen, setBgOpen] = useState(false);
+  const [statusInfo, setStatusInfo] = useState(false);
   useEffect(() => {
     const onScroll = () => {
       const map = document.getElementById('contents');
@@ -235,8 +236,33 @@ export default function TopicDetailPage() {
             <Link to={`/library/${topic.specialty}`} className="text-xs font-bold uppercase tracking-wide text-teal-700">{sp.label}</Link>
             <span className="text-xs text-navy-300">/</span>
             <span className="text-xs font-semibold text-navy-500">{topic.category}</span>
-            <StatusBadge status={status} />
+            {status === 'verified' ? (
+              <StatusBadge status={status} />
+            ) : (
+              <button type="button" onClick={() => setStatusInfo((o) => !o)} aria-expanded={statusInfo} className="rounded-md">
+                <StatusBadge status={status} />
+              </button>
+            )}
           </div>
+          {statusInfo && status !== 'verified' && (
+            <p className="mb-2 rounded-xl bg-canvas px-3 py-2 text-xs leading-snug text-navy-600 ring-1 ring-navy-100">
+              {status === 'sample'
+                ? 'Sample content for demonstration only.'
+                : 'Written from the cited guidelines, but a doctor has not checked it yet. Use it with the original guideline.'}
+              {status !== 'sample' && (
+                <>
+                  {' '}
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById('help-verify')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                    className="font-bold text-teal-700"
+                  >
+                    Checked it? Tell us
+                  </button>
+                </>
+              )}
+            </p>
+          )}
           <div className="flex items-start gap-3">
             <span className={`mt-0.5 grid size-11 shrink-0 place-items-center rounded-2xl ${topic.emergency ? 'bg-alert-50 text-alert' : `${sp.tint} ${sp.fg}`}`}>
               <TopicIcon className="size-6" aria-hidden />
@@ -426,7 +452,7 @@ export default function TopicDetailPage() {
                 <span className="text-navy-500">See every source side by side for this topic.</span>
               </span>
             </Link>) : null}
-            {topic.status !== 'sample' && <ReaderCheckCard slug={topic.slug} />}
+            {topic.status !== 'sample' && <div id="help-verify"><ReaderCheckCard slug={topic.slug} /></div>}
             <p className="text-xs text-navy-400">Last updated {formatDate(topic.updatedAt)}{topic.status === 'sample' ? ' (sample date)' : ''} · Guidelines last checked {formatDate(WATCH.lastChecked)}</p>
           </>
         )}
