@@ -1,4 +1,5 @@
-import { Bookmark, ChevronDown, ChevronRight, CircleHelp, History, NotebookPen, Palette, PlayCircle, Trash2, UserRound } from 'lucide-react';
+import { Bookmark, ChevronDown, ChevronRight, CircleHelp, History, NotebookPen, Palette, PlayCircle, Settings, Trash2, UserRound } from 'lucide-react';
+import { readJSON, writeJSON } from '@/lib/storage';
 import { useEffect, useRef, useState } from 'react';
 import { showGettingStarted } from '@/components/onboarding/GettingStarted';
 import { saveName, useName } from '@/lib/profile';
@@ -16,6 +17,7 @@ import { ReadingSettingsPanel } from '@/components/settings/ReadingSettings';
 import type { BookmarkKind } from '@/types/content';
 
 type Tab = 'saved' | 'notes' | 'history';
+const SETTINGS_KEY = 'obgynvault.profileSettingsOpen';
 
 function targetInfo(kind: BookmarkKind, id: string) {
   if (kind === 'topic') {
@@ -44,6 +46,12 @@ export default function MyVaultPage() {
   const { bookmarks, notes, history, deleteNote, clearHistory, restore } = useVault();
   const toast = useToast();
   const [displayOpen, setDisplayOpen] = useState(raw === 'display');
+  // Settings is collapsed by default (reading comes first); the choice is remembered on this device.
+  const [settingsOpen, setSettingsOpen] = useState(() => raw === 'display' || readJSON<boolean>(SETTINGS_KEY, false));
+  const toggleSettings = (o: boolean) => {
+    setSettingsOpen(o);
+    writeJSON(SETTINGS_KEY, o);
+  };
   const settingsRef = useRef<HTMLElement>(null);
   useEffect(() => {
     if (raw === 'display') window.setTimeout(() => settingsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
@@ -62,7 +70,21 @@ export default function MyVaultPage() {
         <AccountCard />
 
         <section ref={settingsRef} aria-label="Settings" className="scroll-mt-24 space-y-2.5">
-          <h2 className="px-1 text-[11px] font-bold uppercase tracking-wider text-navy-400">Settings</h2>
+          <button
+            type="button"
+            onClick={() => toggleSettings(!settingsOpen)}
+            aria-expanded={settingsOpen}
+            className="flex w-full items-center gap-3 rounded-2xl bg-surface p-3 text-left shadow-card ring-1 ring-navy-100/60 hover:ring-teal/40"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-ink text-white dark:bg-teal-100"><Settings className="size-5" aria-hidden /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-bold text-navy">Settings</span>
+              <span className="block text-xs text-navy-500">Text &amp; theme, your name, help, app update</span>
+            </span>
+            <ChevronDown className={`size-5 shrink-0 text-navy-400 transition ${settingsOpen ? 'rotate-180' : ''}`} aria-hidden />
+          </button>
+          {settingsOpen && (
+          <div className="space-y-2.5">
           <div className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
             <button
               type="button"
@@ -103,6 +125,8 @@ export default function MyVaultPage() {
             </Link>
           </div>
           <AppUpdateCard />
+          </div>
+          )}
         </section>
 
         <h2 className="px-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-navy-400">My reading</h2>
