@@ -60,9 +60,14 @@ export default function TopicDetailPage() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-  // Keep the active chip visible in the sticky bar.
+  // Keep the active chip visible in the sticky bar. Scroll only the bar sideways: scrollIntoView on a chip
+  // inside the fixed bar also scrolls the page, which threw readers back to the top while scrolling down.
   useEffect(() => {
-    if (activeId) document.getElementById(`chip-${activeId}`)?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const chip = activeId ? document.getElementById(`chip-${activeId}`) : null;
+    const bar = chip?.parentElement;
+    if (!chip || !bar) return;
+    const left = chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2;
+    bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
   }, [activeId]);
   const { hash } = useLocation();
   const { recordView } = useVault();
