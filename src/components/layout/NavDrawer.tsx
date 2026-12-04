@@ -127,7 +127,7 @@ export function NavDrawer() {
                             {item.hint && <span className="mt-0.5 block text-xs font-medium text-navy-400">{item.hint}</span>}
                           </span>
                           {item.badge === 'unread' && unread > 0 && (
-                            <span className="rounded-full bg-amber px-1.5 text-[11px] font-bold leading-[18px] text-white">{unread}</span>
+                            <span className="rounded-full bg-amber px-1.5 text-[11px] font-bold leading-[18px] text-[#102a43]">{unread}</span>
                           )}
                           <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
                         </Link>

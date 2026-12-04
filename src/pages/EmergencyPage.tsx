@@ -17,7 +17,7 @@ export default function EmergencyPage() {
   }, []);
   return (
     <div>
-      <PageHeader title="Emergency" />
+      <PageHeader title="Emergency protocols" />
       <div className="space-y-3 px-4 md:px-6">
         <nav aria-label="Jump to emergency" className="no-scrollbar sticky top-[calc(4.25rem+env(safe-area-inset-top))] md:top-16 z-20 -mx-4 flex gap-2 overflow-x-auto bg-canvas px-4 py-2 md:mx-0 md:flex-wrap md:px-0">
           {EMERGENCIES.map((e) => (
@@ -41,14 +41,14 @@ export default function EmergencyPage() {
           const flowPoint = flowSec?.body.find((p) => p.flow);
           return (
             <article key={e.slug} id={`em-${e.slug}`} className="scroll-mt-32 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-alert/20">
-              <h2 className="flex items-center gap-2.5 bg-alert px-4 py-3 text-[16px] font-extrabold text-white">
+              <h2 className="flex items-center gap-2.5 bg-alert-solid px-4 py-3 text-[16px] font-extrabold text-white">
                 <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/15"><Icon className="size-5" aria-hidden /></span>
                 <span className="min-w-0 flex-1 leading-snug">{e.title}</span>
               </h2>
               <ol className="divide-y divide-navy-100/70">
                 {points.map((p, i) => (
                   <li key={p.text} className="flex gap-3 px-4 py-3">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-alert text-[12px] font-bold text-white tabular-nums">{i + 1}</span>
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-alert-solid text-[12px] font-bold text-white tabular-nums">{i + 1}</span>
                     <div className="min-w-0 text-[14.5px] font-medium leading-snug text-navy">
                       {p.text}
                       <CitationChips refs={p.refs} />

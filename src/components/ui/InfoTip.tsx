@@ -19,7 +19,7 @@ export function InfoLabel({ label, info, className }: { label: ReactNode; info: 
           aria-expanded={open}
           aria-controls={id}
           aria-label="What does this mean?"
-          className={cx('grid size-6 place-items-center rounded-full transition', open ? 'bg-teal text-white' : 'text-teal-700 hover:bg-teal-50 dark:text-teal-200')}
+          className={cx('grid size-6 place-items-center rounded-full transition', open ? 'bg-teal-solid text-white' : 'text-teal-700 hover:bg-teal-50 dark:text-teal-200')}
         >
           <Info className="size-4" aria-hidden />
         </button>

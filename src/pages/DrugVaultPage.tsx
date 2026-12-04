@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ChevronRight, Pill, Search } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { CitedParagraph } from '@/components/content';
-import { SampleNotice, StatusBadge } from '@/components/ui';
+import { CitedParagraph, ListHeading, ListPanel, NavRow } from '@/components/content';
+import { SampleNotice, SearchField, StatusBadge } from '@/components/ui';
 import { DRUGS, drugMentions, getDrug, type DrugDef, type DrugMention } from '@/data';
 import NotFoundPage from './NotFoundPage';
 
@@ -21,42 +21,26 @@ export function DrugVaultIndex() {
       <PageHeader title="Drug Vault" />
       <div className="space-y-4 px-4 md:px-6">
         <p className="text-sm text-navy-500">
-          What the cited guidelines say about each drug, gathered from the topic reviews. Every line keeps its source. Doses are quoted from the guidelines; always check your unit protocol and the product label.
+          Every cited dose and use, gathered from the topic reviews with its source. Check your unit protocol and the product label.
         </p>
         <SampleNotice compact status="draft" />
-        <label className="flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 shadow-card ring-1 ring-navy-100/60">
-          <Search className="size-5 text-teal" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a drug…" className="w-full bg-transparent text-[15px] font-semibold text-navy outline-none placeholder:font-medium placeholder:text-navy-300" />
-        </label>
-        {GROUPS.map((g) => {
-          const items = list.filter((d) => d.group === g);
-          if (!items.length) return null;
-          return (
-            <section key={g}>
-              <h2 className="mb-2 text-xs font-bold uppercase tracking-wide text-navy-400">{g}</h2>
-              <div className="divide-y divide-navy-100 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
+        <SearchField value={q} onChange={setQ} placeholder="Find a drug" aria-label="Find a drug" />
+        {list.length > 0 && <ListPanel>
+          {GROUPS.map((g) => {
+            const items = list.filter((d) => d.group === g);
+            if (!items.length) return null;
+            return (
+              <Fragment key={g}>
+                <ListHeading>{g}</ListHeading>
                 {items.map((d) => {
                   const m = drugMentions(d);
                   const topics = new Set(m.map((x) => x.topic.slug)).size;
-                  return (
-                    <Link key={d.slug} to={`/tools/drug-vault/${d.slug}`} className="flex items-center gap-3 px-4 py-3 hover:bg-canvas">
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-amber-50 text-amber-700">
-                        <Pill className="size-4" aria-hidden />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block font-bold text-navy">{d.name}</span>
-                        <span className="block text-xs text-navy-400">
-                          {m.length} cited statements · {topics} topic{topics === 1 ? '' : 's'}
-                        </span>
-                      </span>
-                      <ChevronRight className="size-5 text-navy-300" aria-hidden />
-                    </Link>
-                  );
+                  return <NavRow key={d.slug} to={`/tools/drug-vault/${d.slug}`} label={d.name} hint={`${m.length} cited statements · ${topics} topic${topics === 1 ? '' : 's'}`} />;
                 })}
-              </div>
-            </section>
-          );
-        })}
+              </Fragment>
+            );
+          })}
+        </ListPanel>}
         {!list.length && <p className="py-8 text-center text-sm text-navy-400">No drug matches “{q}”.</p>}
       </div>
     </div>

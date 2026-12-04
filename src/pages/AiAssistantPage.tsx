@@ -1,4 +1,4 @@
-import { ArrowUp, BookOpen, Loader2, Sparkles, TriangleAlert } from 'lucide-react';
+import { ArrowUp, BookOpen, Loader2, RotateCcw, Search, Sparkles, TriangleAlert } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -47,7 +47,7 @@ export default function AiAssistantPage() {
 
   return (
     <div>
-      <PageHeader title="AI Assistant" />
+      <PageHeader title="Ask AI" />
       <div className="space-y-4 px-4 pb-8 md:px-6">
         <p className="flex items-start gap-2 rounded-2xl bg-amber-50 p-3 text-xs font-medium leading-relaxed text-amber-800 ring-1 ring-amber/30">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -72,7 +72,7 @@ export default function AiAssistantPage() {
                 placeholder="Ask a clinical question…"
                 className="min-h-12 flex-1 resize-none bg-transparent px-2 py-1.5 text-[15px] text-navy outline-none placeholder:text-navy-300"
               />
-              <button type="submit" disabled={busy || !q.trim()} aria-label="Ask" className="grid size-10 place-items-center rounded-xl bg-teal text-white disabled:opacity-40">
+              <button type="submit" disabled={busy || !q.trim()} aria-label="Ask" className="grid size-10 place-items-center rounded-xl bg-teal-solid text-white disabled:opacity-40">
                 {busy ? <Loader2 className="size-5 animate-spin" /> : <ArrowUp className="size-5" />}
               </button>
             </form>
@@ -91,7 +91,25 @@ export default function AiAssistantPage() {
                 {t.answer ? (
                   <Answer text={t.answer} />
                 ) : t.error ? (
-                  <p className="text-sm text-alert">Could not get an answer: {t.error}</p>
+                  <div className="space-y-2.5 rounded-xl bg-canvas p-3 ring-1 ring-navy-100">
+                    <p className="break-words text-sm font-semibold text-navy">{friendlyAiError(t.error)}</p>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => {
+                          setTurns((all) => all.filter((x) => x !== t));
+                          ask(undefined, t.q);
+                        }}
+                        className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-teal-solid px-4 text-[13px] font-bold text-white disabled:opacity-40"
+                      >
+                        <RotateCcw className="size-3.5" aria-hidden /> Try again
+                      </button>
+                      <Link to={`/search?q=${encodeURIComponent(t.q)}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold text-teal-700 ring-1 ring-teal/40 dark:text-teal-200">
+                        <Search className="size-3.5" aria-hidden /> Search the topics
+                      </Link>
+                    </div>
+                  </div>
                 ) : (
                   <p className="flex items-center gap-2 text-sm text-navy-500"><Loader2 className="size-4 animate-spin" /> Reading the topics…</p>
                 )}
@@ -119,7 +137,7 @@ function Gate({ text, to, link }: { text: string; to?: string; link?: string }) 
     <div className="flex flex-col items-center gap-3 rounded-2xl bg-surface p-6 text-center shadow-card ring-1 ring-navy-100/60">
       <Sparkles className="size-8 text-teal" aria-hidden />
       <p className="text-sm font-medium text-navy-600">{text}</p>
-      {to && <Link to={to} className="rounded-xl bg-teal px-4 py-2 text-sm font-bold text-white">{link}</Link>}
+      {to && <Link to={to} className="rounded-xl bg-teal-solid px-4 py-2 text-sm font-bold text-white">{link}</Link>}
     </div>
   );
 }
@@ -140,4 +158,12 @@ function Answer({ text }: { text: string }) {
       })}
     </div>
   );
+}
+
+/** Never show raw service errors (long URLs, codes) to readers: say what happened and what still works. */
+function friendlyAiError(raw: string): string {
+  if (/offline|network|failed to fetch/i.test(raw) && !/403/.test(raw)) return 'You seem to be offline. The AI needs a connection; topics, search and calculators still work offline.';
+  if (/403|free tier|billing|permission|quota|429|unavailable|resource.exhausted/i.test(raw))
+    return 'Ask AI is temporarily unavailable. Topics, search and calculators work as usual.';
+  return 'Could not get an answer just now. Please try again.';
 }

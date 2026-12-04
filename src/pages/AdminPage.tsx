@@ -99,7 +99,7 @@ function ReviewRow({ slug, title }: { slug: string; title: string }) {
         type="button"
         disabled={busy}
         onClick={toggle}
-        className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold disabled:opacity-60 ${verified ? 'text-navy-500 ring-1 ring-navy-100' : 'bg-teal text-white'}`}
+        className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold disabled:opacity-60 ${verified ? 'text-navy-500 ring-1 ring-navy-100' : 'bg-teal-solid text-white'}`}
       >
         {verified ? 'Undo' : 'Mark verified'}
       </button>

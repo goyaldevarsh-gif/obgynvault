@@ -1,5 +1,5 @@
 import { CheckCircle2, ChevronDown, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, ListTree, NotebookPen, ShieldCheck, Table2, Workflow, X } from 'lucide-react';
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumbs, PageHeader } from '@/components/layout/PageHeader';
@@ -60,6 +60,15 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
     document.body,
   );
 }
+
+/** One tint per part of the article, shared by the Contents boxes and the article's part dividers. */
+const PART_TONE: Record<string, { box: string; label: string; line: string }> = {
+  bg: { box: 'bg-navy-50/80 ring-navy-100 dark:bg-navy-50/60', label: 'text-navy-500', line: 'bg-navy-100' },
+  clin: { box: 'bg-sky-50 ring-sky-200/70 dark:bg-sky-950/40 dark:ring-sky-900/70', label: 'text-sky-800 dark:text-sky-200', line: 'bg-sky-300/60 dark:bg-sky-800' },
+  mgmt: { box: 'bg-teal-50 ring-teal/25', label: 'text-teal-800 dark:text-teal-200', line: 'bg-teal/40' },
+  after: { box: 'bg-violet-50 ring-violet-200/70 dark:bg-violet-950/40 dark:ring-violet-900/70', label: 'text-violet-800 dark:text-violet-200', line: 'bg-violet-300/60 dark:bg-violet-800' },
+  more: { box: 'bg-amber-50 ring-amber/25', label: 'text-amber-800', line: 'bg-amber/40' },
+};
 
 export default function TopicDetailPage() {
   const { slug = '' } = useParams();
@@ -214,21 +223,22 @@ export default function TopicDetailPage() {
   const outline = (variant: 'panel' | 'sheet' | 'inline') => {
     const row = (active: boolean) =>
       cx(
-        'flex w-full items-start gap-2 rounded-lg px-2 text-left transition hover:bg-teal-50',
+        'flex w-full items-start gap-2 rounded-lg px-2 text-left transition hover:bg-surface/80',
         variant === 'panel' ? 'py-1.5 text-[13.5px]' : 'py-2.5 text-[15px]',
-        active ? 'bg-teal-50 font-bold text-teal-800 dark:text-white' : 'font-semibold text-navy-700',
+        active ? 'bg-surface font-bold text-teal-800 shadow-card ring-1 ring-teal/30 dark:text-white' : 'font-semibold text-navy-700',
       );
-    const sub = cx('flex w-full gap-1.5 rounded-md px-1.5 text-left text-navy-500 hover:bg-teal-50 hover:text-teal-800', variant === 'panel' ? 'py-1 text-[12.5px]' : 'py-1.5 text-[14px]');
-    const label = cx('px-2 pb-0.5 font-bold uppercase tracking-wider text-navy-400', variant === 'panel' ? 'mt-3 text-[10.5px]' : 'mt-4 text-[11px]');
+    const sub = cx('flex w-full gap-1.5 rounded-md px-1.5 text-left text-navy-500 hover:bg-surface/80 hover:text-navy', variant === 'panel' ? 'py-1 text-[12.5px]' : 'py-1.5 text-[14px]');
+    const label = cx('px-2 pb-1 font-bold uppercase tracking-wider', variant === 'panel' ? 'text-[10.5px]' : 'text-[11px]');
+    const box = (k: string) => cx('rounded-xl ring-1', PART_TONE[k].box, variant === 'panel' ? 'p-1.5 pt-2' : 'p-2 pt-2.5');
     return (
-      <div>
-        <button type="button" onClick={() => (mode === 'full' ? (setSheet(null), scrollToId('key-steps')) : changeMode('short'))} className={row(false)}>
+      <div className={variant === 'panel' ? 'space-y-2' : 'space-y-2.5'}>
+        <button type="button" onClick={() => (mode === 'full' ? (setSheet(null), scrollToId('key-steps')) : changeMode('short'))} className={cx(row(false), 'bg-surface ring-1 ring-teal/30')}>
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal" aria-hidden />
           <span className="min-w-0 text-teal-800 dark:text-teal-200">{shortLabel}</span>
         </button>
         {groups.map((g) => (
-          <Fragment key={g.key}>
-            <p className={label}>{g.label}</p>
+          <section key={g.key} className={box(g.key)} aria-label={g.label}>
+            <p className={cx(label, PART_TONE[g.key].label)}>{g.label}</p>
             <ol>
               {g.secs.map((s) => {
                 const subs = s.body.flatMap((p, pi) => (p.heading ? [{ id: `${s.id}--${pi}`, title: p.heading }] : []));
@@ -236,7 +246,7 @@ export default function TopicDetailPage() {
                 return (
                   <li key={s.id}>
                     <button type="button" onClick={() => jumpTo(s.id)} aria-current={activeId === s.id ? 'location' : undefined} className={row(activeId === s.id && mode === 'full')}>
-                      <span className="w-5 shrink-0 tabular-nums text-navy-300">{numberOf.get(s.id)}</span>
+                      <span className="w-5 shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}</span>
                       <span className="min-w-0">{s.title}</span>
                     </button>
                     {showSubs && variant !== 'inline' && (
@@ -244,7 +254,7 @@ export default function TopicDetailPage() {
                         {subs.map((x, j) => (
                           <li key={x.id}>
                             <button type="button" onClick={() => jumpTo(x.id)} className={sub}>
-                              <span className="shrink-0 tabular-nums text-navy-300">{numberOf.get(s.id)}.{j + 1}</span>
+                              <span className="shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}.{j + 1}</span>
                               <span className="min-w-0">{x.title}</span>
                             </button>
                           </li>
@@ -255,9 +265,10 @@ export default function TopicDetailPage() {
                 );
               })}
             </ol>
-          </Fragment>
+          </section>
         ))}
-        <p className={label}>More</p>
+        <section className={box('more')} aria-label="More">
+        <p className={cx(label, PART_TONE.more.label)}>More</p>
         {topic.positions?.length ? (
           <button type="button" onClick={() => jumpTo('positions')} className={row(false)}>
             <GitCompareArrows className="mt-0.5 size-4 shrink-0 text-amber-700" aria-hidden />
@@ -296,6 +307,7 @@ export default function TopicDetailPage() {
           <NotebookPen className="mt-0.5 size-4 shrink-0 text-navy-400" aria-hidden />
           <span className="min-w-0">My notes{hasNote ? ' (1)' : ''}</span>
         </button>
+        </section>
       </div>
     );
   };
@@ -309,7 +321,7 @@ export default function TopicDetailPage() {
       <ol className="divide-y divide-navy-100/70">
         {topic.keyPoints.map((k, i) => (
           <li key={k.text} className="flex gap-3 px-4 py-3">
-            <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-teal text-[12px] font-bold text-white tabular-nums">{i + 1}</span>
+            <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-teal-solid text-[12px] font-bold text-white tabular-nums">{i + 1}</span>
             <div className="min-w-0">
               {k.update && <UnverifiedUpdate update={k.update} />}
               <p className="prose-read font-medium text-navy">{k.text}</p>
@@ -372,7 +384,7 @@ export default function TopicDetailPage() {
   const section = (s: TopicSection) => (
     <section key={s.id} id={s.id} data-sec={s.id} className="scroll-mt-32 border-t border-navy-100 pt-6 first:border-t-0 first:pt-0">
       <h3 className="mb-3 flex gap-2 font-display text-[19px] font-extrabold leading-snug text-navy">
-        <span className="shrink-0 tabular-nums text-navy-300">{numberOf.get(s.id)}.</span>
+        <span className="shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}.</span>
         <span className="min-w-0">{s.title}</span>
       </h3>
       <div className="space-y-4 text-navy-700">
@@ -416,7 +428,8 @@ export default function TopicDetailPage() {
               {sourceIds.map((id) => {
                 const s = getSource(id);
                 return (
-                  <span key={id} className="font-bold" style={{ color: s.color }}>
+                  <span key={id} className="inline-flex items-center gap-1 font-bold text-navy-600">
+                    <span className="size-1.5 rounded-full" style={{ backgroundColor: s.color }} aria-hidden />
                     {s.shortName.split(' ')[0].split('/')[0]}
                   </span>
                 );
@@ -434,7 +447,7 @@ export default function TopicDetailPage() {
                   type="button"
                   onClick={() => setStatusInfo((o) => !o)}
                   aria-expanded={statusInfo}
-                  className={cx('inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold ring-1 transition', statusInfo ? 'bg-teal text-white ring-teal' : 'bg-surface text-teal-700 ring-teal/30')}
+                  className={cx('inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold ring-1 transition', statusInfo ? 'bg-teal-solid text-white ring-teal' : 'bg-surface text-teal-700 ring-teal/30')}
                 >
                   <ShieldCheck className="size-3.5" aria-hidden /> Verify
                 </button>
@@ -521,10 +534,10 @@ export default function TopicDetailPage() {
 
               {groups.map((g) => (
                 <div key={g.key} className="space-y-6">
-                  <p className={cx('flex items-center gap-2 pt-2 text-[11.5px] font-bold uppercase tracking-wider', g.key === 'mgmt' ? 'text-teal-700 dark:text-teal-200' : 'text-navy-400')}>
-                    <span className={cx('h-px flex-1', g.key === 'mgmt' ? 'bg-teal/40' : 'bg-navy-100')} aria-hidden />
+                  <p className={cx('flex items-center gap-2 pt-2 text-[11.5px] font-bold uppercase tracking-wider', PART_TONE[g.key].label)}>
+                    <span className={cx('h-px flex-1', PART_TONE[g.key].line)} aria-hidden />
                     {g.label}
-                    <span className={cx('h-px flex-1', g.key === 'mgmt' ? 'bg-teal/40' : 'bg-navy-100')} aria-hidden />
+                    <span className={cx('h-px flex-1', PART_TONE[g.key].line)} aria-hidden />
                   </p>
                   {g.secs.map(section)}
                 </div>

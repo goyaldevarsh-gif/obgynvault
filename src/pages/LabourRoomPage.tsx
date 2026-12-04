@@ -38,7 +38,7 @@ export default function LabourRoomPage() {
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={cx('flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[12px] font-bold transition', tab === t.key ? 'bg-teal text-white' : 'text-navy-600')}
+              className={cx('flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[12px] font-bold transition', tab === t.key ? 'bg-teal-solid text-white' : 'text-navy-600')}
             >
               <t.icon className="size-4" aria-hidden /> {t.label}
             </button>
@@ -136,7 +136,7 @@ function CtgTool() {
           </div>
         ))}
         {r.acuteBradycardia && (
-          <div className="flex gap-2.5 rounded-xl bg-alert p-3 text-sm font-semibold text-white">
+          <div className="flex gap-2.5 rounded-xl bg-alert-solid p-3 text-sm font-semibold text-white">
             <AlertTriangle className="size-5 shrink-0" aria-hidden />
             <span>
               Acute bradycardia / prolonged deceleration: urgent obstetric review, prepare for urgent birth with neonatal support, and expedite the birth if it persists for 9 minutes (sooner with significant risk
@@ -191,7 +191,7 @@ function CtgTool() {
       </Panel>
 
       <Panel title="How FIGO and ACOG differ">
-        <div className="-mx-1 overflow-x-auto">
+        <div className="-mx-1 overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
           <table className="w-full min-w-[520px] text-left text-[13px]">
             <thead className="text-xs uppercase tracking-wide text-navy-400">
               <tr>
@@ -251,7 +251,7 @@ const LEVEL: Record<MewsLevel, { title: string; tone: string; obs: string }> = {
   low: { title: 'Low', tone: 'bg-teal-50 text-teal-700', obs: 'Continue the current observation frequency (a score of 1 prompts contact with the midwife).' },
   'low-medium': { title: 'Low-medium', tone: 'bg-amber-50 text-amber-700', obs: 'Review by the midwife in charge and a doctor; reassess observations within 30 minutes.' },
   medium: { title: 'Medium', tone: 'bg-alert-50 text-alert', obs: 'Urgent senior medical review; reassess observations within 15 minutes.' },
-  high: { title: 'High', tone: 'bg-alert text-white', obs: 'Immediate senior review including consultant and anaesthetic team; continuous observations.' },
+  high: { title: 'High', tone: 'bg-alert-solid text-white', obs: 'Immediate senior review including consultant and anaesthetic team; continuous observations.' },
 };
 
 function MewsTool() {

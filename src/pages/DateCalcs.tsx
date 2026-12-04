@@ -33,7 +33,7 @@ import {
 const Seg = <T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) => (
   <div className={cx('grid gap-1.5', options.length === 2 ? 'grid-cols-2' : 'grid-cols-3')}>
     {options.map(([v, l]) => (
-      <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={cx('rounded-xl py-2 text-sm font-semibold', value === v ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+      <button key={v} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={cx('rounded-xl py-2 text-sm font-semibold', value === v ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
         {l}
       </button>
     ))}
@@ -118,7 +118,7 @@ export function KeyDates({ edd, on }: { edd: string; on: string }) {
                 <span className="text-[13.5px] font-bold leading-snug text-navy">
                   {r.label}
                   {(r.status === 'now' || r.status === 'next') && (
-                    <span className={cx('ml-1.5 rounded-md px-1.5 py-0.5 align-middle text-[10px] font-extrabold uppercase', r.status === 'now' ? 'bg-teal text-white' : 'bg-amber-100 text-amber-800')}>
+                    <span className={cx('ml-1.5 rounded-md px-1.5 py-0.5 align-middle text-[10px] font-extrabold uppercase', r.status === 'now' ? 'bg-teal-solid text-white' : 'bg-amber-100 text-amber-800')}>
                       {r.status}
                     </span>
                   )}
@@ -312,7 +312,7 @@ export function DatingPage({ focus }: { focus: 'dates' | 'scan' | 'ivf' }) {
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs font-bold uppercase tracking-wide text-navy-400">Key dates using</span>
               {available.map((k) => (
-                <button key={k} type="button" aria-pressed={keySrc === k} onClick={() => setPick(k)} className={cx('rounded-full px-3 py-1 text-xs font-bold', keySrc === k ? 'bg-teal text-white' : 'bg-surface text-navy-600 ring-1 ring-navy-100')}>
+                <button key={k} type="button" aria-pressed={keySrc === k} onClick={() => setPick(k)} className={cx('rounded-full px-3 py-1 text-xs font-bold', keySrc === k ? 'bg-teal-solid text-white' : 'bg-surface text-navy-600 ring-1 ring-navy-100')}>
                   {SOURCE_LABEL[k]}
                 </button>
               ))}

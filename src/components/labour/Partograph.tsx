@@ -110,11 +110,11 @@ function ChoiceField({ f, value, onChange }: { f: LcgField; value?: string; onCh
               onClick={() => onChange(on ? undefined : o.v)}
               className={cx(
                 'flex min-h-10 flex-col items-center justify-center rounded-xl px-1 py-1.5 text-[13px] font-extrabold leading-tight transition',
-                on ? (bad ? 'bg-alert text-white' : 'bg-teal text-white') : cx('bg-canvas ring-1', bad ? 'text-alert ring-alert/30' : 'text-navy-600 ring-navy-100'),
+                on ? (bad ? 'bg-alert-solid text-white' : 'bg-teal-solid text-white') : cx('bg-canvas ring-1', bad ? 'text-alert ring-alert/30' : 'text-navy-600 ring-navy-100'),
               )}
             >
               {o.label}
-              {o.hint && opts.length <= 4 && <span className={cx('text-[9px] font-semibold', on ? 'text-white/85' : 'text-navy-400')}>{o.hint}</span>}
+              {o.hint && opts.length <= 4 && <span className={cx('text-[9px] font-semibold', on ? 'text-white' : 'text-navy-400')}>{o.hint}</span>}
             </button>
           );
         })}
@@ -149,7 +149,7 @@ function Group({ n, title, info, open, onToggle, filled, alerts, children }: { n
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left">
         <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-teal-50 text-[11px] font-extrabold text-teal-700 dark:text-teal-200">{n}</span>
         <span className="flex-1 text-[14px] font-extrabold text-navy">{title}</span>
-        {alerts > 0 && <span className="rounded-full bg-alert px-2 py-0.5 text-[10px] font-extrabold text-white">{alerts} alert</span>}
+        {alerts > 0 && <span className="rounded-full bg-alert-solid px-2 py-0.5 text-[10px] font-extrabold text-white">{alerts} alert</span>}
         {filled > 0 && alerts === 0 && <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-extrabold text-teal-700 dark:text-teal-200">{filled} filled</span>}
         <ChevronDown className={cx('size-4 text-navy-400 transition-transform', open && 'rotate-180')} aria-hidden />
       </button>
@@ -292,7 +292,7 @@ export function Partograph() {
           <input value={st.label} onChange={(e) => setStRaw({ ...st, label: e.target.value })} placeholder="Bed / label (e.g. Bed 4)" className={input} />
           <div className="grid grid-cols-2 gap-1 rounded-xl bg-canvas p-1 ring-1 ring-navy-100">
             {(['nulliparous', 'multiparous'] as const).map((p) => (
-              <button key={p} type="button" onClick={() => setStRaw({ ...st, parity: p })} className={cx('rounded-lg px-2.5 text-[13px] font-bold', st.parity === p ? 'bg-teal text-white' : 'text-navy-600')}>
+              <button key={p} type="button" onClick={() => setStRaw({ ...st, parity: p })} className={cx('rounded-lg px-2.5 text-[13px] font-bold', st.parity === p ? 'bg-teal-solid text-white' : 'text-navy-600')}>
                 {p === 'nulliparous' ? 'Primi' : 'Multi'}
               </button>
             ))}
@@ -300,7 +300,7 @@ export function Partograph() {
         </div>
         <div className="grid grid-cols-2 gap-1 rounded-xl bg-canvas p-1 ring-1 ring-navy-100">
           {(['spontaneous', 'induced'] as const).map((o) => (
-            <button key={o} type="button" onClick={() => setStRaw({ ...st, onset: st.onset === o ? undefined : o })} className={cx('rounded-lg py-2 text-[13px] font-bold', st.onset === o ? 'bg-teal text-white' : 'text-navy-600')}>
+            <button key={o} type="button" onClick={() => setStRaw({ ...st, onset: st.onset === o ? undefined : o })} className={cx('rounded-lg py-2 text-[13px] font-bold', st.onset === o ? 'bg-teal-solid text-white' : 'text-navy-600')}>
               {o === 'spontaneous' ? 'Spontaneous onset' : 'Induced'}
             </button>
           ))}
@@ -310,7 +310,7 @@ export function Partograph() {
             <span className="mb-1 block text-[12px] font-bold text-navy-600">Ruptured membranes (date, time)</span>
             <input type="datetime-local" value={st.rom && st.rom !== 'U' ? st.rom : ''} onChange={(e) => setStRaw({ ...st, rom: e.target.value || undefined })} className={input} />
           </label>
-          <button type="button" onClick={() => setStRaw({ ...st, rom: st.rom === 'U' ? undefined : 'U' })} className={cx('h-11 rounded-xl px-3 text-sm font-bold', st.rom === 'U' ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+          <button type="button" onClick={() => setStRaw({ ...st, rom: st.rom === 'U' ? undefined : 'U' })} className={cx('h-11 rounded-xl px-3 text-sm font-bold', st.rom === 'U' ? 'bg-teal-solid text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
             U
           </button>
         </div>
@@ -387,7 +387,7 @@ export function Partograph() {
             <InfoLabel label="Time" info="The time the assessment was actually done (a VE at 14:30 written at 15:10 goes in at 14:30). Empty = now. A time later than now is taken as yesterday." />
             <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={cx(input, 'mt-1')} />
           </label>
-          <button type="button" onClick={() => setTime('')} className={cx('h-11 rounded-xl px-4 text-sm font-bold', time === '' ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+          <button type="button" onClick={() => setTime('')} className={cx('h-11 rounded-xl px-4 text-sm font-bold', time === '' ? 'bg-teal-solid text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
             Now
           </button>
         </div>
@@ -406,9 +406,9 @@ export function Partograph() {
                       {(st.oldLines ? [4, 5, 6, 7, 8, 9, 10] : [5, 6, 7, 8, 9, 10]).map((c) => {
                         const on = d.cm === String(c);
                         return (
-                          <button key={c} type="button" aria-pressed={on} onClick={() => set('cm')(on ? undefined : String(c))} className={cx('flex flex-col items-center rounded-xl py-2 transition', on ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+                          <button key={c} type="button" aria-pressed={on} onClick={() => set('cm')(on ? undefined : String(c))} className={cx('flex flex-col items-center rounded-xl py-2 transition', on ? 'bg-teal-solid text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
                             <span className="text-[15px] font-extrabold">{c}</span>
-                            <span className={cx('text-[10px] font-semibold', on ? 'text-white/85' : 'text-navy-400')}>{LCG_DILATATION_LIMIT[c] ? `≥${LCG_DILATATION_LIMIT[c]} h` : c === 10 ? 'full' : 'old'}</span>
+                            <span className={cx('text-[10px] font-semibold', on ? 'text-white' : 'text-navy-400')}>{LCG_DILATATION_LIMIT[c] ? `≥${LCG_DILATATION_LIMIT[c]} h` : c === 10 ? 'full' : 'old'}</span>
                           </button>
                         );
                       })}
@@ -420,7 +420,7 @@ export function Partograph() {
                       {[5, 4, 3, 2, 1, 0].map((x) => {
                         const on = d.descent === String(x);
                         return (
-                          <button key={x} type="button" aria-pressed={on} onClick={() => set('descent')(on ? undefined : String(x))} className={cx('rounded-xl py-2.5 text-sm font-extrabold', on ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+                          <button key={x} type="button" aria-pressed={on} onClick={() => set('descent')(on ? undefined : String(x))} className={cx('rounded-xl py-2.5 text-sm font-extrabold', on ? 'bg-teal-solid text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
                             {x}/5
                           </button>
                         );
@@ -464,7 +464,7 @@ export function Partograph() {
                     <FieldHead f={FIELD.plan} />
                     <div className="mb-1.5 flex flex-wrap gap-1.5">
                       {PLAN_EXAMPLES.map((p) => (
-                        <button key={p} type="button" onClick={() => set('plan')(d.plan === p ? '' : p)} className={cx('rounded-full px-2.5 py-1 text-[12px] font-bold', d.plan === p ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
+                        <button key={p} type="button" onClick={() => set('plan')(d.plan === p ? '' : p)} className={cx('rounded-full px-2.5 py-1 text-[12px] font-bold', d.plan === p ? 'bg-teal-solid text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}>
                           {p}
                         </button>
                       ))}
@@ -550,7 +550,7 @@ function Sheet({ st, sum, onDelete, onCopy, onClear }: { st: State; sum: ReturnT
               </th>
               {cols.map((e, i) => (
                 <th key={i} className={cx('px-0.5', inSecond(e.t) && 'bg-teal-50')}>
-                  <button type="button" onClick={() => setSel(sel === i ? null : i)} className={cx('min-w-11 rounded-lg px-1 py-1 text-[11px] font-extrabold', sel === i ? 'bg-teal text-white' : 'text-navy')}>
+                  <button type="button" onClick={() => setSel(sel === i ? null : i)} className={cx('min-w-11 rounded-lg px-1 py-1 text-[11px] font-extrabold', sel === i ? 'bg-teal-solid text-white' : 'text-navy')}>
                     {hhmm(e.t)}
                   </button>
                 </th>

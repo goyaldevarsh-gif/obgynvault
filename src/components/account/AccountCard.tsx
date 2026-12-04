@@ -79,7 +79,7 @@ export function AccountCard() {
               aria-label="Email address"
             />
           </label>
-          <button type="submit" disabled={busy} className="rounded-xl bg-teal px-4 text-sm font-bold text-white disabled:opacity-60">
+          <button type="submit" disabled={busy} className="rounded-xl bg-teal-solid px-4 text-sm font-bold text-white disabled:opacity-60">
             {busy ? 'Sending…' : 'Send link'}
           </button>
         </form>

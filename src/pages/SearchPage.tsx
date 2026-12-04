@@ -96,7 +96,10 @@ function GuidelineRow({ g }: { g: Guideline }) {
     <li className="flex items-start transition hover:bg-teal-50/40">
       <Link to={`/guidelines/${g.id}`} className="min-w-0 flex-1 py-3 pl-4">
         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] font-bold">
-          <span style={{ color: s.color }}>{s.shortName}</span>
+          <span className="inline-flex items-center gap-1 text-navy-600">
+            <span className="size-1.5 rounded-full" style={{ backgroundColor: s.color }} aria-hidden />
+            {s.shortName}
+          </span>
           <span className="font-medium text-navy-400">
             {g.documentType}
             {g.reference ? ` ${g.reference}` : ''}
@@ -229,7 +232,7 @@ export default function SearchPage() {
           </div>
         ) : (
           <>
-            <div role="tablist" aria-label="Result type" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
+            <div role="group" aria-label="Result type" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
               <Chip active={filter === 'all'} count={total} onClick={() => setFilter('all')}>All</Chip>
               <Chip active={filter === 'topic'} count={topics.length} onClick={() => setFilter('topic')}>Topics</Chip>
               <Chip active={filter === 'tool'} count={tools.length} onClick={() => setFilter('tool')}>Tools &amp; drugs</Chip>

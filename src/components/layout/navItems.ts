@@ -52,7 +52,7 @@ export const NAV_GROUPS: Array<{ label?: string; items: NavItem[] }> = [
   {
     label: 'App',
     items: [
-      { to: '/vault?tab=display', label: 'Settings & profile', icon: Settings },
+      { to: '/vault?tab=display', label: 'Profile & settings', icon: Settings },
       { to: '/about', label: 'Help & About', icon: CircleHelp, match: ['/about', '/help'] },
       { to: '/tools/admin', label: 'Admin', icon: ShieldCheck, staffOnly: true },
     ],

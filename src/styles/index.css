@@ -11,7 +11,7 @@
   --color-navy-700: #243b53;
   --color-navy-600: #334e68;
   --color-navy-500: #486581;
-  --color-navy-400: #627d98;
+  --color-navy-400: #57708a;
   --color-navy-300: #9fb3c8;
   --color-navy-200: #bcccdc;
   --color-navy-100: #d9e2ec;
@@ -19,16 +19,19 @@
 
   --color-teal: #20a69a;
   --color-teal-700: #147d74;
+  /* Solid teal behind white text (selected chips, primary buttons): 4.8:1 for small text. */
+  --color-teal-solid: #1a7f75;
+  --color-alert-solid: #c81e1e;
   --color-teal-600: #1a8f84;
   --color-teal-100: #d5f2ef;
   --color-teal-50: #ecf8f6;
 
   --color-amber: #e5a34c;
-  --color-amber-700: #a86a1c;
+  --color-amber-700: #93600f;
   --color-amber-100: #fbeedb;
   --color-amber-50: #fdf6ec;
 
-  --color-alert: #dc2626;
+  --color-alert: #c81e1e;
   --color-alert-50: #fdecec;
 
   /* Fixed dark ink for filled buttons and banners; does not flip in dark mode. */
@@ -108,7 +111,7 @@
   --color-navy-700: #4c3d2e;
   --color-navy-600: #5d4b39;
   --color-navy-500: #76624d;
-  --color-navy-400: #907b64;
+  --color-navy-400: #735f4b;
   --color-navy-300: #b6a389;
   --color-navy-200: #d2c3a8;
   --color-navy-100: #e5d8bf;
@@ -127,7 +130,7 @@
   --color-navy-700: #cbd6e2;
   --color-navy-600: #b0bfcf;
   --color-navy-500: #93a5b8;
-  --color-navy-400: #7a8da1;
+  --color-navy-400: #8496a9;
   --color-navy-300: #56687b;
   --color-navy-200: #3d4d5e;
   --color-navy-100: #2b3846;
@@ -136,6 +139,8 @@
   --color-surface: #16212d;
   --color-teal: #2bb8ab;
   --color-teal-700: #6fd6cb;
+  --color-teal-solid: #17766d;
+  --color-alert-solid: #c53030;
   --color-teal-600: #4cc7bb;
   --color-teal-100: #1b4440;
   --color-teal-50: #132e2c;

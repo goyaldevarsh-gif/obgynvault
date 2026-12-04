@@ -105,7 +105,7 @@ export function FlowDiagram({ flow }: { flow: FlowChart }) {
               {i > 0 && <ArrowDown className="mx-auto my-1 size-4 text-navy-300" aria-hidden />}
               <div className={`rounded-xl px-3.5 py-2.5 ring-1 ${TONE[tone]}`}>
                 <p className="prose-read-sm font-bold">{st.title}</p>
-                {st.text && <p className={`prose-read-sm mt-0.5 ${tone === 'start' ? 'text-white/85' : 'text-navy-700'}`}>{st.text}</p>}
+                {st.text && <p className={`prose-read-sm mt-0.5 ${tone === 'start' ? 'text-white' : 'text-navy-700'}`}>{st.text}</p>}
                 {st.branches && (
                   <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
                     {st.branches.map((b) => (
@@ -171,7 +171,7 @@ export function CitedParagraph({ point, anchorId }: { point: CitedPoint; anchorI
           <a href={`${import.meta.env.BASE_URL}figures/${point.figure.src}`} target="_blank" rel="noreferrer" aria-label="Open figure full size">
             <img src={`${import.meta.env.BASE_URL}figures/${point.figure.src}`} alt={point.figure.alt} loading="lazy" className="w-full" />
           </a>
-          <figcaption className="px-3 py-2 text-[12.5px] text-navy-600">{point.figure.caption ? `${point.figure.caption} ` : ''}<span className="text-navy-400">Tap to enlarge.</span></figcaption>
+          <figcaption className="px-3 py-2 text-[12.5px] text-[#334e68]">{point.figure.caption ? `${point.figure.caption} ` : ''}<span className="text-[#57708a]">Tap to enlarge.</span></figcaption>
         </figure>
       )}
       {!point.text && !point.table && !point.flow && <CitationChips refs={point.refs} />}

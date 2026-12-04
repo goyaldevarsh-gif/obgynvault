@@ -1,6 +1,7 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { oxytocinRates } from '../lib/oxytocin';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useToast } from '@/store/ToastContext';
 import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CitationChips } from '@/components/content';
@@ -69,7 +70,7 @@ export default function CalculatorsPage() {
                     onClick={() => open(x.key)}
                     className={cx(
                       'flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] font-semibold transition',
-                      calc === x.key ? 'bg-teal text-white' : 'bg-surface text-navy-600 ring-1 ring-navy-100',
+                      calc === x.key ? 'bg-teal-solid text-white' : 'bg-surface text-navy-600 ring-1 ring-navy-100',
                     )}
                   >
                     <Icon className="size-4" aria-hidden /> {x.label}
@@ -77,27 +78,71 @@ export default function CalculatorsPage() {
                 );
               })}
             </div>
-            {(calc === 'dates' || calc === 'scan' || calc === 'ivf') && <DatingPage focus={calc} />}
-            {calc === 'oxytocin' && <OxytocinCalc />}
-            {calc === 'iron' && <IronCalc />}
-            {calc === 'shock' && <ShockCalc />}
-            {calc === 'bishop' && <BishopCalc />}
-            {calc === 'rmi' && <RmiCalc />}
-            {calc === 'bmi' && <BmiCalc />}
-            {calc === 'efw' && <EfwCalc />}
-            {calc === 'apgar' && <ApgarCalc />}
-            {calc === 'vte' && <VteCalc />}
-            {calc === 'antid' && <AntiDCalc />}
-            {calc === 'hcg' && <HcgCalc />}
-            {calc === 'mgso4' && <MgCalc />}
-            {calc === 'robson' && <RobsonCalc />}
-            {calc === 'gestosis' && <GestosisCalc />}
-            {calc === 'bpp' && <BppCalc />}
-            {calc === 'gtn' && <GtnCalc />}
-            {calc === 'swede' && <SwedeCalc />}
+            {calc === 'dates' || calc === 'scan' || calc === 'ivf' ? (
+              <DatingPage focus={calc} />
+            ) : (
+              <ClearableCalc key={calc}>
+                {calc === 'oxytocin' && <OxytocinCalc />}
+                {calc === 'iron' && <IronCalc />}
+                {calc === 'shock' && <ShockCalc />}
+                {calc === 'bishop' && <BishopCalc />}
+                {calc === 'rmi' && <RmiCalc />}
+                {calc === 'bmi' && <BmiCalc />}
+                {calc === 'efw' && <EfwCalc />}
+                {calc === 'apgar' && <ApgarCalc />}
+                {calc === 'vte' && <VteCalc />}
+                {calc === 'antid' && <AntiDCalc />}
+                {calc === 'hcg' && <HcgCalc />}
+                {calc === 'mgso4' && <MgCalc />}
+                {calc === 'robson' && <RobsonCalc />}
+                {calc === 'gestosis' && <GestosisCalc />}
+                {calc === 'bpp' && <BppCalc />}
+                {calc === 'gtn' && <GtnCalc />}
+                {calc === 'swede' && <SwedeCalc />}
+              </ClearableCalc>
+            )}
           </>
         )}
         <p className="text-xs leading-relaxed text-navy-400">Calculators support, and do not replace, clinical judgement. Check every result before acting on it.</p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Wraps one calculator with a Clear button that can be undone: Clear mounts a fresh copy and keeps the
+ * filled-in one hidden for a few seconds, so Undo brings every entry back exactly as it was.
+ */
+function ClearableCalc({ children }: { children: ReactNode }) {
+  const toast = useToast();
+  const [gen, setGen] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const timer = useRef<number>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const clear = () => {
+    const old = gen;
+    setPrev(old);
+    setGen(old + 1);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setPrev((p) => (p === old ? null : p)), 6500);
+    toast('Calculator cleared', {
+      undo: () => {
+        setGen(old);
+        setPrev(null);
+      },
+    });
+  };
+  return (
+    <div className="space-y-2">
+      {[gen, ...(prev !== null && prev !== gen ? [prev] : [])].map((g) => (
+        <div key={g} hidden={g !== gen}>
+          {children}
+        </div>
+      ))}
+      <div className="flex justify-end">
+        <button type="button" onClick={clear} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-[13px] font-bold text-navy-500 ring-1 ring-navy-100 hover:bg-surface hover:text-navy">
+          <RotateCcw className="size-3.5" aria-hidden /> Clear
+        </button>
       </div>
     </div>
   );
@@ -189,7 +234,7 @@ function BishopCalc() {
                 key={o}
                 type="button"
                 onClick={() => setV((s) => ({ ...s, [row.key]: i }))}
-                className={cx('rounded-lg px-1 py-2 text-xs font-bold', v[row.key] === i ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}
+                className={cx('rounded-lg px-1 py-2 text-xs font-bold', v[row.key] === i ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}
               >
                 {o}
                 <span className="block text-[10px] font-semibold opacity-70">{i}</span>
@@ -252,7 +297,7 @@ function RmiCalc() {
         <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-navy-400">Ultrasound features (1 point each)</p>
         <div className="flex flex-wrap gap-1.5">
           {RMI_FEATURES.map((k) => (
-            <button key={k} type="button" onClick={() => toggle(k)} className={cx('rounded-lg px-3 py-2 text-xs font-bold', f.has(k) ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>{k}</button>
+            <button key={k} type="button" onClick={() => toggle(k)} className={cx('rounded-lg px-3 py-2 text-xs font-bold', f.has(k) ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>{k}</button>
           ))}
         </div>
       </div>
@@ -260,7 +305,7 @@ function RmiCalc() {
         <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-navy-400">Menopausal status</p>
         <div className="grid grid-cols-2 gap-1.5">
           {[['Premenopausal (M = 1)', false], ['Postmenopausal (M = 3)', true]].map(([l, v]) => (
-            <button key={String(l)} type="button" onClick={() => setPost(v as boolean)} className={cx('rounded-lg px-2 py-2 text-xs font-bold', post === v ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>{l as string}</button>
+            <button key={String(l)} type="button" onClick={() => setPost(v as boolean)} className={cx('rounded-lg px-2 py-2 text-xs font-bold', post === v ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>{l as string}</button>
           ))}
         </div>
       </div>
@@ -336,9 +381,9 @@ function OxytocinCalc() {
           {DROP_SETS.map((s) => {
             const on = df === s.df;
             return (
-              <button key={s.df} type="button" role="radio" aria-checked={on} onClick={() => setDf(s.df)} className={cx('flex h-14 flex-col items-center justify-center rounded-xl leading-tight', on ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+              <button key={s.df} type="button" role="radio" aria-checked={on} onClick={() => setDf(s.df)} className={cx('flex h-14 flex-col items-center justify-center rounded-xl leading-tight', on ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
                 <span className="text-sm font-extrabold">{s.sub}</span>
-                <span className={cx('text-[11px] font-semibold', on ? 'text-white/85' : 'text-navy-400')}>{s.name}</span>
+                <span className={cx('text-[11px] font-semibold', on ? 'text-white' : 'text-navy-400')}>{s.name}</span>
               </button>
             );
           })}
@@ -347,7 +392,7 @@ function OxytocinCalc() {
       </div>
       <div className="grid grid-cols-2 gap-1.5">
         {(['mu', 'drops'] as const).map((m) => (
-          <button key={m} type="button" onClick={() => { setMode(m); setVal(''); }} className={cx('h-10 rounded-xl text-sm font-semibold', mode === m ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+          <button key={m} type="button" onClick={() => { setMode(m); setVal(''); }} className={cx('h-10 rounded-xl text-sm font-semibold', mode === m ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
             {m === 'mu' ? 'I know mU/min' : 'I know drops/min'}
           </button>
         ))}
@@ -470,7 +515,7 @@ function ApgarCalc() {
           <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-navy-400">{label}</span>
           <div className="grid grid-cols-3 gap-1.5">
             {opts.map((o, j) => (
-              <button key={o} type="button" onClick={() => setS(s.map((x, k) => (k === i ? j : x)))} className={cx('rounded-xl px-2 py-2 text-[12.5px] font-semibold leading-tight', s[i] === j ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+              <button key={o} type="button" onClick={() => setS(s.map((x, k) => (k === i ? j : x)))} className={cx('rounded-xl px-2 py-2 text-[12.5px] font-semibold leading-tight', s[i] === j ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
                 {o} <span className="opacity-70">({j})</span>
               </button>
             ))}

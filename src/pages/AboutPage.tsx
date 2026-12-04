@@ -32,8 +32,8 @@ const FEATURES: Step[] = [
   { icon: Calculator, title: 'Calculators', text: 'EDD and gestational age, shock index, Bishop score, RMI and BMI. Each result shows the guideline threshold it uses.', to: '/tools/calculators', link: 'Open calculators' },
   { icon: Pill, title: 'Drug Vault', text: 'For each drug, what each topic and guideline in the app says about it, with links back to the source line.', to: '/tools/drug-vault', link: 'Open Drug Vault' },
   { icon: Newspaper, title: "What's new", text: 'New topics and guideline changes, newest first. Guidelines are checked every month and changes are added to topics straight away.', to: '/updates', link: "Open What's new" },
-  { icon: Bookmark, title: 'My Profile', text: 'Bookmark topics and guidelines, keep your own notes (e.g. local protocol), and see your reading history. Sign in to sync across devices.', to: '/vault', link: 'Open Profile' },
-  { icon: Type, title: 'Text size and theme', text: 'Menu (☰) → Settings & profile → "Text & theme" sets font size, spacing and light or dark mode.', to: '/vault?tab=display', link: 'Change display' },
+  { icon: Bookmark, title: 'Profile & settings', text: 'Bookmark topics and guidelines, keep your own notes (e.g. local protocol), and see your reading history. Sign in to sync across devices.', to: '/vault', link: 'Open Profile' },
+  { icon: Type, title: 'Text size and theme', text: 'Menu (☰) → Profile & settings → "Text & theme" sets font size, spacing and light or dark mode.', to: '/vault?tab=display', link: 'Change display' },
   { icon: Download, title: 'Install as an app', text: 'Android (Chrome): menu ⋮ → "Add to Home screen" or "Install app". iPhone (Safari): Share → "Add to Home Screen". The app then opens full screen and updates itself.' },
   { icon: WifiOff, title: 'Works offline', text: 'Pages you have opened once stay available without internet, which helps in labour rooms and OTs with poor signal.' },
 ];
@@ -79,9 +79,9 @@ export default function AboutPage() {
     <div>
       <PageHeader title="Help & About" />
       <div className="space-y-4 px-4 pb-6 md:px-6">
-        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0" role="tablist">
+        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0" role="group" aria-label="Help sections">
           {TABS.map((t) => (
-            <Chip key={t.key} role="tab" active={tab === t.key} onClick={() => setTab(t.key)}>{t.label}</Chip>
+            <Chip key={t.key} active={tab === t.key} onClick={() => setTab(t.key)}>{t.label}</Chip>
           ))}
         </div>
 

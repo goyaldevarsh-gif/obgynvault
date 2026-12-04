@@ -63,7 +63,7 @@ export default function HomePage() {
           >
             What's new
             {unread > 0 && (
-              <span className="absolute -right-1 -top-1 grid min-w-[18px] place-items-center rounded-full bg-amber px-1 text-[10px] font-bold leading-[18px] text-white ring-2 ring-canvas">{unread}</span>
+              <span className="absolute -right-1 -top-1 grid min-w-[18px] place-items-center rounded-full bg-amber px-1 text-[10px] font-bold leading-[18px] text-[#102a43] ring-2 ring-canvas">{unread}</span>
             )}
           </Link>
           <MenuButton />
@@ -84,7 +84,7 @@ export default function HomePage() {
             <span className="flex-1 text-[16px] font-medium text-navy-400">Search topics, drugs, calculators…</span>
           </button>
           <Link to="/tools/ai-assistant" className="ai-glow mt-3 flex items-center gap-3 rounded-2xl px-4 py-3.5 text-left">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal text-white shadow-[0_0_18px_rgb(32_166_154/0.45)]">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-solid text-white shadow-[0_0_18px_rgb(32_166_154/0.45)]">
               <Sparkles className="size-5" aria-hidden />
             </span>
             <span className="min-w-0 flex-1">

@@ -65,7 +65,7 @@ export default function MyVaultPage() {
 
   return (
     <div>
-      <PageHeader title="My Profile" subtitle="Saved topics, notes, reading history and app settings." />
+      <PageHeader title="Profile &amp; settings" subtitle="Saved topics, notes, reading history and app settings." />
       <div className="space-y-4 px-4 md:px-6">
         <AccountCard />
 
@@ -140,10 +140,10 @@ export default function MyVaultPage() {
               role="tab"
               aria-selected={tab === t.key}
               onClick={() => setTab(t.key)}
-              className={`rounded-xl py-2.5 text-[14px] font-bold transition ${tab === t.key ? 'bg-teal text-white shadow-sm' : 'text-navy-600 hover:bg-canvas'}`}
+              className={`rounded-xl py-2.5 text-[14px] font-bold transition ${tab === t.key ? 'bg-teal-solid text-white shadow-sm' : 'text-navy-600 hover:bg-canvas'}`}
             >
               {t.label}
-              {t.count !== undefined && <span className={`ml-1 text-xs font-semibold ${tab === t.key ? 'text-white/80' : 'text-navy-400'}`}>({t.count})</span>}
+              {t.count !== undefined && <span className={`ml-1 text-xs font-semibold ${tab === t.key ? 'text-white' : 'text-navy-400'}`}>({t.count})</span>}
             </button>
           ))}
         </div>

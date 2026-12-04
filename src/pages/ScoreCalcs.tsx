@@ -16,7 +16,7 @@ function Pick<T extends string | number>({ label, value, options, onChange, info
       {info ? <InfoLabel label={label} info={info} /> : <p className="text-xs font-bold uppercase tracking-wide text-navy-400">{label}</p>}
       <div className={cx('mt-1.5 grid gap-1.5', stack ? 'grid-cols-1' : options.length === 2 ? 'grid-cols-2' : options.length === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3')}>
         {options.map(([v, l, pts]) => (
-          <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={cx('flex items-center justify-between gap-1 rounded-lg px-2.5 py-2 text-left text-xs font-bold leading-tight', value === v ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+          <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={cx('flex items-center justify-between gap-1 rounded-lg px-2.5 py-2 text-left text-xs font-bold leading-tight', value === v ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
             <span>{l}</span>
             {pts !== undefined && <span className={cx('shrink-0 rounded px-1 text-[11px] font-extrabold', value === v ? 'bg-white/20' : 'bg-navy-100/60 text-navy-500')}>{pts}</span>}
           </button>
@@ -54,7 +54,7 @@ export function BppCalc() {
           <p className="mb-1.5 text-xs text-navy-500">Normal (2): {i.normal}</p>
           <div className="grid grid-cols-2 gap-1.5">
             {([true, false] as const).map((ok) => (
-              <button key={String(ok)} type="button" aria-pressed={v[i.id] === ok} onClick={() => s.set((o) => ({ ...o, [i.id]: ok }))} className={cx('rounded-lg py-2 text-xs font-bold', v[i.id] === ok ? (ok ? 'bg-teal text-white' : 'bg-alert text-white') : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+              <button key={String(ok)} type="button" aria-pressed={v[i.id] === ok} onClick={() => s.set((o) => ({ ...o, [i.id]: ok }))} className={cx('rounded-lg py-2 text-xs font-bold', v[i.id] === ok ? (ok ? 'bg-teal-solid text-white' : 'bg-alert-solid text-white') : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
                 {ok ? 'Normal · 2' : 'Absent / abnormal · 0'}
               </button>
             ))}

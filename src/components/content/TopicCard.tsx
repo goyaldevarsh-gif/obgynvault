@@ -32,7 +32,10 @@ export function TopicCard({ topic, showBookmark = true, highlight = false, snipp
         {sources.length > 0 && (
           <span className="mt-0.5 flex items-center gap-1.5" aria-label={`Sources: ${sources.map((x) => x.shortName).join(', ')}`}>
             {sources.map((x) => (
-              <span key={x.id} className="text-[10.5px] font-bold tracking-wide" style={{ color: x.color }}>{x.shortName.split(' ')[0].split('/')[0]}</span>
+              <span key={x.id} className="inline-flex items-center gap-1 text-[10.5px] font-bold tracking-wide text-navy-600">
+                <span className="size-1.5 rounded-full" style={{ backgroundColor: x.color }} aria-hidden />
+                {x.shortName.split(' ')[0].split('/')[0]}
+              </span>
             ))}
           </span>
         )}

@@ -69,7 +69,7 @@ export function ReaderCheckCard({ slug, className }: { slug: string; className?:
             className="w-full rounded-xl bg-canvas p-3 text-sm text-navy ring-1 ring-navy-100 focus:outline-none focus:ring-teal"
           />
           <div className="flex gap-2">
-            <button type="button" disabled={busy || !note.trim()} onClick={() => send('problem')} className="flex-1 rounded-xl bg-alert px-3 py-2.5 text-sm font-bold text-white disabled:opacity-50">
+            <button type="button" disabled={busy || !note.trim()} onClick={() => send('problem')} className="flex-1 rounded-xl bg-alert-solid px-3 py-2.5 text-sm font-bold text-white disabled:opacity-50">
               Send problem
             </button>
             <button type="button" onClick={() => setMode('idle')} className="rounded-xl px-3 py-2.5 text-sm font-bold text-navy-500 ring-1 ring-navy-100">
@@ -83,14 +83,14 @@ export function ReaderCheckCard({ slug, className }: { slug: string; className?:
             type="button"
             disabled={busy}
             onClick={() => send('matches')}
-            className={cx('flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-bold ring-1', s.mine?.verdict === 'matches' ? 'bg-teal text-white ring-teal' : 'bg-teal-50 text-teal-700 ring-teal/30')}
+            className={cx('flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-bold ring-1', s.mine?.verdict === 'matches' ? 'bg-teal-solid text-white ring-teal' : 'bg-teal-50 text-teal-700 ring-teal/30')}
           >
             <CheckCircle2 className="size-4" aria-hidden /> {s.mine?.verdict === 'matches' ? 'You checked it' : 'Matches source'}
           </button>
           <button
             type="button"
             onClick={() => setMode('problem')}
-            className={cx('flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-bold ring-1', s.mine?.verdict === 'problem' ? 'bg-alert text-white ring-alert' : 'bg-alert-50 text-alert ring-alert/30')}
+            className={cx('flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-bold ring-1', s.mine?.verdict === 'problem' ? 'bg-alert-solid text-white ring-alert' : 'bg-alert-50 text-alert ring-alert/30')}
           >
             <Flag className="size-4" aria-hidden /> {s.mine?.verdict === 'problem' ? 'You reported' : 'Found a problem'}
           </button>

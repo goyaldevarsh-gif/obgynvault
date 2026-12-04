@@ -39,7 +39,7 @@ function Chips<T extends string | number | boolean>({ label, value, options, onC
       <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-navy-400">{label}</p>
       <div className={cx('grid gap-1.5', cols === 2 ? 'grid-cols-2' : cols === 4 ? 'grid-cols-4' : 'grid-cols-3')}>
         {options.map(([v, l]) => (
-          <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={cx('rounded-lg px-2 py-2 text-xs font-bold leading-tight', value === v ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+          <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)} className={cx('rounded-lg px-2 py-2 text-xs font-bold leading-tight', value === v ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
             {l}
           </button>
         ))}
@@ -116,7 +116,7 @@ export function VteCalc() {
       <div className="flex items-center justify-between gap-2">
         <div className="grid flex-1 grid-cols-2 gap-1.5">
           {(['ante', 'post'] as const).map((p) => (
-            <button key={p} type="button" onClick={() => set({ phase: p })} className={cx('rounded-xl py-2 text-sm font-semibold', v.phase === p ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+            <button key={p} type="button" onClick={() => set({ phase: p })} className={cx('rounded-xl py-2 text-sm font-semibold', v.phase === p ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
               {p === 'ante' ? 'Antenatal' : 'After birth'}
             </button>
           ))}
@@ -133,14 +133,14 @@ export function VteCalc() {
               {rows.map((f) => {
                 const on = v.picked.includes(f.id);
                 return (
-                  <button key={f.id} type="button" aria-pressed={on} onClick={() => toggle(f.id)} className={cx('flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-semibold leading-snug', on ? 'bg-teal text-white' : 'bg-bg text-navy-700 ring-1 ring-navy-100')}>
+                  <button key={f.id} type="button" aria-pressed={on} onClick={() => toggle(f.id)} className={cx('flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-semibold leading-snug', on ? 'bg-teal-solid text-white' : 'bg-bg text-navy-700 ring-1 ring-navy-100')}>
                     <span>{f.label}</span>
                     <span className={cx('shrink-0 rounded-md px-1.5 text-xs font-extrabold', on ? 'bg-white/20' : 'bg-navy-100/60 text-navy-500')}>{f.score}</span>
                   </button>
                 );
               })}
               {g === 'Transient' && v.phase === 'post' && (
-                <button type="button" aria-pressed={v.antenatalLmwh} onClick={() => set({ antenatalLmwh: !v.antenatalLmwh })} className={cx('flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-semibold leading-snug', v.antenatalLmwh ? 'bg-teal text-white' : 'bg-bg text-navy-700 ring-1 ring-navy-100')}>
+                <button type="button" aria-pressed={v.antenatalLmwh} onClick={() => set({ antenatalLmwh: !v.antenatalLmwh })} className={cx('flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-semibold leading-snug', v.antenatalLmwh ? 'bg-teal-solid text-white' : 'bg-bg text-navy-700 ring-1 ring-navy-100')}>
                   <span>Needed antenatal LMWH this pregnancy</span>
                   <span className="shrink-0 text-xs font-extrabold opacity-70">high risk</span>
                 </button>
@@ -235,7 +235,7 @@ export function HcgCalc() {
     <Panel title="hCG change">
       <div className="grid grid-cols-2 gap-1.5">
         {(['pul', 'mtx'] as const).map((m) => (
-          <button key={m} type="button" onClick={() => { setMode(m); setA(''); setB(''); }} className={cx('rounded-xl py-2 text-sm font-semibold leading-tight', mode === m ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
+          <button key={m} type="button" onClick={() => { setMode(m); setA(''); setB(''); }} className={cx('rounded-xl py-2 text-sm font-semibold leading-tight', mode === m ? 'bg-teal-solid text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
             {m === 'pul' ? 'PUL: 0 h vs 48 h' : 'After methotrexate: day 4 vs 7'}
           </button>
         ))}
@@ -443,7 +443,7 @@ export function GestosisCalc() {
                     aria-pressed={on}
                     disabled={fromBp}
                     onClick={() => toggle(f.id)}
-                    className={cx('flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-semibold leading-snug', on ? 'bg-teal text-white' : 'bg-bg text-navy-700 ring-1 ring-navy-100', fromBp && 'cursor-default')}
+                    className={cx('flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13px] font-semibold leading-snug', on ? 'bg-teal-solid text-white' : 'bg-bg text-navy-700 ring-1 ring-navy-100', fromBp && 'cursor-default')}
                   >
                     <span>
                       {f.label}
