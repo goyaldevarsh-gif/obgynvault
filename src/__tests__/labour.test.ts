@@ -105,3 +105,22 @@ describe('RMI I', () => {
     expect(rmiScore(5, false, 70)).toBe(210);
   });
 });
+
+import { modifiedPartograph } from '@/lib/labour';
+describe('Modified WHO partograph (MoHFW Dakshata)', () => {
+  const h = 3_600_000;
+  it('alert line from first record at 1 cm/h, action line 4 h right', () => {
+    const m = modifiedPartograph([{ t: 0, cm: 4 }, { t: 2 * h, cm: 6 }], 2 * h)!;
+    expect(m.alertAt(10)).toBe(6 * h);
+    expect(m.actionAt(6)).toBe(6 * h);
+    expect(m.zoneAtExam).toBe('left');
+    expect(m.zoneNow).toBe('left');
+  });
+  it('slow progress moves right of the alert, then the action line', () => {
+    expect(modifiedPartograph([{ t: 0, cm: 4 }, { t: 4 * h, cm: 6 }], 4 * h)!.zoneAtExam).toBe('alert');
+    const m = modifiedPartograph([{ t: 0, cm: 4 }, { t: 4 * h, cm: 5 }], 6 * h)!;
+    expect(m.zoneAtExam).toBe('alert');
+    expect(m.zoneNow).toBe('action');
+    expect(modifiedPartograph([{ t: 0, cm: 3 }], h)).toBeNull();
+  });
+});

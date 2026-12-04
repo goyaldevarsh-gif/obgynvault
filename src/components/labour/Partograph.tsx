@@ -4,7 +4,7 @@ import { CitationChips } from '@/components/content';
 import { InfoLabel, useUndoable } from '@/components/ui';
 import { cx } from '@/lib/format';
 import {
-  LCG_DILATATION_LIMIT, LCG_SECOND_STAGE_LIMIT, NICE_PUSHING, lcgEntryAlerts, partographSummary, type Parity, type PartoEntry,
+  LCG_DILATATION_LIMIT, LCG_SECOND_STAGE_LIMIT, NICE_PUSHING, lcgEntryAlerts, modifiedPartograph, partographSummary, type Parity, type PartoEntry,
 } from '@/lib/labour';
 
 /**
@@ -19,11 +19,13 @@ interface State {
   label: string;
   parity: Parity;
   entries: PartoEntry[];
+  /** Also draw the older (modified WHO) partograph's alert and action lines, as on the MoHFW/Dakshata form. */
+  oldLines?: boolean;
 }
 function load(): State {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '') as Partial<State>;
-    return { label: s.label ?? '', parity: s.parity ?? 'nulliparous', entries: Array.isArray(s.entries) ? s.entries : [] };
+    return { label: s.label ?? '', parity: s.parity ?? 'nulliparous', entries: Array.isArray(s.entries) ? s.entries : [], oldLines: !!s.oldLines };
   } catch {
     return { label: '', parity: 'nulliparous', entries: [] };
   }
@@ -102,6 +104,7 @@ export function Partograph() {
   }, []);
 
   const sum = useMemo(() => partographSummary(st.entries, st.parity, now), [st.entries, st.parity, now]);
+  const mp = useMemo(() => (st.oldLines ? modifiedPartograph(st.entries, now) : null), [st.oldLines, st.entries, now]);
   const fullReached = !!sum.second;
   const pushed = !!sum.pushing;
 
@@ -179,13 +182,59 @@ export function Partograph() {
             ))}
           </div>
         </div>
+        <div className="flex items-start gap-2.5 rounded-xl bg-canvas p-3 ring-1 ring-navy-100">
+          <input
+            id="old-lines"
+            type="checkbox"
+            checked={!!st.oldLines}
+            onChange={(e) => setStRaw({ ...st, oldLines: e.target.checked })}
+            className="mt-0.5 size-5 shrink-0 accent-teal"
+          />
+          <div className="min-w-0 flex-1">
+            <label htmlFor="old-lines" className="text-sm font-bold text-navy">Also show old partograph lines (alert / action)</label>
+            <InfoLabel
+              className="mt-0.5"
+              label={<span className="normal-case tracking-normal">As on the MoHFW / Dakshata form</span>}
+              info={
+                <>
+                  Most Indian labour rooms still use the older (modified WHO) partograph. Turning this on adds its lines to the same chart, and lets you plot from 4 cm: the
+                  first record sits <b>on the alert line</b>, which rises 1 cm per hour; the <b>action line</b> is 4 h to its right. On or left of the alert line is normal;
+                  crossing it to the right means slow progress (Dakshata: refer to an FRU if you are not at one); birth should happen before the action line is crossed.
+                  WHO (2018) no longer recommends the 1 cm/h rule, so the LCG limits stay the main guide.
+                </>
+              }
+            />
+          </div>
+        </div>
       </section>
 
       {/* ---- status ---- */}
       <Status sum={sum} parity={st.parity} now={now} hasEntries={st.entries.length > 0} />
+      {mp && (
+        <Row
+          tone={mp.zoneAtExam === 'action' ? 'alert' : mp.zoneAtExam === 'alert' || mp.zoneNow !== 'left' ? 'warn' : 'ok'}
+          title={
+            mp.zoneAtExam === 'left'
+              ? 'Old partograph: last exam on or left of the alert line'
+              : mp.zoneAtExam === 'alert'
+                ? `Old partograph: ${mp.maxCm} cm plotted right of the alert line`
+                : `Old partograph: ${mp.maxCm} cm plotted past the action line`
+          }
+        >
+          {mp.maxCm === 10
+            ? 'Full dilatation reached.'
+            : mp.zoneNow === mp.zoneAtExam
+              ? mp.zoneNow === 'left'
+                ? `If still ${mp.maxCm} cm, it crosses the alert line at ${hhmm(mp.crossesAlertAt)} and the action line at ${hhmm(mp.crossesActionAt)}.`
+                : mp.zoneNow === 'alert'
+                  ? `Slow progress (Dakshata: refer to an FRU if not at one). Action line at ${hhmm(mp.crossesActionAt)} if still ${mp.maxCm} cm.`
+                  : 'Dakshata: birth should happen before the action line is crossed. Senior decision now.'
+              : `If still ${mp.maxCm} cm now, it is past the ${mp.zoneNow} line (since ${hhmm(mp.zoneNow === 'action' ? mp.crossesActionAt : mp.crossesAlertAt)}). Re-examine.`}
+        </Row>
+      )}
 
       {/* ---- chart ---- */}
-      {sum.activeStart !== null && <Chart entries={st.entries} sum={sum} now={now} />}
+      {(sum.activeStart !== null || mp) && <Chart entries={st.entries} sum={sum} now={now} mp={mp} />}
 
       {/* ---- add exam ---- */}
       <Card title="Add exam / observation">
@@ -205,10 +254,10 @@ export function Partograph() {
         <div className="space-y-1.5">
           <InfoLabel
             label="Cervix (cm) · X"
-            info="Plot from 5 cm only. Under 5 cm is the latent phase: the LCG is not started and these limits do not apply (NICE counts established labour from 4 cm). The number under each cm is the LCG time limit at that dilatation."
+            info="Plot from 5 cm (WHO LCG). Under 5 cm is the latent phase: the LCG is not started and these limits do not apply (NICE counts established labour from 4 cm; the old partograph also starts at 4 cm, so 4 cm appears when old lines are on). The number under each cm is the LCG time limit at that dilatation."
           />
-          <div className="grid grid-cols-6 gap-1.5">
-            {[5, 6, 7, 8, 9, 10].map((c) => (
+          <div className={cx('grid gap-1.5', st.oldLines ? 'grid-cols-7' : 'grid-cols-6')}>
+            {(st.oldLines ? [4, 5, 6, 7, 8, 9, 10] : [5, 6, 7, 8, 9, 10]).map((c) => (
               <button
                 key={c}
                 type="button"
@@ -217,7 +266,7 @@ export function Partograph() {
                 className={cx('flex flex-col items-center rounded-xl py-2 transition', cm === c ? 'bg-teal text-white' : 'bg-canvas text-navy-600 ring-1 ring-navy-100')}
               >
                 <span className="text-[15px] font-extrabold">{c}</span>
-                <span className={cx('text-[10px] font-semibold', cm === c ? 'text-white/85' : 'text-navy-400')}>{LCG_DILATATION_LIMIT[c] ? `${LCG_DILATATION_LIMIT[c]} h` : 'full'}</span>
+                <span className={cx('text-[10px] font-semibold', cm === c ? 'text-white/85' : 'text-navy-400')}>{LCG_DILATATION_LIMIT[c] ? `${LCG_DILATATION_LIMIT[c]} h` : c === 10 ? 'full' : 'old'}</span>
               </button>
             ))}
           </div>
@@ -403,8 +452,10 @@ const L = 62; // left gutter
 const R = 18; // px per row
 const TOP = 28;
 
-function Chart({ entries, sum, now }: { entries: PartoEntry[]; sum: ReturnType<typeof partographSummary>; now: number }) {
-  const origin = sum.activeStart!;
+function Chart({ entries, sum, now, mp }: { entries: PartoEntry[]; sum: ReturnType<typeof partographSummary>; now: number; mp: ReturnType<typeof modifiedPartograph> }) {
+  const origin = Math.min(sum.activeStart ?? Infinity, mp?.t0 ?? Infinity);
+  const minCm = mp ? 4 : 5;
+  const cmRows = mp ? [10, 9, 8, 7, 6, 5, 4] : [10, 9, 8, 7, 6, 5];
   const lastT = Math.max(now, ...entries.map((e) => e.t));
   const hours = Math.min(24, Math.max(12, Math.ceil((lastT - origin) / H) + 1));
   const scroller = useRef<HTMLDivElement>(null);
@@ -420,7 +471,7 @@ function Chart({ entries, sum, now }: { entries: PartoEntry[]; sum: ReturnType<t
   const x = (t: number) => L + ((t - origin) / H) * W;
   const cxTop = TOP;
   const yCx = (c: number) => cxTop + (10 - c) * R;
-  const dTop = yCx(5) + 34;
+  const dTop = yCx(minCm) + 34;
   const yD = (d: number) => dTop + (5 - d) * R;
   const obsY = yD(0) + 26;
   const width = L + hours * W + 12;
@@ -431,7 +482,7 @@ function Chart({ entries, sum, now }: { entries: PartoEntry[]; sum: ReturnType<t
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hours, W]);
 
-  const cxPts = entries.filter((e) => e.cm !== undefined && e.cm >= 5 && e.t >= origin);
+  const cxPts = entries.filter((e) => e.cm !== undefined && e.cm >= minCm && e.t >= origin);
   const dPts = entries.filter((e) => e.descent !== undefined && e.t >= origin - H);
   const obs = entries.filter((e) => e.t >= origin && (['fhr', 'ctx', 'pulse', 'sbp', 'dbp', 'temp'] as const).some((k) => e[k] !== undefined));
   const push = entries.find((e) => e.push);
@@ -445,6 +496,7 @@ function Chart({ entries, sum, now }: { entries: PartoEntry[]; sum: ReturnType<t
         <span className="flex items-center gap-1"><i className="inline-block h-1.5 w-4 rounded bg-teal/40" /> time allowed</span>
         <span className="flex items-center gap-1"><i className="inline-block h-1.5 w-4 rounded bg-alert" /> over limit</span>
         <span className="flex items-center gap-1"><i className="inline-block h-3 w-0.5 bg-teal" /> now</span>
+        {mp && <span className="flex items-center gap-1"><i className="inline-block h-0.5 w-4 bg-amber" /> alert / <i className="inline-block h-0.5 w-4 bg-alert" /> action (old)</span>}
       </div>
       <div ref={scroller} className="overflow-x-auto">
         <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="block text-navy" role="img" aria-label="Partograph chart: cervical dilatation and descent against hours of active labour">
@@ -462,7 +514,7 @@ function Chart({ entries, sum, now }: { entries: PartoEntry[]; sum: ReturnType<t
           ))}
           <text x={4} y={cxTop - 8} className="fill-navy-400 text-[9px] font-bold">Hours</text>
           {/* cervix rows */}
-          {[10, 9, 8, 7, 6, 5].map((c) => (
+          {cmRows.map((c) => (
             <g key={c}>
               <line x1={L} x2={L + hours * W} y1={yCx(c)} y2={yCx(c)} className="stroke-navy-100" />
               <text x={4} y={yCx(c) + 3} className="fill-navy text-[10px] font-extrabold">{c} cm</text>
@@ -493,6 +545,15 @@ function Chart({ entries, sum, now }: { entries: PartoEntry[]; sum: ReturnType<t
                 )}
               </g>
             ),
+          )}
+          {/* old (modified WHO) partograph lines */}
+          {mp && (
+            <g>
+              <line x1={x(mp.t0)} y1={yCx(mp.c0)} x2={clipX(mp.alertAt(10))} y2={yCx(Math.min(10, mp.c0 + (clipX(mp.alertAt(10)) - x(mp.t0)) / W))} className="stroke-amber" strokeWidth={2} />
+              <line x1={x(mp.t0 + 4 * H)} y1={yCx(mp.c0)} x2={clipX(mp.actionAt(10))} y2={yCx(Math.min(10, mp.c0 + (clipX(mp.actionAt(10)) - x(mp.t0 + 4 * H)) / W))} className="stroke-alert" strokeWidth={2} strokeDasharray="6 4" />
+              <text x={x(mp.t0) + 4} y={yCx(mp.c0) + 12} className="fill-amber-700 text-[9px] font-bold">Alert</text>
+              <text x={x(mp.t0 + 4 * H) + 4} y={yCx(mp.c0) + 12} className="fill-alert text-[9px] font-bold">Action</text>
+            </g>
           )}
           {/* cervix line + X */}
           <polyline points={cxPts.map((e) => `${x(e.t)},${yCx(e.cm!)}`).join(' ')} fill="none" className="stroke-navy" strokeWidth={1.5} />
@@ -544,7 +605,7 @@ function Chart({ entries, sum, now }: { entries: PartoEntry[]; sum: ReturnType<t
         </svg>
       </div>
       <p className="mt-2 px-1 text-[11px] leading-snug text-navy-500">
-        Hour 0 = first exam at ≥5 cm. Numbers beside each cm = LCG time allowed there. Obs dots turn red when a vital sign meets an LCG alert value. Shaded = second stage.
+        Hour 0 = first exam at ≥5 cm{mp ? ' (or 4 cm with old lines on)' : ''}. Numbers beside each cm = LCG time allowed there. Obs dots turn red when a vital sign meets an LCG alert value. Shaded = second stage.
       </p>
       <CitationChips refs={[{ guidelineId: 'who-lcg-2020', locator: 'Section 5; Labour progress' }]} />
     </section>
@@ -604,12 +665,13 @@ function Limits({ parity }: { parity: Parity }) {
           </div>
           <p className="text-xs text-navy-500">
             The older WHO partograph used a 1 cm/h alert line and an action line 4 h to its right. WHO (2018) found the 1 cm/h rate inaccurate for spotting poor outcomes, and the
-            Labour Care Guide replaced those lines with the per-cm time limits above. Many Indian labour rooms still print the older partograph: follow your unit's form for records.
+            Labour Care Guide replaced those lines with the per-cm time limits above. Many Indian labour rooms still use the older partograph (MoHFW Dakshata): tick "old partograph lines" above to see them on the chart, and follow your unit's form for records.
           </p>
           <CitationChips
             refs={[
               { guidelineId: 'who-lcg-2020', locator: 'Section 5' },
               { guidelineId: 'who-intrapartum-2018', locator: 'Executive summary' },
+              { guidelineId: 'mohfw-dakshata-2015', locator: 'Session 1.11' },
               { guidelineId: 'nice-ng235', locator: 'Rec 1.8.1, 1.8.19, 1.8.42–1.8.49, 1.9.25–1.9.28, 1.10.20' },
             ]}
           />

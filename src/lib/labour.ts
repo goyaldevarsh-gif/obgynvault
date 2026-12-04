@@ -279,3 +279,25 @@ export function partographSummary(entries: PartoEntry[], parity: Parity, now: nu
   const nextVeAt = latest && latest.cm! < 10 ? latest.t + 4 * H : null;
   return { activeStart, plateaus, current: last && last.cm < 10 ? last : null, second, pushing, niceDelay, nextVeAt };
 }
+
+// ---------- Older (modified WHO) partograph used in India: MoHFW Dakshata 2015, Session 1.11 ----------
+/**
+ * Alert line: starts at the first active-phase cervix record (from 4 cm, plotted ON the alert line) and rises 1 cm/h
+ * to 10 cm; action line runs parallel, 4 h to the right. Normal = on or left of the alert line.
+ */
+export function modifiedPartograph(entries: LogEntry[], now: number) {
+  const cx = entries.filter((e) => e.cm !== undefined && e.cm >= 4 && e.cm <= 10).sort((a, b) => a.t - b.t);
+  if (!cx.length) return null;
+  const t0 = cx[0].t;
+  const c0 = cx[0].cm!;
+  /** Clock time at which the alert line reaches a dilatation. */
+  const alertAt = (cm: number) => t0 + (cm - c0) * H;
+  const actionAt = (cm: number) => alertAt(cm) + 4 * H;
+  const last = cx[cx.length - 1];
+  const maxCm = Math.max(...cx.map((e) => e.cm!));
+  const zoneAt = (t: number): 'left' | 'alert' | 'action' => (t > actionAt(maxCm) ? 'action' : t > alertAt(maxCm) ? 'alert' : 'left');
+  // Where the last exam was plotted, and where it would sit now if the cervix is still at its highest recorded value.
+  const zoneAtExam = zoneAt(cx.filter((e) => e.cm === maxCm)[0].t);
+  const zoneNow = maxCm < 10 ? zoneAt(Math.max(now, last.t)) : zoneAtExam;
+  return { t0, c0, alertAt, actionAt, maxCm, zoneAtExam, zoneNow, crossesAlertAt: alertAt(maxCm), crossesActionAt: actionAt(maxCm) };
+}
