@@ -255,7 +255,7 @@ export function HcgCalc() {
         <>
           <Result rows={[['Fall from day 4 to 7', `${mtx.fall.toFixed(0)}%`]]} />
           <p className={cx('rounded-xl px-3 py-2 text-sm font-bold', mtx.ok ? 'bg-teal-50 text-teal-700' : 'bg-alert-50 text-alert')}>
-            {mtx.ok ? 'Fall over 15%: weekly hCG until negative' : 'Fall 15% or less: second methotrexate dose or surgery'}
+            {mtx.ok ? 'Fall of 15% or more: weekly hCG until negative' : 'Fall under 15%: second methotrexate dose or surgery (senior review)'}
           </p>
         </>
       )}

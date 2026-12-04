@@ -115,7 +115,8 @@ export function hcg48h(first: number, second: number) {
 export function hcgMtx(day4: number, day7: number) {
   if (!(day4 > 0) || !(day7 >= 0)) return null;
   const fall = -pctChange(day4, day7);
-  return { fall, ok: fall > 15 };
+  // 15% or more is adequate (NICE NG126 1.6.5 wording; NHS GGC methotrexate protocol: "fallen by 15% or more").
+  return { fall, ok: fall >= 15 - 1e-9 };
 }
 
 // ---------------------------------------------------------------------------------------------

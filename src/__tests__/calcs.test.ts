@@ -49,6 +49,10 @@ describe('hCG', () => {
   it('methotrexate day 4 to 7', () => {
     expect(hcgMtx(1000, 800)?.ok).toBe(true);
     expect(hcgMtx(1000, 900)?.ok).toBe(false);
+    // Exactly 15% counts as adequate ("15% or more").
+    expect(hcgMtx(1000, 850)?.ok).toBe(true);
+    expect(hcgMtx(2000, 1700)?.ok).toBe(true);
+    expect(hcgMtx(1000, 851)?.ok).toBe(false);
   });
 });
 
