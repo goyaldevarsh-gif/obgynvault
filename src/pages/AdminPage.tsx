@@ -67,6 +67,7 @@ export default function AdminPage() {
 
 function ReviewRow({ slug, title }: { slug: string; title: string }) {
   const { latest, submit } = useReviews();
+  const checks = useReaderChecks().summary(slug);
   const current = latest.get(slug);
   const verified = current?.status === 'verified';
   const [busy, setBusy] = useState(false);
@@ -88,7 +89,10 @@ function ReviewRow({ slug, title }: { slug: string; title: string }) {
       </span>
       <div className="min-w-0 flex-1">
         <Link to={`/topics/${slug}`} className="block truncate text-[15px] font-bold text-navy hover:text-teal-700">{title}</Link>
-        <p className={`text-xs ${verified ? 'font-semibold text-teal-700' : 'text-navy-500'}`}>{verified ? 'Verified' : 'Not verified yet'}</p>
+        <p className={`text-xs ${verified ? 'font-semibold text-teal-700' : 'text-navy-500'}`}>{verified ? 'Verified' : 'Not verified yet'}
+          {checks.matches > 0 && <span className="font-normal text-navy-400"> · {checks.matches} reader check{checks.matches === 1 ? '' : 's'}</span>}
+          {checks.problems.length > 0 && <span className="font-semibold text-alert"> · {checks.problems.length} problem{checks.problems.length === 1 ? '' : 's'}</span>}
+        </p>
         {error && <p className="mt-1 text-xs font-semibold text-alert">{error}</p>}
       </div>
       <button

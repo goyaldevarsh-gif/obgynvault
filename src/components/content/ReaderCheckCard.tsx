@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Flag, Users } from 'lucide-react';
 import { useAuth } from '@/store/AuthContext';
 import { useReaderChecks } from '@/store/ReaderChecksContext';
+import { useReviews } from '@/store/ReviewContext';
 import { useToast } from '@/store/ToastContext';
 import { cx } from '@/lib/format';
 
@@ -10,9 +11,10 @@ import { cx } from '@/lib/format';
  * "Help verify": any signed-in doctor compares the topic with its cited guidelines and records
  * whether it matches or reports a problem. Shown under every authored topic.
  */
-export function ReaderCheckCard({ slug }: { slug: string }) {
+export function ReaderCheckCard({ slug, className }: { slug: string; className?: string }) {
   const auth = useAuth();
   const { summary, submit } = useReaderChecks();
+  const reviews = useReviews();
   const toast = useToast();
   const s = summary(slug);
   const [mode, setMode] = useState<'idle' | 'problem'>('idle');
@@ -23,25 +25,28 @@ export function ReaderCheckCard({ slug }: { slug: string }) {
 
   const send = async (verdict: 'matches' | 'problem') => {
     setBusy(true);
-    const err = await submit(slug, verdict, verdict === 'problem' ? note : '');
+    let err = await submit(slug, verdict, verdict === 'problem' ? note : '');
+    // An editor's "Matches source" is the clinical verification itself: write it to the same review
+    // record the Admin list reads, so the topic shows as Verified there and for every reader.
+    if (!err && verdict === 'matches' && auth.isEditor) err = await reviews.submit(slug, 'verified', 'Verified from topic page');
     setBusy(false);
     if (err) toast(err);
     else {
       setMode('idle');
       setNote('');
-      toast(verdict === 'matches' ? 'Thanks: your check is recorded.' : 'Thanks: problem sent to the editors.');
+      toast(verdict === 'matches' ? (auth.isEditor ? 'Marked verified for everyone.' : 'Thanks: your check is recorded.') : 'Thanks: problem sent to the editors.');
     }
   };
 
   return (
-    <section className="space-y-3 rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
+    <section className={cx('space-y-3 rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60', className)}>
       <div className="flex items-start gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700">
           <Users className="size-5" aria-hidden />
         </span>
         <div className="min-w-0 text-sm">
-          <p className="font-bold text-navy">Help verify this topic</p>
-          <p className="text-navy-500">Compared it with the cited guidelines? Tell colleagues whether it matches.</p>
+          <p className="font-bold text-navy">Verify this topic</p>
+          <p className="text-navy-500">Not checked by a doctor yet. Compared it with the guideline? Tap one.</p>
           <p className="mt-1 text-xs font-semibold text-navy-600">
             Checked by {s.matches} reader{s.matches === 1 ? '' : 's'}
             {s.problems.length > 0 && <span className="text-alert"> · {s.problems.length} problem{s.problems.length === 1 ? '' : 's'} reported</span>}
@@ -91,7 +96,9 @@ export function ReaderCheckCard({ slug }: { slug: string }) {
           </button>
         </div>
       )}
-      <p className="text-[11px] leading-snug text-navy-400">Reader checks help, but do not replace, the clinical editor’s verification.</p>
+      <p className="text-[11px] leading-snug text-navy-400">
+        {auth.isEditor ? 'You are an admin: “Matches source” marks this topic Verified for everyone (undo from Admin).' : 'Reader checks help, but do not replace, the clinical editor’s verification.'}
+      </p>
     </section>
   );
 }
