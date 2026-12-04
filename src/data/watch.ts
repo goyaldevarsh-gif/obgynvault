@@ -41,6 +41,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'calc-2026-12-04', date: '2026-12-04', kind: 'app', title: 'New calculators + RCOG VTE interim statement', body: 'Five new bedside calculators: VTE risk score with LMWH dose, MgSO4 doses in mL, anti-D for a large FMH, hCG change and Robson group. VTE topic notes the RCOG September 2026 interim statement (BMI ≥50 rule; not yet verified).', to: '/tools/calculators' },
   { id: 'guideline-rcog-gtg42-2026-12-04', date: '2026-12-04', kind: 'guideline', title: 'RCOG Shoulder Dystocia GTG 42: 3rd edition', body: 'RCOG replaced the 2012 guideline in September 2026. Definition and morbidity lines updated (not yet verified); full recommendations to follow once read.', to: '/topics/shoulder-dystocia' },
   { id: 'topic-ecov-2026-11-28', date: '2026-11-28', kind: 'topic', title: 'New: Endometrial & Ovarian Cancer', body: 'FIGO 2023 molecular staging, ESGO 2025 risk groups, ICMR pathways, ovarian cytoreduction vs NACT, BRCA testing and PARP maintenance.', to: '/topics/endometrial-ovarian-cancer' },
   { id: 'topic-cxvu-2026-11-28', date: '2026-11-28', kind: 'topic', title: 'New: Cervical & Vulval Cancer', body: 'FIGO 2018 cervical staging, treatment by stage (ICMR and FIGO), chemoradiation, LACC, and ESGO 2023 vulval groin-node rules.', to: '/topics/cervical-vulval-cancer' },

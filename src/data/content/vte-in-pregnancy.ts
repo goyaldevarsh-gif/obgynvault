@@ -36,6 +36,7 @@ export const vteInPregnancy: Partial<Topic> = {
       title: 'Risk Assessment (RCOG Score)',
       icon: 'risk',
       body: [
+        { text: 'RCOG interim statement (September 2026): until the full revised GTG 37a (expected spring 2027), RCOG aligns with the NHS England Maternal Care Bundle: a revised risk assessment, updated weight-based LMWH doses, and LMWH offered throughout pregnancy and for 6 weeks after birth when BMI is 50 kg/m² or more. The bundle\'s early-pregnancy doses are enoxaparin 40 mg under 100 kg and 60 mg over 100 kg; offer LMWH within 72 hours to high-risk women (previous VTE, hyperemesis with dehydration or immobility, BMI over 50). The 2015 score below is unchanged until the full statement is read.', refs: [{ guidelineId: 'rcog-vte-interim-2026' }, { guidelineId: 'nhse-maternal-care-bundle', locator: 'Element 1' }], update: { date: '2026-12-04', guidelineId: 'rcog-vte-interim-2026' } },
         { text: 'Score every woman at booking, at any admission, and again after birth, miscarriage or termination (NICE: within 6 hours) and whenever her condition changes.', refs: [{ guidelineId: R, locator: 'App. III' }, { guidelineId: N, locator: '1.1.10' }] },
         {
           text: 'Pre-existing risk factors:',

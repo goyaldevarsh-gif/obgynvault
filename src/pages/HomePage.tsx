@@ -160,7 +160,7 @@ export default function HomePage() {
       <section>
         <SectionHeader title="Calculators" to="/tools/calculators" />
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:px-0">
-          {CALCULATORS.filter((c) => ['dates', 'bishop', 'oxytocin', 'shock', 'efw', 'ogtt', 'iron', 'apgar'].includes(c.key)).map((c) => {
+          {CALCULATORS.filter((c) => ['dates', 'bishop', 'oxytocin', 'shock', 'efw', 'mgso4', 'iron', 'vte'].includes(c.key)).map((c) => {
             const Icon = c.icon;
             return (
               <Link key={c.key} to={`/tools/calculators?c=${c.key}`} className="flex w-[104px] shrink-0 flex-col items-start gap-2 rounded-2xl bg-surface p-3 shadow-card ring-1 ring-navy-100/60 hover:ring-teal/50">

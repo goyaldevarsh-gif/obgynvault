@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { CitationChips } from '@/components/content';
 import { cx } from '@/lib/format';
 import { CALCULATORS, CALC_GROUPS, type CalcKey } from '@/config/calculators';
+import { VteCalc, AntiDCalc, HcgCalc, MgCalc, RobsonCalc } from '@/pages/MoreCalcs';
 
 /**
  * Phase 4 calculators. Only standard arithmetic or scores; any interpretation, formula or limit
@@ -86,7 +87,6 @@ export default function CalculatorsPage() {
             </div>
             {calc === 'dates' && <DatesCalc />}
             {calc === 'scan' && <ScanCalc />}
-            {calc === 'ogtt' && <OgttCalc />}
             {calc === 'oxytocin' && <OxytocinCalc />}
             {calc === 'iron' && <IronCalc />}
             {calc === 'shock' && <ShockCalc />}
@@ -95,6 +95,11 @@ export default function CalculatorsPage() {
             {calc === 'bmi' && <BmiCalc />}
             {calc === 'efw' && <EfwCalc />}
             {calc === 'apgar' && <ApgarCalc />}
+            {calc === 'vte' && <VteCalc />}
+            {calc === 'antid' && <AntiDCalc />}
+            {calc === 'hcg' && <HcgCalc />}
+            {calc === 'mgso4' && <MgCalc />}
+            {calc === 'robson' && <RobsonCalc />}
           </>
         )}
         <p className="text-xs leading-relaxed text-navy-400">Calculators support, and do not replace, clinical judgement. Check every result before acting on it.</p>
@@ -103,7 +108,7 @@ export default function CalculatorsPage() {
   );
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+export function Panel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-3 rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
       <h2 className="text-[15px] font-extrabold text-navy">{title}</h2>
@@ -112,7 +117,7 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
       <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-navy-400">{label}</span>
@@ -121,9 +126,9 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-const inputCls = 'h-11 w-full rounded-xl bg-bg px-3 text-[15px] font-semibold text-navy ring-1 ring-navy-100 outline-none focus:ring-teal';
+export const inputCls = 'h-11 w-full rounded-xl bg-bg px-3 text-[15px] font-semibold text-navy ring-1 ring-navy-100 outline-none focus:ring-teal';
 
-function Result({ rows }: { rows: [string, ReactNode][] }) {
+export function Result({ rows }: { rows: [string, ReactNode][] }) {
   return (
     <dl className="divide-y divide-teal/15 overflow-hidden rounded-xl bg-teal-50 ring-1 ring-teal/20">
       {rows.map(([k, v]) => (
@@ -350,28 +355,6 @@ function RmiCalc() {
       <p className="text-xs text-navy-500">
         RMI I = U × M × CA-125. U = 0 (no features), 1 (one feature) or 3 (two or more). Any IOTA M-rule feature needs gynae-oncology referral whatever the RMI.
         <CitationChips refs={[{ guidelineId: 'nhs-ggc-549' }, { guidelineId: 'nice-cg122', locator: 'Ch. 1' }, { guidelineId: 'rcog-gtg-62', locator: '5.1–5.2' }]} />
-      </p>
-    </Panel>
-  );
-}
-
-function OgttCalc() {
-  const [v, setV] = useState('');
-  const n = Number(v);
-  const ok = v !== '' && n > 0;
-  return (
-    <Panel title="GDM: 75 g OGTT (single step, India)">
-      <Field label="2-hour plasma glucose (mg/dL)">
-        <input type="number" inputMode="numeric" value={v} onChange={(e) => setV(e.target.value)} className={inputCls} />
-      </Field>
-      {ok && (
-        <p className={cx('rounded-xl px-3 py-2 text-sm font-bold', n >= 140 ? 'bg-alert-50 text-alert' : 'bg-teal-50 text-teal-700')}>
-          {n >= 140 ? 'GDM (2-h ≥140 mg/dL): start MNT and exercise; see the GDM topic' : 'Not GDM by this test. If tested at the first visit, repeat at 24–28 weeks'}
-        </p>
-      )}
-      <p className="text-xs text-navy-500">
-        75 g glucose in the fasting or non-fasting state; venous plasma glucose 2 hours later. Targets once diagnosed: fasting under 95, 1-h after meals under 140, 2-h under 120 mg/dL.
-        <CitationChips refs={[{ guidelineId: 'mohfw-gdm', locator: '§4.4–4.5, p.4–5' }, { guidelineId: 'fogsi-gdm', locator: 'p.6–7' }]} />
       </p>
     </Panel>
   );

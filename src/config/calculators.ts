@@ -1,6 +1,6 @@
-import { Activity, Baby, HeartPulse, Ruler, CalendarDays, Droplet, Gauge, Pill, Scale, ScanSearch, TestTube, type LucideIcon } from 'lucide-react';
+import { Activity, Baby, HeartPulse, Ruler, CalendarDays, Droplet, Droplets, FlaskConical, Gauge, ListTree, Pill, Scale, ScanSearch, Syringe, TrendingUp, type LucideIcon } from 'lucide-react';
 
-export type CalcKey = 'dates' | 'scan' | 'ogtt' | 'oxytocin' | 'iron' | 'shock' | 'bishop' | 'rmi' | 'bmi' | 'efw' | 'apgar';
+export type CalcKey = 'dates' | 'scan' | 'oxytocin' | 'iron' | 'shock' | 'bishop' | 'rmi' | 'bmi' | 'efw' | 'apgar' | 'vte' | 'antid' | 'hcg' | 'mgso4' | 'robson';
 
 export interface CalcInfo {
   key: CalcKey;
@@ -20,11 +20,15 @@ export const CALCULATORS: CalcInfo[] = [
   { key: 'efw', label: 'Fetal weight (EFW)', hint: 'Hadlock, from scan biometry', icon: Ruler, group: 'Fetal & newborn', terms: ['efw', 'fetal weight', 'foetal weight', 'hadlock', 'fgr', 'iugr', 'biometry'], topics: ['fetal-growth-restriction'] },
   { key: 'apgar', label: 'Apgar score', hint: 'At 1 and 5 minutes', icon: HeartPulse, group: 'Fetal & newborn', terms: ['apgar', 'newborn', 'neonate'], topics: [] },
   { key: 'bishop', label: 'Bishop score', hint: 'Cervical favourability', icon: Gauge, group: 'Labour & delivery', terms: ['bishop', 'induction', 'iol', 'cervix'], topics: ['induction-of-labour'] },
+  { key: 'robson', label: 'Robson group', hint: '10-group CS audit', icon: ListTree, group: 'Labour & delivery', terms: ['robson', 'caesarean audit', 'cs audit', 'laqshya', 'ten group'], topics: ['caesarean-section'] },
   { key: 'oxytocin', label: 'Oxytocin drip', hint: 'mU/min ⇄ drops/min', icon: Droplet, group: 'Labour & delivery', terms: ['oxytocin', 'pitocin', 'syntocinon', 'drip', 'infusion'], topics: ['induction-of-labour'] },
+  { key: 'mgso4', label: 'MgSO4 doses', hint: 'Pritchard / Zuspan in mL', icon: FlaskConical, group: 'Labour & delivery', terms: ['magnesium', 'mgso4', 'magsulf', 'pritchard', 'zuspan', 'eclampsia', 'preeclampsia', 'pre-eclampsia'], topics: ['preeclampsia'] },
   { key: 'shock', label: 'Shock index', hint: 'PPH severity', icon: Activity, group: 'Labour & delivery', terms: ['shock index', 'shock', 'pph', 'haemorrhage', 'hemorrhage'], topics: ['postpartum-haemorrhage', 'antepartum-haemorrhage'] },
-  { key: 'ogtt', label: 'GDM OGTT', hint: '75 g, 2-hour value', icon: TestTube, group: 'Medical', terms: ['ogtt', 'gdm', 'dipsi', 'glucose', 'diabetes'], topics: ['gestational-diabetes'] },
+  { key: 'vte', label: 'VTE risk score', hint: 'RCOG score + LMWH dose', icon: Syringe, group: 'Medical', terms: ['vte', 'dvt', 'thrombo', 'thromboprophylaxis', 'lmwh', 'enoxaparin', 'clexane', 'heparin', 'rcog score'], topics: ['vte-in-pregnancy', 'caesarean-section'] },
+  { key: 'antid', label: 'Anti-D for big FMH', hint: 'Dose from Kleihauer', icon: Droplets, group: 'Medical', terms: ['anti-d', 'anti d', 'antid', 'rh negative', 'kleihauer', 'fmh', 'fetomaternal', 'rhogam'], topics: ['rh-isoimmunisation'] },
   { key: 'iron', label: 'IV iron (Ganzoni)', hint: 'Total iron dose', icon: Pill, group: 'Medical', terms: ['iron', 'ganzoni', 'ferric', 'iron sucrose', 'fcm', 'anaemia', 'anemia'], topics: ['anaemia-in-pregnancy'] },
   { key: 'bmi', label: 'BMI', hint: 'Weight ÷ height²', icon: Scale, group: 'Medical', terms: ['bmi', 'obesity', 'body mass'], topics: [] },
+  { key: 'hcg', label: 'hCG change', hint: '48-h trend, post-methotrexate', icon: TrendingUp, group: 'Gynaecology', terms: ['hcg', 'beta hcg', 'b-hcg', 'pul', 'ectopic', 'methotrexate', 'pregnancy of unknown location'], topics: ['ectopic-pregnancy', 'miscarriage-rpl'] },
   { key: 'rmi', label: 'RMI', hint: 'Ovarian mass risk', icon: ScanSearch, group: 'Gynaecology', terms: ['rmi', 'ovarian', 'ca-125', 'ca125', 'adnexal'], topics: ['ovarian-cyst-adnexal-mass', 'endometrial-ovarian-cancer'] },
 ];
 

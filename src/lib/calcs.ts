@@ -1,0 +1,162 @@
+/**
+ * Pure maths for the bedside calculators. Every score, threshold and regimen here is copied from a
+ * cited ObGynVault topic (see the comments); nothing is invented. Keep logic here so it is unit-tested.
+ */
+
+// ---------------------------------------------------------------------------------------------
+// RCOG GTG 37a (2015) Appendix I risk assessment tool, as in the VTE in Pregnancy topic.
+// phase: 'both' counts antenatally and postnatally; 'ante' antenatal only; 'post' postnatal only.
+// ---------------------------------------------------------------------------------------------
+export interface VteFactor {
+  id: string;
+  label: string;
+  score: number;
+  phase: 'both' | 'ante' | 'post';
+  group: 'Pre-existing' | 'Obstetric' | 'Transient';
+}
+
+export const VTE_FACTORS: VteFactor[] = [
+  { id: 'prevVte', label: 'Previous VTE (not a single event after major surgery)', score: 4, phase: 'both', group: 'Pre-existing' },
+  { id: 'prevVteSurg', label: 'Previous VTE provoked by major surgery', score: 3, phase: 'both', group: 'Pre-existing' },
+  { id: 'hrThromb', label: 'Known high-risk thrombophilia', score: 3, phase: 'both', group: 'Pre-existing' },
+  { id: 'comorb', label: 'Medical comorbidity (cancer, heart failure, active SLE, IBD or inflammatory polyarthropathy, nephrotic syndrome, type 1 DM with nephropathy, sickle cell, IV drug use)', score: 3, phase: 'both', group: 'Pre-existing' },
+  { id: 'fhx', label: 'Family history: unprovoked or oestrogen-related VTE in a first-degree relative', score: 1, phase: 'both', group: 'Pre-existing' },
+  { id: 'lrThromb', label: 'Low-risk thrombophilia (no VTE)', score: 1, phase: 'both', group: 'Pre-existing' },
+  { id: 'age', label: 'Age over 35', score: 1, phase: 'both', group: 'Pre-existing' },
+  { id: 'parity', label: 'Parity 3 or more', score: 1, phase: 'both', group: 'Pre-existing' },
+  { id: 'smoker', label: 'Smoker', score: 1, phase: 'both', group: 'Pre-existing' },
+  { id: 'varicose', label: 'Gross varicose veins', score: 1, phase: 'both', group: 'Pre-existing' },
+  { id: 'pet', label: 'Pre-eclampsia in this pregnancy', score: 1, phase: 'both', group: 'Obstetric' },
+  { id: 'art', label: 'ART / IVF (antenatal only)', score: 1, phase: 'ante', group: 'Obstetric' },
+  { id: 'multiple', label: 'Multiple pregnancy', score: 1, phase: 'both', group: 'Obstetric' },
+  { id: 'csLabour', label: 'Caesarean section in labour', score: 2, phase: 'post', group: 'Obstetric' },
+  { id: 'csElective', label: 'Elective caesarean section', score: 1, phase: 'post', group: 'Obstetric' },
+  { id: 'midcavity', label: 'Mid-cavity or rotational operative delivery', score: 1, phase: 'post', group: 'Obstetric' },
+  { id: 'longLabour', label: 'Prolonged labour (over 24 hours)', score: 1, phase: 'post', group: 'Obstetric' },
+  { id: 'pph', label: 'PPH over 1 litre or transfusion', score: 1, phase: 'post', group: 'Obstetric' },
+  { id: 'preterm', label: 'Preterm birth before 37+0 weeks (this pregnancy)', score: 1, phase: 'post', group: 'Obstetric' },
+  { id: 'stillbirth', label: 'Stillbirth (this pregnancy)', score: 1, phase: 'post', group: 'Obstetric' },
+  { id: 'ohss', label: 'OHSS (first trimester only)', score: 4, phase: 'ante', group: 'Transient' },
+  { id: 'surgery', label: 'Any surgery in pregnancy or puerperium (not immediate perineal repair)', score: 3, phase: 'both', group: 'Transient' },
+  { id: 'hyperemesis', label: 'Hyperemesis', score: 3, phase: 'both', group: 'Transient' },
+  { id: 'infection', label: 'Current systemic infection', score: 1, phase: 'both', group: 'Transient' },
+  { id: 'immobile', label: 'Immobility or dehydration', score: 1, phase: 'both', group: 'Transient' },
+];
+
+export type VtePhase = 'ante' | 'post';
+export type BmiBand = 'lt30' | '30' | '40' | '50';
+
+/** BMI ≥30 scores 1, ≥40 scores 2 (RCOG App. I). The ≥50 band scores 2 and adds the 2026 interim rule. */
+export function vteScore(selected: Iterable<string>, phase: VtePhase, bmi: BmiBand) {
+  const set = new Set(selected);
+  let s = VTE_FACTORS.filter((f) => set.has(f.id) && (f.phase === 'both' || f.phase === phase)).reduce((a, f) => a + f.score, 0);
+  if (bmi === '30') s += 1;
+  if (bmi === '40' || bmi === '50') s += 2;
+  return s;
+}
+
+export interface VteAdvice {
+  level: 'high' | 'intermediate' | 'low';
+  text: string;
+}
+
+/** Thresholds from the VTE topic (RCOG GTG 37a App. I, 4.2, 7.1, 7.2). */
+export function vteAdvice(score: number, phase: VtePhase, opts: { prevVte: boolean; antenatalLmwh?: boolean }): VteAdvice {
+  if (phase === 'ante') {
+    if (opts.prevVte) return { level: 'high', text: 'Previous VTE: LMWH from early pregnancy' };
+    if (score >= 4) return { level: 'high', text: 'Score 4 or more: consider LMWH from the first trimester' };
+    if (score === 3) return { level: 'intermediate', text: 'Score 3: consider LMWH from 28 weeks' };
+    return { level: 'low', text: 'Score under 3: mobilise, avoid dehydration; consider LMWH on any admission' };
+  }
+  if (opts.prevVte || opts.antenatalLmwh) return { level: 'high', text: 'High risk: LMWH for at least 6 weeks after birth' };
+  if (score >= 2) return { level: 'intermediate', text: 'Score 2 or more: consider LMWH for at least 10 days' };
+  return { level: 'low', text: 'Score under 2: early mobilisation, avoid dehydration; consider LMWH if admitted 3 days or more or readmitted' };
+}
+
+/** RCOG Table 3 prophylactic doses by booking (or latest) weight, as in the VTE topic. */
+export function lmwhProphylaxis(kg: number) {
+  if (!(kg > 0)) return null;
+  if (kg < 50) return { band: 'Under 50 kg', enox: '20 mg daily', dalte: '2500 units daily', tinza: '3500 units daily' };
+  if (kg <= 90) return { band: '50–90 kg', enox: '40 mg daily', dalte: '5000 units daily', tinza: '4500 units daily' };
+  if (kg <= 130) return { band: '91–130 kg', enox: '60 mg daily*', dalte: '7500 units daily', tinza: '7000 units daily*' };
+  if (kg <= 170) return { band: '131–170 kg', enox: '80 mg daily*', dalte: '10 000 units daily', tinza: '9000 units daily*' };
+  return {
+    band: 'Over 170 kg',
+    enox: `0.6 mg/kg/day* = ${Math.round(0.6 * kg)} mg`,
+    dalte: `75 units/kg/day = ${Math.round(75 * kg)} units`,
+    tinza: `75 units/kg/day* = ${Math.round(75 * kg)} units`,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Anti-D for a large fetomaternal haemorrhage (ICOG–FOGSI GCPR §7–9; ACOG PB 181).
+// 300 mcg covers 15 mL fetal red cells (= 30 mL fetal whole blood); 10 mcg more per extra 0.5 mL red cells.
+// ---------------------------------------------------------------------------------------------
+export function antiDForFmh(fetalRbcMl: number) {
+  if (!(fetalRbcMl >= 0)) return null;
+  const extraSteps = fetalRbcMl > 15 ? Math.ceil((fetalRbcMl - 15) / 0.5 - 1e-9) : 0;
+  const mcg = 300 + extraSteps * 10;
+  return { mcg, iu: mcg * 5, vials300: Math.ceil(mcg / 300 - 1e-9) };
+}
+
+// ---------------------------------------------------------------------------------------------
+// hCG change (NICE NG126 1.4.x table in the Ectopic topic; FOGSI/NICE methotrexate day 4 to 7).
+// ---------------------------------------------------------------------------------------------
+export const pctChange = (from: number, to: number) => ((to - from) / from) * 100;
+
+export function hcg48h(first: number, second: number) {
+  if (!(first > 0) || !(second >= 0)) return null;
+  const pct = pctChange(first, second);
+  if (pct > 63) return { pct, band: 'rise' as const };
+  if (pct < -50) return { pct, band: 'fall' as const };
+  return { pct, band: 'uncertain' as const };
+}
+
+export function hcgMtx(day4: number, day7: number) {
+  if (!(day4 > 0) || !(day7 >= 0)) return null;
+  const fall = -pctChange(day4, day7);
+  return { fall, ok: fall > 15 };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Robson ten-group classification (WHO 2017 implementation manual, Tables 1–3).
+// ---------------------------------------------------------------------------------------------
+export interface RobsonInput {
+  fetuses: 'single' | 'multiple';
+  lie: 'cephalic' | 'breech' | 'transverse';
+  term: boolean; // 37 weeks or more
+  parous: boolean;
+  previousCs: 0 | 1 | 2; // 2 = two or more
+  onset: 'spontaneous' | 'induced' | 'prelabour-cs';
+}
+
+export function robsonGroup(r: Partial<RobsonInput>): string | null {
+  if (!r.fetuses) return null;
+  if (r.fetuses === 'multiple') return '8';
+  if (!r.lie) return null;
+  if (r.lie === 'transverse') return '9';
+  if (r.lie === 'breech') {
+    if (r.parous === undefined) return null;
+    return r.parous ? '7' : '6';
+  }
+  if (r.term === undefined) return null;
+  if (!r.term) return '10';
+  if (r.parous === undefined) return null;
+  if (r.parous) {
+    if (r.previousCs === undefined) return null;
+    if (r.previousCs > 0) return r.previousCs === 1 ? '5.1' : '5.2';
+  }
+  if (!r.onset) return null;
+  if (r.onset === 'spontaneous') return r.parous ? '3' : '1';
+  const base = r.parous ? '4' : '2';
+  return r.onset === 'induced' ? `${base}a` : `${base}b`;
+}
+
+// ---------------------------------------------------------------------------------------------
+// MgSO4 volumes (FOGSI HDP GCPR §10.2–10.4 regimens; arithmetic on the ampoule strength).
+// ---------------------------------------------------------------------------------------------
+/** mL of a w/v solution containing `grams` (50% w/v = 0.5 g per mL). */
+export const mlFor = (grams: number, percent: number) => grams / (percent / 100);
+
+/** Pump rate (mL/h) to give `gPerHour` from `grams` in `totalMl`. */
+export const infusionRate = (gPerHour: number, grams: number, totalMl: number) => (grams > 0 && totalMl > 0 ? (gPerHour * totalMl) / grams : null);
