@@ -10,11 +10,22 @@ import { Logo } from '@/components/brand/Logo';
 import { ModuleTile } from '@/components/content';
 import { SampleNotice, SearchField, SectionHeader } from '@/components/ui';
 import { getModule } from '@/config/modules';
-import { getGuideline, getTopic, PRIORITY_SOURCES, getSource, TOPICS, FEED } from '@/data';
+import { getGuideline, getTopic, PRIORITY_SOURCES, getSource, TOPICS } from '@/data';
 import { greeting } from '@/lib/format';
 import { salutation, useName } from '@/lib/profile';
 import { useUnreadCount } from '@/lib/feed';
 import { useVault } from '@/store/VaultContext';
+
+/** Home carousel: the most-used topics, in bedside order of how often they come up. */
+const KEY_TOPICS: Array<{ slug: string; title?: string; hint: string }> = [
+  { slug: 'postpartum-haemorrhage', hint: 'Uterotonics, TXA and escalation' },
+  { slug: 'preeclampsia', title: 'Preeclampsia & Eclampsia', hint: 'BP control, MgSO4, timing of birth' },
+  { slug: 'gestational-diabetes', hint: 'Screening, targets, insulin/metformin' },
+  { slug: 'preterm-labour', hint: 'Steroids, tocolysis, MgSO4 for neuroprotection' },
+  { slug: 'induction-of-labour', hint: 'Bishop, ripening methods, oxytocin' },
+  { slug: 'ectopic-pregnancy', hint: 'PUL, hCG, methotrexate vs surgery' },
+  { slug: 'abnormal-uterine-bleeding', hint: 'PALM-COEIN work-up and treatment' },
+];
 
 const HOME_TILES = ['obstetrics', 'gynaecology', 'guidelines', 'drugs', 'calculators', 'vault'];
 
@@ -55,11 +66,12 @@ export default function HomePage() {
   const name = useName();
   const unread = useUnreadCount();
   const recent = history.slice(0, 3);
-  // Featured = the newest topics and tools from the What's new feed, so Home always shows what changed last.
-  const featured = FEED.filter((f) => f.kind !== 'guideline' && f.to)
-    .slice(0, 5)
-    .map((f) => ({ id: f.id, to: f.to!, label: f.kind === 'topic' ? 'New topic' : 'New in app', title: f.title.replace(/^New:\s*/, ''), subtitle: f.body }));
-  const popular = ['preeclampsia', 'postpartum-haemorrhage', 'gestational-diabetes', 'ectopic-pregnancy'];
+  // Featured = the topics an OBG doctor opens most (news lives in What's new, not here).
+  // Shoulder dystocia / sepsis sit in the Emergency card below, so they are not repeated.
+  const featured = KEY_TOPICS.map((k) => ({ ...k, t: getTopic(k.slug) }))
+    .filter((k) => k.t)
+    .map((k) => ({ id: k.slug, to: `/topics/${k.slug}`, label: k.t!.specialty === 'gynaecology' ? 'Gynaecology' : 'Obstetrics', title: k.title ?? k.t!.title, subtitle: k.hint }));
+  const popular = ['anaemia-in-pregnancy', 'prom-pprom', 'miscarriage-rpl', 'pcos'];
   const carousel = useRef<HTMLElement>(null);
   const [slide, setSlide] = useState(0);
   const onScroll = () => {
@@ -151,7 +163,7 @@ export default function HomePage() {
               <ChevronRight className="size-5 text-teal/60" aria-hidden />
             </span>
             <span className="block text-[15px] font-bold leading-tight text-teal-700">Labour room</span>
-            <span className="block text-[11.5px] font-medium leading-snug text-navy-500">CTG · Progress · MEWS · Checklists · Log</span>
+            <span className="block text-[11.5px] font-medium leading-snug text-navy-500">CTG · Partograph · MEWS · Checklists</span>
           </Link>
         </div>
       </section>
