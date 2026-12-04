@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { oxytocinRates } from '../lib/oxytocin';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -395,16 +396,11 @@ function OxytocinCalc() {
   const [mode, setMode] = useState<'mu' | 'drops'>('mu');
   const [val, setVal] = useState('');
   const d = Number(df);
-  const conc = Number(iu) > 0 && Number(ml) > 0 ? (Number(iu) * 1000) / Number(ml) : 0; // mU per mL
   const v = Number(val);
-  const ok = conc > 0 && d > 0 && val !== '' && v > 0;
-  // mL/min = drops/min ÷ drop factor; mU/min = mL/min × mU/mL
-  const mu = mode === 'mu' ? v : (v / d) * conc;
-  const mlMin = mu / conc;
-  const mlh = mlMin * 60;
-  const dpm = mlMin * d;
-  const perDrop = conc > 0 && d > 0 ? conc / d : 0; // mU/min added by each 1 drop/min
-  const fmt = (n: number) => (n >= 10 ? n.toFixed(0) : n.toFixed(1).replace(/\.0$/, ''));
+  const valid = Number(iu) > 0 && Number(ml) > 0 && d > 0;
+  const ok = valid && val !== '' && v > 0;
+  const { conc, mu, dpm, mlh, perDrop } = valid ? oxytocinRates(Number(iu), Number(ml), d, v || 0, mode) : { conc: 0, mu: 0, dpm: 0, mlh: 0, perDrop: 0 };
+  const fmt = (n: number) => n.toFixed(1).replace(/\.0$/, '');
   return (
     <Panel title="Oxytocin infusion rate">
       <div>
