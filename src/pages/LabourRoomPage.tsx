@@ -1,36 +1,38 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Activity, AlertTriangle, ClipboardList, Copy, HeartPulse, ListChecks, Plus, RotateCcw, Timer, Trash2 } from 'lucide-react';
+import { Activity, AlertTriangle, HeartPulse, LineChart, ListChecks, RotateCcw } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CHECKLISTS } from '@/data';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CitationChips } from '@/components/content';
-import { SampleNotice } from '@/components/ui';
+import { InfoLabel, SampleNotice, useUndoable } from '@/components/ui';
+import { Partograph } from '@/components/labour/Partograph';
 import { cx } from '@/lib/format';
 import {
-  classifyCtg, CTG_FEATURES, LCG_DILATATION_LIMIT, lcgFirstStageAlert, lcgSecondStageAlert, MEWS_PARAMS, MEWS_PULSE_POSTNATAL_48H,
-  lcgEntryAlerts, mewsLevel, mewsParamScore, niceSuspectedDelay, timeAtCurrentDilatation, type CtgCategory, type Grade, type LogEntry, type MewsLevel,
+  classifyCtg, CTG_FEATURES, MEWS_PARAMS, MEWS_PULSE_POSTNATAL_48H, mewsLevel, mewsParamScore, type CtgCategory, type Grade, type MewsLevel,
 } from '@/lib/labour';
 
-/** Labour room toolkit: CTG classifier, labour progress checks and maternal early warning score. Draft, cited. */
-type Tab = 'ctg' | 'progress' | 'mews' | 'checks' | 'log';
+/** Labour room toolkit: CTG classifier, WHO LCG partograph, maternal early warning score and IOL/VBAC checklists. Draft, cited. */
+type Tab = 'ctg' | 'parto' | 'mews' | 'checks';
 const TABS: { key: Tab; label: string; icon: typeof Activity }[] = [
   { key: 'ctg', label: 'CTG', icon: Activity },
-  { key: 'progress', label: 'Progress', icon: Timer },
+  { key: 'parto', label: 'Partograph', icon: LineChart },
   { key: 'mews', label: 'MEWS', icon: HeartPulse },
   { key: 'checks', label: 'Checklist', icon: ListChecks },
-  { key: 'log', label: 'Log', icon: ClipboardList },
 ];
+/** Old links (?tab=progress, ?tab=log) now open the partograph, which replaced both. */
+const TAB_ALIAS: Record<string, Tab> = { progress: 'parto', log: 'parto' };
 
 export default function LabourRoomPage() {
   const [params] = useSearchParams();
-  const initial = params.get('tab') as Tab | null;
-  const [tab, setTab] = useState<Tab>(initial && TABS.some((t) => t.key === initial) ? initial : 'ctg');
+  const raw = params.get('tab') ?? '';
+  const initial = (TAB_ALIAS[raw] ?? raw) as Tab;
+  const [tab, setTab] = useState<Tab>(TABS.some((t) => t.key === initial) ? initial : 'ctg');
   return (
     <div>
       <PageHeader title="Labour room" />
       <div className="space-y-4 px-4 md:px-6">
         <SampleNotice compact status="draft" />
-        <div className="grid grid-cols-5 gap-1 rounded-2xl bg-surface p-1 ring-1 ring-navy-100/60">
+        <div className="grid grid-cols-4 gap-1 rounded-2xl bg-surface p-1 ring-1 ring-navy-100/60">
           {TABS.map((t) => (
             <button
               key={t.key}
@@ -43,10 +45,9 @@ export default function LabourRoomPage() {
           ))}
         </div>
         {tab === 'ctg' && <CtgTool />}
-        {tab === 'progress' && <ProgressTool />}
+        {tab === 'parto' && <Partograph />}
         {tab === 'mews' && <MewsTool />}
         {tab === 'checks' && <ChecklistTool />}
-        {tab === 'log' && <LogTool />}
         <p className="pb-2 text-xs leading-relaxed text-navy-400">
           Decision aids for trained staff. They support, and never replace, clinical judgement, the whole clinical picture and your unit protocol.
         </p>
@@ -241,119 +242,8 @@ function CtgTool() {
   );
 }
 
-// ---------------- Labour progress ----------------
+// ---------------- shared ----------------
 const inputCls = 'h-11 w-full rounded-xl bg-bg px-3 text-[15px] font-semibold text-navy ring-1 ring-navy-100 outline-none focus:ring-teal';
-
-function Verdict({ alert, yes, no }: { alert: boolean; yes: string; no: string }) {
-  return <p className={cx('rounded-xl px-3 py-2.5 text-sm font-bold', alert ? 'bg-alert-50 text-alert' : 'bg-teal-50 text-teal-700')}>{alert ? yes : no}</p>;
-}
-
-function ProgressTool() {
-  const [cm, setCm] = useState(5);
-  const [hrs, setHrs] = useState('');
-  const [parity, setParity] = useState<'nulliparous' | 'multiparous'>('nulliparous');
-  const [h2, setH2] = useState('');
-  const [gain, setGain] = useState('');
-  const first = hrs === '' ? null : lcgFirstStageAlert(cm, Number(hrs));
-  const second = h2 === '' ? null : lcgSecondStageAlert(parity, Number(h2));
-  return (
-    <>
-      <Panel title="Active first stage (WHO Labour Care Guide)">
-        <p className="text-xs text-navy-500">Active first stage starts at 5 cm. Alert if the time spent at one dilatation reaches the limit.</p>
-        <div className="grid grid-cols-5 gap-1.5">
-          {Object.keys(LCG_DILATATION_LIMIT).map((k) => (
-            <button
-              key={k}
-              type="button"
-              onClick={() => setCm(Number(k))}
-              className={cx('rounded-xl py-2.5 text-sm font-extrabold', cm === Number(k) ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}
-            >
-              {k} cm
-            </button>
-          ))}
-        </div>
-        <label className="block">
-          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-navy-400">Hours at {cm} cm</span>
-          <input type="number" inputMode="decimal" min={0} step={0.5} value={hrs} onChange={(e) => setHrs(e.target.value)} className={inputCls} />
-        </label>
-        {first && <Verdict alert={first.alert} yes={`Alert: ${hrs} h at ${cm} cm (limit ${first.limit} h). Reassess and record a plan.`} no={`Within limit (${first.limit} h at ${cm} cm).`} />}
-        <p className="text-xs text-navy-500">Limits: 5 cm ≥6 h · 6 cm ≥5 h · 7 cm ≥3 h · 8 cm ≥2.5 h · 9 cm ≥2 h. Cervix assessed every 4 h unless otherwise indicated.</p>
-        <CitationChips refs={[{ guidelineId: 'who-lcg-2020', locator: 'Section 5' }]} />
-      </Panel>
-
-      <Panel title="Suspected delay (NICE NG235)">
-        <label className="block">
-          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-navy-400">Dilatation gained in the last 4 h (cm)</span>
-          <input type="number" inputMode="decimal" min={0} step={0.5} value={gain} onChange={(e) => setGain(e.target.value)} className={inputCls} />
-        </label>
-        {gain !== '' && (
-          <Verdict
-            alert={niceSuspectedDelay(Number(gain))}
-            yes="Suspected delay (less than 2 cm in 4 h). Repeat the vaginal examination 2 hours later; delay is confirmed if progress is less than 1 cm."
-            no="Not suspected delay by this criterion. In second and subsequent labours, also consider any slowing in progress."
-          />
-        )}
-        <p className="text-xs text-navy-500">NICE defines the established first stage from 4 cm; WHO uses 5 cm.</p>
-        <CitationChips refs={[{ guidelineId: 'nice-ng235', locator: 'Rec 1.8.1, 1.8.42, 1.8.45' }]} />
-      </Panel>
-
-      <Panel title="Second stage">
-        <div className="grid grid-cols-2 gap-1.5">
-          {(['nulliparous', 'multiparous'] as const).map((p) => (
-            <button key={p} type="button" onClick={() => setParity(p)} className={cx('rounded-xl py-2.5 text-sm font-bold capitalize', parity === p ? 'bg-teal text-white' : 'bg-bg text-navy-600 ring-1 ring-navy-100')}>
-              {p}
-            </button>
-          ))}
-        </div>
-        <label className="block">
-          <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-navy-400">Hours since full dilatation, not yet born</span>
-          <input type="number" inputMode="decimal" min={0} step={0.25} value={h2} onChange={(e) => setH2(e.target.value)} className={inputCls} />
-        </label>
-        {second && <Verdict alert={second.alert} yes={`WHO LCG alert (limit ${second.limit} h). Senior review.`} no={`Within the WHO LCG limit of ${second.limit} h.`} />}
-        <div className="rounded-xl bg-bg p-3 text-sm text-navy-700">
-          <p className="font-bold text-navy">NICE active pushing</p>
-          {parity === 'nulliparous' ? (
-            <p>Birth expected within 3 h of the active second stage. Reassess after 1 h of pushing; refer for senior review if birth is not imminent after 2 h. With an epidural, a passive stage of up to 2 h may come first.</p>
-          ) : (
-            <p>Birth expected within 2 h. Reassess after 30 min of pushing; refer for senior review if birth is not imminent after 1 h. With an epidural, a passive stage of up to 1 h may come first.</p>
-          )}
-        </div>
-        <CitationChips
-          refs={[
-            { guidelineId: 'who-lcg-2020', locator: 'Section 5' },
-            { guidelineId: 'nice-ng235', locator: 'Rec 1.9.25–1.9.28' },
-          ]}
-        />
-      </Panel>
-
-      <Panel title="Third stage">
-        <p className="text-sm text-navy-700">Prolonged if not complete within 30 minutes with active management, or 60 minutes with physiological management.</p>
-        <CitationChips refs={[{ guidelineId: 'nice-ng235', locator: 'Rec 1.10.20' }]} />
-      </Panel>
-
-      <Panel title="WHO Labour Care Guide: alert values">
-        <dl className="divide-y divide-navy-100 text-sm">
-          {[
-            ['Baseline FHR', '<110 or ≥160 bpm; late decelerations'],
-            ['Amniotic fluid', 'Thick meconium (M+++) or blood'],
-            ['Caput / moulding', '+++'],
-            ['Maternal pulse', '<60 or ≥120 /min'],
-            ['Systolic / diastolic BP', 'SBP <80 or ≥140; DBP ≥90 mmHg'],
-            ['Temperature', '<35.0 or ≥37.5 °C'],
-            ['Urine', 'Protein ++ or acetone ++'],
-            ['Contractions', '≤2 or >5 per 10 min; lasting <20 or >60 s'],
-          ].map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-3 py-2">
-              <dt className="font-semibold text-navy">{k}</dt>
-              <dd className="text-right text-navy-600">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        <CitationChips refs={[{ guidelineId: 'who-lcg-2020', locator: 'Sections 3–5' }]} />
-      </Panel>
-    </>
-  );
-}
 
 // ---------------- MEWS ----------------
 const LEVEL: Record<MewsLevel, { title: string; tone: string; obs: string }> = {
@@ -420,151 +310,42 @@ function MewsTool() {
   );
 }
 
-// ---------------- Labour log ----------------
-const LOG_KEY = 'obgynvault.labour-log.v1';
-interface LogState {
-  label: string;
-  entries: LogEntry[];
-}
-function loadLog(): LogState {
-  try {
-    return JSON.parse(localStorage.getItem(LOG_KEY) || '') as LogState;
-  } catch {
-    return { label: '', entries: [] };
-  }
-}
-const FIELDS: { key: keyof Omit<LogEntry, 't' | 'note'>; label: string; step?: number }[] = [
-  { key: 'cm', label: 'Cervix (cm)', step: 1 },
-  { key: 'fhr', label: 'FHR (bpm)' },
-  { key: 'ctx', label: 'Contr. /10 min' },
-  { key: 'pulse', label: 'Pulse' },
-  { key: 'sbp', label: 'Systolic' },
-  { key: 'dbp', label: 'Diastolic' },
-  { key: 'temp', label: 'Temp (°C)', step: 0.1 },
-];
-const clock = (t: number) => new Date(t).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-
-function LogTool() {
-  const [st, setSt] = useState<LogState>(loadLog);
-  const [draft, setDraft] = useState<Record<string, string>>({});
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    try {
-      localStorage.setItem(LOG_KEY, JSON.stringify(st));
-    } catch {
-      /* private mode */
-    }
-  }, [st]);
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 60_000);
-    return () => clearInterval(id);
-  }, []);
-
-  const add = () => {
-    const e: LogEntry = { t: Date.now() };
-    for (const f of FIELDS) if (draft[f.key] !== undefined && draft[f.key] !== '' && !Number.isNaN(Number(draft[f.key]))) e[f.key] = Number(draft[f.key]);
-    if (draft.note?.trim()) e.note = draft.note.trim();
-    if (Object.keys(e).length === 1) return;
-    setSt({ ...st, entries: [...st.entries, e] });
-    setDraft({});
-    setNow(Date.now());
-  };
-  const dil = timeAtCurrentDilatation(st.entries, now);
-  const text = () =>
-    [`Labour log${st.label ? ` · ${st.label}` : ''}`, ...st.entries.map((e) => `${clock(e.t)}  ${FIELDS.filter((f) => e[f.key] !== undefined).map((f) => `${f.label} ${e[f.key]}`).join(', ')}${e.note ? `; ${e.note}` : ''}`)].join('\n');
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text());
-    } catch {
-      /* ignore */
-    }
-  };
-  const clear = () => {
-    if (window.confirm('Start a new labour log? The current entries will be deleted from this device.')) setSt({ label: '', entries: [] });
-  };
-
-  return (
-    <>
-      <Panel title="Labour log">
-        <p className="text-xs text-navy-500">Quick time-stamped entries, flagged against WHO Labour Care Guide alert values. Saved only on this device. Do not enter names; use a bed number.</p>
-        <input value={st.label} onChange={(e) => setSt({ ...st, label: e.target.value })} placeholder="Bed / label (e.g. Bed 4)" className={inputCls} />
-        <div className="grid grid-cols-3 gap-2">
-          {FIELDS.map((f) => (
-            <label key={f.key} className="block">
-              <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-navy-400">{f.label}</span>
-              <input type="number" inputMode="decimal" step={f.step ?? 1} value={draft[f.key] ?? ''} onChange={(e) => setDraft({ ...draft, [f.key]: e.target.value })} className={inputCls} />
-            </label>
-          ))}
-        </div>
-        <input value={draft.note ?? ''} onChange={(e) => setDraft({ ...draft, note: e.target.value })} placeholder="Note (liquor, oxytocin, plan…)" className={inputCls} />
-        <button type="button" onClick={add} className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ink py-3 text-[15px] font-bold text-white dark:bg-teal-600 dark:text-ink">
-          <Plus className="size-5" aria-hidden /> Add entry now
-        </button>
-        {dil && dil.limit !== undefined && (
-          <Verdict
-            alert={dil.alert}
-            yes={`${dil.hours.toFixed(1)} h at ${dil.cm} cm: LCG alert (limit ${dil.limit} h). Reassess and record a plan.`}
-            no={`${dil.hours.toFixed(1)} h at ${dil.cm} cm (LCG limit ${dil.limit} h).`}
-          />
-        )}
-        <CitationChips refs={[{ guidelineId: 'who-lcg-2020', locator: 'Sections 3–5' }]} />
-      </Panel>
-
-      {st.entries.length > 0 && (
-        <Panel title={`Entries (${st.entries.length})`}>
-          <ol className="space-y-2">
-            {[...st.entries].reverse().map((e) => {
-              const alerts = lcgEntryAlerts(e);
-              return (
-                <li key={e.t} className={cx('rounded-xl p-3 text-sm ring-1', alerts.length ? 'bg-alert-50 ring-alert/30' : 'bg-bg ring-navy-100')}>
-                  <p className="flex items-center justify-between font-bold text-navy">
-                    <span>{clock(e.t)}</span>
-                    {alerts.length > 0 && <span className="text-xs font-bold text-alert">Alert: {alerts.join(', ')}</span>}
-                  </p>
-                  <p className="mt-0.5 text-navy-600">
-                    {FIELDS.filter((f) => e[f.key] !== undefined)
-                      .map((f) => `${f.label} ${e[f.key]}`)
-                      .join(' · ')}
-                  </p>
-                  {e.note && <p className="mt-0.5 text-navy-500">{e.note}</p>}
-                </li>
-              );
-            })}
-          </ol>
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={copy} className="flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-navy ring-1 ring-navy-100">
-              <Copy className="size-4" aria-hidden /> Copy as text
-            </button>
-            <button type="button" onClick={clear} className="flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold text-alert ring-1 ring-alert/30">
-              <Trash2 className="size-4" aria-hidden /> New labour
-            </button>
-          </div>
-        </Panel>
-      )}
-    </>
-  );
-}
-
 /** IOL and VBAC bedside checklists: tick as you go; ticks are not saved (start fresh each case). */
+const CHECK_INFO: Record<string, { tab: string; when: string }> = {
+  iol: { tab: 'Induction', when: 'Use before you start an induction and while it runs: safety checks before the first dose, then what to watch and when to stop.' },
+  vbac: { tab: 'VBAC', when: 'Use when a woman with a previous caesarean is planned for, or is in, labour: is she eligible, and what must be in place during labour.' },
+};
 function ChecklistTool() {
   const [which, setWhich] = useState(CHECKLISTS[0].id);
   const [done, setDone] = useState<Set<string>>(new Set());
+  const { change, bar } = useUndoable(done, setDone);
   const list = CHECKLISTS.find((c) => c.id === which)!;
   const total = list.groups.reduce((n, g) => n + g.items.length, 0);
   const ticked = list.groups.reduce((n, g, gi) => n + g.items.filter((_, i) => done.has(`${which}-${gi}-${i}`)).length, 0);
   const toggle = (k: string) => setDone((prev) => { const next = new Set(prev); if (next.has(k)) next.delete(k); else next.add(k); return next; });
+  const reset = () => change(new Set([...done].filter((k) => !k.startsWith(`${which}-`))), 'Ticks cleared');
   return (
     <div className="space-y-3">
-      <div className="flex gap-2">
-        {CHECKLISTS.map((c) => (
-          <button key={c.id} type="button" onClick={() => setWhich(c.id)} className={cx('flex-1 rounded-xl px-3 py-2 text-[13px] font-bold ring-1', which === c.id ? 'bg-ink text-white ring-ink' : 'bg-surface text-navy-600 ring-navy-100')}>
-            {c.id === 'iol' ? 'Induction' : 'VBAC'}
-          </button>
-        ))}
-      </div>
-      <div className="flex items-center justify-between px-1">
-        <p className="text-sm font-bold text-navy">{list.title} <span className="font-semibold text-navy-400">· {ticked}/{total}</span></p>
-        <button type="button" onClick={() => setDone(new Set())} className="flex items-center gap-1 text-xs font-bold text-teal-700"><RotateCcw className="size-3.5" aria-hidden /> Reset</button>
+      <div className="rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
+        <InfoLabel
+          label="What this is"
+          info="A bedside tick-list, so nothing is missed before and during an induction or a VBAC labour. Each line is condensed from the cited guideline text in the full topic. Ticks are not saved: they reset when you leave this page, so each woman starts fresh."
+        />
+        <div className="mt-2 flex gap-2">
+          {CHECKLISTS.map((c) => (
+            <button key={c.id} type="button" onClick={() => setWhich(c.id)} className={cx('flex-1 rounded-xl px-3 py-2 text-[13px] font-bold ring-1', which === c.id ? 'bg-ink text-white ring-ink dark:bg-teal-600 dark:text-ink' : 'bg-surface text-navy-600 ring-navy-100')}>
+              {CHECK_INFO[c.id]?.tab ?? c.title}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2.5 text-[13px] leading-snug text-navy-600">{CHECK_INFO[list.id]?.when}</p>
+        <div className="mt-2.5 flex items-center gap-3">
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-navy-100">
+            <span className="block h-full rounded-full bg-teal transition-all" style={{ width: `${(ticked / total) * 100}%` }} />
+          </span>
+          <span className="text-xs font-bold text-navy">{ticked}/{total} done</span>
+          <button type="button" onClick={reset} disabled={ticked === 0} className="flex items-center gap-1 text-xs font-bold text-teal-700 disabled:opacity-40 dark:text-teal-200"><RotateCcw className="size-3.5" aria-hidden /> Clear ticks</button>
+        </div>
       </div>
       {list.groups.map((g, gi) => (
         <Panel key={g.title} title={g.title}>
@@ -586,7 +367,8 @@ function ChecklistTool() {
           </ul>
         </Panel>
       ))}
-      <Link to={`/topics/${list.topicSlug}`} className="block text-center text-sm font-bold text-teal-700">Open full topic</Link>
+      <Link to={`/topics/${list.topicSlug}`} className="block text-center text-sm font-bold text-teal-700 dark:text-teal-200">Open full topic</Link>
+      {bar}
     </div>
   );
 }

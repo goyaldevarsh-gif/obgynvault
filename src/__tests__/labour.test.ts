@@ -56,18 +56,43 @@ describe('MEWS', () => {
   });
 });
 
-import { lcgEntryAlerts, timeAtCurrentDilatation } from '@/lib/labour';
-describe('Labour log', () => {
+import { cervixPlateaus, lcgEntryAlerts, partographSummary } from '@/lib/labour';
+describe('Partograph (WHO LCG + NICE)', () => {
+  const h = 3_600_000;
   it('flags LCG alert values', () => {
     expect(lcgEntryAlerts({ t: 0, fhr: 165, pulse: 80, temp: 37.5 })).toEqual(['FHR', 'Temperature']);
     expect(lcgEntryAlerts({ t: 0, fhr: 140, ctx: 4 })).toEqual([]);
   });
-  it('time at current dilatation', () => {
-    const h = 3_600_000;
-    const r = timeAtCurrentDilatation([{ t: 0, cm: 5 }, { t: 2 * h, cm: 6 }, { t: 4 * h, cm: 6 }], 7 * h)!;
-    expect(r.cm).toBe(6);
-    expect(r.hours).toBe(5);
-    expect(r.alert).toBe(true);
+  it('clock starts when a dilatation is FIRST found and stops at progress', () => {
+    const p = cervixPlateaus([{ t: 0, cm: 5 }, { t: 2 * h, cm: 6 }, { t: 4 * h, cm: 6 }], 7 * h);
+    expect(p.map((x) => x.cm)).toEqual([5, 6]);
+    expect(p[0]).toMatchObject({ to: 2 * h, exceeded: false });
+    expect(p[1]).toMatchObject({ from: 2 * h, to: null, alertAt: 7 * h, exceeded: true });
+  });
+  it('ignores latent readings and does not reset on a lower reading', () => {
+    const p = cervixPlateaus([{ t: 0, cm: 3 }, { t: h, cm: 7 }, { t: 2 * h, cm: 6 }], 2 * h);
+    expect(p).toHaveLength(1);
+    expect(p[0]).toMatchObject({ cm: 7, from: h, alertAt: 4 * h, exceeded: false });
+  });
+  it('a past plateau that ran over its limit stays flagged', () => {
+    const p = cervixPlateaus([{ t: 0, cm: 8 }, { t: 3 * h, cm: 9 }], 3 * h);
+    expect(p[0].exceeded).toBe(true);
+    expect(p[1].exceeded).toBe(false);
+  });
+  it('second stage (WHO) from full dilatation and NICE pushing milestones', () => {
+    const s = partographSummary([{ t: 0, cm: 9 }, { t: h, cm: 10 }, { t: 2 * h, push: true }], 'nulliparous', 4 * h);
+    expect(s.current).toBeNull();
+    expect(s.second).toMatchObject({ since: h, limit: 3, alertAt: 4 * h, alert: true });
+    expect(s.pushing).toMatchObject({ reassessAt: 3 * h, seniorAt: 4 * h });
+    const m = partographSummary([{ t: 0, cm: 10 }, { t: 0, push: true }], 'multiparous', h);
+    expect(m.second?.limit).toBe(2);
+    expect(m.pushing?.reassessAt).toBe(0.5 * h);
+  });
+  it('NICE suspected delay: less than 2 cm in 4 h, repeat VE in 2 h', () => {
+    const s = partographSummary([{ t: 0, cm: 5 }, { t: 4 * h, cm: 6 }], 'nulliparous', 4 * h);
+    expect(s.niceDelay).toMatchObject({ fromCm: 5, toCm: 6, repeatAt: 6 * h });
+    expect(s.nextVeAt).toBe(8 * h);
+    expect(partographSummary([{ t: 0, cm: 5 }, { t: 4 * h, cm: 7 }], 'nulliparous', 4 * h).niceDelay).toBeNull();
   });
 });
 

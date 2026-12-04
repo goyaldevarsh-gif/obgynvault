@@ -7,3 +7,5 @@ export * from './StatusBadge';
 export * from './EmptyState';
 export * from './Accordion';
 export * from './Skeleton';
+export * from './InfoTip';
+export * from './UndoBar';

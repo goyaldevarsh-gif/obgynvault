@@ -175,14 +175,107 @@ export function lcgEntryAlerts(e: LogEntry): string[] {
   return a;
 }
 
-/** Hours since the cervix was first recorded at its current dilatation (active phase only), with the LCG limit. */
-export function timeAtCurrentDilatation(entries: LogEntry[], now: number) {
-  const withCm = entries.filter((e) => e.cm !== undefined).sort((x, y) => x.t - y.t);
-  if (!withCm.length) return null;
-  const cur = withCm[withCm.length - 1].cm!;
-  let since = withCm[withCm.length - 1].t;
-  for (let i = withCm.length - 1; i >= 0 && withCm[i].cm === cur; i--) since = withCm[i].t;
-  const hours = (now - since) / 3_600_000;
-  const limit = LCG_DILATATION_LIMIT[cur];
-  return { cm: cur, hours, limit, alert: limit !== undefined && hours >= limit };
+// ---------- Partograph: WHO Labour Care Guide (2020) Section 5 + NICE NG235 ----------
+export type Parity = 'nulliparous' | 'multiparous';
+export interface PartoEntry extends LogEntry {
+  /** Fifths of the head palpable above the brim (5 = whole head, 0 = none). */
+  descent?: number;
+  /** 'P' on the LCG: pushing began at this time. */
+  push?: boolean;
+}
+
+const H = 3_600_000;
+
+export interface Plateau {
+  cm: number;
+  /** Time the cervix was FIRST found at this dilatation (the LCG clock starts here). */
+  from: number;
+  /** Time a higher dilatation was first found, or null if still at this cm. */
+  to: number | null;
+  /** LCG lag-time limit in hours (undefined at 10 cm). */
+  limit?: number;
+  /** Clock time at which the alert is reached if there is no further progress. */
+  alertAt?: number;
+  /** The limit was reached before progress (or is reached now, for the current plateau). */
+  exceeded: boolean;
+}
+
+/**
+ * Splits the cervix readings into "time at dilatation" plateaus.
+ * WHO LCG: "Alert triggered when lag time for current cervical dilatation is exceeded with no progress."
+ * The clock starts at the first exam that found a dilatation and stops at the first exam that found more.
+ * Readings below 5 cm (latent phase) are ignored; a lower reading than before does not reset the clock.
+ */
+export function cervixPlateaus(entries: PartoEntry[], now: number): Plateau[] {
+  const cx = entries.filter((e) => e.cm !== undefined && e.cm >= 5).sort((a, b) => a.t - b.t);
+  const out: Plateau[] = [];
+  for (const e of cx) {
+    const prev = out[out.length - 1];
+    if (prev && e.cm! <= prev.cm) continue;
+    if (prev) prev.to = e.t;
+    out.push({ cm: e.cm!, from: e.t, to: null, exceeded: false });
+  }
+  for (const p of out) {
+    p.limit = LCG_DILATATION_LIMIT[p.cm];
+    if (p.limit !== undefined) {
+      p.alertAt = p.from + p.limit * H;
+      p.exceeded = (p.to ?? now) >= p.alertAt;
+    }
+  }
+  return out;
+}
+
+export interface Clock {
+  since: number;
+  hours: number;
+  limit: number;
+  alertAt: number;
+  alert: boolean;
+}
+
+/** NICE NG235 recs 1.9.25–1.9.28: milestones from the start of active pushing. */
+export const NICE_PUSHING = {
+  nulliparous: { reassess: 1, senior: 2, expected: 3, passiveEpidural: 2 },
+  multiparous: { reassess: 0.5, senior: 1, expected: 2, passiveEpidural: 1 },
+} as const;
+
+export interface PartoSummary {
+  /** First exam at 5 cm or more: start of the active first stage (hour 0 on the chart). */
+  activeStart: number | null;
+  plateaus: Plateau[];
+  current: Plateau | null;
+  /** WHO LCG second stage clock, counted from the first exam at full dilatation. */
+  second: Clock | null;
+  /** NICE active pushing clock, from the 'P' entry. */
+  pushing: { since: number; hours: number; reassessAt: number; seniorAt: number } | null;
+  /** NICE NG235 rec 1.8.42/1.8.45: less than 2 cm in about 4 h (≥3.75 h between exams). */
+  niceDelay: { fromCm: number; toCm: number; hours: number; repeatAt: number } | null;
+  /** WHO LCG and NICE 1.8.19: vaginal examination every 4 h unless otherwise indicated. */
+  nextVeAt: number | null;
+}
+
+export function partographSummary(entries: PartoEntry[], parity: Parity, now: number): PartoSummary {
+  const plateaus = cervixPlateaus(entries, now);
+  const activeStart = plateaus[0]?.from ?? null;
+  const last = plateaus[plateaus.length - 1] ?? null;
+  const full = plateaus.find((p) => p.cm === 10);
+  let second: Clock | null = null;
+  if (full) {
+    const limit = LCG_SECOND_STAGE_LIMIT[parity];
+    const alertAt = full.from + limit * H;
+    second = { since: full.from, hours: (now - full.from) / H, limit, alertAt, alert: now >= alertAt };
+  }
+  const p = entries.filter((e) => e.push).sort((a, b) => a.t - b.t)[0];
+  const m = NICE_PUSHING[parity];
+  const pushing = p ? { since: p.t, hours: (now - p.t) / H, reassessAt: p.t + m.reassess * H, seniorAt: p.t + m.senior * H } : null;
+
+  const cxs = entries.filter((e) => e.cm !== undefined).sort((a, b) => a.t - b.t);
+  const latest = cxs[cxs.length - 1];
+  let niceDelay: PartoSummary['niceDelay'] = null;
+  if (latest && latest.cm! < 10) {
+    const earlier = [...cxs].reverse().find((e) => latest.t - e.t >= 3.75 * H && e.cm! >= 4);
+    if (earlier && latest.cm! - earlier.cm! < 2) niceDelay = { fromCm: earlier.cm!, toCm: latest.cm!, hours: (latest.t - earlier.t) / H, repeatAt: latest.t + 2 * H };
+  }
+  const nextVeAt = latest && latest.cm! < 10 ? latest.t + 4 * H : null;
+  return { activeStart, plateaus, current: last && last.cm < 10 ? last : null, second, pushing, niceDelay, nextVeAt };
 }

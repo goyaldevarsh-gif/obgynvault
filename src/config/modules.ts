@@ -26,7 +26,7 @@ export const MODULES: ModuleDef[] = [
   { key: 'ai', label: 'AI Assistant', description: 'Source-grounded clinical Q&A', to: '/tools/ai-assistant', icon: Sparkles, tint: 'bg-navy-100/60', fg: 'text-navy-600', phase: 1 },
   { key: 'drugs', label: 'Drug Vault', description: 'What guidelines say about each drug', to: '/tools/drug-vault', icon: Pill, tint: 'bg-amber-50', fg: 'text-amber', phase: 1 },
   { key: 'calculators', label: 'Calculators', description: 'POG/EDD, fetal weight, Apgar, Bishop, oxytocin drip, shock index, OGTT, IV iron, RMI, BMI', to: '/tools/calculators', icon: Calculator, tint: 'bg-teal-50', fg: 'text-teal', phase: 1 },
-  { key: 'labour', label: 'Labour Room', description: 'CTG, labour progress, MEWS, IOL & VBAC checklists, labour log', to: '/tools/labour-room', icon: Activity, tint: 'bg-teal-50', fg: 'text-teal-700', phase: 1 },
+  { key: 'labour', label: 'Labour Room', description: 'CTG, WHO LCG partograph, MEWS, IOL & VBAC checklists', to: '/tools/labour-room', icon: Activity, tint: 'bg-teal-50', fg: 'text-teal-700', phase: 1 },
   { key: 'emergency', label: 'Emergency', description: 'PPH, eclampsia, sepsis, rupture, ectopic, acute bleeding', to: '/tools/emergency', icon: Siren, tint: 'bg-alert-50', fg: 'text-alert', phase: 1 },
   { key: 'research', label: 'Research', description: 'Trials, reviews and evidence', to: '/tools/research', icon: FlaskConical, tint: 'bg-navy-100/60', fg: 'text-navy-600', phase: 4 },
   { key: 'vault', label: 'My Profile', description: 'Saved topics, notes, history, settings, sign in', to: '/vault', icon: CircleUserRound, tint: 'bg-teal-50', fg: 'text-teal-700', phase: 1 },
