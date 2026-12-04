@@ -10,3 +10,4 @@ export * from './CitedText';
 export * from './PositionsTable';
 export * from './ReaderCheckCard';
 export * from './TopicRow';
+export { SpecialtyIcon } from './SpecialtyIcon';

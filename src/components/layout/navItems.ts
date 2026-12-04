@@ -1,5 +1,5 @@
 import {
-  Activity, BookOpen, Calculator, CircleHelp, GitCompareArrows, History, Home, ListTree, Newspaper, NotebookPen, Pill, Settings, ShieldCheck, Siren, Sparkles, Bookmark,
+  Activity, BookOpen, Calculator, CircleHelp, GitCompareArrows, History, Home, Newspaper, NotebookPen, Pill, Settings, ShieldCheck, Siren, Sparkles, Bookmark,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -21,7 +21,6 @@ export const NAV_GROUPS: Array<{ label?: string; items: NavItem[] }> = [
   {
     items: [
       { to: '/', label: 'Home', icon: Home, exact: true },
-      { to: '/library', label: 'Contents', icon: ListTree, hint: 'All topics by specialty', match: ['/library', '/topics'] },
       { to: '/tools/ai-assistant', label: 'Ask AI', icon: Sparkles, tone: 'ai' },
     ],
   },

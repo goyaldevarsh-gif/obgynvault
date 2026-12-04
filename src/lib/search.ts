@@ -148,3 +148,108 @@ export function matchSnippet(topic: Topic, raw: string): { text: string; where: 
   }
   return undefined;
 }
+
+/* ---------- Everything else search can find: tools, sections, spelling ---------- */
+
+export interface ToolHit {
+  kind: 'emergency' | 'drug' | 'calculator' | 'labour';
+  key: string;
+  title: string;
+  hint: string;
+  to: string;
+  score: number;
+}
+
+const LABOUR_TOOLS: Array<{ key: string; title: string; hint: string; terms: string[] }> = [
+  { key: 'ctg', title: 'CTG classification', hint: 'Labour room · NICE NG229 features', terms: ['ctg', 'cardiotocograph', 'cardiotocography', 'fetal heart', 'fhr', 'decelerations', 'variability'] },
+  { key: 'parto', title: 'Partograph (WHO Labour Care Guide)', hint: 'Labour room · LCG with alerts', terms: ['partograph', 'partogram', 'lcg', 'labour care guide', 'progress of labour', 'alert line', 'action line'] },
+  { key: 'mews', title: 'MEWS (early warning score)', hint: 'Labour room · maternal vital signs', terms: ['mews', 'meows', 'early warning', 'vital signs', 'vitals'] },
+  { key: 'checks', title: 'IOL & VBAC checklists', hint: 'Labour room · before and during', terms: ['checklist', 'induction checklist', 'vbac checklist', 'iol checklist'] },
+];
+
+const words = (raw: string) => norm(raw).split(/\s+/).filter(Boolean);
+
+/** Emergency protocols, Drug Vault, calculators and labour-room tools that match the query. */
+export function searchTools(raw: string, deps: {
+  emergencies: Array<{ title: string; chip: string; slug: string; terms: string[] }>;
+  drugs: Array<{ slug: string; name: string; terms: string[]; aka?: string }>;
+  calcs: Array<{ key: string; label: string; hint: string; terms: string[] }>;
+}): ToolHit[] {
+  const terms = words(raw);
+  if (!terms.length || norm(raw).trim().length < 2) return [];
+  const out: ToolHit[] = [];
+  for (const e of deps.emergencies) {
+    const score = scoreText(terms, [[e.title, 10], [e.chip, 8], ...e.terms.map((t) => [t, 9] as [string, number])]);
+    if (score) out.push({ kind: 'emergency', key: e.slug, title: e.title, hint: 'Emergency protocol · first steps, cited', to: `/tools/emergency#em-${e.slug}`, score });
+  }
+  for (const d of deps.drugs) {
+    const plain = d.terms.map((t) => t.replace(/\\b|[\\?()[\]^$*+|]/g, '').replace(/\s+/g, ' '));
+    const score = scoreText(terms, [[d.name, 10], [d.aka ?? '', 8], ...plain.map((t) => [t, 8] as [string, number])]);
+    if (score) out.push({ kind: 'drug', key: d.slug, title: d.name, hint: 'Drug Vault · every cited dose and use', to: `/tools/drug-vault/${d.slug}`, score });
+  }
+  for (const c of deps.calcs) {
+    const score = scoreText(terms, [[c.label, 10], ...c.terms.map((t) => [t, 8] as [string, number])]);
+    if (score) out.push({ kind: 'calculator', key: c.key, title: c.label, hint: `Calculator · ${c.hint}`, to: `/tools/calculators?c=${c.key}`, score });
+  }
+  for (const l of LABOUR_TOOLS) {
+    const score = scoreText(terms, [[l.title, 10], ...l.terms.map((t) => [t, 9] as [string, number])]);
+    if (score) out.push({ kind: 'labour', key: l.key, title: l.title, hint: l.hint, to: `/tools/labour-room?tab=${l.key}`, score });
+  }
+  return out.sort((a, b) => b.score - a.score);
+}
+
+/** Sections inside a topic whose heading matches the query, so a result can jump straight there ("PPH › Uterotonics"). */
+export function sectionHits(topic: Topic, raw: string, max = 3): Array<{ id: string; title: string }> {
+  const terms = words(raw);
+  if (!terms.length) return [];
+  const has = (text: string) => {
+    const t = norm(text);
+    return terms.every((term) => [term, ...(SYNONYMS[term] ?? []).map(norm)].some((a) => (a.length <= 2 ? t.split(/\s+/).includes(a) : t.includes(a))));
+  };
+  const out: Array<{ id: string; title: string }> = [];
+  for (const s of topic.sections) {
+    if (has(s.title)) out.push({ id: s.id, title: s.title });
+    else {
+      const pi = s.body.findIndex((p) => p.heading && has(p.heading));
+      if (pi >= 0) out.push({ id: `${s.id}--${pi}`, title: `${s.title} › ${s.body[pi].heading}` });
+    }
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+function editDistance(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 2) return 9;
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return dp[a.length][b.length];
+}
+
+let vocab: string[] | null = null;
+/** "Did you mean": fixes typos word by word against the library's own words (titles, tags, abbreviations). */
+export function suggestSpelling(raw: string, extra: string[] = []): string | null {
+  vocab ??= Array.from(
+    new Set(
+      [...TOPICS.flatMap((t) => [t.title, ...t.tags]), ...Object.keys(SYNONYMS), ...extra]
+        .flatMap((x) => norm(x).split(/\s+/))
+        .filter((w) => w.length >= 3),
+    ),
+  );
+  const ws = words(raw);
+  let changed = false;
+  const fixed = ws.map((w) => {
+    if (w.length < 4 || vocab!.includes(w)) return w;
+    let best = w;
+    let bestD = w.length >= 7 ? 3 : 2;
+    for (const v of vocab!) {
+      const d = editDistance(w, v);
+      if (d < bestD) { bestD = d; best = v; }
+    }
+    if (best !== w) changed = true;
+    return best;
+  });
+  return changed ? fixed.join(' ') : null;
+}

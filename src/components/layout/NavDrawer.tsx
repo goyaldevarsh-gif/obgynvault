@@ -1,5 +1,5 @@
 import { ChevronRight, CloudOff, CheckCircle2, X } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Logo } from '@/components/brand/Logo';
@@ -10,6 +10,7 @@ import { salutation, useName } from '@/lib/profile';
 import { useAuth } from '@/store/AuthContext';
 import { menu, useMenuOpen } from './menuStore';
 import { NAV_GROUPS, isNavActive } from './navItems';
+import { ContentsTree } from './ContentsTree';
 
 /**
  * The ☰ menu: one place for every screen (UpToDate-style), sliding in from the right on phones and desktop.
@@ -88,7 +89,19 @@ export function NavDrawer() {
             const items = g.items.filter((i) => !i.staffOnly || isStaff);
             if (!items.length) return null;
             return (
-              <div key={gi} className={cx(gi > 0 && 'mt-1 border-t border-navy-100/70 pt-1')}>
+              <Fragment key={gi}>
+              {gi === 1 && (
+                <div className="mt-1 border-t border-navy-100/70 pt-1">
+                  <p className="flex items-center justify-between px-3 pb-1 pt-3">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-navy-400">Contents</span>
+                    <Link to="/library" onClick={() => menu.close()} className="-my-2 inline-flex min-h-9 items-center gap-0.5 rounded-full px-2 text-[12.5px] font-bold text-teal-700 hover:bg-canvas dark:text-teal-200">
+                      Open Contents <ChevronRight className="size-3.5" aria-hidden />
+                    </Link>
+                  </p>
+                  <ContentsTree pathname={pathname} onNavigate={() => menu.close()} />
+                </div>
+              )}
+              <div className={cx(gi > 0 && 'mt-1 border-t border-navy-100/70 pt-1')}>
                 {g.label && <p className="px-3 pb-1 pt-3 text-[11px] font-bold uppercase tracking-wider text-navy-400">{g.label}</p>}
                 <ul>
                   {items.map((item) => {
@@ -123,6 +136,7 @@ export function NavDrawer() {
                   })}
                 </ul>
               </div>
+              </Fragment>
             );
           })}
         </nav>

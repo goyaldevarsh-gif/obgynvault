@@ -20,7 +20,8 @@ const EXAMPLES = ['First-line drug for severe hypertension in pregnancy?', 'When
 export default function AiAssistantPage() {
   const auth = useAuth();
   const [ready, setReady] = useState<boolean | null>(null);
-  const [q, setQ] = useState('');
+  // Prefilled (not sent) when opened from search: /tools/ai-assistant?q=...
+  const [q, setQ] = useState(() => new URLSearchParams(window.location.search).get('q') ?? '');
   const [busy, setBusy] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
 
