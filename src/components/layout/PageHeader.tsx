@@ -51,7 +51,10 @@ export function PageHeader({
   actions,
   subtitle,
   crumbs,
+  below,
 }: {
+  /** Shown inside the sticky header under the title row (e.g. the Search page's field), so it never scrolls under the header. */
+  below?: ReactNode;
   title: string;
   back?: boolean;
   actions?: ReactNode;
@@ -66,7 +69,7 @@ export function PageHeader({
   return (
     <>
     <header data-page-header
-      className={`sticky top-[env(safe-area-inset-top)] z-30 flex items-center gap-1 bg-canvas px-2 pb-3 pt-4 transition-shadow duration-200 md:px-6 md:py-3 ${
+      className={`sticky top-[env(safe-area-inset-top)] z-30 flex flex-wrap items-center gap-1 bg-canvas px-2 pb-3 pt-4 transition-shadow duration-200 md:px-6 md:py-3 ${
         scrolled ? 'shadow-[0_1px_0_var(--color-navy-100),0_6px_12px_-8px_rgb(16_42_67/0.18)]' : ''
       }`}
     >
@@ -83,6 +86,7 @@ export function PageHeader({
         </Link>
       )}
       <MenuButton />
+      {below && <div className="mt-2 w-full basis-full px-2 md:px-0">{below}</div>}
     </header>
     {crumbs && crumbs.length > 0 && <Breadcrumbs items={crumbs} className={`-mt-1 mb-2 pr-4 md:pr-6 ${back ? 'pl-[56px] md:pl-[68px]' : 'pl-4 md:pl-6'}`} />}
     {subtitle && <p className={`mb-3 pr-4 text-sm leading-snug text-navy-500 md:pr-6 ${back ? 'pl-[56px] md:pl-[68px]' : 'pl-3 md:pl-6'}`}>{subtitle}</p>}

@@ -174,18 +174,22 @@ export default function SearchPage() {
 
   return (
     <div>
-      <PageHeader title="Search" />
+      <PageHeader
+        title="Search"
+        below={
+          <form
+            role="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              addRecentSearch(query);
+              inputRef.current?.blur();
+            }}
+          >
+            <SearchField ref={inputRef} value={query} onChange={setQuery} placeholder="Topics, drugs, calculators, guidelines…" aria-label="Search ObGynVault" enterKeyHint="search" />
+          </form>
+        }
+      />
       <div className="space-y-4 px-4 md:px-6">
-        <form
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            addRecentSearch(query);
-            inputRef.current?.blur();
-          }}
-        >
-          <SearchField ref={inputRef} value={query} onChange={setQuery} placeholder="Topics, drugs, calculators, guidelines…" aria-label="Search ObGynVault" enterKeyHint="search" />
-        </form>
 
         {!query.trim() ? (
           <div className="space-y-6 pt-1">
