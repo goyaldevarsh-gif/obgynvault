@@ -162,6 +162,7 @@ function Answer({ text }: { text: string }) {
 
 /** Never show raw service errors (long URLs, codes) to readers: say what happened and what still works. */
 function friendlyAiError(raw: string): string {
+  if (/sign in/i.test(raw)) return 'Please sign in again (Menu → Profile & settings), then try again.';
   if (/offline|network|failed to fetch/i.test(raw) && !/403/.test(raw)) return 'You seem to be offline. The AI needs a connection; topics, search and calculators still work offline.';
   if (/403|free tier|billing|permission|quota|429|unavailable|resource.exhausted/i.test(raw))
     return 'Ask AI is temporarily unavailable. Topics, search and calculators work as usual.';

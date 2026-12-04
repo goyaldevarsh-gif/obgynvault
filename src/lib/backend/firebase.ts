@@ -24,6 +24,8 @@ const EMAIL_KEY = 'obgynvault.signin-email';
  */
 /** Gemini model for the AI Assistant (Gemini Developer API via Firebase AI Logic; Flash-Lite needs no billing). */
 export const AI_MODEL = 'gemini-3.5-flash-lite';
+/** When set (deploy.yml), Ask AI goes to the free Cloudflare Worker instead of Gemini. */
+const AI_URL: string = import.meta.env.VITE_AI_URL ?? '';
 
 export function createFirebaseBackend(config: { apiKey: string; authDomain: string; projectId: string; appId: string; recaptchaKey?: string }): Backend {
   const app = initializeApp(config);
@@ -93,8 +95,25 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
         return msg(e);
       }
     },
-    aiReady: !!config.recaptchaKey,
+    aiReady: !!AI_URL || !!config.recaptchaKey,
     async askAI(question, system) {
+      if (AI_URL) {
+        // Free Cloudflare Worker (cloudflare/ai-worker.js): signed-in users only, Gemma on Workers AI.
+        try {
+          const token = await auth.currentUser?.getIdToken();
+          if (!token) return { error: 'Please sign in first.' };
+          const r = await fetch(AI_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ question, system }),
+          });
+          const data = (await r.json().catch(() => ({}))) as { text?: string; error?: string };
+          if (r.ok && data.text) return { text: data.text };
+          return { error: r.status === 503 ? 'unavailable' : data.error || `error ${r.status}` };
+        } catch (e) {
+          return { error: navigator.onLine ? `unavailable: ${msg(e)}` : 'offline' };
+        }
+      }
       try {
         const { getAI, getGenerativeModel, GoogleAIBackend } = await import('firebase/ai');
         const ai = getAI(app, { backend: new GoogleAIBackend() });
