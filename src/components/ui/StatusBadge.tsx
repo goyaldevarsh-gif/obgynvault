@@ -3,8 +3,9 @@ import { cx } from '@/lib/format';
 
 const STYLES: Record<VerificationStatus, { label: string; cls: string }> = {
   sample: { label: 'Sample', cls: 'bg-amber-100 text-amber-700' },
-  draft: { label: 'Draft', cls: 'bg-navy-100 text-navy-600' },
-  in_review: { label: 'In review', cls: 'bg-navy-100 text-navy-700' },
+  // Readers only need one thing: has a doctor verified it yet? Draft and "in review" read the same.
+  draft: { label: 'Not verified', cls: 'bg-navy-100 text-navy-600' },
+  in_review: { label: 'Not verified', cls: 'bg-navy-100 text-navy-600' },
   verified: { label: 'Verified', cls: 'bg-teal-100 text-teal-700' },
 };
 

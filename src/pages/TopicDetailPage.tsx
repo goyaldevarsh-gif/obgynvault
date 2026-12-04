@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronDown, GitCompareArrows, Image as ImageIcon, Info, ListOrdered, Table2, Workflow, X } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ShieldCheck, GitCompareArrows, Image as ImageIcon, Info, ListOrdered, Table2, Workflow, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -14,7 +14,7 @@ import { ReadingSettingsButton } from '@/components/settings/ReadingSettings';
 import NotFoundPage from './NotFoundPage';
 import { calcsForTopic } from '@/config/calculators';
 
-type Tab = 'overview' | 'graphics' | 'guidelines' | 'notes';
+type Tab = 'short' | 'overview' | 'graphics' | 'guidelines' | 'notes';
 
 /** Section types that hold management: shown first in a quick bar and the first one opens by default. */
 const MGMT_ICONS = new Set(['management', 'emergency', 'drug', 'injection', 'delivery', 'fluids', 'surgery']);
@@ -46,6 +46,7 @@ export default function TopicDetailPage() {
   const [activeId, setActiveId] = useState('');
   const [allKeys, setAllKeys] = useState(false);
   const [bgOpen, setBgOpen] = useState(false);
+  const [statusInfo, setStatusInfo] = useState(false);
   useEffect(() => {
     const onScroll = () => {
       const map = document.getElementById('contents');
@@ -76,6 +77,7 @@ export default function TopicDetailPage() {
   useEffect(() => {
     if (topic) recordView('topic', topic.slug);
     setTab('overview');
+    setStatusInfo(false);
     setAllKeys(false);
     setBgOpen(false);
     // Open the first management section by default: management is what clinicians come for.
@@ -210,6 +212,27 @@ export default function TopicDetailPage() {
   const TopicIcon = TOPIC_ICONS[topic.slug] ?? sp.icon;
   const status = statusFor(topic.slug, topic.status);
 
+  const keySteps = (
+    <section id="key-steps" className="scroll-mt-28 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-teal/25">
+      <h3 className="flex items-center gap-2 bg-ink px-4 py-3 text-[17px] font-extrabold text-white dark:bg-teal-900">
+        <CheckCircle2 className="size-5 fill-teal text-ink dark:text-teal-900" aria-hidden />
+        {topic.status === 'sample' ? 'Key points' : 'Management in short'}
+      </h3>
+      <ol className="divide-y divide-navy-100/70">
+        {topic.keyPoints.map((k, i) => (
+          <li key={k.text} className="flex gap-3 px-4 py-3">
+            <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-teal text-[12px] font-bold text-white tabular-nums">{i + 1}</span>
+            <div className="min-w-0">
+              {k.update && <UnverifiedUpdate update={k.update} />}
+              <p className="prose-read font-medium text-navy">{k.text}</p>
+              <CitationChips refs={k.refs} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+
   return (
     <div>
       <PageHeader
@@ -224,7 +247,8 @@ export default function TopicDetailPage() {
       />
       <div className="space-y-4 px-4 md:px-6">
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0" role="tablist" aria-label="Topic sections">
-          <Chip role="tab" active={tab === 'overview'} onClick={() => setTab('overview')}>Overview</Chip>
+          <Chip role="tab" active={tab === 'short'} onClick={() => setTab('short')}>{topic.status === 'sample' ? 'Key points' : 'Management in short'}</Chip>
+          <Chip role="tab" active={tab === 'overview'} onClick={() => setTab('overview')}>Full topic</Chip>
           {graphics.length > 0 && <Chip role="tab" active={tab === 'graphics'} count={graphics.length} onClick={() => setTab('graphics')}>Graphics</Chip>}
           <Chip role="tab" active={tab === 'guidelines'} count={guidelines.length} onClick={() => setTab('guidelines')}>Society guidelines</Chip>
           <Chip role="tab" active={tab === 'notes'} onClick={() => setTab('notes')}>My notes</Chip>
@@ -252,7 +276,23 @@ export default function TopicDetailPage() {
           </div>
         </header>
 
-        <SampleNotice compact status={status} />
+        <SampleNotice
+          compact
+          status={status}
+          action={
+            topic.status !== 'sample' ? (
+              <button
+                type="button"
+                onClick={() => setStatusInfo((o) => !o)}
+                aria-expanded={statusInfo}
+                className={`inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold ring-1 transition ${statusInfo ? 'bg-teal text-white ring-teal' : 'bg-surface text-teal-700 ring-teal/30'}`}
+              >
+                <ShieldCheck className="size-3.5" aria-hidden /> Verify
+              </button>
+            ) : undefined
+          }
+        />
+        {statusInfo && status !== 'verified' && topic.status !== 'sample' && <ReaderCheckCard slug={topic.slug} />}
         {WATCH.pending[topic.slug] && (
           <Link to={`/guidelines/${WATCH.pending[topic.slug].guidelineId}`} className="block rounded-2xl bg-amber-50 px-4 py-3 text-sm ring-1 ring-amber/30">
             <strong className="block font-bold text-amber-800">Updated {formatDate(WATCH.pending[topic.slug].detected)} from a new guideline: not yet verified</strong>
@@ -319,24 +359,7 @@ export default function TopicDetailPage() {
               </div>
             </nav>
 
-            <section id="key-steps" className="scroll-mt-28 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-teal/25">
-              <h3 className="flex items-center gap-2 bg-ink px-4 py-3 text-[17px] font-extrabold text-white dark:bg-teal-900">
-                <CheckCircle2 className="size-5 fill-teal text-ink dark:text-teal-900" aria-hidden />
-                {topic.status === 'sample' ? 'Key points' : 'Management in short'}
-              </h3>
-              <ol className="divide-y divide-navy-100/70">
-                {topic.keyPoints.map((k, i) => (
-                  <li key={k.text} className="flex gap-3 px-4 py-3">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-teal text-[12px] font-bold text-white tabular-nums">{i + 1}</span>
-                    <div className="min-w-0">
-                      {k.update && <UnverifiedUpdate update={k.update} />}
-                      <p className="prose-read font-medium text-navy">{k.text}</p>
-                      <CitationChips refs={k.refs} />
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            {keySteps}
 
             {glance && (
               <section className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
@@ -426,8 +449,32 @@ export default function TopicDetailPage() {
                 <span className="text-navy-500">See every source side by side for this topic.</span>
               </span>
             </Link>) : null}
-            {topic.status !== 'sample' && <ReaderCheckCard slug={topic.slug} />}
-            <p className="text-xs text-navy-400">Last updated {formatDate(topic.updatedAt)}{topic.status === 'sample' ? ' (sample date)' : ''} · Guidelines last checked {formatDate(WATCH.lastChecked)}</p>
+                        <p className="text-xs text-navy-400">Last updated {formatDate(topic.updatedAt)}{topic.status === 'sample' ? ' (sample date)' : ''} · Guidelines last checked {formatDate(WATCH.lastChecked)}</p>
+          </>
+        )}
+
+        {tab === 'short' && (
+          <>
+            {keySteps}
+            {glance && (
+              <section className="space-y-2 rounded-2xl bg-surface p-3 shadow-card ring-1 ring-navy-100/60">
+                <h3 className="flex items-center gap-2 px-1 pt-1 text-[15px] font-extrabold text-navy">
+                  <Workflow className="size-5 text-teal-700" aria-hidden /> Flowchart: {glance.sec.title}
+                </h3>
+                <FlowDiagram flow={glance.p.flow!} />
+                <CitationChips refs={glance.p.refs} />
+              </section>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setTab('overview');
+                window.scrollTo({ top: 0 });
+              }}
+              className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-surface px-4 py-3 text-sm font-bold text-teal-700 shadow-card ring-1 ring-navy-100/60"
+            >
+              Read the full topic <ChevronDown className="size-4 -rotate-90" aria-hidden />
+            </button>
           </>
         )}
 
