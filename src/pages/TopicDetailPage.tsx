@@ -223,9 +223,9 @@ export default function TopicDetailPage() {
   const outline = (variant: 'panel' | 'sheet' | 'inline') => {
     const row = (active: boolean) =>
       cx(
-        'flex w-full items-start gap-2 rounded-lg px-2 text-left transition hover:bg-surface/80',
-        variant === 'panel' ? 'py-1.5 text-[13.5px]' : 'py-2.5 text-[15px]',
-        active ? 'bg-surface font-bold text-teal-800 shadow-card ring-1 ring-teal/30 dark:text-white' : 'font-semibold text-navy-700',
+        'flex w-full items-start gap-2 rounded-xl bg-surface text-left shadow-card ring-1 transition active:scale-[0.99] hover:ring-teal/40',
+        variant === 'panel' ? 'px-2 py-1.5 text-[13.5px]' : 'min-h-12 px-3 py-3 text-[15px]',
+        active ? 'font-bold text-teal-800 ring-2 ring-teal/60 dark:text-white' : 'font-semibold text-navy-700 ring-navy-100/80',
       );
     const sub = cx('flex w-full gap-1.5 rounded-md px-1.5 text-left text-navy-500 hover:bg-surface/80 hover:text-navy', variant === 'panel' ? 'py-1 text-[12.5px]' : 'py-1.5 text-[14px]');
     const label = cx('px-2 pb-1 font-bold uppercase tracking-wider', variant === 'panel' ? 'text-[10.5px]' : 'text-[11px]');
@@ -239,7 +239,7 @@ export default function TopicDetailPage() {
         {groups.map((g) => (
           <section key={g.key} className={box(g.key)} aria-label={g.label}>
             <p className={cx(label, PART_TONE[g.key].label)}>{g.label}</p>
-            <ol>
+            <ol className={variant === 'panel' ? 'space-y-1' : 'space-y-1.5'}>
               {g.secs.map((s) => {
                 const subs = s.body.flatMap((p, pi) => (p.heading ? [{ id: `${s.id}--${pi}`, title: p.heading }] : []));
                 const showSubs = subs.length > 0 && (variant !== 'panel' || activeId === s.id);
@@ -247,7 +247,8 @@ export default function TopicDetailPage() {
                   <li key={s.id}>
                     <button type="button" onClick={() => jumpTo(s.id)} aria-current={activeId === s.id ? 'location' : undefined} className={row(activeId === s.id && mode === 'full')}>
                       <span className="w-5 shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}</span>
-                      <span className="min-w-0">{s.title}</span>
+                      <span className="min-w-0 flex-1">{s.title}</span>
+                      {variant !== 'panel' && <ChevronRight className="mt-0.5 size-4 shrink-0 text-navy-300" aria-hidden />}
                     </button>
                     {showSubs && variant !== 'inline' && (
                       <ol className="mb-1 ml-7 border-l border-navy-100 pl-2">
@@ -267,7 +268,7 @@ export default function TopicDetailPage() {
             </ol>
           </section>
         ))}
-        <section className={box('more')} aria-label="More">
+        <section className={cx(box('more'), variant === 'panel' ? 'space-y-1' : 'space-y-1.5')} aria-label="More">
         <p className={cx(label, PART_TONE.more.label)}>More</p>
         {topic.positions?.length ? (
           <button type="button" onClick={() => jumpTo('positions')} className={row(false)}>
