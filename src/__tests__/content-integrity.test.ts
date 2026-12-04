@@ -40,6 +40,15 @@ describe('content integrity', () => {
         for (const s of t.sections) expect(SECTION_ICONS[s.icon], `${t.slug}/${s.id}: ${s.icon}`).toBeDefined();
       });
 
+      it('has no empty sections or blank lines', () => {
+        expect(t.keyPoints.length, `${t.slug}: key points`).toBeGreaterThan(0);
+        for (const s of t.sections) {
+          expect(s.body.length, `${t.slug}/${s.id}: empty section`).toBeGreaterThan(0);
+          for (const p of s.body) expect(Boolean(p.text?.trim() || p.table || p.flow || p.figure), `${t.slug}/${s.id}: blank point`).toBe(true);
+        }
+        for (const p of t.keyPoints) expect(p.text?.trim(), `${t.slug}: blank key point`).toBeTruthy();
+      });
+
       it('tables are rectangular', () => {
         for (const p of points(t)) if (p.table) for (const row of p.table.rows) expect(row.length, `${t.slug}: ${p.table.caption ?? p.text.slice(0, 40)}`).toBe(p.table.columns.length);
       });
