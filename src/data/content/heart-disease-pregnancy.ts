@@ -118,7 +118,8 @@ export const heartDiseasePregnancy: Partial<Topic> = {
       icon: 'emergency',
       body: [
         { text: 'MoHFW criteria: heart failure in the last month of pregnancy or within 5 months after delivery, EF under 45% (LVEDD over 2.7 cm/m²). Treatment: diuretics, beta-blockers, vasodilators and digoxin with cardiology.', refs: [{ guidelineId: M, locator: 'pp.36–37' }] },
-        { text: 'Bromocriptine: ESC 2018 says it may be considered to stop lactation and help LV recovery (IIb); ACOG calls it investigational and does not discourage breastfeeding. A PPCM-specific dose was not found in the text read.', refs: [{ guidelineId: E }, { guidelineId: A, locator: 'e335' }] },
+        { text: 'Bromocriptine: ESC 2018 says it may be considered to stop lactation and help LV recovery (IIb); ACOG calls it investigational and does not discourage breastfeeding.', refs: [{ guidelineId: E }, { guidelineId: A, locator: 'e335' }] },
+        { text: 'ESC 2025 upgrades bromocriptine to Class IIa for severe PPCM: 2.5 mg twice daily for 2 weeks, then 2.5 mg daily for 6 weeks, always with prophylactic LMWH because of thrombosis risk. Full anticoagulation if LVEF is below 35% or there is LV thrombus. (Read through a 2025 review of the ESC guideline; check the ESC text.)', refs: [{ guidelineId: E25, locator: 'PPCM (via Tognola, Diagnostics 2025)' }], update: { date: '2026-12-04', guidelineId: E25 } },
       ],
     },
     {

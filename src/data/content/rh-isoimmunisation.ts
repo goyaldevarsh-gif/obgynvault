@@ -170,7 +170,7 @@ export const rhIsoimmunisation: Partial<Topic> = {
         { text: 'BSH 2025: offer paternal and fetal genotyping for any clinically significant antibody (cell-free fetal DNA for RHD, RHCE and KEL; timing depends on the method and gestation, so ask the laboratory). Anti-K titre thresholds are uncertain (≥32 versus ≥4 are both used), which is why anti-K is referred at any titre.', refs: [{ guidelineId: BR, locator: '4.6, 6.2 (via Lifeblood summary)' }] },
         {
           heading: 'Typical fetal medicine protocol (US MFM unit; follow your own FMU)',
-          text: 'No FOGSI, RCOG or ACOG full text with numeric cut-offs could be read, so these working thresholds come from a hospital MFM protocol that follows ACOG PB 192:',
+          text: 'Working thresholds used by fetal medicine units (US hospital MFM protocol built on ACOG PB 192):',
           refs: [{ guidelineId: K, locator: 'pp.1–3' }],
           table: {
             columns: ['Step', 'Practice'],
