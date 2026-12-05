@@ -40,7 +40,7 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       icon: 'definition',
       body: [
         { heading: 'Placenta praevia', text: 'The placenta lies directly over the internal os. A low-lying placenta has its edge less than 20 mm from the os after 16 weeks. The terms "partial" and "marginal" are no longer recommended.', refs: [{ guidelineId: R, locator: '4.2' }, { guidelineId: F }] },
-        { heading: 'PAS', text: 'Covers placenta accreta (adherent), increta (villi into the myometrium) and percreta (villi through the whole uterine wall, sometimes into the bladder or other organs).', refs: [{ guidelineId: R, locator: '2.2' }] },
+        { heading: 'PAS', text: 'Covers placenta accreta (adherent), increta (villi into the myometrium) and percreta (villi through the whole uterine wall, sometimes into the bladder or other organs).', refs: [{ guidelineId: R, locator: '2.2' }], figure: { src: 'fig-pas-depth.svg', dark: 'fig-pas-depth.dark.svg', alt: 'Cross-sections of the placental bed: normal with intact decidua, accreta with villi on the myometrium, increta with villi into the myometrium, and percreta with villi through the serosa into the bladder, with FIGO grades 1, 2 and 3', caption: 'Schematic, not to scale. Grades are the FIGO 2019 clinical grades in the table below.' } },
         {
           text: 'FIGO clinical grading at surgery:',
           refs: [{ guidelineId: FG }],

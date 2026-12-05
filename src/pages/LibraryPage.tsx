@@ -10,7 +10,7 @@ import { GUIDELINES, SOURCES, TOPICS } from '@/data';
 /** Every figure in the library (from the topics themselves), so readers can browse visually. */
 const FIGURES = TOPICS.flatMap((t) =>
   t.sections.flatMap((s) =>
-    s.body.flatMap((p) => (p.figure ? [{ slug: t.slug, topic: t.title, sec: s.id, src: p.figure.src, title: p.heading ?? s.title, alt: p.figure.alt }] : [])),
+    s.body.flatMap((p) => (p.figure ? [{ slug: t.slug, topic: t.title, sec: s.id, src: p.figure.src, dark: p.figure.dark, title: p.heading ?? s.title, alt: p.figure.alt }] : [])),
   ),
 );
 
@@ -99,8 +99,9 @@ export default function LibraryPage() {
                       to={`/topics/${x.slug}#${x.sec}`}
                       className="group overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70 transition hover:ring-teal/50"
                     >
-                      <span className="block aspect-[4/3] bg-white p-1.5">
-                        <img src={`${import.meta.env.BASE_URL}figures/${x.src}`} alt={x.alt} loading="lazy" className="size-full object-contain" />
+                      <span className={`block aspect-[4/3] p-1.5 ${x.dark ? 'bg-white dark:bg-surface' : 'bg-white'}`}>
+                        <img src={`${import.meta.env.BASE_URL}figures/${x.src}`} alt={x.alt} loading="lazy" className={`size-full object-contain ${x.dark ? 'dark:hidden' : ''}`} />
+                        {x.dark && <img src={`${import.meta.env.BASE_URL}figures/${x.dark}`} alt="" loading="lazy" className="hidden size-full object-contain dark:block" />}
                       </span>
                       <span className="block border-t border-navy-100/70 px-3 py-2">
                         <span className="block line-clamp-2 text-[13px] font-bold leading-snug text-navy">{x.title}</span>

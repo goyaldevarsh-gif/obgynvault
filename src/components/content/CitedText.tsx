@@ -172,15 +172,32 @@ export function CitedParagraph({ point, anchorId, slug }: { point: CitedPoint; a
           {!point.table && <CitationChips refs={point.refs} />}
         </>
       )}
-      {point.figure && (
-        <figure className="overflow-hidden rounded-2xl bg-white ring-1 ring-navy-100">
-          <a href={`${import.meta.env.BASE_URL}figures/${point.figure.src}`} target="_blank" rel="noreferrer" aria-label="Open figure full size">
-            <img src={`${import.meta.env.BASE_URL}figures/${point.figure.src}`} alt={point.figure.alt} loading="lazy" className="w-full" />
-          </a>
-          <figcaption className="px-3 py-2 text-[12.5px] text-[#334e68]">{point.figure.caption ? `${point.figure.caption} ` : ''}<span className="text-[#57708a]">Tap to enlarge.</span></figcaption>
-        </figure>
-      )}
+      {point.figure && <FigureCard figure={point.figure} />}
       {!point.text && !point.table && !point.flow && <CitationChips refs={point.refs} />}
     </div>
+  );
+}
+
+/** Figure with an optional dark-mode drawing: the reader sees the version that matches the theme, tap opens it full size. */
+function FigureCard({ figure }: { figure: NonNullable<CitedPoint['figure']> }) {
+  const base = `${import.meta.env.BASE_URL}figures/`;
+  const versions = figure.dark
+    ? [
+        { file: figure.src, cls: 'dark:hidden' },
+        { file: figure.dark, cls: 'hidden dark:block' },
+      ]
+    : [{ file: figure.src, cls: '' }];
+  return (
+    <figure className={`overflow-hidden rounded-2xl ring-1 ring-navy-100 ${figure.dark ? 'bg-white dark:bg-surface' : 'bg-white'}`}>
+      {versions.map((v) => (
+        <a key={v.file} href={base + v.file} target="_blank" rel="noreferrer" aria-label="Open figure full size" className={`block ${v.cls}`}>
+          <img src={base + v.file} alt={figure.alt} loading="lazy" className="w-full" />
+        </a>
+      ))}
+      <figcaption className={`px-3 py-2 text-[12.5px] ${figure.dark ? 'border-t border-navy-100/70 text-[#334e68] dark:text-navy-600' : 'text-[#334e68]'}`}>
+        {figure.caption ? `${figure.caption} ` : ''}
+        <span className={figure.dark ? 'text-[#57708a] dark:text-navy-400' : 'text-[#57708a]'}>Tap to enlarge.</span>
+      </figcaption>
+    </figure>
   );
 }
