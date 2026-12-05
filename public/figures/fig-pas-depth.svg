@@ -1,0 +1,81 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 560' width='720' height='560' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='560' fill='#FFFFFF'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#102A43' text-anchor='start'>Placenta accreta spectrum: how deep?</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#486581' text-anchor='start'>Villi beyond the decidua. FIGO clinical grade under each.</text>
+<text x='116.0' y='170.0' font-size='15' font-weight='700' fill='#486581' text-anchor='end'>Placenta</text>
+<text x='116.0' y='217.0' font-size='15' font-weight='700' fill='#486581' text-anchor='end'>Decidua</text>
+<text x='116.0' y='285.0' font-size='15' font-weight='700' fill='#486581' text-anchor='end'>Myometrium</text>
+<text x='116.0' y='351.0' font-size='15' font-weight='700' fill='#486581' text-anchor='end'>Serosa</text>
+<text x='116.0' y='390.0' font-size='15' font-weight='700' fill='#486581' text-anchor='end'>Bladder</text>
+<text x='199.0' y='104.0' font-size='19' font-weight='800' fill='#102A43' text-anchor='middle'>Normal</text>
+<rect x='128.0' y='126.0' width='142.0' height='78.0' rx='0' fill='#9E3A52' />
+<rect x='128.0' y='204.0' width='142.0' height='12.0' rx='0' fill='#F7D7C4' />
+<rect x='128.0' y='344.0' width='142.0' height='14.0' rx='0' fill='#F4F7FA' />
+<rect x='128.0' y='216.0' width='142.0' height='128.0' rx='0' fill='#E89C9A' />
+<path d='M134,234 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M134,256 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M134,278 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M134,300 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M134,322 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='128.0' y1='344.0' x2='270.0' y2='344.0' stroke='#102A43' stroke-width='2.5' stroke-linecap='butt' />
+<rect x='128.0' y='358.0' width='142.0' height='54.0' rx='0' fill='#F6E7A8' />
+<path d='M145,198 L148,196 Q154,208 160,196 L163,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M189,198 L192,196 Q198,208 204,196 L207,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M233,198 L236,196 Q242,208 248,196 L251,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<rect x='128.0' y='126.0' width='142.0' height='286.0' rx='2' fill='none' stroke='#102A43' stroke-width='1.5' />
+<text x='199.0' y='438.0' font-size='15' font-weight='800' fill='#0E7C72' text-anchor='middle'>Decidua intact</text>
+<text x='345.0' y='104.0' font-size='19' font-weight='800' fill='#102A43' text-anchor='middle'>Accreta</text>
+<rect x='274.0' y='126.0' width='142.0' height='78.0' rx='0' fill='#9E3A52' />
+<rect x='274.0' y='204.0' width='142.0' height='12.0' rx='0' fill='#E89C9A' />
+<rect x='274.0' y='344.0' width='142.0' height='14.0' rx='0' fill='#F4F7FA' />
+<rect x='274.0' y='216.0' width='142.0' height='128.0' rx='0' fill='#E89C9A' />
+<path d='M280,234 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M280,256 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M280,278 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M280,300 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M280,322 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='274.0' y1='344.0' x2='416.0' y2='344.0' stroke='#102A43' stroke-width='2.5' stroke-linecap='butt' />
+<rect x='274.0' y='358.0' width='142.0' height='54.0' rx='0' fill='#F6E7A8' />
+<path d='M291,198 L294,214 Q300,226 306,214 L309,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M335,198 L338,214 Q344,226 350,214 L353,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M379,198 L382,214 Q388,226 394,214 L397,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<rect x='274.0' y='126.0' width='142.0' height='286.0' rx='2' fill='none' stroke='#102A43' stroke-width='1.5' />
+<text x='345.0' y='438.0' font-size='15' font-weight='800' fill='#9A5B0B' text-anchor='middle'>Grade 1: adherent</text>
+<text x='345.0' y='458.0' font-size='15' font-weight='700' fill='#9A5B0B' text-anchor='middle'>no decidua</text>
+<text x='491.0' y='104.0' font-size='19' font-weight='800' fill='#102A43' text-anchor='middle'>Increta</text>
+<rect x='420.0' y='126.0' width='142.0' height='78.0' rx='0' fill='#9E3A52' />
+<rect x='420.0' y='204.0' width='142.0' height='12.0' rx='0' fill='#E89C9A' />
+<rect x='420.0' y='344.0' width='142.0' height='14.0' rx='0' fill='#F4F7FA' />
+<rect x='420.0' y='216.0' width='142.0' height='128.0' rx='0' fill='#E89C9A' />
+<path d='M426,234 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M426,256 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M426,278 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M426,300 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M426,322 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='420.0' y1='344.0' x2='562.0' y2='344.0' stroke='#102A43' stroke-width='2.5' stroke-linecap='butt' />
+<rect x='420.0' y='358.0' width='142.0' height='54.0' rx='0' fill='#F6E7A8' />
+<path d='M437,198 L440,288 Q446,300 452,288 L455,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M481,198 L484,288 Q490,300 496,288 L499,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M525,198 L528,288 Q534,300 540,288 L543,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<rect x='420.0' y='126.0' width='142.0' height='286.0' rx='2' fill='none' stroke='#102A43' stroke-width='1.5' />
+<text x='491.0' y='438.0' font-size='15' font-weight='800' fill='#B42318' text-anchor='middle'>Grade 2: into</text>
+<text x='491.0' y='458.0' font-size='15' font-weight='700' fill='#B42318' text-anchor='middle'>myometrium</text>
+<text x='637.0' y='104.0' font-size='19' font-weight='800' fill='#102A43' text-anchor='middle'>Percreta</text>
+<rect x='566.0' y='126.0' width='142.0' height='78.0' rx='0' fill='#9E3A52' />
+<rect x='566.0' y='204.0' width='142.0' height='12.0' rx='0' fill='#E89C9A' />
+<rect x='566.0' y='344.0' width='142.0' height='14.0' rx='0' fill='#F4F7FA' />
+<rect x='566.0' y='216.0' width='142.0' height='128.0' rx='0' fill='#E89C9A' />
+<path d='M572,234 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M572,256 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M572,278 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M572,300 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M572,322 q35.5,-6 71.0,0 t59.0,0' fill='none' stroke='#D9797A' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='566.0' y1='344.0' x2='708.0' y2='344.0' stroke='#102A43' stroke-width='2.5' stroke-linecap='butt' />
+<rect x='566.0' y='358.0' width='142.0' height='54.0' rx='0' fill='#F6E7A8' />
+<path d='M583,198 L586,378 Q592,390 598,378 L601,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M627,198 L630,378 Q636,390 642,378 L645,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M671,198 L674,378 Q680,390 686,378 L689,198 Z' fill='#9E3A52' stroke='#102A43' stroke-width='1.2' stroke-linejoin='round' stroke-linecap='round' />
+<rect x='566.0' y='126.0' width='142.0' height='286.0' rx='2' fill='none' stroke='#102A43' stroke-width='1.5' />
+<text x='637.0' y='438.0' font-size='15' font-weight='800' fill='#B42318' text-anchor='middle'>Grade 3: through</text>
+<text x='637.0' y='458.0' font-size='15' font-weight='700' fill='#B42318' text-anchor='middle'>serosa (3b bladder)</text>
+<rect x='24.0' y='476.0' width='672.0' height='67.9' rx='14' fill='#FDF3E4' stroke='#E5A34C' stroke-width='1.5' />
+<text x='42.0' y='507.0' font-size='17' font-weight='600' fill='#102A43' text-anchor='start'>Previous caesarean + low-lying placenta or praevia: expert scan for</text>
+<text x='42.0' y='529.4' font-size='17' font-weight='600' fill='#102A43' text-anchor='start'>PAS; plan birth with a specialist team.</text></svg>

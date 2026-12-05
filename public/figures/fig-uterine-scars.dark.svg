@@ -1,0 +1,30 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 818' width='720' height='818' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='818' fill='#16212D'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#E7EEF6' text-anchor='start'>Uterine scar and VBAC</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#A7B6C6' text-anchor='start'>Check the operation note: the type of uterine incision decides.</text>
+<rect x='24.0' y='96.0' width='332.0' height='306.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<path d='M100,162 Q100,112 190,112 Q280,112 280,162 L272,252 Q265,287 228,294 L222,334 L158,334 L152,294 Q115,287 108,252 Z' fill='#8E5257' stroke='#E7EEF6' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M110,242 Q190,254 270,242' fill='none' stroke='#7D8FA2' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='5 5'/>
+<path d='M140,268 Q190,280 240,268' fill='none' stroke='#2BB8AB' stroke-width='7' stroke-linejoin='round' stroke-linecap='round' />
+<text x='190.0' y='356.0' font-size='17' font-weight='800' fill='#E7EEF6' text-anchor='middle'>Lower-segment transverse</text>
+<text x='190.0' y='382.0' font-size='16' font-weight='800' fill='#6FD6CB' text-anchor='middle'>VBAC can be offered</text>
+<rect x='364.0' y='96.0' width='332.0' height='306.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<path d='M440,162 Q440,112 530,112 Q620,112 620,162 L612,252 Q605,287 568,294 L562,334 L498,334 L492,294 Q455,287 448,252 Z' fill='#8E5257' stroke='#E7EEF6' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M450,242 Q530,254 610,242' fill='none' stroke='#7D8FA2' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='5 5'/>
+<line x1='530.0' y1='142.0' x2='530.0' y2='237.0' stroke='#F07070' stroke-width='7' stroke-linecap='round' />
+<text x='530.0' y='356.0' font-size='17' font-weight='800' fill='#E7EEF6' text-anchor='middle'>Classical (upper segment)</text>
+<text x='530.0' y='382.0' font-size='16' font-weight='800' fill='#F8A0A0' text-anchor='middle'>Planned repeat caesarean</text>
+<rect x='24.0' y='414.0' width='332.0' height='306.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<path d='M100,480 Q100,430 190,430 Q280,430 280,480 L272,570 Q265,605 228,612 L222,652 L158,652 L152,612 Q115,605 108,570 Z' fill='#8E5257' stroke='#E7EEF6' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M110,560 Q190,572 270,560' fill='none' stroke='#7D8FA2' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='5 5'/>
+<path d='M140,586 Q190,598 240,586 L246,515' fill='none' stroke='#F07070' stroke-width='7' stroke-linejoin='round' stroke-linecap='round' />
+<text x='190.0' y='674.0' font-size='17' font-weight='800' fill='#E7EEF6' text-anchor='middle'>J-shaped</text>
+<text x='190.0' y='700.0' font-size='16' font-weight='800' fill='#F8A0A0' text-anchor='middle'>Planned repeat caesarean</text>
+<rect x='364.0' y='414.0' width='332.0' height='306.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<path d='M440,480 Q440,430 530,430 Q620,430 620,480 L612,570 Q605,605 568,612 L562,652 L498,652 L492,612 Q455,605 448,570 Z' fill='#8E5257' stroke='#E7EEF6' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M450,560 Q530,572 610,560' fill='none' stroke='#7D8FA2' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='5 5'/>
+<path d='M480,586 Q530,598 580,586' fill='none' stroke='#F07070' stroke-width='7' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='530.0' y1='593.0' x2='530.0' y2='500.0' stroke='#F07070' stroke-width='7' stroke-linecap='round' />
+<text x='530.0' y='674.0' font-size='17' font-weight='800' fill='#E7EEF6' text-anchor='middle'>Inverted T</text>
+<text x='530.0' y='700.0' font-size='16' font-weight='800' fill='#F8A0A0' text-anchor='middle'>Planned repeat caesarean</text>
+<rect x='24.0' y='734.0' width='672.0' height='65.2' rx='14' fill='#2A2213' stroke='#E9AD5C' stroke-width='1.5' />
+<text x='42.0' y='764.0' font-size='16' font-weight='600' fill='#E7EEF6' text-anchor='start'>Also not for VBAC: previous uterine rupture, myomectomy entering the</text>
+<text x='42.0' y='785.1' font-size='16' font-weight='600' fill='#E7EEF6' text-anchor='start'>cavity. Dashed line = lower segment (bladder reflection).</text></svg>

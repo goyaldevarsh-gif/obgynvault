@@ -186,6 +186,7 @@ export const ectopicPregnancy: Partial<Topic> = {
       body: [
         {
           text: 'FOGSI management by site (refer to a tertiary centre):',
+          figure: { src: 'fig-ectopic-sites.svg', dark: 'fig-ectopic-sites.dark.svg', alt: 'Front view of the uterus, tubes and ovaries marking six ectopic sites: ampullary tube, interstitial, caesarean scar, cervical, ovarian and abdominal, with the management for each', caption: 'Schematic. Tubal management follows the medical and surgical criteria in this topic.' },
           refs: [{ guidelineId: F, locator: 'Special sites' }],
           table: {
             columns: ['Site', 'Diagnostic clue', 'Management'],
