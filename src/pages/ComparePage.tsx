@@ -7,6 +7,7 @@ import { Chip, Picker, SampleNotice } from '@/components/ui';
 import { CONTENTS, locateTopic } from '@/config/contents';
 import { getGuideline, getSource, TOPICS } from '@/data';
 import type { SourceId } from '@/types/content';
+import { useReviews } from '@/store/ReviewContext';
 
 /**
  * Guideline Comparison (Phase 3). Shows each body's own wording for the same clinical question,
@@ -14,6 +15,7 @@ import type { SourceId } from '@/types/content';
  */
 export default function ComparePage() {
   const [params, setParams] = useSearchParams();
+  const { statusFor } = useReviews();
   const comparable = useMemo(() => TOPICS.filter((t) => t.positions?.length), []);
   const topic = comparable.find((t) => t.slug === params.get('topic')) ?? comparable[0];
 
@@ -77,7 +79,7 @@ export default function ComparePage() {
           </div>
         </section>
 
-        <SampleNotice compact status={topic.status} />
+        <SampleNotice compact status={statusFor(topic.slug, topic.status)} />
 
         {/* Phone: one card per question, sources stacked. Tablet and up: a true side-by-side grid. */}
         <div className="space-y-3 md:hidden">

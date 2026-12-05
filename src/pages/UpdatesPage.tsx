@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { FEED, getTopic, WATCH } from '@/data';
 import { formatDate } from '@/lib/format';
 import { markFeedSeen } from '@/lib/feed';
+import { useReviews } from '@/store/ReviewContext';
 
 const KIND = {
   guideline: { icon: BookOpenCheck, label: 'Guideline change', tint: 'bg-amber-50 text-amber-700' },
@@ -14,7 +15,9 @@ const KIND = {
 
 export default function UpdatesPage() {
   useEffect(() => markFeedSeen(), []);
-  const pending = Object.entries(WATCH.pending);
+  const { hasOpenUpdate } = useReviews();
+  // Once an editor verifies a topic, it leaves this list (and its tags leave the topic). Undo puts it back.
+  const pending = Object.entries(WATCH.pending).filter(([slug]) => hasOpenUpdate(slug));
 
   return (
     <div>

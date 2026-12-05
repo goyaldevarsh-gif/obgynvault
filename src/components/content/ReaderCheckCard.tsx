@@ -13,7 +13,7 @@ import { cx } from '@/lib/format';
  */
 export function ReaderCheckCard({ slug, className }: { slug: string; className?: string }) {
   const auth = useAuth();
-  const { summary, submit } = useReaderChecks();
+  const { summary, submit, restore } = useReaderChecks();
   const reviews = useReviews();
   const toast = useToast();
   const s = summary(slug);
@@ -25,17 +25,31 @@ export function ReaderCheckCard({ slug, className }: { slug: string; className?:
 
   const send = async (verdict: 'matches' | 'problem') => {
     setBusy(true);
+    // Remember what was there before, so Undo can put it back exactly.
+    const prevCheck = s.mine;
+    const prevReview = reviews.latest.get(slug);
+    const editorVerify = verdict === 'matches' && auth.isEditor;
     let err = await submit(slug, verdict, verdict === 'problem' ? note : '');
     // An editor's "Matches source" is the clinical verification itself: write it to the same review
-    // record the Admin list reads, so the topic shows as Verified there and for every reader.
-    if (!err && verdict === 'matches' && auth.isEditor) err = await reviews.submit(slug, 'verified', 'Verified from topic page');
+    // record the Admin list reads, so the topic (and its "not yet verified" lines) shows as Verified everywhere.
+    if (!err && editorVerify) err = await reviews.submit(slug, 'verified', 'Verified from topic page');
     setBusy(false);
-    if (err) toast(err);
-    else {
-      setMode('idle');
-      setNote('');
-      toast(verdict === 'matches' ? (auth.isEditor ? 'Marked verified for everyone.' : 'Thanks: your check is recorded.') : 'Thanks: problem sent to the editors.');
+    if (err) {
+      toast(err);
+      return;
     }
+    setMode('idle');
+    setNote('');
+    const undo = async () => {
+      // Review history is append-only, so undo adds a record with the previous status.
+      let e = editorVerify ? await reviews.submit(slug, prevReview && prevReview.status !== 'verified' ? prevReview.status : 'in_review', 'Undo: verified by mistake') : null;
+      if (!e) e = await restore(slug, prevCheck);
+      toast(e ?? (editorVerify ? 'Undone: topic is not verified again.' : 'Undone: your check was removed.'));
+    };
+    toast(
+      verdict === 'matches' ? (editorVerify ? 'Marked verified for everyone.' : 'Thanks: your check is recorded.') : 'Thanks: problem sent to the editors.',
+      { undo: () => void undo() },
+    );
   };
 
   return (
@@ -46,7 +60,9 @@ export function ReaderCheckCard({ slug, className }: { slug: string; className?:
         </span>
         <div className="min-w-0 text-sm">
           <p className="font-bold text-navy">Verify this topic</p>
-          <p className="text-navy-500">Not checked by a doctor yet. Compared it with the guideline? Tap one.</p>
+          <p className="text-navy-500">
+            {reviews.hasOpenUpdate(slug) ? 'Some lines changed after a new guideline and are not verified yet. Compared them with the source? Tap one.' : 'Not checked by a doctor yet. Compared it with the guideline? Tap one.'}
+          </p>
           <p className="mt-1 text-xs font-semibold text-navy-600">
             Checked by {s.matches} reader{s.matches === 1 ? '' : 's'}
             {s.problems.length > 0 && <span className="text-alert"> · {s.problems.length} problem{s.problems.length === 1 ? '' : 's'} reported</span>}
@@ -97,7 +113,7 @@ export function ReaderCheckCard({ slug, className }: { slug: string; className?:
         </div>
       )}
       <p className="text-[11px] leading-snug text-navy-400">
-        {auth.isEditor ? 'You are an admin: “Matches source” marks this topic Verified for everyone (undo from Admin).' : 'Reader checks help, but do not replace, the clinical editor’s verification.'}
+        {auth.isEditor ? 'You are an admin: “Matches source” marks this topic Verified for everyone and removes its “not yet verified” tags. Undo appears right after.' : 'Reader checks help, but do not replace, the clinical editor’s verification.'}
       </p>
     </section>
   );

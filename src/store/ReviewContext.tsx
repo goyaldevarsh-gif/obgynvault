@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { getBackend, type ReviewRecord, type ReviewStatus } from '@/lib/backend';
 import type { VerificationStatus } from '@/types/content';
+import { WATCH } from '@/data/watch';
+import { updateCleared } from '@/lib/verify';
 import { useAuth } from './AuthContext';
 
 /**
@@ -13,6 +15,10 @@ export type { ReviewRecord, ReviewStatus };
 interface ReviewApi {
   latest: Map<string, ReviewRecord>;
   statusFor: (slug: string, fallback: VerificationStatus) => VerificationStatus;
+  /** True once an editor has verified the topic on or after `since` (clears "not yet verified" lines of that date). */
+  isCleared: (slug: string, since: string) => boolean;
+  /** The topic has a Guideline Watch update that no editor has verified yet. */
+  hasOpenUpdate: (slug: string) => boolean;
   history: (slug: string) => Promise<ReviewRecord[]>;
   submit: (slug: string, status: ReviewStatus, comment: string) => Promise<string | null>;
   refresh: () => void;
@@ -43,13 +49,21 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
     };
   }, [tick]);
 
+  const isCleared = useCallback((slug: string, since: string) => updateCleared(latest.get(slug), since), [latest]);
+  const hasOpenUpdate = useCallback((slug: string) => {
+    const p = WATCH.pending[slug];
+    return !!p && !updateCleared(latest.get(slug), p.detected);
+  }, [latest]);
+
   const statusFor = useCallback(
     (slug: string, fallback: VerificationStatus): VerificationStatus => {
       const r = latest.get(slug);
       if (!r || fallback === 'sample') return fallback; // sample placeholders can never become verified
-      return r.status === 'changes_requested' ? 'in_review' : r.status;
+      const s = r.status === 'changes_requested' ? 'in_review' : r.status;
+      // Verified before a new guideline changed some lines: those lines still need a check.
+      return s === 'verified' && hasOpenUpdate(slug) ? 'in_review' : s;
     },
-    [latest],
+    [latest, hasOpenUpdate],
   );
 
   const history = useCallback(async (slug: string) => all.filter((r) => r.topic_slug === slug), [all]);
@@ -66,7 +80,7 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
     [userId, name, email],
   );
 
-  const api = useMemo<ReviewApi>(() => ({ latest, statusFor, history, submit, refresh: () => setTick((t) => t + 1) }), [latest, statusFor, history, submit]);
+  const api = useMemo<ReviewApi>(() => ({ latest, statusFor, isCleared, hasOpenUpdate, history, submit, refresh: () => setTick((t) => t + 1) }), [latest, statusFor, isCleared, hasOpenUpdate, history, submit]);
   return <ReviewCtx.Provider value={api}>{children}</ReviewCtx.Provider>;
 }
 
