@@ -1,6 +1,7 @@
-# Guideline Watch (monthly)
+# Guideline Watch (twice a month)
 
-Runs on the 4th of every month at 8:47 AM IST as a scheduled task, in a fresh session.
+Runs on the 2nd and 16th of every month at 8:47 AM IST as a scheduled task ("ObGynVault guideline check (2nd & 16th)"), in a fresh session.
+Changed on 5 Dec 2026 from monthly on the 4th (owner wanted a check every 15 days).
 
 ## Policy (owner, 28 Nov 2026)
 - Guideline changes go **straight into the topic text on main**. No pull requests, no waiting for approval.

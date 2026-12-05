@@ -1,10 +1,10 @@
 /**
- * Guideline Watch. Updated every week by the scheduled "Guideline Watch" job (see docs/GUIDELINE-WATCH.md).
+ * Guideline Watch. Updated on the 2nd and 16th of every month by the scheduled "Guideline Watch" job (see docs/GUIDELINE-WATCH.md).
  * - lastChecked: date the cited guidelines were last checked against their official pages.
  * - pending: topics updated from a new or changed guideline whose new text is NOT yet verified by a clinician.
  *   The topic shows a banner, and each changed CitedPoint carries `update` so readers see "not yet verified".
  * - FEED: what the What's new page shows, newest first.
- * Policy (Devarsh, 28 Nov 2026): the monthly job applies guideline changes straight to the topic text on main,
+ * Policy (Devarsh, 28 Nov 2026): the twice-monthly job applies guideline changes straight to the topic text on main,
  * flags every changed line, and lists what needs verifying. Nothing waits for approval.
  */
 export interface PendingUpdate {

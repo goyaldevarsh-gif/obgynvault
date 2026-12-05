@@ -27,7 +27,7 @@ export default function UpdatesPage() {
           <div className="text-sm">
             <p className="font-bold text-navy">Guideline Watch</p>
             <p className="mt-0.5 text-navy-500">
-              Every cited guideline is checked monthly against FOGSI, NICE, RCOG, ACOG, WHO and FIGO. Last checked{' '}
+              Every cited guideline is checked twice a month (2nd and 16th) against FOGSI, NICE, RCOG, ACOG, WHO and FIGO. Last checked{' '}
               <strong className="font-semibold text-navy-700">{formatDate(WATCH.lastChecked)}</strong>.
             </p>
           </div>

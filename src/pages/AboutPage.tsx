@@ -31,7 +31,7 @@ const FEATURES: Step[] = [
   { icon: Activity, title: 'Labour Room', text: 'CTG classification, a WHO Labour Care Guide partograph with chart, MEWS, and IOL and VBAC checklists, built for use at the bedside.', to: '/tools/labour-room', link: 'Open Labour Room' },
   { icon: Calculator, title: 'Calculators', text: 'EDD and gestational age, shock index, Bishop score, RMI and BMI. Each result shows the guideline threshold it uses.', to: '/tools/calculators', link: 'Open calculators' },
   { icon: Pill, title: 'Drug Vault', text: 'For each drug, what each topic and guideline in the app says about it, with links back to the source line.', to: '/tools/drug-vault', link: 'Open Drug Vault' },
-  { icon: Newspaper, title: "What's new", text: 'New topics and guideline changes, newest first. Guidelines are checked every month and changes are added to topics straight away.', to: '/updates', link: "Open What's new" },
+  { icon: Newspaper, title: "What's new", text: 'New topics and guideline changes, newest first. Guidelines are checked twice a month and changes are added to topics straight away.', to: '/updates', link: "Open What's new" },
   { icon: Bookmark, title: 'Profile & settings', text: 'Bookmark topics and guidelines, keep your own notes (e.g. local protocol), and see your reading history. Sign in to sync across devices.', to: '/vault', link: 'Open Profile' },
   { icon: Type, title: 'Text size and theme', text: 'Menu (☰) → Profile & settings → "Text & theme" sets font size, spacing and light or dark mode.', to: '/vault?tab=display', link: 'Change display' },
   { icon: Download, title: 'Install as an app', text: 'Android (Chrome): menu ⋮ → "Add to Home screen" or "Install app". iPhone (Safari): Share → "Add to Home Screen". The app then opens full screen and updates itself.' },
@@ -47,7 +47,7 @@ const STATUS: { icon: LucideIcon; title: string; text: string; tone: string }[] 
 const FAQ: { q: string; a: string }[] = [
   { q: 'Which guidelines does ObGynVault follow?', a: 'Each topic uses the current guidance available for it from ACOG, RCOG, NICE, FOGSI, WHO and FIGO, plus Indian national guidance (MoHFW, ICMR) and bodies such as SMFM, BSH and ESHRE where they add something. Not every body has a guideline on every topic; the source badges show which ones a topic uses. Where they disagree, the topic says so instead of choosing silently.' },
   { q: 'Do I need to open the PDFs?', a: 'No. The management content you need is written inside each topic. The official link on each guideline is only there if you want to read the original.' },
-  { q: 'How current is the content?', a: 'Each topic shows its "Last updated" date. Guidelines are checked every month; when one changes, the affected lines are updated and flagged "not yet verified" until someone checks them.' },
+  { q: 'How current is the content?', a: 'Each topic shows its "Last updated" date. Guidelines are checked twice a month (2nd and 16th); when one changes, the affected lines are updated and flagged "not yet verified" until someone checks them.' },
   { q: 'I found a mistake. What should I do?', a: 'At the end of every topic, use "Help verify this topic": tap "Found a problem" and write what is wrong (sign-in needed). If it matches the source, tap "Matches source". Reports go to the review queue.' },
   { q: 'What does the editor note at the bottom of a topic mean?', a: 'It lists which sources were read, which could not be read (for example paywalled documents), and any known gaps. Nothing is filled in from memory.' },
   { q: 'Are drug doses safe to use directly?', a: 'Doses are quoted exactly as the cited guideline states them. Always confirm against your local formulary, the product label and the patient in front of you.' },
@@ -135,7 +135,7 @@ export default function AboutPage() {
                 <p><strong className="text-navy">1. Sources first.</strong> Each topic is written from the current guidelines that cover it (ACOG, RCOG, NICE, FOGSI, MoHFW, WHO, FIGO and others), read in full where available.</p>
                 <p><strong className="text-navy">2. Every line cited.</strong> Thresholds and doses are written exactly as the guideline states them, with the page or section.</p>
                 <p><strong className="text-navy">3. Gaps stated openly.</strong> If a document could not be read, the editor note says so. Nothing is filled in from memory.</p>
-                <p><strong className="text-navy">4. Reviewed and kept current.</strong> Topics move from draft to verified after clinician review. Guidelines are checked monthly and changes are flagged until verified.</p>
+                <p><strong className="text-navy">4. Reviewed and kept current.</strong> Topics move from draft to verified after clinician review. Guidelines are checked twice a month and changes are flagged until verified.</p>
               </div>
             </section>
             <section className="flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
