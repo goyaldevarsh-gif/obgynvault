@@ -171,7 +171,7 @@ const words = (raw: string) => norm(raw).split(/\s+/).filter(Boolean);
 
 /** Emergency protocols, Drug Vault, calculators and labour-room tools that match the query. */
 export function searchTools(raw: string, deps: {
-  emergencies: Array<{ title: string; chip: string; slug: string; terms: string[] }>;
+  emergencies: Array<{ id: string; title: string; chip: string; terms: string[] }>;
   drugs: Array<{ slug: string; name: string; terms: string[]; aka?: string }>;
   calcs: Array<{ key: string; label: string; hint: string; terms: string[] }>;
 }): ToolHit[] {
@@ -180,7 +180,7 @@ export function searchTools(raw: string, deps: {
   const out: ToolHit[] = [];
   for (const e of deps.emergencies) {
     const score = scoreText(terms, [[e.title, 10], [e.chip, 8], ...e.terms.map((t) => [t, 9] as [string, number])]);
-    if (score) out.push({ kind: 'emergency', key: e.slug, title: e.title, hint: 'Emergency protocol · first steps, cited', to: `/tools/emergency#em-${e.slug}`, score });
+    if (score) out.push({ kind: 'emergency', key: e.id, title: e.title, hint: 'Emergency protocol · first steps, cited', to: `/tools/emergency#em-${e.id}`, score });
   }
   for (const d of deps.drugs) {
     const plain = d.terms.map((t) => t.replace(/\\b|[\\?()[\]^$*+|]/g, '').replace(/\s+/g, ' '));

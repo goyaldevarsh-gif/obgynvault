@@ -21,7 +21,7 @@ import { searchTools, sectionHits, suggestSpelling } from '@/lib/search';
 import { EMERGENCIES } from '@/data/emergencies';
 import { DRUGS } from '@/data';
 import { CALCULATORS } from '@/config/calculators';
-import { getTopic as topicBySlug } from '@/data';
+import { getTopic as topicBySlug, getGuideline } from '@/data';
 
 describe('Universal search extras', () => {
   const deps = { emergencies: EMERGENCIES, drugs: DRUGS, calcs: CALCULATORS };
@@ -43,7 +43,37 @@ describe('Universal search extras', () => {
     expect(suggestSpelling('endometriossis')).toBe('endometriosis');
     expect(suggestSpelling('preeclampsia')).toBeNull();
   });
-  it('every emergency points at a real topic', () => {
-    EMERGENCIES.forEach((e) => expect(topicBySlug(e.slug)).toBeTruthy());
+  it('every emergency points at a real topic or carries its own protocol', () => {
+    EMERGENCIES.forEach((e) => {
+      expect(Boolean(e.slug) !== Boolean(e.protocol), e.id).toBe(true);
+      if (e.slug) {
+        const t = topicBySlug(e.slug)!;
+        expect(t, e.id).toBeTruthy();
+        for (const i of e.keyPointIdx ?? []) expect(t.keyPoints[i], `${e.id} kp ${i}`).toBeTruthy();
+        for (const s of e.sections ?? []) expect(t.sections.some((x) => x.id === s), `${e.id} §${s}`).toBe(true);
+      }
+      for (const l of e.protocol?.related ?? []) {
+        const t = topicBySlug(l.slug);
+        expect(t, `${e.id} → ${l.slug}`).toBeTruthy();
+        if (l.section) expect(t!.sections.some((x) => x.id === l.section), `${e.id} → ${l.slug}#${l.section}`).toBe(true);
+      }
+    });
+  });
+  it('emergency ids are unique and every protocol step is cited to a real guideline', () => {
+    const ids = EMERGENCIES.map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const e of EMERGENCIES) {
+      for (const p of [...(e.protocol?.steps ?? []), ...(e.protocol?.extra ?? [])]) {
+        expect(p.refs?.length ?? 0, `${e.id}: ${p.text.slice(0, 40)}`).toBeGreaterThan(0);
+        for (const r of p.refs ?? []) expect(getGuideline(r.guidelineId), `${e.id}: ${r.guidelineId}`).toBeDefined();
+        if (p.table) for (const row of p.table.rows) expect(row.length).toBe(p.table.columns.length);
+      }
+    }
+  });
+  it('finds the new protocols by common words', () => {
+    expect(searchTools('cord prolapse', deps)[0]).toMatchObject({ kind: 'emergency', key: 'cord-prolapse' });
+    expect(searchTools('ohss', deps)[0]).toMatchObject({ kind: 'emergency', key: 'severe-ohss' });
+    expect(searchTools('perimortem', deps)[0]).toMatchObject({ kind: 'emergency', key: 'maternal-collapse' });
+    expect(searchTools('heavy menstrual bleeding', deps)[0]).toMatchObject({ kind: 'emergency', key: 'abnormal-uterine-bleeding' });
   });
 });
