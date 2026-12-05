@@ -11,6 +11,7 @@ import { useAuth } from '@/store/AuthContext';
 import { menu, useMenuOpen } from './menuStore';
 import { NAV_GROUPS, isNavActive } from './navItems';
 import { ContentsTree } from './ContentsTree';
+import { dismissMenuHint, useMenuHint } from '@/lib/menuHint';
 
 /**
  * The ☰ menu: one place for every screen (UpToDate-style), sliding in from the right on phones and desktop.
@@ -150,21 +151,67 @@ export function NavDrawer() {
   );
 }
 
-/** The ☰ button used in every header. */
-export function MenuButton({ className, dot }: { className?: string; /** Small amber dot, e.g. unread What's new items. */ dot?: boolean }) {
+/**
+ * The ☰ button used in every header. `label` adds the word "Menu" so new users know what the three lines do
+ * ('always', or 'wide' = only from the sm breakpoint, for headers that are short of room on phones).
+ * `hint` shows the one-time "what's in the menu" bubble under it (Home only); opening the menu also dismisses it.
+ */
+export function MenuButton({
+  className,
+  dot,
+  label,
+  hint,
+}: {
+  className?: string;
+  /** Small amber dot, e.g. unread What's new items. */
+  dot?: boolean;
+  label?: 'always' | 'wide';
+  hint?: boolean;
+}) {
   const open = useMenuOpen();
+  const showHint = useMenuHint() && !!hint && !open;
+  const onOpen = () => {
+    if (showHint) dismissMenuHint();
+    menu.open();
+  };
   return (
-    <button
-      type="button"
-      onClick={() => menu.open()}
-      aria-label={dot ? 'Open menu, new updates' : 'Open menu'}
-      aria-expanded={open}
-      className={cx('relative grid size-10 shrink-0 place-items-center rounded-full text-navy hover:bg-surface', className)}
-    >
-      <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
-        <path d="M4 7h16M4 12h16M4 17h16" />
-      </svg>
-      {dot && <span className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-amber ring-2 ring-canvas" aria-hidden />}
-    </button>
+    <span className={cx('relative shrink-0', className)}>
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={dot ? 'Open menu, new updates' : 'Open menu'}
+        aria-expanded={open}
+        aria-describedby={showHint ? 'menu-hint' : undefined}
+        className={cx(
+          'relative flex h-10 items-center rounded-full text-navy transition hover:bg-surface',
+          label ? 'gap-1.5 pl-2.5 pr-3.5 ring-1 ring-navy-100 bg-surface/70 hover:ring-navy-200' : 'w-10 justify-center',
+          label === 'wide' && 'max-sm:w-10 max-sm:justify-center max-sm:bg-transparent max-sm:px-0 max-sm:ring-0',
+          showHint && 'ring-2 ring-teal',
+        )}
+      >
+        <span className="relative">
+          <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          {dot && <span className="absolute -right-1 -top-1 size-2.5 rounded-full bg-amber ring-2 ring-canvas" aria-hidden />}
+        </span>
+        {label && <span className={cx('text-[14px] font-bold leading-none', label === 'wide' && 'max-sm:hidden')}>Menu</span>}
+      </button>
+      {showHint && (
+        <div
+          id="menu-hint"
+          role="note"
+          onClick={dismissMenuHint}
+          className="page-in absolute right-0 top-full z-40 mt-3 w-[min(272px,calc(100vw-2.5rem))] cursor-pointer rounded-2xl bg-ink p-3.5 text-left text-white shadow-float dark:bg-ink-800 dark:ring-1 dark:ring-navy-200"
+        >
+          <span aria-hidden className="absolute -top-1.5 right-6 size-3 rotate-45 rounded-[2px] bg-ink dark:border-l dark:border-t dark:border-navy-200 dark:bg-ink-800" />
+          <p className="text-[14px] font-bold leading-snug">Everything else is in the Menu</p>
+          <p className="mt-1 text-[13px] leading-snug text-white/80">Contents, Calculators, Saved and Settings all open from here.</p>
+          <button type="button" onClick={(e) => { e.stopPropagation(); dismissMenuHint(); }} className="mt-2.5 inline-flex min-h-9 items-center rounded-full bg-teal-solid px-4 text-[13px] font-bold text-white">
+            Got it
+          </button>
+        </div>
+      )}
+    </span>
   );
 }

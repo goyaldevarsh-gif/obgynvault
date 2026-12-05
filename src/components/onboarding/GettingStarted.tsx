@@ -5,6 +5,7 @@ import { LogoMark } from '@/components/brand/Logo';
 import { getSource, PRIORITY_SOURCES, TOPICS } from '@/data';
 import { cx } from '@/lib/format';
 import { loadName, saveName } from '@/lib/profile';
+import { resetMenuHint } from '@/lib/menuHint';
 import welcomeArt from '@/assets/onboarding/welcome.webp';
 import sourcesArt from '@/assets/onboarding/sources.webp';
 import searchArt from '@/assets/onboarding/search.webp';
@@ -12,8 +13,10 @@ import verifyArt from '@/assets/onboarding/verify.webp';
 
 const KEY = 'obgynvault.onboarded.v1';
 export const SHOW_ONBOARDING_EVENT = 'obgynvault:show-onboarding';
+/** Fired when the welcome tour closes, so first-use hints (e.g. the ☰ Menu tip) can appear only after it. */
+export const ONBOARDING_DONE_EVENT = 'obgynvault:onboarding-done';
 
-function readDone(): boolean {
+export function readDone(): boolean {
   try {
     return localStorage.getItem(KEY) === '1';
   } catch {
@@ -23,6 +26,7 @@ function readDone(): boolean {
 
 /** Re-open the tour from anywhere (e.g. settings). */
 export function showGettingStarted() {
+  resetMenuHint();
   window.dispatchEvent(new Event(SHOW_ONBOARDING_EVENT));
 }
 
@@ -153,6 +157,7 @@ export function GettingStarted() {
       /* private mode: the tour simply shows again next time */
     }
     setOpen(false);
+    window.dispatchEvent(new Event(ONBOARDING_DONE_EVENT));
   };
   const next = () => (last ? agreed && finish() : setI(i + 1));
   const back = () => i > 0 && setI(i - 1);

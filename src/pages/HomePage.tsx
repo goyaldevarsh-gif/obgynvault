@@ -28,7 +28,7 @@ export default function HomePage() {
   return (
     <div className="px-5 md:px-6">
       <div className="flex justify-end pt-3 md:pt-5">
-        <MenuButton dot={unread > 0} />
+        <MenuButton dot={unread > 0} label="always" hint />
       </div>
 
       <div className="mx-auto max-w-xl">

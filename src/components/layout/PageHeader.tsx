@@ -85,7 +85,7 @@ export function PageHeader({
           <Search className="size-[21px]" strokeWidth={2.2} />
         </Link>
       )}
-      <MenuButton />
+      <MenuButton label={actions ? 'wide' : 'always'} className="mr-1 md:mr-0" />
       {below && <div className="mt-2 w-full basis-full px-2 md:px-0">{below}</div>}
     </header>
     {crumbs && crumbs.length > 0 && <Breadcrumbs items={crumbs} className={`-mt-1 mb-2 pr-4 md:pr-6 ${back ? 'pl-[56px] md:pl-[68px]' : 'pl-4 md:pl-6'}`} />}
