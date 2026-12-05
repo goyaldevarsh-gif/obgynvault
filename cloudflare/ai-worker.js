@@ -6,6 +6,8 @@
  * Needs one binding: Workers AI, variable name AI.
  */
 const MODEL = '@cf/google/gemma-4-26b-a4b-it';
+// Used only if Gemma returns an empty answer.
+const FALLBACK_MODEL = '@cf/mistralai/mistral-small-3.1-24b-instruct';
 const PROJECT_ID = 'obgynvault-a4c7f';
 const ORIGINS = ['https://goyaldevarsh-gif.github.io', 'http://localhost:5173', 'http://localhost:4173'];
 const JWKS_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
@@ -103,8 +105,15 @@ export default {
       // Daily free limit reached or model busy: the app shows a clear message.
       return json({ error: `unavailable: ${String(e?.message || e).slice(0, 200)}` }, 503, origin);
     }
-    const text = answerText(out);
+    let text = answerText(out);
     if (text) return json({ text }, 200, origin);
+    // Still empty: one try on a non-reasoning model with a long context (topic text can be large).
+    try {
+      text = answerText(await env.AI.run(FALLBACK_MODEL, { messages, max_tokens: 1500, temperature: 0.2 }));
+      if (text) return json({ text }, 200, origin);
+    } catch (e) {
+      console.log('fallback failed', String(e?.message || e).slice(0, 300));
+    }
     const finish = out?.choices?.[0]?.finish_reason || 'none';
     console.log('empty answer', JSON.stringify(out).slice(0, 1500));
     return json({ error: `empty answer (finish: ${finish})` }, 502, origin);
