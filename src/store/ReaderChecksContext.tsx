@@ -19,6 +19,8 @@ interface ChecksApi {
   summary: (slug: string) => CheckSummary;
   allProblems: ReaderCheck[];
   submit: (slug: string, verdict: CheckVerdict, note: string) => Promise<string | null>;
+  /** Puts the reader's check back to `prev` (or removes it when there was none). Used by Undo. */
+  restore: (slug: string, prev: ReaderCheck | null) => Promise<string | null>;
 }
 
 const Ctx = createContext<ChecksApi | null>(null);
@@ -64,8 +66,21 @@ export function ReaderChecksProvider({ children }: { children: ReactNode }) {
     [userId, name, email],
   );
 
+  const restore = useCallback(
+    async (slug: string, prev: ReaderCheck | null) => {
+      const b = await getBackend();
+      if (!b || !userId) return 'Please sign in first.';
+      const err = prev
+        ? await b.setReaderCheck({ slug, uid: userId, verdict: prev.verdict, note: prev.note, name: prev.reader_name })
+        : await b.deleteReaderCheck(slug, userId);
+      if (!err) setTick((t) => t + 1);
+      return err;
+    },
+    [userId],
+  );
+
   const allProblems = useMemo(() => rows.filter((r) => r.verdict === 'problem').sort((a, b) => (a.created_at < b.created_at ? 1 : -1)), [rows]);
-  const api = useMemo(() => ({ summary, allProblems, submit }), [summary, allProblems, submit]);
+  const api = useMemo(() => ({ summary, allProblems, submit, restore }), [summary, allProblems, submit, restore]);
   return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
 }
 

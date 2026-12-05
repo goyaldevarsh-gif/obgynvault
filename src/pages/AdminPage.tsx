@@ -16,14 +16,15 @@ const VERIFIABLE = [
   ...EMERGENCIES.filter((e) => e.protocol).map((e) => ({ slug: emergencyReviewSlug(e.id), title: `Emergency protocol: ${e.title}`, to: `/tools/emergency#em-${e.id}` })),
 ];
 const verifiable = (slug: string) => VERIFIABLE.find((v) => v.slug === slug);
+import { useToast } from '@/store/ToastContext';
 
 /** Phase 2 admin: clinical review queue. Editors record a decision per topic; the latest one sets its status. */
 export default function AdminPage() {
   const auth = useAuth();
-  const { latest } = useReviews();
+  const { statusFor } = useReviews();
   const [filter, setFilter] = useState<'all' | 'pending' | 'verified'>('pending');
   const rows = VERIFIABLE.filter((t) => {
-    const s = latest.get(t.slug)?.status;
+    const s = statusFor(t.slug, 'draft');
     if (filter === 'verified') return s === 'verified';
     if (filter === 'pending') return s !== 'verified';
     return true;
@@ -73,20 +74,31 @@ export default function AdminPage() {
 }
 
 function ReviewRow({ slug, title, to }: { slug: string; title: string; to: string }) {
-  const { latest, submit } = useReviews();
+  const { latest, submit, statusFor, hasOpenUpdate } = useReviews();
+  const toast = useToast();
   const checks = useReaderChecks().summary(slug);
-  const current = latest.get(slug);
-  const verified = current?.status === 'verified';
+  const verified = statusFor(slug, 'draft') === 'verified';
+  const openUpdate = hasOpenUpdate(slug);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // One decision per topic: verified or not. The full who/when log stays in Firestore, not on screen.
-  const toggle = async () => {
+  // Verifying also clears the topic's "not yet verified" guideline-update tags; Undo brings them back.
+  const set = async (to: 'verified' | 'in_review', comment = '') => {
     setBusy(true);
     setError(null);
-    const err = await submit(slug, verified ? 'in_review' : 'verified', '');
+    const err = await submit(slug, to, comment);
     setBusy(false);
     if (err) setError(err);
+    return err;
+  };
+  const toggle = async () => {
+    const to = verified ? 'in_review' : 'verified';
+    if (await set(to)) return;
+    const back = to === 'verified' ? 'in_review' : 'verified';
+    toast(to === 'verified' ? `Verified: ${title}` : `Not verified: ${title}`, {
+      undo: () => void set(back, 'Undo').then((e) => toast(e ?? 'Undone.')),
+    });
   };
 
   return (
@@ -96,7 +108,7 @@ function ReviewRow({ slug, title, to }: { slug: string; title: string; to: strin
       </span>
       <div className="min-w-0 flex-1">
         <Link to={to} className="block line-clamp-2 text-[15px] font-bold text-navy hover:text-teal-700">{title}</Link>
-        <p className={`text-xs ${verified ? 'font-semibold text-teal-700' : 'text-navy-500'}`}>{verified ? 'Verified' : 'Not verified yet'}
+        <p className={`text-xs ${verified ? 'font-semibold text-teal-700' : 'text-navy-500'}`}>{verified ? 'Verified' : openUpdate && latest.get(slug)?.status === 'verified' ? 'New guideline lines to verify' : 'Not verified yet'}
           {checks.matches > 0 && <span className="font-normal text-navy-400"> · {checks.matches} reader check{checks.matches === 1 ? '' : 's'}</span>}
           {checks.problems.length > 0 && <span className="font-semibold text-alert"> · {checks.problems.length} problem{checks.problems.length === 1 ? '' : 's'}</span>}
         </p>

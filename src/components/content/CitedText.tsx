@@ -4,6 +4,7 @@ import { ArrowDown, RefreshCcw } from 'lucide-react';
 import { formatDate } from '@/lib/format';
 import { SOURCE_TINT, tintStyle } from '@/lib/sourceColor';
 import type { Citation, CitedPoint, FlowChart } from '@/types/content';
+import { useReviews } from '@/store/ReviewContext';
 
 function citeParts(c: Citation) {
   const g = getGuideline(c.guidelineId);
@@ -125,8 +126,13 @@ export function FlowDiagram({ flow }: { flow: FlowChart }) {
   );
 }
 
-/** Amber marker on a statement the weekly Guideline Watch changed and no clinician has checked yet. */
-export function UnverifiedUpdate({ update }: { update: NonNullable<CitedPoint['update']> }) {
+/**
+ * Amber marker on a statement the Guideline Watch changed and no clinician has checked yet.
+ * Disappears once an editor verifies the topic (`slug`) on or after the update date; Undo brings it back.
+ */
+export function UnverifiedUpdate({ update, slug }: { update: NonNullable<CitedPoint['update']>; slug?: string }) {
+  const { isCleared } = useReviews();
+  if (slug && isCleared(slug, update.date)) return null;
   return (
     <Link
       to={`/guidelines/${update.guidelineId}`}
@@ -138,10 +144,10 @@ export function UnverifiedUpdate({ update }: { update: NonNullable<CitedPoint['u
   );
 }
 
-export function CitedParagraph({ point, anchorId }: { point: CitedPoint; anchorId?: string }) {
+export function CitedParagraph({ point, anchorId, slug }: { point: CitedPoint; anchorId?: string; slug?: string }) {
   return (
     <div id={anchorId} className="scroll-mt-28 space-y-2">
-      {point.update && <UnverifiedUpdate update={point.update} />}
+      {point.update && <UnverifiedUpdate update={point.update} slug={slug} />}
       {point.heading && (
         <h4 className="flex items-center gap-2 pt-2 font-display text-[15px] font-bold text-navy">
           <span className="h-4 w-1 rounded-full bg-teal" aria-hidden />

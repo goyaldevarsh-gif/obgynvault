@@ -44,6 +44,8 @@ export interface Backend {
   listReviews(): Promise<ReviewRecord[]>;
   listReaderChecks(): Promise<ReaderCheck[]>;
   setReaderCheck(c: { slug: string; uid: string; verdict: CheckVerdict; note: string | null; name: string | null }): Promise<string | null>;
+  /** Removes the reader's own check (used by Undo). */
+  deleteReaderCheck(slug: string, uid: string): Promise<string | null>;
   /** True when App Check (reCAPTCHA Enterprise) is configured, which Firebase AI Logic requires. */
   aiReady: boolean;
   /** Asks Gemini (Firebase AI Logic) with a system instruction. Returns the answer text or an error. */

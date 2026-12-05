@@ -10,7 +10,7 @@ import {
   signInWithPopup,
   signOut,
 } from 'firebase/auth';
-import { addDoc, collection, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, Timestamp } from 'firebase/firestore';
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, Timestamp } from 'firebase/firestore';
 import type { Backend, ReaderCheck, Role, ReviewRecord } from './types';
 
 const EMAIL_KEY = 'obgynvault.signin-email';
@@ -154,6 +154,14 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
           readerName: c.name,
           createdAt: serverTimestamp(),
         });
+        return null;
+      } catch (e) {
+        return msg(e);
+      }
+    },
+    async deleteReaderCheck(slug, uid) {
+      try {
+        await deleteDoc(doc(db, 'readerChecks', `${slug}__${uid}`));
         return null;
       } catch (e) {
         return msg(e);

@@ -42,7 +42,7 @@ export default function TopicDetailPage() {
   const topic = getTopic(slug);
   const { hash } = useLocation();
   const { recordView, noteFor } = useVault();
-  const { statusFor } = useReviews();
+  const { statusFor, hasOpenUpdate } = useReviews();
 
   const [mode, setMode] = useState<Mode>('full');
   const scrollByMode = useRef<Record<Mode, number | null>>({ short: null, full: null });
@@ -291,7 +291,7 @@ export default function TopicDetailPage() {
           <li key={k.text} className="flex gap-3 px-4 py-3">
             <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-teal-solid text-[12px] font-bold text-white tabular-nums">{i + 1}</span>
             <div className="min-w-0">
-              {k.update && <UnverifiedUpdate update={k.update} />}
+              {k.update && <UnverifiedUpdate update={k.update} slug={topic.slug} />}
               <p className="prose-read font-medium text-navy">{k.text}</p>
               <CitationChips refs={k.refs} />
             </div>
@@ -357,7 +357,7 @@ export default function TopicDetailPage() {
       </h3>
       <div className="space-y-4 text-navy-700">
         {s.body.map((p, pi) => (
-          <CitedParagraph key={`${pi}-${p.text}`} point={p} anchorId={p.heading ? `${s.id}--${pi}` : undefined} />
+          <CitedParagraph key={`${pi}-${p.text}`} point={p} slug={topic.slug} anchorId={p.heading ? `${s.id}--${pi}` : undefined} />
         ))}
       </div>
     </section>
@@ -423,7 +423,7 @@ export default function TopicDetailPage() {
             }
           />
           {statusInfo && status !== 'verified' && topic.status !== 'sample' && <div className="mt-3"><ReaderCheckCard slug={topic.slug} /></div>}
-          {WATCH.pending[topic.slug] && (
+          {WATCH.pending[topic.slug] && hasOpenUpdate(topic.slug) && (
             <Link to={`/guidelines/${WATCH.pending[topic.slug].guidelineId}`} className="mt-3 block rounded-2xl bg-amber-50 px-4 py-3 text-sm ring-1 ring-amber/30">
               <strong className="block font-bold text-amber-800">Updated {formatDate(WATCH.pending[topic.slug].detected)} from a new guideline: not yet verified</strong>
               <span className="block text-navy-600">{WATCH.pending[topic.slug].note}</span>

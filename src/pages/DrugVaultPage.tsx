@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { CitedParagraph, ListHeading, ListPanel, NavRow } from '@/components/content';
 import { SampleNotice, SearchField, StatusBadge } from '@/components/ui';
 import { DRUGS, drugMentions, getDrug, type DrugDef, type DrugMention } from '@/data';
+import { useReviews } from '@/store/ReviewContext';
 import NotFoundPage from './NotFoundPage';
 
 const GROUPS: DrugDef['group'][] = ['Uterotonics', 'Antihypertensives', 'Labour & preterm', 'Haematology', 'Hormonal', 'Other'];
@@ -50,6 +51,7 @@ export function DrugVaultIndex() {
 /** One drug: cited statements grouped by topic, key points first. */
 export function DrugDetail() {
   const { slug = '' } = useParams();
+  const { statusFor } = useReviews();
   const d = getDrug(slug);
   if (!d) return <NotFoundPage />;
   const byTopic = new Map<string, DrugMention[]>();
@@ -69,7 +71,7 @@ export function DrugDetail() {
                 <span>
                   <span className="block font-display text-[17px] font-extrabold text-navy">{t.title}</span>
                   <span className="mt-0.5 inline-block">
-                    <StatusBadge status={t.status} />
+                    <StatusBadge status={statusFor(t.slug, t.status)} />
                   </span>
                 </span>
                 <ChevronRight className="size-5 text-teal" aria-hidden />
@@ -81,7 +83,7 @@ export function DrugDetail() {
                 return (
                   <div key={i}>
                     {show && <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-teal-700">{label}</p>}
-                    <CitedParagraph point={{ ...m.point, heading: undefined }} />
+                    <CitedParagraph point={{ ...m.point, heading: undefined }} slug={t.slug} />
                   </div>
                 );
               })}
