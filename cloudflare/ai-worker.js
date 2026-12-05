@@ -46,6 +46,22 @@ async function verifyFirebaseToken(token) {
   return ok ? claims.sub : null;
 }
 
+/** Pulls the final answer out of any Workers AI output shape and drops any thinking text. */
+function answerText(out) {
+  if (typeof out === 'string') return clean(out);
+  const msg = out?.choices?.[0]?.message;
+  let c = msg?.content ?? out?.choices?.[0]?.text ?? out?.response ?? out?.result?.response ?? '';
+  if (Array.isArray(c)) c = c.map((p) => (typeof p === 'string' ? p : p?.text || '')).join('');
+  if (typeof c !== 'string') c = c ? JSON.stringify(c) : '';
+  return clean(c);
+}
+function clean(t) {
+  return t
+    .replace(/<think>[\s\S]*?<\/think>/g, '')
+    .replace(/<\|channel>thought[\s\S]*?<channel\|>/g, '')
+    .trim();
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
@@ -66,20 +82,31 @@ export default {
     const system = String(body.system || '').slice(0, 60000);
     if (!question) return json({ error: 'Empty question' }, 400, origin);
 
+    if (!env.AI) return json({ error: 'unavailable: Workers AI binding "AI" is missing' }, 503, origin);
+
+    const messages = [
+      { role: 'system', content: system },
+      { role: 'user', content: question },
+    ];
+    // Gemma 4 is a reasoning model: with thinking on, it can spend the whole token budget thinking and
+    // return an empty answer. Ask for no thinking; if this account's schema rejects that key, retry plain.
+    const base = { messages, max_completion_tokens: 2048, temperature: 0.2 };
+    let out;
     try {
-      const out = await env.AI.run(MODEL, {
-        messages: [
-          { role: 'system', content: system },
-          { role: 'user', content: question },
-        ],
-        max_tokens: 1200,
-        temperature: 0.2,
-      });
-      const text = (out?.response ?? out?.choices?.[0]?.message?.content ?? '').trim();
-      return text ? json({ text }, 200, origin) : json({ error: 'No answer came back.' }, 502, origin);
+      try {
+        out = await env.AI.run(MODEL, { ...base, chat_template_kwargs: { enable_thinking: false } });
+      } catch (e) {
+        if (/daily|neuron|4006/i.test(String(e?.message || e))) throw e;
+        out = await env.AI.run(MODEL, base);
+      }
     } catch (e) {
-      // Daily free limit reached or model busy: the app shows "temporarily unavailable".
+      // Daily free limit reached or model busy: the app shows a clear message.
       return json({ error: `unavailable: ${String(e?.message || e).slice(0, 200)}` }, 503, origin);
     }
+    const text = answerText(out);
+    if (text) return json({ text }, 200, origin);
+    const finish = out?.choices?.[0]?.finish_reason || 'none';
+    console.log('empty answer', JSON.stringify(out).slice(0, 1500));
+    return json({ error: `empty answer (finish: ${finish})` }, 502, origin);
   },
 };

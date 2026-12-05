@@ -95,6 +95,7 @@ export default function AiAssistantPage() {
                 ) : t.error ? (
                   <div className="space-y-2.5 rounded-xl bg-canvas p-3 ring-1 ring-navy-100">
                     <p className="break-words text-sm font-semibold text-navy">{friendlyAiError(t.error)}</p>
+                    <p className="break-words text-[11px] text-navy-400">Code: {errorCode(t.error)}</p>
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
@@ -175,5 +176,12 @@ function friendlyAiError(raw: string): string {
   if (raw === 'offline') return 'You seem to be offline. The AI needs a connection; topics, search and calculators still work offline.';
   if (/403|free tier|billing|permission|quota|429|unavailable|resource.exhausted/i.test(raw))
     return 'Ask AI is temporarily unavailable. Topics, search and calculators work as usual.';
+  if (/empty answer|no answer/i.test(raw)) return 'The AI returned an empty answer. Please tap Try again, or ask a shorter question.';
+  if (/not allowed/i.test(raw)) return 'This copy of the app is not allowed to use Ask AI. Please open the app from its usual address.';
   return 'Could not get an answer just now. Please try again.';
+}
+
+/** A short, safe code under the message so a problem can be reported exactly (no URLs or tokens). */
+function errorCode(raw: string): string {
+  return raw.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'unknown';
 }
