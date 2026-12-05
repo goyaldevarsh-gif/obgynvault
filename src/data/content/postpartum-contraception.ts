@@ -53,7 +53,7 @@ export const postpartumContraception: Partial<Topic> = {
       icon: 'drug',
       body: [
         {
-          text: 'Postpartum start times (India first; see notes for differences):',
+          text: 'Postpartum start times (MoHFW and FOGSI; see notes for differences from other guidelines):',
           refs: [{ guidelineId: M, locator: 'Ch. 2, Annexure C' }, { guidelineId: MP, locator: '2.6.1' }, { guidelineId: F, locator: 'Ch. 2–4' }, { guidelineId: C }],
           table: {
             columns: ['Method', 'Breastfeeding', 'Not breastfeeding'],

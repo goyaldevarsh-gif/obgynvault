@@ -3,7 +3,7 @@
 **Clinical Knowledge & Evidence Platform** for Obstetrics and Gynaecology.
 One search. Every guideline. Clear clinical answers.
 
-India-first PWA for ObGyn consultants, PG residents, senior residents and fellows, bringing together guidance from FOGSI/ICOG, ACOG, RCOG and NICE first, then WHO, FIGO and other bodies.
+Guideline-based PWA for ObGyn consultants, PG residents, senior residents and fellows, bringing together management guidance from ACOG, RCOG, NICE, FOGSI/ICOG, WHO, FIGO and other bodies.
 
 > ⚠️ **Phase 1 preview.** All clinical content in this repository is **sample data** for UI demonstration. Guideline titles, numbers, years and text are placeholders and are **not verified clinical guidance**.
 

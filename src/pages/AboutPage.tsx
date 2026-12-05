@@ -45,14 +45,14 @@ const STATUS: { icon: LucideIcon; title: string; text: string; tone: string }[] 
 ];
 
 const FAQ: { q: string; a: string }[] = [
-  { q: 'Which guidelines does ObGynVault follow?', a: 'Indian guidance comes first: FOGSI, then MoHFW and ICMR where available. Then NICE, RCOG, ACOG, WHO and FIGO, plus bodies such as SMFM, BSH and ESHRE where they add something. Where they disagree, the topic says so instead of choosing silently.' },
+  { q: 'Which guidelines does ObGynVault follow?', a: 'Each topic uses the current guidance available for it from ACOG, RCOG, NICE, FOGSI, WHO and FIGO, plus Indian national guidance (MoHFW, ICMR) and bodies such as SMFM, BSH and ESHRE where they add something. Not every body has a guideline on every topic; the source badges show which ones a topic uses. Where they disagree, the topic says so instead of choosing silently.' },
   { q: 'Do I need to open the PDFs?', a: 'No. The management content you need is written inside each topic. The official link on each guideline is only there if you want to read the original.' },
   { q: 'How current is the content?', a: 'Each topic shows its "Last updated" date. Guidelines are checked every month; when one changes, the affected lines are updated and flagged "not yet verified" until someone checks them.' },
   { q: 'I found a mistake. What should I do?', a: 'At the end of every topic, use "Help verify this topic": tap "Found a problem" and write what is wrong (sign-in needed). If it matches the source, tap "Matches source". Reports go to the review queue.' },
   { q: 'What does the editor note at the bottom of a topic mean?', a: 'It lists which sources were read, which could not be read (for example paywalled documents), and any known gaps. Nothing is filled in from memory.' },
   { q: 'Are drug doses safe to use directly?', a: 'Doses are quoted exactly as the cited guideline states them. Always confirm against your local formulary, the product label and the patient in front of you.' },
   { q: 'Is my data private?', a: 'Bookmarks, notes and history stay on your device unless you sign in to sync. Notes are visible only to you. Topic checks you submit show as counts, not names.' },
-  { q: 'Is there an AI assistant?', a: 'It is planned and will answer only from the sources inside the app, with citations. It is not live yet.' },
+  { q: 'Is there an AI assistant?', a: 'Yes: Ask AI answers only from the topic text inside the app, with citations, and says so when a topic does not cover your question. Sign-in needed.' },
 ];
 
 function StepCard({ s }: { s: Step }) {
@@ -121,7 +121,7 @@ export default function AboutPage() {
             <section className="rounded-2xl bg-surface p-5 shadow-card ring-1 ring-navy-100/60">
               <h2 className="font-display text-xl font-bold text-navy">ObGynVault</h2>
               <p className="mt-2 text-[15px] leading-relaxed text-navy-700">
-                A guideline-based clinical reference for obstetrics and gynaecology, made for Indian practice: consultants, residents, senior residents and fellows. Every topic is built around management, written from current FOGSI, NICE, RCOG, ACOG, WHO and FIGO guidance, with each line linked to its source.
+                A guideline-based clinical reference for obstetrics and gynaecology, for consultants, residents, senior residents and fellows. Every topic is built around management, written from current ACOG, RCOG, NICE, FOGSI, WHO and FIGO guidance, with each line linked to its source.
               </p>
               <div className="mt-4 grid grid-cols-3 gap-2 text-center">
                 <div className="rounded-xl bg-canvas p-3"><strong className="block text-xl text-navy">{reviewed}</strong><span className="text-[11px] text-navy-500">topic reviews</span></div>
@@ -132,7 +132,7 @@ export default function AboutPage() {
             <section className="space-y-2.5">
               <h2 className="text-xs font-bold uppercase tracking-wide text-navy-400">How content is made</h2>
               <div className="space-y-3 rounded-2xl bg-surface p-4 text-sm leading-relaxed text-navy-700 shadow-card ring-1 ring-navy-100/60">
-                <p><strong className="text-navy">1. Sources first.</strong> Indian guidance (FOGSI, MoHFW, ICMR) is read first, then NICE, RCOG, ACOG, WHO and FIGO.</p>
+                <p><strong className="text-navy">1. Sources first.</strong> Each topic is written from the current guidelines that cover it (ACOG, RCOG, NICE, FOGSI, MoHFW, WHO, FIGO and others), read in full where available.</p>
                 <p><strong className="text-navy">2. Every line cited.</strong> Thresholds and doses are written exactly as the guideline states them, with the page or section.</p>
                 <p><strong className="text-navy">3. Gaps stated openly.</strong> If a document could not be read, the editor note says so. Nothing is filled in from memory.</p>
                 <p><strong className="text-navy">4. Reviewed and kept current.</strong> Topics move from draft to verified after clinician review. Guidelines are checked monthly and changes are flagged until verified.</p>

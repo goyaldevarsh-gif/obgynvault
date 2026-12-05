@@ -1,6 +1,6 @@
 # ObGynVault: Phase 0 Plan
 
-India-first clinical knowledge and guideline reference PWA for Obstetricians & Gynaecologists, PG residents, senior residents and fellows.
+Guideline-based clinical knowledge and reference PWA for Obstetricians & Gynaecologists, PG residents, senior residents and fellows.
 
 **Tagline:** One search. Every guideline. Clear clinical answers.
 **Source priority:** FOGSI/ICOG, ACOG, RCOG, NICE first; then WHO, FIGO, MoHFW/NHM, ESHRE, ASRM, SMFM, ISUOG and others.
