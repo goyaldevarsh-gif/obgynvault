@@ -1,152 +1,99 @@
 import { Activity, ChevronRight, Search, Siren, Sparkles } from 'lucide-react';
-import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LogoMark, Wordmark } from '@/components/brand/Logo';
 import { VoiceButton } from '@/components/ui';
-import { BookmarkButton } from '@/components/content/BookmarkButton';
 import { MenuButton } from '@/components/layout/NavDrawer';
-import { locateTopic } from '@/config/contents';
 import { getGuideline, getTopic } from '@/data';
 import { useUnreadCount } from '@/lib/feed';
-import { cx } from '@/lib/format';
 import { useVault } from '@/store/VaultContext';
-import type { BookmarkKind } from '@/types/content';
-
-/** Shown under "Recent" before anything has been read: the topics that come up most often. */
-const STARTERS = ['postpartum-haemorrhage', 'preeclampsia', 'gestational-diabetes', 'abnormal-uterine-bleeding'];
-
-/** One quiet list row: title, where it lives, bookmark, chevron. */
-function ReadRow({ kind, id }: { kind: BookmarkKind; id: string }) {
-  const t = kind === 'topic' ? getTopic(id) : undefined;
-  const g = kind === 'guideline' ? getGuideline(id) : undefined;
-  if (!t && !g) return null;
-  const where = t ? locateTopic(t.slug) : null;
-  const to = t ? `/topics/${t.slug}` : `/guidelines/${g!.id}`;
-  const title = t ? t.title : g!.title;
-  const path = t ? (where ? `${where.specialty.label} › ${where.category.label}` : t.category) : 'Guideline';
-  return (
-    <li className="flex items-center transition hover:bg-teal-50/60">
-      <Link to={to} className="min-w-0 flex-1 py-3 pl-4">
-        <span className="block line-clamp-2 text-[15px] font-semibold leading-snug text-navy">{title}</span>
-        <span className="mt-0.5 block line-clamp-1 text-[12px] font-medium text-navy-400">{path}</span>
-      </Link>
-      {kind === 'topic' && <BookmarkButton kind="topic" id={id} label={title} />}
-      <Link to={to} tabIndex={-1} aria-hidden className="pr-3">
-        <ChevronRight className="size-5 text-navy-300" />
-      </Link>
-    </li>
-  );
-}
 
 /**
- * Home, UpToDate-style: one search, one Ask AI, the two bedside shortcuts, and your reading. Nothing else competes.
- * Everything else lives in the ☰ menu.
+ * Home, UpToDate-style: logo, one search, Ask AI, the two bedside shortcuts, and (only once you have read something)
+ * a quiet Recent list. Everything else (Contents, calculators, Saved, notes, What's new, settings) lives in the ☰ menu,
+ * so nothing competes with the search box.
  */
 export default function HomePage() {
   const navigate = useNavigate();
-  const { history, bookmarks } = useVault();
+  const { history } = useVault();
   const unread = useUnreadCount();
-  const [list, setList] = useState<'recent' | 'saved'>('recent');
-  const recent = history.slice(0, 4);
-  const saved = bookmarks.slice(0, 4);
-  const rows = list === 'recent' ? (recent.length ? recent : STARTERS.map((id) => ({ kind: 'topic' as const, id }))) : saved;
+  const recent = history
+    .map((h) => {
+      const t = h.kind === 'topic' ? getTopic(h.id) : undefined;
+      const g = h.kind === 'guideline' ? getGuideline(h.id) : undefined;
+      return t ? { key: `t-${t.slug}`, to: `/topics/${t.slug}`, title: t.title } : g ? { key: `g-${g.id}`, to: `/guidelines/${g.id}`, title: g.title } : null;
+    })
+    .filter((r): r is { key: string; to: string; title: string } => r !== null)
+    .slice(0, 3);
 
   return (
-    <div className="px-4 md:px-6">
-      {/* Top bar: just the menu; the brand sits centred below, UpToDate-style */}
+    <div className="px-5 md:px-6">
       <div className="flex justify-end pt-3 md:pt-5">
         <MenuButton dot={unread > 0} />
       </div>
 
       <div className="mx-auto max-w-xl">
-        {/* Brand, then search as the hero */}
-        <section className="pb-5 pt-2 text-center md:pt-8">
-          <h1 className="flex flex-col items-center gap-2">
-            <LogoMark className="size-16" />
-            <Wordmark className="text-[32px] leading-none md:text-[36px]" />
-          </h1>
-          <p className="mt-2 text-[14px] font-medium text-navy-500">Guideline-based answers for ObGyn</p>
-          <div className="mt-6 flex w-full items-center gap-1 rounded-2xl bg-surface py-1.5 pl-4 pr-2 shadow-card ring-1 ring-navy-100 transition focus-within:ring-2 focus-within:ring-teal hover:ring-teal/60">
-            <button type="button" onClick={() => navigate('/search', { state: { focus: true } })} className="flex min-h-12 flex-1 items-center gap-3 text-left">
-              <Search className="size-[22px] shrink-0 text-teal" aria-hidden />
-              <span className="flex-1 text-[16px] font-medium text-navy-400">Search topics, drugs, tools</span>
-            </button>
-            <VoiceButton size="lg" onText={(t) => navigate(`/search?q=${encodeURIComponent(t)}`)} />
-          </div>
-          <Link to="/tools/ai-assistant" className="ai-glow mt-3 flex items-center gap-3 rounded-2xl px-4 py-3 text-left">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-teal-solid text-white shadow-[0_0_18px_rgb(32_166_154/0.45)]">
-              <Sparkles className="size-[18px]" aria-hidden />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[15.5px] font-extrabold text-navy">Ask ObGynVault AI</span>
-              <span className="block text-[12.5px] font-medium leading-snug text-navy-500">Answers from the app's cited topics</span>
-            </span>
-            <ChevronRight className="size-5 shrink-0 text-teal" aria-hidden />
-          </Link>
-        </section>
+        {/* Brand */}
+        <h1 className="flex flex-col items-center gap-2 pb-9 pt-8 md:pt-14">
+          <LogoMark className="size-14" />
+          <Wordmark className="text-[30px] leading-none md:text-[34px]" />
+        </h1>
 
-        {/* Bedside shortcuts: big, unmistakable, one tap */}
-        <section aria-label="Bedside" className="grid grid-cols-2 gap-3">
-          <Link to="/tools/emergency" className="group flex flex-col gap-2.5 rounded-2xl bg-alert-50 p-3.5 ring-1 ring-alert/25 transition hover:ring-alert/50">
-            <span className="flex items-center justify-between">
-              <span className="grid size-10 place-items-center rounded-xl bg-alert-solid text-white shadow-[0_4px_12px_-4px_rgb(200_30_30/0.6)]">
-                <Siren className="size-5" aria-hidden />
-              </span>
-              <ChevronRight className="size-4 text-alert/70" aria-hidden />
-            </span>
-            <span>
-              <span className="block text-[16px] font-extrabold leading-tight text-alert">Emergency</span>
-              <span className="mt-0.5 block text-[12px] font-medium leading-snug text-navy-600">PPH, eclampsia, dystocia: first steps</span>
-            </span>
-          </Link>
-          <Link to="/tools/labour-room" className="group flex flex-col gap-2.5 rounded-2xl bg-teal-50 p-3.5 ring-1 ring-teal/30 transition hover:ring-teal/60">
-            <span className="flex items-center justify-between">
-              <span className="grid size-10 place-items-center rounded-xl bg-teal-solid text-white shadow-[0_4px_12px_-4px_rgb(26_127_117/0.6)]">
-                <Activity className="size-5" aria-hidden />
-              </span>
-              <ChevronRight className="size-4 text-teal-700/70 dark:text-teal-200/70" aria-hidden />
-            </span>
-            <span>
-              <span className="block text-[16px] font-extrabold leading-tight text-teal-800 dark:text-white">Labour room</span>
-              <span className="mt-0.5 block text-[12px] font-medium leading-snug text-navy-600">CTG, partograph, MEWS, checklists</span>
-            </span>
-          </Link>
-        </section>
+        {/* Search is the hero */}
+        <div className="flex w-full items-center gap-1 rounded-2xl bg-surface py-1.5 pl-4 pr-2 shadow-card ring-1 ring-navy-100 transition focus-within:ring-2 focus-within:ring-teal hover:ring-teal/60">
+          <button type="button" onClick={() => navigate('/search', { state: { focus: true } })} className="flex min-h-12 flex-1 items-center gap-3 text-left">
+            <Search className="size-[22px] shrink-0 text-teal" aria-hidden />
+            <span className="flex-1 text-[16px] font-medium text-navy-400">Search topics, drugs, tools</span>
+          </button>
+          <VoiceButton size="lg" onText={(t) => navigate(`/search?q=${encodeURIComponent(t)}`)} />
+        </div>
 
-        {/* Your reading */}
-        <section className="pt-7">
-          <div className="mb-2 flex items-end justify-between px-1">
-            <div role="tablist" aria-label="Your reading" className="flex gap-4">
-              {(['recent', 'saved'] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  role="tab"
-                  aria-selected={list === k}
-                  onClick={() => setList(k)}
-                  className={cx('border-b-2 pb-1 text-[14px] font-bold transition', list === k ? 'border-teal text-navy' : 'border-transparent text-navy-400 hover:text-navy')}
-                >
-                  {k === 'recent' ? (recent.length ? 'Recent' : 'Start here') : `Saved${bookmarks.length ? ` (${bookmarks.length})` : ''}`}
-                </button>
-              ))}
+        {/* Ask AI: one quiet line under the search */}
+        <Link to="/tools/ai-assistant" className="ai-glow mt-3 flex min-h-12 items-center gap-3 rounded-2xl px-4 py-2">
+          <Sparkles className="size-[18px] shrink-0 text-teal" aria-hidden />
+          <span className="flex-1 text-[15px] font-bold text-navy">Ask ObGynVault AI</span>
+          <ChevronRight className="size-5 shrink-0 text-teal" aria-hidden />
+        </Link>
+
+        {/* Bedside shortcuts: slim, still unmistakable */}
+        <nav aria-label="Bedside" className="mt-8 grid grid-cols-2 gap-3">
+          <Link to="/tools/emergency" className="flex min-h-14 items-center gap-2.5 rounded-2xl bg-alert-50 px-3 ring-1 ring-alert/25 transition hover:ring-alert/50">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-alert-solid text-white">
+              <Siren className="size-[18px]" aria-hidden />
+            </span>
+            <span className="flex-1 text-[15px] font-extrabold text-alert">Emergency</span>
+          </Link>
+          <Link to="/tools/labour-room" className="flex min-h-14 items-center gap-2.5 rounded-2xl bg-teal-50 px-3 ring-1 ring-teal/30 transition hover:ring-teal/60">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-teal-solid text-white">
+              <Activity className="size-[18px]" aria-hidden />
+            </span>
+            <span className="flex-1 text-[15px] font-extrabold text-teal-800 dark:text-white">Labour room</span>
+          </Link>
+        </nav>
+
+        {/* Recent: only once there is something to show; plain text, no cards */}
+        {recent.length > 0 && (
+          <section aria-label="Recent" className="mt-12">
+            <div className="mb-1 flex items-center justify-between px-1">
+              <h2 className="text-[12px] font-bold uppercase tracking-wider text-navy-400">Recent</h2>
+              <Link to="/vault?tab=history" className="-mr-1 inline-flex min-h-9 items-center px-1 text-[13px] font-bold text-teal-700 dark:text-teal-200">
+                See all
+              </Link>
             </div>
-            <Link to={list === 'recent' ? '/vault?tab=history' : '/vault'} className="pb-1 text-[13px] font-bold text-teal-700 dark:text-teal-200">
-              See all
-            </Link>
-          </div>
-          {rows.length > 0 ? (
-            <ul className="divide-y divide-navy-100/80 overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70">
-              {rows.map((r) => (
-                <ReadRow key={`${r.kind}-${r.id}`} kind={r.kind} id={r.id} />
+            <ul className="divide-y divide-navy-100/70">
+              {recent.map((r) => (
+                <li key={r.key}>
+                  <Link to={r.to} className="flex min-h-12 items-center gap-2 px-1 py-2.5 text-[15px] font-semibold leading-snug text-navy hover:text-teal-700">
+                    <span className="line-clamp-2 flex-1">{r.title}</span>
+                    <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+                  </Link>
+                </li>
               ))}
             </ul>
-          ) : (
-            <p className="rounded-2xl bg-surface px-4 py-4 text-[13.5px] text-navy-500 ring-1 ring-navy-100/70">
-              Tap the bookmark on any topic to keep it here. <Link to="/library" className="font-bold text-teal-700 dark:text-teal-200">Open Contents</Link>
-            </p>
-          )}
-        </section>
+          </section>
+        )}
       </div>
+      {/* Keep the footer well below the fold-line so Home reads as open space */}
+      <div aria-hidden className="h-16 md:h-24" />
     </div>
   );
 }
