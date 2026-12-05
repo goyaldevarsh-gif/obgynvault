@@ -210,7 +210,22 @@ export const preeclampsia: Partial<Topic> = {
           },
         },
         { text: 'Serum levels: therapeutic 4–7 mEq/L; reflexes lost above 7–10; respiratory depression above 10–12; cardiac arrest above 20–24.', refs: [{ guidelineId: F, locator: '§10.4.3' }] },
-        { heading: 'Managing an eclamptic fit', text: 'Treat any convulsion in pregnancy as eclampsia until proven otherwise (consider epilepsy, tumour, haemorrhage, TTP/HUS, cerebral venous thrombosis, hypoglycaemia). Call for help first.', refs: [{ guidelineId: F, locator: '§10.1, §10.3, p.25' }] },
+        { heading: 'Managing an eclamptic fit', text: 'Treat any convulsion in pregnancy as eclampsia until proven otherwise (consider epilepsy, tumour, haemorrhage, TTP/HUS, cerebral venous thrombosis, hypoglycaemia). Call for help first.', refs: [{ guidelineId: F, locator: '§10.1, §10.3–10.5, p.25–27' }, { guidelineId: N, locator: '1.8.4' }],
+          flow: {
+            caption: 'Eclamptic fit (FOGSI HDP, NICE)',
+            steps: [
+              { title: 'Fit: call for help', text: 'Treat any fit in pregnancy as eclampsia until proven otherwise.', tone: 'start' },
+              { title: 'Airway, breathing, circulation', text: 'Left lateral, mouth gag, prevent injury; oxygen, suction, SpO2 94% or more; IV access and bloods.', tone: 'urgent' },
+              { title: 'MgSO4 loading dose', text: 'Pritchard: 4 g IV of 20% + 5 g deep IM in each buttock. Or 4 g IV over 5–15 min, then 1 g/h (Zuspan, NICE).' },
+              { title: 'Fits again?', tone: 'decision', branches: [
+                { when: 'One more fit', then: '2 g IV over 10 min (FOGSI); NICE: 2–4 g IV over 5–15 min' },
+                { when: 'Still fitting', then: 'Anaesthetist: thiopentone, or intubate and ventilate; levetiracetam is an alternative; neurologist, CT/MRI' },
+              ] },
+              { title: 'Stabilise', text: 'Control BP; Foley with hourly urine; crystalloid 80 mL/h; check RR, reflexes and urine before each MgSO4 dose; steroids if under 34 weeks.' },
+              { title: 'Deliver once stable', text: 'Continue MgSO4 for 24 h after birth or the last fit, whichever is later.', tone: 'action' },
+            ],
+          },
+        },
         { text: 'Airway: left lateral position, mouth gag, neck extension, prevent injury. Breathing: oxygen, suction, keep SpO2 ≥94%. Circulation: IV access, bloods, crystalloid at 80 mL/h, Foley catheter with hourly urine output, BP control, corticosteroids if under 34 weeks. Deliver once stabilised.', refs: [{ guidelineId: F, locator: '§10.3, p.25' }], bullet: true },
         { text: 'Recurrent fits: involve the multidisciplinary team and continue MgSO4. The anaesthetist may give thiopentone 0.5 g in 20 mL 5% dextrose; if that fails, intubate and ventilate. IV levetiracetam is an alternative (loading 20–60 mg/kg over 15 min, maximum 3–4.5 g; then 500–1500 mg 12-hourly). Involve a neurologist and consider CT/MRI.', refs: [{ guidelineId: F, locator: '§10.5, p.26–27' }], bullet: true },
         { text: 'Transient fetal bradycardia during a fit is not by itself a sign of fetal compromise; persistent bradycardia may mean abruption.', refs: [{ guidelineId: F, locator: '§10.7' }], bullet: true },

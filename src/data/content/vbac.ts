@@ -51,10 +51,22 @@ export const vbac: Partial<Topic> = {
       title: 'Counselling',
       icon: 'counselling',
       body: [
-        { text: 'Success of planned VBAC 72–75%; previous vaginal birth (especially VBAC) is the best predictor, at 85–90%. FIGO quotes 60–80%.', refs: [{ guidelineId: R, locator: '7.3–7.4' }, { guidelineId: F }, { guidelineId: FG }] },
+        {
+          heading: 'Planned VBAC vs planned repeat caesarean',
+          text: 'Figures to share when counselling.',
+          refs: [{ guidelineId: R, locator: '7.1–7.4, Table 1' }, { guidelineId: F, locator: 'Grade B' }, { guidelineId: FG }, { guidelineId: N121, locator: '1.19.2' }],
+          table: {
+            columns: ['Outcome', 'Planned VBAC', 'Planned repeat caesarean'],
+            rows: [
+              ['Vaginal birth', '72–75% (FIGO: 60–80%); 85–90% after a previous vaginal birth', 'Not applicable'],
+              ['Uterine rupture', 'About 0.5% (20–50 per 10,000). Spontaneous labour 0.15–0.4%, induced 0.54–1.4%, augmented 0.9–1.91%', 'About 2 per 10,000'],
+              ['Maternal death', 'About 4 per 100,000', 'About 13 per 100,000'],
+              ['Delivery-related perinatal death', 'About 4 per 10,000', 'About 1 per 10,000'],
+              ['Praevia and accreta in later pregnancies', 'Lower', 'Risk rises with each repeat caesarean'],
+            ],
+          },
+        },
         { text: 'Less likely to succeed: no previous vaginal birth, previous caesarean for dystocia, induction, obesity, older age, hypertension, diabetes, baby 4 kg or more. More likely: previous vaginal birth, previous caesarean for breech or fetal distress, spontaneous labour, favourable Bishop score.', refs: [{ guidelineId: F, locator: 'Counselling' }] },
-        { text: 'Uterine rupture: about 0.5% (20–50 per 10,000) with VBAC vs about 2 per 10,000 with repeat caesarean. RCOG Table 1: spontaneous labour 0.15–0.4%, induced 0.54–1.4%, augmented 0.9–1.91%.', refs: [{ guidelineId: R, locator: '7.2, Table 1' }, { guidelineId: F, locator: 'Grade B' }] },
-        { text: 'Maternal death is lower with VBAC (about 4 vs 13 per 100,000), but delivery-related perinatal death is higher (about 4 vs 1 per 10,000). Repeat caesareans raise future praevia and accreta risk.', refs: [{ guidelineId: R, locator: '7' }, { guidelineId: N121, locator: '1.19.2' }] },
         { text: 'NICE: for women with up to 4 caesareans, fever, bladder and surgical injury risks do not differ by planned mode of birth, but uterine rupture is higher with planned vaginal birth.', refs: [{ guidelineId: N, locator: '1.8.2' }] },
         { text: 'Use a VBAC checklist and give written information; agree the final decision by 36+0 weeks and plan for labour starting before a booked caesarean.', refs: [{ guidelineId: F, locator: 'Grade B, GPP' }, { guidelineId: R, locator: '7.1' }] },
       ],

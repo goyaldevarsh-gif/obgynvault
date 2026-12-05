@@ -90,7 +90,20 @@ export const endometrialHyperplasia: Partial<Topic> = {
       title: 'Diagnosis & Classification',
       icon: 'diagnosis',
       body: [
-        { text: 'WHO 2014 classification: hyperplasia without atypia and atypical hyperplasia.', refs: [{ guidelineId: R, locator: '§5' }] },
+        {
+          text: 'WHO 2014 classification: hyperplasia without atypia and atypical hyperplasia. The two are managed very differently:',
+          refs: [{ guidelineId: R, locator: '§5, §7.1–7.4, §8.1–8.3' }],
+          table: {
+            columns: ['Step', 'Without atypia', 'Atypical'],
+            rows: [
+              ['First line', 'LNG-IUS (or continuous oral progestogen); correct risk factors', 'Total hysterectomy (laparoscopic preferred)'],
+              ['Fertility-sparing', 'Standard: LNG-IUS for at least 6 months', 'Only after MDT review and excluding cancer; LNG-IUS first, oral progestogen second'],
+              ['Biopsy on treatment', 'Every 6 months; discharge after 2 negatives', 'Every 3 months until 2 negatives, then every 6–12 months until hysterectomy'],
+              ['Hysterectomy', 'Not first line; only for progression, no regression at 12 months, relapse, persistent bleeding, or her choice', 'Yes, once fertility is no longer needed'],
+              ['Ablation', 'Not recommended', 'Not recommended'],
+            ],
+          },
+        },
         { text: 'Diagnosis requires histology. Surveillance is by outpatient endometrial biopsy; use diagnostic hysteroscopy if outpatient sampling fails or is non-diagnostic, and hysteroscopy with directed biopsy when hyperplasia is in a polyp or other focal lesion. TVS may help in pre- and postmenopausal women. CT, diffusion-weighted MRI and biomarkers are not routinely recommended.', refs: [{ guidelineId: R, locator: '§6' }] },
         { text: 'Endometrial polyps: remove completely and biopsy the background endometrium.', refs: [{ guidelineId: R, locator: '§12' }] },
       ],

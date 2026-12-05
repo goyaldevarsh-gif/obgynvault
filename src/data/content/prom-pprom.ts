@@ -64,6 +64,21 @@ export const promPprom: Partial<Topic> = {
       title: 'PPROM: Step-by-step Management',
       icon: 'management',
       body: [
+        {
+          heading: 'At a glance by gestation',
+          text: 'NICE, by gestation. At every gestation: erythromycin 250 mg four times a day for up to 10 days (ACOG: not from 34 weeks); deliver now for infection, significant abruption or fetal compromise.',
+          refs: [{ guidelineId: N25, locator: '1.4.1, 1.9.1–1.9.3, 1.10.1–1.10.3' }, { guidelineId: N207, locator: '1.2.10–1.2.12' }, { guidelineId: A }],
+          table: {
+            columns: ['Gestation', 'Steroids', 'MgSO4', 'Birth'],
+            rows: [
+              ['22+0 to 23+6', 'Discuss', 'Not routine', 'Expectant'],
+              ['24+0 to 29+6', 'Offer', 'Offer if birth likely within 24 h', 'Expectant'],
+              ['30+0 to 33+6', 'Offer', 'Consider if birth likely within 24 h', 'Expectant'],
+              ['34+0 to 35+6', 'Consider', 'Not routine', 'Discuss waiting to 37+0 vs induction; GBS positive: deliver'],
+              ['36+0 to 36+6', 'Not routine', 'Not routine', 'Discuss waiting to 37+0 vs induction; GBS positive: deliver'],
+            ],
+          },
+        },
         { heading: '1. Admit and assess', text: 'Confirm gestation, presentation and fetal wellbeing (CTG). Look for infection, labour, abruption and cord prolapse. Take a GBS culture if expectant management is planned (ACOG).', refs: [{ guidelineId: A }] },
         { text: 'MoHFW: refer to a facility with caesarean section and a special care newborn unit.', refs: [{ guidelineId: MA, locator: 'p.4' }] },
         { heading: '2. Start latency antibiotics', text: 'Erythromycin 250 mg orally four times a day for a maximum of 10 days or until established labour (NICE, WHO, RCOG, FOGSI). Oral penicillin if erythromycin is not tolerated or contraindicated. Co-amoxiclav is not recommended (NEC).', refs: [{ guidelineId: N25, locator: '1.4.1–1.4.3' }, { guidelineId: W15 }, { guidelineId: R }, { guidelineId: F, locator: 'p.12' }] },

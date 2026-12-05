@@ -50,7 +50,19 @@ export const amenorrhoeaPoi: Partial<Topic> = {
             ],
           },
         },
-        { text: 'WHO groups (FOGSI): I hypogonadotropic hypogonadism; II normogonadotropic; III hypergonadotropic (ovarian failure); IV hyperprolactinaemic. Outflow tract causes are usually treated surgically.', refs: [{ guidelineId: F, locator: 'Ch1' }] },
+        {
+          text: 'WHO groups (FOGSI), with the next step from the work-up above. Outflow tract causes are usually treated surgically.',
+          refs: [{ guidelineId: F, locator: 'Ch1–2' }, { guidelineId: EN, locator: 'Recs 2.2–2.8' }, { guidelineId: E }],
+          table: {
+            columns: ['WHO group', 'Hormones', 'Next step'],
+            rows: [
+              ['I Hypogonadotropic hypogonadism', 'Low or normal FSH/LH, low oestradiol', 'Exclude organic cause; then FHA care'],
+              ['II Normogonadotropic', 'Normal FSH/LH', 'If hyperandrogenic: testosterone, DHEA-S, 17-OHP; consider PCOS'],
+              ['III Hypergonadotropic (ovarian failure)', 'High FSH', 'POI work-up: karyotype, FMR1'],
+              ['IV Hyperprolactinaemic', 'High prolactin', 'Repeat morning sample; MRI if unexplained; dopamine agonist'],
+            ],
+          },
+        },
         { text: 'Endocrine Society also suggests general screening: blood count, electrolytes, glucose, renal and liver function, and ESR/CRP where appropriate.', refs: [{ guidelineId: EN, locator: 'Rec 2.3' }] },
       ],
     },

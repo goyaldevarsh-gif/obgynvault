@@ -9,6 +9,7 @@ import type { Topic } from '@/types/content';
  */
 const F = 'fogsi-nvp-gcpr';
 const R = 'rcog-gtg-69';
+const B = 'nhs-borders-nvp-2026';
 
 export const hyperemesisGravidarum: Partial<Topic> = {
   status: 'draft',
@@ -33,7 +34,19 @@ export const hyperemesisGravidarum: Partial<Topic> = {
       icon: 'diagnosis',
       body: [
         { text: 'HG (Windsor definition): nausea and vomiting, at least one severe, starting before 16 weeks, with inability to eat and drink normally and strong limitation of daily activities; signs of dehydration support the diagnosis.', refs: [{ guidelineId: R, locator: 'Definition' }] },
-        { text: 'Grade severity with PUQE (or HELP). FOGSI bands: mild 4–6, moderate 7–12, severe 12 or more (the document also says over 13 elsewhere).', refs: [{ guidelineId: R, locator: 'Grade C' }, { guidelineId: F, locator: 'Annexure 2, p.7' }] },
+        {
+          text: 'Grade severity with PUQE (or HELP). Score the last 24 hours: add the three items (total 3–15). NHS Borders bands: mild 6 or less, moderate 7–12, severe 13–15. FOGSI bands: mild 4–6, moderate 7–12, severe 12 or more (the document also says over 13 elsewhere).',
+          refs: [{ guidelineId: R, locator: 'Grade C' }, { guidelineId: B, locator: 'PUQE-24' }, { guidelineId: F, locator: 'Annexure 2, p.7' }],
+          table: {
+            caption: 'PUQE-24 score (points for each answer)',
+            columns: ['In the last 24 hours', 'Points'],
+            rows: [
+              ['Hours of nausea', 'None = 1 · up to 1 h = 2 · 2–3 h = 3 · 4–6 h = 4 · over 6 h = 5'],
+              ['Vomiting episodes', 'None = 1 · 1–2 = 2 · 3–4 = 3 · 5–6 = 4 · 7 or more = 5'],
+              ['Retching or dry heaves', 'None = 1 · 1–2 = 2 · 3–4 = 3 · 5–6 = 4 · 7 or more = 5'],
+            ],
+          },
+        },
         { text: 'Exclude other causes, including diabetic or starvation ketoacidosis and pancreatitis (FOGSI workup, Fig. 1). Check U&E to guide IV fluids.', refs: [{ guidelineId: F, locator: 'p.4–5' }, { guidelineId: R, locator: 'Table 1' }] },
         { heading: 'Ketones', text: 'RCOG 2024 (Grade A): ketonuria is not an indicator of dehydration and should not be used to judge severity or guide treatment. FOGSI still uses moderate ketonuria (3–4+) as an admission criterion and re-checks ketones after 2 L of fluid.', refs: [{ guidelineId: R, locator: 'Table 1 (Grade A)' }, { guidelineId: F, locator: 'p.7–8' }] },
       ],
@@ -58,6 +71,22 @@ export const hyperemesisGravidarum: Partial<Topic> = {
               ] },
               { title: 'Inpatient', text: '0.9% saline + KCl (no dextrose), thiamine, LMWH, daily electrolytes.' },
               { title: 'Refractory', text: 'Hydrocortisone 100 mg IV twice daily, then oral prednisolone taper (RCOG); screen for GDM. Nutrition support before considering termination.', tone: 'urgent' },
+            ],
+          },
+        },
+        {
+          heading: 'Drugs and doses at a glance',
+          text: 'Line of treatment as RCOG and FOGSI order it. Doses from NHS Borders (based on RCOG GTG 69) unless marked; check your local formulary.',
+          refs: [{ guidelineId: R, locator: '5.2.1' }, { guidelineId: F, locator: 'p.6–7' }, { guidelineId: B, locator: 'Antiemetics' }],
+          table: {
+            columns: ['Drug', 'Dose', 'Line'],
+            rows: [
+              ['Cyclizine', '50 mg oral, IM or IV up to three times daily', 'First'],
+              ['Prochlorperazine', '10 mg oral three times daily (5 mg once better); buccal 3 mg, 1–2 tablets twice daily; or 12.5 mg IM', 'First'],
+              ['Doxylamine + pyridoxine 10/10 mg', '2 tablets at night; add 1 in the morning and 1 at midday if needed', 'First'],
+              ['Metoclopramide', '5–10 mg oral three times daily (FOGSI); max 30 mg/24 h or 0.5 mg/kg/24 h, whichever is lower (RCOG); IV by slow bolus over 3 min or more', 'Second; stop if extrapyramidal effects'],
+              ['Ondansetron', '4 mg oral 12-hourly, or 8 mg IV over 15 min 12-hourly', 'Second (FOGSI: avoid in first trimester)'],
+              ['Hydrocortisone, then prednisolone', '100 mg IV twice daily; then prednisolone 40–50 mg daily, taper by 5–10 mg a week to the lowest effective dose', 'Refractory only, consultant decision; screen for GDM'],
             ],
           },
         },
@@ -117,5 +146,5 @@ export const hyperemesisGravidarum: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Sources read on 28 Nov 2026 through a summarising fetch tool before the reading limit was hit. FOGSI–ICOG GCPR (no printed year; file dated 2024): several values were garbled or inconsistent and were left out or flagged — pyridoxine dose range, doxylamine "40 mg", promethazine frequency, "prednisolone 16 mg IV", ondansetron "4.8 mg", PUQE severe cut-off (≥12 vs >13) and steroid taper (2 weeks vs 7–10 days). RCOG GTG 69 (2024) was read from an NHS copy without its appendices, so the PUQE bands and the drug dose table (Appendix III) were not available. NICE NG201 table, ACOG Practice Bulletin 189 and any MoHFW/ICMR workflow were not read.',
+    'Sources read on 28 Nov 2026 through a summarising fetch tool before the reading limit was hit. FOGSI–ICOG GCPR (no printed year; file dated 2024): several values were garbled or inconsistent and were left out or flagged — pyridoxine dose range, doxylamine "40 mg", promethazine frequency, "prednisolone 16 mg IV", ondansetron "4.8 mg", PUQE severe cut-off (≥12 vs >13) and steroid taper (2 weeks vs 7–10 days). RCOG GTG 69 (2024) was read from an NHS copy without its appendices, so the PUQE bands and the drug dose table (Appendix III) were not available. On 5 Dec 2026 the PUQE-24 items and bands and the cyclizine, prochlorperazine, doxylamine–pyridoxine, ondansetron and steroid doses were added from the NHS Borders 2026 guideline (based on GTG 69; read via a web summary, so check against GTG 69 Appendix III). NHS Borders orders doxylamine–pyridoxine third line by local formulary; the table keeps the RCOG/FOGSI order (first line). NICE NG201 table, ACOG Practice Bulletin 189 and any MoHFW/ICMR workflow were not read.',
 };

@@ -51,6 +51,23 @@ export const antepartumHaemorrhage: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'Birth plan by cause',
+          text: 'Where and when to deliver once the cause is known (details in each section below).',
+          refs: [{ guidelineId: FR }, { guidelineId: GG }, { guidelineId: R27a, locator: '§4.8' }, { guidelineId: FF }, { guidelineId: R27b, locator: 'GPP, D' }],
+          table: {
+            columns: ['Situation', 'Plan'],
+            rows: [
+              ['Any APH with maternal or fetal compromise', 'Deliver now, usually caesarean, consultant present'],
+              ['Abruption, live fetus', 'Emergency caesarean with senior staff'],
+              ['Abruption, fetal death, mother stable', 'Consider vaginal birth; check for DIC'],
+              ['Placenta praevia, no bleeding', 'RCOG: 36+0 to 37+0 weeks. FOGSI 2010: caesarean at 37 weeks'],
+              ['Praevia with previous bleed or preterm risk', 'RCOG: consider 34+0 to 36+6 weeks'],
+              ['Vasa praevia', 'Planned caesarean at 34–36 weeks; if membranes rupture or labour starts, caesarean without delay'],
+              ['Stopped bleeding, stable, 37 weeks or more', 'Consider expediting delivery'],
+            ],
+          },
+        },
         { heading: 'Investigations', text: 'Minor: FBC, group and save, Kleihauer if Rh-negative. Major: add coagulation screen and crossmatch 4 units. Massive: crossmatch 4 units, clotting, U&E, LFTs, Kleihauer if Rh-negative.', refs: [{ guidelineId: FR }, { guidelineId: GG }] },
         { heading: 'Fluids', text: 'GG&C: crystalloid up to 2 L, colloid up to 1.5 L. Frimley: 2 L Plasma-Lyte plus 1–2 L colloid; transfuse early (O-negative or group-specific, cell salvage).', refs: [{ guidelineId: GG }, { guidelineId: FR }] },
         { heading: 'Who stays in', text: 'Anything heavier than spotting, or ongoing bleeding, stays in hospital. Spotting that has stopped, with praevia excluded, can go home. After a major bleed, discharge is a consultant decision once bleeding has stopped and observations are normal for at least 24 hours.', refs: [{ guidelineId: GG }, { guidelineId: FR }] },
