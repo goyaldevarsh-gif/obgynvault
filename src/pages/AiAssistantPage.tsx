@@ -165,7 +165,14 @@ function Answer({ text }: { text: string }) {
 /** Never show raw service errors (long URLs, codes) to readers: say what happened and what still works. */
 function friendlyAiError(raw: string): string {
   if (/sign in/i.test(raw)) return 'Please sign in again (Menu → Profile & settings), then try again.';
-  if (/offline|network|failed to fetch/i.test(raw) && !/403/.test(raw)) return 'You seem to be offline. The AI needs a connection; topics, search and calculators still work offline.';
+  // Cloudflare Workers AI free plan: 10,000 neurons a day, reset at 00:00 UTC.
+  if (/daily|neuron|4006/i.test(raw)) {
+    const reset = new Date();
+    reset.setUTCHours(24, 0, 0, 0);
+    const at = reset.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return `Ask AI has used today's free limit. It will work again after ${at}. Topics, search and calculators work as usual.`;
+  }
+  if (raw === 'offline') return 'You seem to be offline. The AI needs a connection; topics, search and calculators still work offline.';
   if (/403|free tier|billing|permission|quota|429|unavailable|resource.exhausted/i.test(raw))
     return 'Ask AI is temporarily unavailable. Topics, search and calculators work as usual.';
   return 'Could not get an answer just now. Please try again.';

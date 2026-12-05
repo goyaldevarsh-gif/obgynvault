@@ -109,7 +109,8 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
           });
           const data = (await r.json().catch(() => ({}))) as { text?: string; error?: string };
           if (r.ok && data.text) return { text: data.text };
-          return { error: r.status === 503 ? 'unavailable' : data.error || `error ${r.status}` };
+          // Keep the Worker's reason (e.g. the daily free limit) so the page can say exactly what happened.
+          return { error: r.status === 503 ? data.error || 'unavailable' : data.error || `error ${r.status}` };
         } catch (e) {
           return { error: navigator.onLine ? `unavailable: ${msg(e)}` : 'offline' };
         }
