@@ -3,7 +3,7 @@ import {
   Activity, ArrowDownToLine, Baby, Ban, Biohazard, CalendarClock, Candy, CircleDot, ClipboardList, Clock, Dna, Droplet, Droplets,
   Egg, FileCheck, Flame, Flower2, Footprints, Gauge, Heart, HeartCrack, Hourglass, Layers, Microscope, Pause, Pill,
   RotateCcw, Scan, Scissors, Search, ShieldCheck, ShieldPlus, Sun, Syringe, Target, TestTube, Thermometer, TrendingDown,
-  Users, Waves, Wind, Zap,
+  Users, Waves, Wind, Zap, HeartPulse, Timer, Hand,
 } from 'lucide-react';
 
 /** One relevant icon per topic, so lists are scannable at a glance (falls back to the specialty icon). */
@@ -56,4 +56,7 @@ export const TOPIC_ICONS: Record<string, LucideIcon> = {
   'cervical-screening': Search,
   menopause: Sun,
   'infertility-evaluation': Baby,
+  'normal-labour': Timer,
+  'fetal-monitoring-labour': HeartPulse,
+  'assisted-vaginal-birth': Hand,
 };

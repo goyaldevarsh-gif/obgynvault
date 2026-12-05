@@ -45,8 +45,8 @@ export const CONTENTS: ContentsSpecialty[] = [
         label: 'Labour & delivery',
         groups: [
           { heading: 'Onset of labour', slugs: ['preterm-labour', 'prom-pprom', 'induction-of-labour'] },
-          { heading: 'Intrapartum care', slugs: ['vbac', 'breech-ecv', 'intrapartum-fever-sepsis', 'shoulder-dystocia'] },
-          { heading: 'Operative birth & perineum', slugs: ['caesarean-section', 'perineal-tears-oasis'] },
+          { heading: 'Intrapartum care', slugs: ['normal-labour', 'fetal-monitoring-labour', 'vbac', 'breech-ecv', 'intrapartum-fever-sepsis', 'shoulder-dystocia'] },
+          { heading: 'Operative birth & perineum', slugs: ['assisted-vaginal-birth', 'caesarean-section', 'perineal-tears-oasis'] },
           { heading: 'Third stage', slugs: ['postpartum-haemorrhage'] },
         ],
       },

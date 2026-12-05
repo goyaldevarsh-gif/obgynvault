@@ -47,6 +47,9 @@ import { amenorrhoeaPoi } from './amenorrhoea-poi';
 import { urinaryIncontinence } from './urinary-incontinence';
 import { cervicalVulvalCancer } from './cervical-vulval-cancer';
 import { endometrialOvarianCancer } from './endometrial-ovarian-cancer';
+import { fetalMonitoringLabour } from './fetal-monitoring-labour';
+import { normalLabour } from './normal-labour';
+import { assistedVaginalBirth } from './assisted-vaginal-birth';
 
 /**
  * Topics with real, source-cited text. Each is status 'draft' until a clinician
@@ -101,4 +104,7 @@ export const AUTHORED_TOPICS: Record<string, Partial<Topic>> = {
   'urinary-incontinence': urinaryIncontinence,
   'cervical-vulval-cancer': cervicalVulvalCancer,
   'endometrial-ovarian-cancer': endometrialOvarianCancer,
+  'fetal-monitoring-labour': fetalMonitoringLabour,
+  'normal-labour': normalLabour,
+  'assisted-vaginal-birth': assistedVaginalBirth,
 };
