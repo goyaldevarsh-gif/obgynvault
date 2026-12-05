@@ -21,7 +21,7 @@ interface Step { icon: LucideIcon; title: string; text: string; to?: string; lin
 const QUICK_START: Step[] = [
   { icon: Search, title: 'Search anything', text: 'Type a condition, drug or guideline (e.g. "PPH", "MgSO4", "NG133"). Results cover topics and guidelines together.', to: '/search', link: 'Open search' },
   { icon: Library, title: 'Read a topic', text: 'Menu (☰) → Contents → specialty → category → topic. Each topic opens with "Management in short"; "Full topic" has a Contents list that jumps to any section.', to: '/library', link: 'Open Contents' },
-  { icon: Siren, title: 'Emergencies in two taps', text: 'Home → Emergency gives first-response steps for PPH, eclampsia, sepsis, shoulder dystocia, rupture and ectopic.', to: '/tools/emergency', link: 'Open Emergency' },
+  { icon: Siren, title: 'Emergencies in two taps', text: 'Home → Emergency gives cited first-response steps for 20 obstetric and gynaecological emergencies, from PPH and eclampsia to cord prolapse, maternal collapse, torsion and severe OHSS.', to: '/tools/emergency', link: 'Open Emergency' },
 ];
 
 const FEATURES: Step[] = [

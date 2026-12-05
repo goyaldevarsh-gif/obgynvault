@@ -1,5 +1,5 @@
 import { CheckCircle2, ClipboardCheck, ShieldCheck } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AccountCard } from '@/components/account/AccountCard';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -8,6 +8,14 @@ import { TOPICS } from '@/data';
 import { useAuth } from '@/store/AuthContext';
 import { useReviews } from '@/store/ReviewContext';
 import { useReaderChecks } from '@/store/ReaderChecksContext';
+import { EMERGENCIES, emergencyReviewSlug } from '@/data/emergencies';
+
+/** Everything an editor can verify: topic reviews plus standalone emergency protocols (review slug em-<id>). */
+const VERIFIABLE = [
+  ...TOPICS.filter((t) => t.status !== 'sample').map((t) => ({ slug: t.slug, title: t.title, to: `/topics/${t.slug}` })),
+  ...EMERGENCIES.filter((e) => e.protocol).map((e) => ({ slug: emergencyReviewSlug(e.id), title: `Emergency protocol: ${e.title}`, to: `/tools/emergency#em-${e.id}` })),
+];
+const verifiable = (slug: string) => VERIFIABLE.find((v) => v.slug === slug);
 import { useToast } from '@/store/ToastContext';
 
 /** Phase 2 admin: clinical review queue. Editors record a decision per topic; the latest one sets its status. */
@@ -15,9 +23,8 @@ export default function AdminPage() {
   const auth = useAuth();
   const { statusFor } = useReviews();
   const [filter, setFilter] = useState<'all' | 'pending' | 'verified'>('pending');
-  const authored = useMemo(() => TOPICS.filter((t) => t.status !== 'sample'), []);
-  const rows = authored.filter((t) => {
-    const s = statusFor(t.slug, t.status);
+  const rows = VERIFIABLE.filter((t) => {
+    const s = statusFor(t.slug, 'draft');
     if (filter === 'verified') return s === 'verified';
     if (filter === 'pending') return s !== 'verified';
     return true;
@@ -52,7 +59,7 @@ export default function AdminPage() {
             </div>
             <div className="space-y-2">
               {rows.map((t) => (
-                <ReviewRow key={t.slug} slug={t.slug} title={t.title} />
+                <ReviewRow key={t.slug} slug={t.slug} title={t.title} to={t.to} />
               ))}
               {!rows.length && <p className="py-6 text-center text-sm text-navy-500">Nothing here.</p>}
             </div>
@@ -66,7 +73,7 @@ export default function AdminPage() {
   );
 }
 
-function ReviewRow({ slug, title }: { slug: string; title: string }) {
+function ReviewRow({ slug, title, to }: { slug: string; title: string; to: string }) {
   const { latest, submit, statusFor, hasOpenUpdate } = useReviews();
   const toast = useToast();
   const checks = useReaderChecks().summary(slug);
@@ -100,7 +107,7 @@ function ReviewRow({ slug, title }: { slug: string; title: string }) {
         {verified ? <CheckCircle2 className="size-5" aria-hidden /> : <ClipboardCheck className="size-5" aria-hidden />}
       </span>
       <div className="min-w-0 flex-1">
-        <Link to={`/topics/${slug}`} className="block line-clamp-2 text-[15px] font-bold text-navy hover:text-teal-700">{title}</Link>
+        <Link to={to} className="block line-clamp-2 text-[15px] font-bold text-navy hover:text-teal-700">{title}</Link>
         <p className={`text-xs ${verified ? 'font-semibold text-teal-700' : 'text-navy-500'}`}>{verified ? 'Verified' : openUpdate && latest.get(slug)?.status === 'verified' ? 'New guideline lines to verify' : 'Not verified yet'}
           {checks.matches > 0 && <span className="font-normal text-navy-400"> · {checks.matches} reader check{checks.matches === 1 ? '' : 's'}</span>}
           {checks.problems.length > 0 && <span className="font-semibold text-alert"> · {checks.problems.length} problem{checks.problems.length === 1 ? '' : 's'}</span>}
@@ -145,8 +152,8 @@ function ReaderProblems() {
     <section className="space-y-2 rounded-2xl bg-alert-50 p-4 ring-1 ring-alert/20">
       <h2 className="text-sm font-bold uppercase tracking-wide text-alert">Reader-reported problems ({allProblems.length})</h2>
       {allProblems.map((p) => (
-        <Link key={`${p.topic_slug}-${p.user_id}`} to={`/topics/${p.topic_slug}`} className="block rounded-xl bg-surface p-3 text-sm ring-1 ring-navy-100">
-          <span className="block font-bold text-navy">{TOPICS.find((t) => t.slug === p.topic_slug)?.title ?? p.topic_slug}</span>
+        <Link key={`${p.topic_slug}-${p.user_id}`} to={verifiable(p.topic_slug)?.to ?? `/topics/${p.topic_slug}`} className="block rounded-xl bg-surface p-3 text-sm ring-1 ring-navy-100">
+          <span className="block font-bold text-navy">{verifiable(p.topic_slug)?.title ?? p.topic_slug}</span>
           <span className="block text-navy-700">{p.note}</span>
           <span className="block text-xs text-navy-400">{p.reader_name ?? 'Reader'} · {new Date(p.created_at).toLocaleDateString('en-IN')}</span>
         </Link>

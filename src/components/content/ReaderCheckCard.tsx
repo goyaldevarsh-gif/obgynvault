@@ -11,7 +11,7 @@ import { cx } from '@/lib/format';
  * "Help verify": any signed-in doctor compares the topic with its cited guidelines and records
  * whether it matches or reports a problem. Shown under every authored topic.
  */
-export function ReaderCheckCard({ slug, className }: { slug: string; className?: string }) {
+export function ReaderCheckCard({ slug, className, noun = 'topic' }: { slug: string; className?: string; noun?: 'topic' | 'protocol' }) {
   const auth = useAuth();
   const { summary, submit, restore } = useReaderChecks();
   const reviews = useReviews();
@@ -59,7 +59,7 @@ export function ReaderCheckCard({ slug, className }: { slug: string; className?:
           <Users className="size-5" aria-hidden />
         </span>
         <div className="min-w-0 text-sm">
-          <p className="font-bold text-navy">Verify this topic</p>
+          <p className="font-bold text-navy">Verify this {noun}</p>
           <p className="text-navy-500">
             {reviews.hasOpenUpdate(slug) ? 'Some lines changed after a new guideline and are not verified yet. Compared them with the source? Tap one.' : 'Not checked by a doctor yet. Compared it with the guideline? Tap one.'}
           </p>
@@ -113,7 +113,7 @@ export function ReaderCheckCard({ slug, className }: { slug: string; className?:
         </div>
       )}
       <p className="text-[11px] leading-snug text-navy-400">
-        {auth.isEditor ? 'You are an admin: “Matches source” marks this topic Verified for everyone and removes its “not yet verified” tags. Undo appears right after.' : 'Reader checks help, but do not replace, the clinical editor’s verification.'}
+        {auth.isEditor ? `You are an admin: “Matches source” marks this ${noun} Verified for everyone and removes its “not yet verified” tags. Undo appears right after.` : 'Reader checks help, but do not replace, the clinical editor’s verification.'}
       </p>
     </section>
   );

@@ -27,7 +27,7 @@ export const MODULES: ModuleDef[] = [
   { key: 'drugs', label: 'Drug Vault', description: 'What guidelines say about each drug', to: '/tools/drug-vault', icon: Pill, tint: 'bg-amber-50', fg: 'text-amber', phase: 1 },
   { key: 'calculators', label: 'Calculators', description: 'POG/EDD, fetal weight, Apgar, Bishop, oxytocin drip, shock index, OGTT, IV iron, RMI, BMI', to: '/tools/calculators', icon: Calculator, tint: 'bg-teal-50', fg: 'text-teal', phase: 1 },
   { key: 'labour', label: 'Labour Room', description: 'CTG, WHO LCG partograph, MEWS, IOL & VBAC checklists', to: '/tools/labour-room', icon: Activity, tint: 'bg-teal-50', fg: 'text-teal-700', phase: 1 },
-  { key: 'emergency', label: 'Emergency', description: 'PPH, eclampsia, sepsis, rupture, ectopic, acute bleeding', to: '/tools/emergency', icon: Siren, tint: 'bg-alert-50', fg: 'text-alert', phase: 1 },
+  { key: 'emergency', label: 'Emergency', description: '20 obstetric and gynaecological emergencies, first steps cited', to: '/tools/emergency', icon: Siren, tint: 'bg-alert-50', fg: 'text-alert', phase: 1 },
   { key: 'research', label: 'Research', description: 'Trials, reviews and evidence', to: '/tools/research', icon: FlaskConical, tint: 'bg-navy-100/60', fg: 'text-navy-600', phase: 4 },
   { key: 'vault', label: 'Profile & settings', description: 'Saved topics, notes, history, settings, sign in', to: '/vault', icon: CircleUserRound, tint: 'bg-teal-50', fg: 'text-teal-700', phase: 1 },
   { key: 'admin', label: 'Admin', description: 'Content management and review', to: '/tools/admin', icon: ShieldCheck, tint: 'bg-navy-100/60', fg: 'text-navy-600', phase: 1 },
