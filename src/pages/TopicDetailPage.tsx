@@ -2,7 +2,7 @@ import { CheckCircle2, ChevronDown, ChevronRight, GitCompareArrows, Image as Ima
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumbs, PageHeader } from '@/components/layout/PageHeader';
-import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, NoteEditor, PositionsTable, ReaderCheckCard, SourceBadge, UnverifiedUpdate } from '@/components/content';
+import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, NoteEditor, SummaryShareButtons, PositionsTable, ReaderCheckCard, SourceBadge, UnverifiedUpdate } from '@/components/content';
 import { Sheet, SampleNotice, StatusBadge } from '@/components/ui';
 import { getGuideline, getSource, getTopic, WATCH } from '@/data';
 import { useVault } from '@/store/VaultContext';
@@ -368,6 +368,19 @@ export default function TopicDetailPage() {
           <ChevronDown className={cx('size-4 transition', allGuides && 'rotate-180')} aria-hidden />
         </button>
       )}
+      {byGuideline.length >= 2 && (
+        <Link
+          to={`/tools/compare?topic=${topic.slug}&view=vs`}
+          className="flex items-center gap-2.5 border-t border-navy-100/70 bg-amber-50/60 px-4 py-3 text-left hover:bg-amber-50"
+        >
+          <GitCompareArrows className="size-5 shrink-0 text-amber-700" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <strong className="block text-[14px] font-bold text-navy">Compare two guidelines</strong>
+            <span className="block text-[12.5px] text-navy-500">Side by side, differences marked</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+        </Link>
+      )}
     </section>
   );
   const openGuide = gSheet ? getGuideline(gSheet) : undefined;
@@ -658,6 +671,7 @@ export default function TopicDetailPage() {
             <Link to={`/guidelines/${openGuide.id}`} className="mt-1 inline-flex items-center gap-0.5 text-[12.5px] font-bold text-teal-700 hover:underline dark:text-teal-200">
               Whole guideline, all topics <ChevronRight className="size-3.5" aria-hidden />
             </Link>
+            <SummaryShareButtons guidelineId={openGuide.id} slug={topic.slug} className="mt-2.5" />
           </div>
           <div className="border-t border-navy-100">
             <GuidelineSummary key={openGuide.id} guidelineId={openGuide.id} slug={topic.slug} limit={12} onJump={jumpTo} bare />

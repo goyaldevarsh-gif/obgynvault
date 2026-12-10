@@ -1,9 +1,55 @@
-import { ChevronDown, ChevronRight, ListChecks, Table2, Workflow } from 'lucide-react';
+import { ChevronDown, ChevronRight, Copy, ListChecks, Share2, Table2, Workflow } from 'lucide-react';
 import { Fragment, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { guidelineDigest, PART_LABEL, type DigestItem } from '@/lib/guidelineDigest';
+import { digestText, guidelineDigest, PART_LABEL, type DigestItem } from '@/lib/guidelineDigest';
+import { getGuideline, getTopic } from '@/data';
+import { useReviews } from '@/store/ReviewContext';
+import { useToast } from '@/store/ToastContext';
 import { cx } from '@/lib/format';
 import { UnverifiedUpdate } from './CitedText';
+
+/** Copy or share a guideline's summary as text (WhatsApp-friendly), always with sources and the verification note. */
+export function SummaryShareButtons({ guidelineId, slug, className }: { guidelineId: string; slug?: string; className?: string }) {
+  const toast = useToast();
+  const { statusFor } = useReviews();
+  const build = () => {
+    const items = guidelineDigest(guidelineId, slug);
+    const slugs = [...new Set(items.map((i) => i.slug))];
+    const verified = slugs.length > 0 && slugs.every((s) => statusFor(s, getTopic(s)?.status ?? 'draft') === 'verified');
+    return digestText(guidelineId, items, { verified, link: window.location.href, topicTitle: slug ? getTopic(slug)?.title : undefined });
+  };
+  const copy = async (text: string, msg: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(msg);
+    } catch {
+      toast('Could not copy. Please try again.');
+    }
+  };
+  const share = async () => {
+    const text = build();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: getGuideline(guidelineId)?.title ?? 'Guideline summary', text });
+      } catch {
+        /* cancelled */
+      }
+      return;
+    }
+    copy(text, 'Summary copied. Paste it in WhatsApp.');
+  };
+  const btn = 'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-bold text-teal-700 ring-1 ring-teal/30 transition hover:bg-teal-50 active:scale-95 dark:text-teal-200';
+  return (
+    <div className={cx('flex flex-wrap gap-2', className)}>
+      <button type="button" onClick={share} className={btn}>
+        <Share2 className="size-3.5" aria-hidden /> Share summary
+      </button>
+      <button type="button" onClick={() => copy(build(), 'Summary copied with sources')} className={btn}>
+        <Copy className="size-3.5" aria-hidden /> Copy
+      </button>
+    </div>
+  );
+}
 
 /**
  * "What does this guideline say?" Built only from statements already in the topics that cite it,
@@ -138,6 +184,7 @@ export function GuidelineSummary({
         <p className="mt-0.5 text-[12.5px] leading-snug text-navy-500">
           {items.length} {items.length === 1 ? 'statement' : 'statements'} from {topics} ObGynVault {topics === 1 ? 'topic' : 'topics'} that cite this document, management first.
         </p>
+        <SummaryShareButtons guidelineId={guidelineId} slug={slug} className="mt-2.5" />
       </div>
       {list}
       {more}

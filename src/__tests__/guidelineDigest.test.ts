@@ -32,3 +32,19 @@ describe('guideline summary', () => {
     for (const [gid, n] of guidelineCounts(t)) expect(guidelineDigest(gid, t.slug).length).toBeGreaterThanOrEqual(n);
   });
 });
+
+describe('guideline vs guideline and share text', () => {
+  it('splits every statement into both / only A / only B without losing any', async () => {
+    const { compareGuidelines, digestText } = await import('@/lib/guidelineDigest');
+    const r = compareGuidelines('preeclampsia', 'fogsi-hdp', 'nice-ng133');
+    const a = guidelineDigest('fogsi-hdp', 'preeclampsia').filter((i) => i.part !== 'positions').length;
+    const b = guidelineDigest('nice-ng133', 'preeclampsia').filter((i) => i.part !== 'positions').length;
+    expect(r.counts.both + r.counts.onlyA).toBe(a);
+    expect(r.counts.both + r.counts.onlyB).toBe(b);
+    expect(r.counts.both).toBeGreaterThan(0);
+    const txt = digestText('nice-ng133', guidelineDigest('nice-ng133', 'preeclampsia'), { verified: false, link: 'https://x/y', topicTitle: 'Preeclampsia' });
+    expect(txt).toContain('not yet verified');
+    expect(txt).toContain('NG133');
+    expect(txt.trim().endsWith('https://x/y')).toBe(true);
+  });
+});

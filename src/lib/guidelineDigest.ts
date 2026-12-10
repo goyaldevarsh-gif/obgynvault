@@ -111,3 +111,81 @@ export function guidelineCounts(t: Topic): Map<string, number> {
   t.sections.forEach((s) => s.body.forEach((p) => add((p.refs ?? []).map((r) => r.guidelineId))));
   return m;
 }
+
+/** Plain text of a summary for WhatsApp or the clipboard. Always carries the verification note and the link. */
+export function digestText(gid: string, items: DigestItem[], opts: { verified: boolean; link: string; topicTitle?: string }): string {
+  const g = getGuideline(gid);
+  const head = g ? `${getSource(g.sourceId).shortName.split(' ')[0]}${g.reference ? ` ${g.reference}` : ''}${g.year ? ` (${g.year})` : ''}: ${g.title}` : gid;
+  const lines = [`*${head}*`, opts.topicTitle ? `What it says on ${opts.topicTitle}` : 'Summary of recommendations', ''];
+  let prev = '';
+  for (const it of items) {
+    const label = !opts.topicTitle && new Set(items.map((i) => i.slug)).size > 1 ? `${it.topicTitle} · ${PART_LABEL[it.part]}` : PART_LABEL[it.part];
+    if (label !== prev) {
+      if (prev) lines.push('');
+      lines.push(`_${label}_`);
+      prev = label;
+    }
+    const tags = [
+      it.locators.length ? `[${it.locators.join('; ')}]` : '',
+      it.alsoCites.length ? `(shared line, also ${it.alsoCites.join(', ')})` : '',
+      it.update ? `(updated ${it.update.date}, not yet verified)` : '',
+    ].filter(Boolean);
+    lines.push(`• ${it.part === 'positions' ? `${it.where}: ` : ''}${it.text}${tags.length ? ` ${tags.join(' ')}` : ''}`);
+  }
+  lines.push(
+    '',
+    opts.verified
+      ? 'Checked by an ObGynVault clinical reviewer. Confirm against the original guideline for individual patients.'
+      : '⚠ ObGynVault draft, not yet verified by a clinician. Check the original guideline before clinical use.',
+    opts.link,
+  );
+  return lines.join('\n');
+}
+
+export interface VsBlock {
+  part: DigestPart;
+  anchor: string;
+  where: string;
+  both: DigestItem[];
+  onlyA: DigestItem[];
+  onlyB: DigestItem[];
+}
+
+/**
+ * Two guidelines on one topic, section by section. "Both" = the same statement cites both;
+ * "only" = just one of them is cited there. Positions (key questions) are paired by question.
+ * Matching is by citation only: nothing is inferred about meaning.
+ */
+export function compareGuidelines(slug: string, a: string, b: string) {
+  const A = guidelineDigest(a, slug);
+  const B = guidelineDigest(b, slug);
+  const key = (it: DigestItem) => `${it.anchor}|${it.text}`;
+  const inB = new Set(B.map(key));
+  const inA = new Set(A.map(key));
+  const blocks = new Map<string, VsBlock>();
+  const block = (it: DigestItem) => {
+    const k = it.part === 'key' ? 'key-steps' : it.anchor;
+    if (!blocks.has(k)) blocks.set(k, { part: it.part, anchor: it.anchor, where: it.part === 'key' ? PART_LABEL.key : it.where.split(' › ')[0], both: [], onlyA: [], onlyB: [] });
+    return blocks.get(k)!;
+  };
+  A.filter((i) => i.part !== 'positions').forEach((i) => (inB.has(key(i)) ? block(i).both.push(i) : block(i).onlyA.push(i)));
+  B.filter((i) => i.part !== 'positions' && !inA.has(key(i))).forEach((i) => block(i).onlyB.push(i));
+  const ordered = [...blocks.values()].sort((x, y) => PART_ORDER.indexOf(x.part) - PART_ORDER.indexOf(y.part));
+
+  const questions = new Map<string, { domain: string; a?: DigestItem; b?: DigestItem }>();
+  for (const [side, list] of [['a', A], ['b', B]] as const)
+    list.filter((i) => i.part === 'positions').forEach((i) => {
+      const q = questions.get(i.where) ?? { domain: i.where };
+      q[side] = i;
+      questions.set(i.where, q);
+    });
+  return {
+    blocks: ordered,
+    questions: [...questions.values()],
+    counts: {
+      both: ordered.reduce((n, x) => n + x.both.length, 0),
+      onlyA: ordered.reduce((n, x) => n + x.onlyA.length, 0),
+      onlyB: ordered.reduce((n, x) => n + x.onlyB.length, 0),
+    },
+  };
+}
