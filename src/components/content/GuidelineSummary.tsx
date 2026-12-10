@@ -41,7 +41,7 @@ export function SummaryShareButtons({ guidelineId, slug, className }: { guidelin
   const btn = 'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-bold text-teal-700 ring-1 ring-teal/30 transition hover:bg-teal-50 active:scale-95 dark:text-teal-200';
   return (
     <div className={cx('flex flex-wrap gap-2', className)}>
-      <button type="button" onClick={share} className={btn}>
+      <button type="button" onClick={share} className="inline-flex items-center gap-1.5 rounded-full bg-teal-solid px-3.5 py-1.5 text-[12.5px] font-bold text-white shadow-sm transition hover:brightness-110 active:scale-95">
         <Share2 className="size-3.5" aria-hidden /> Share summary
       </button>
       <button type="button" onClick={() => copy(build(), 'Summary copied with sources')} className={btn}>
