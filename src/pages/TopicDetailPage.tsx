@@ -336,7 +336,7 @@ export default function TopicDetailPage() {
         <h2 className="flex items-center gap-2 text-[15px] font-bold text-navy">
           <ListChecks className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden /> Summary by guideline
         </h2>
-        <p className="mt-0.5 text-[12.5px] text-navy-500">Tap a guideline to see only what it says in this topic.</p>
+        <p className="mt-0.5 text-[12.5px] text-navy-500">Tap a guideline to read or share what it says in this topic.</p>
       </div>
       <ul className="divide-y divide-navy-100/70 border-t border-navy-100/70">
         {(allGuides ? byGuideline : byGuideline.slice(0, GUIDE_LIMIT)).map(({ g, n }) => (
@@ -517,8 +517,8 @@ export default function TopicDetailPage() {
           {mode === 'short' && (
             <div className="mt-4 space-y-4">
               {keySteps}
-              {flowchart(true)}
               {guideCard}
+              {flowchart(true)}
               <button
                 type="button"
                 onClick={() => changeMode('full')}
@@ -551,8 +551,8 @@ export default function TopicDetailPage() {
               </nav>
 
               {keySteps}
-              {flowchart(flowOpen)}
               {guideCard}
+              {flowchart(flowOpen)}
               {calcs.length > 0 && <div className="xl:hidden">{calcLinks}</div>}
 
               {topic.overview && (
