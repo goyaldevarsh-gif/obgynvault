@@ -1,4 +1,4 @@
-import { CheckCircle2, ChevronDown, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, ListChecks, ListTree, NotebookPen, ShieldCheck, Table2, Workflow } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, ListChecks, ListTree, NotebookPen, ShieldCheck, Table2, Workflow } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumbs, PageHeader } from '@/components/layout/PageHeader';
@@ -45,7 +45,6 @@ export default function TopicDetailPage() {
   const [sheet, setSheet] = useState<'outline' | 'notes' | null>(null);
   /** Guideline whose summary sheet is open. */
   const [gSheet, setGSheet] = useState<string | null>(null);
-  const [allGuides, setAllGuides] = useState(false);
   const [figuresOpen, setFiguresOpen] = useState(false);
   const [flowOpen, setFlowOpen] = useState(false);
   const [overviewOpen, setOverviewOpen] = useState(false);
@@ -66,7 +65,6 @@ export default function TopicDetailPage() {
     setOverviewOpen(false);
     setSheet(null);
     setGSheet(null);
-    setAllGuides(false);
   }, [topic?.slug]);
 
   // Mobile: once the inline Contents block has scrolled away, a slim "Contents · current section" bar sticks under
@@ -329,61 +327,39 @@ export default function TopicDetailPage() {
       </section>
     );
 
-  const GUIDE_LIMIT = 5;
-  const guideCard = byGuideline.length > 0 && (
-    <section className="overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70">
-      <div className="px-4 pb-2 pt-3">
-        <h2 className="flex items-center gap-2 text-[15px] font-bold text-navy">
-          <ListChecks className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden /> Summary by guideline
-        </h2>
-        <p className="mt-0.5 text-[12.5px] text-navy-500">Tap a guideline to read or share what it says in this topic.</p>
-      </div>
-      <ul className="divide-y divide-navy-100/70 border-t border-navy-100/70">
-        {(allGuides ? byGuideline : byGuideline.slice(0, GUIDE_LIMIT)).map(({ g, n }) => (
+  const guideList = (
+    <div className="-mx-3">
+      <p className="px-4 pb-2 pt-1 text-[13.5px] leading-snug text-navy-500">Pick a guideline to read or share only what it says in this topic.</p>
+      <ul className="divide-y divide-navy-100/70 border-y border-navy-100/70">
+        {byGuideline.map(({ g, n }) => (
           <li key={g.id}>
-            <button type="button" onClick={() => setGSheet(g.id)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-canvas">
+            <button type="button" onClick={() => setGSheet(g.id)} className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-canvas">
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <SourceBadge id={g.sourceId} />
-                  <span className="text-[12px] font-semibold text-navy-400">
-                    {[g.reference, g.year].filter(Boolean).join(' · ')}
-                  </span>
+                  <span className="text-[12px] font-semibold text-navy-400">{[g.reference, g.year].filter(Boolean).join(' · ')}</span>
                 </span>
-                <span className="mt-1 block text-[14px] font-semibold leading-snug text-navy">{g.title}</span>
+                <span className="mt-1 block text-[15px] font-semibold leading-snug text-navy">{g.title}</span>
+                <span className="mt-0.5 block text-[12.5px] text-navy-400">{n} {n === 1 ? 'point' : 'points'} in this topic</span>
               </span>
-              <span className="shrink-0 rounded-full bg-teal-50 px-2 py-0.5 text-[11.5px] font-bold text-teal-800 dark:text-teal-200">{n}</span>
-              <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+              <ChevronRight className="size-5 shrink-0 text-navy-300" aria-hidden />
             </button>
           </li>
         ))}
       </ul>
-      {byGuideline.length > GUIDE_LIMIT && (
-        <button
-          type="button"
-          onClick={() => setAllGuides(!allGuides)}
-          aria-expanded={allGuides}
-          className="flex w-full items-center justify-center gap-1.5 border-t border-navy-100/70 px-4 py-2.5 text-sm font-bold text-teal-700 dark:text-teal-200"
-        >
-          {allGuides ? 'Show fewer' : `Show ${byGuideline.length - GUIDE_LIMIT} more`}
-          <ChevronDown className={cx('size-4 transition', allGuides && 'rotate-180')} aria-hidden />
-        </button>
-      )}
       {byGuideline.length >= 2 && (
-        <Link
-          to={`/tools/compare?topic=${topic.slug}&view=vs`}
-          className="flex items-center gap-2.5 border-t border-navy-100/70 bg-amber-50/60 px-4 py-3 text-left hover:bg-amber-50"
-        >
+        <Link to={`/tools/compare?topic=${topic.slug}&view=vs`} className="mx-3 mt-3 flex items-center gap-3 rounded-2xl bg-amber-50 px-4 py-3.5 ring-1 ring-amber/30">
           <GitCompareArrows className="size-5 shrink-0 text-amber-700" aria-hidden />
           <span className="min-w-0 flex-1">
-            <strong className="block text-[14px] font-bold text-navy">Compare two guidelines</strong>
+            <strong className="block text-[15px] font-bold text-navy">Compare two guidelines</strong>
             <span className="block text-[12.5px] text-navy-500">Side by side, differences marked</span>
           </span>
-          <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+          <ChevronRight className="size-5 shrink-0 text-navy-300" aria-hidden />
         </Link>
       )}
-    </section>
+    </div>
   );
-  const openGuide = gSheet ? getGuideline(gSheet) : undefined;
+  const openGuide = gSheet && gSheet !== 'list' ? getGuideline(gSheet) : undefined;
 
   const calcLinks = calcs.length > 0 && (
     <div className="flex flex-wrap gap-2">
@@ -453,7 +429,22 @@ export default function TopicDetailPage() {
           <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-navy-400">
             <StatusBadge status={status} />
             <span>Guidelines checked {formatDate(WATCH.lastChecked)}</span>
-            <span aria-hidden>·</span>
+            {byGuideline.length === 0 && <span aria-hidden>·</span>}
+            {byGuideline.length > 0 ? (
+              <button
+                type="button"
+                onClick={() => setGSheet('list')}
+                className="inline-flex items-center gap-1.5 rounded-full bg-surface py-1 pl-2 pr-1.5 text-[12.5px] font-bold text-teal-700 ring-1 ring-teal/35 transition hover:bg-teal-50 active:scale-95 dark:text-teal-200"
+              >
+                <ListChecks className="size-4" aria-hidden /> Guideline summary
+                <span className="flex gap-1 pl-0.5" aria-hidden>
+                  {sourceIds.slice(0, 5).map((id) => (
+                    <span key={id} className="size-1.5 rounded-full" style={{ backgroundColor: getSource(id).color }} />
+                  ))}
+                </span>
+                <ChevronRight className="size-3.5" aria-hidden />
+              </button>
+            ) : (
             <span className="flex flex-wrap gap-x-1.5" aria-label="Sources">
               {sourceIds.map((id) => {
                 const s = getSource(id);
@@ -465,6 +456,7 @@ export default function TopicDetailPage() {
                 );
               })}
             </span>
+            )}
           </div>
 
           <SampleNotice
@@ -517,7 +509,6 @@ export default function TopicDetailPage() {
           {mode === 'short' && (
             <div className="mt-4 space-y-4">
               {keySteps}
-              {guideCard}
               {flowchart(true)}
               <button
                 type="button"
@@ -551,7 +542,6 @@ export default function TopicDetailPage() {
               </nav>
 
               {keySteps}
-              {guideCard}
               {flowchart(flowOpen)}
               {calcs.length > 0 && <div className="xl:hidden">{calcLinks}</div>}
 
@@ -661,21 +651,31 @@ export default function TopicDetailPage() {
           {outline('sheet')}
         </Sheet>
       )}
+      {gSheet === 'list' && (
+        <Sheet title="Guideline summary" onClose={() => setGSheet(null)}>
+          {guideList}
+        </Sheet>
+      )}
       {openGuide && (
-        <Sheet title="What this guideline says here" onClose={() => setGSheet(null)}>
-          <div className="px-1 pb-2">
+        <Sheet title="Guideline summary" onClose={() => setGSheet(null)}>
+          <div className="px-1 pb-3">
+            <button type="button" onClick={() => setGSheet('list')} className="-ml-1 mb-2 inline-flex items-center gap-0.5 rounded-lg px-1 py-1 text-[13px] font-bold text-teal-700 hover:bg-canvas dark:text-teal-200">
+              <ChevronLeft className="size-4" aria-hidden /> All guidelines
+            </button>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <SourceBadge id={openGuide.sourceId} />
-              <span className="text-[12px] font-semibold text-navy-400">{[openGuide.documentType, openGuide.reference, openGuide.year].filter(Boolean).join(' · ')}</span>
+              <span className="text-[12px] font-semibold text-navy-400">{[openGuide.reference, openGuide.year].filter(Boolean).join(' · ')}</span>
             </div>
-            <p className="mt-1 text-[15px] font-bold leading-snug text-navy">{openGuide.title}</p>
-            <Link to={`/guidelines/${openGuide.id}`} className="mt-1 inline-flex items-center gap-0.5 text-[12.5px] font-bold text-teal-700 hover:underline dark:text-teal-200">
-              Whole guideline, all topics <ChevronRight className="size-3.5" aria-hidden />
-            </Link>
-            <SummaryShareButtons guidelineId={openGuide.id} slug={topic.slug} className="mt-2.5" />
+            <p className="mt-1.5 text-[16px] font-bold leading-snug text-navy">{openGuide.title}</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <SummaryShareButtons guidelineId={openGuide.id} slug={topic.slug} />
+              <Link to={`/guidelines/${openGuide.id}`} className="inline-flex items-center gap-0.5 text-[12.5px] font-bold text-teal-700 hover:underline dark:text-teal-200">
+                All topics <ChevronRight className="size-3.5" aria-hidden />
+              </Link>
+            </div>
           </div>
           <div className="border-t border-navy-100">
-            <GuidelineSummary key={openGuide.id} guidelineId={openGuide.id} slug={topic.slug} limit={12} onJump={jumpTo} bare />
+            <GuidelineSummary key={openGuide.id} guidelineId={openGuide.id} slug={topic.slug} limit={10} onJump={jumpTo} bare />
           </div>
         </Sheet>
       )}
