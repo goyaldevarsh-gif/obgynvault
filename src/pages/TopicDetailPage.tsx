@@ -1,8 +1,8 @@
-import { CheckCircle2, ChevronDown, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, ListTree, NotebookPen, ShieldCheck, Table2, Workflow } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, ListChecks, ListTree, NotebookPen, ShieldCheck, Table2, Workflow } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumbs, PageHeader } from '@/components/layout/PageHeader';
-import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, NoteEditor, PositionsTable, ReaderCheckCard, UnverifiedUpdate } from '@/components/content';
+import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, NoteEditor, SummaryShareButtons, PositionsTable, ReaderCheckCard, SourceBadge, UnverifiedUpdate } from '@/components/content';
 import { Sheet, SampleNotice, StatusBadge } from '@/components/ui';
 import { getGuideline, getSource, getTopic, WATCH } from '@/data';
 import { useVault } from '@/store/VaultContext';
@@ -15,16 +15,10 @@ import { calcsForTopic } from '@/config/calculators';
 import { categorySlugs, locateTopic } from '@/config/contents';
 import { readJSON, writeJSON } from '@/lib/storage';
 import type { TopicSection } from '@/types/content';
+import { AFTER_ICONS, BG_ICONS, guidelineCounts, MGMT_ICONS } from '@/lib/guidelineDigest';
 
 const CONTENTS_KEY = 'obgynvault.jumpMenuOpen';
 type Mode = 'short' | 'full';
-
-/** Section types that hold management. */
-const MGMT_ICONS = new Set(['management', 'emergency', 'drug', 'injection', 'delivery', 'fluids', 'surgery']);
-/** Theory sections: first, under Background. */
-const BG_ICONS = new Set(['definition', 'epidemiology']);
-/** After management: follow-up, counselling and records. */
-const AFTER_ICONS = new Set(['followup', 'counselling', 'documentation']);
 
 /** Bottom sheet on phones, centred dialog on desktop. Portalled to <body> so no page wrapper can trap it. */
 
@@ -49,6 +43,9 @@ export default function TopicDetailPage() {
   const switchRow = useRef<HTMLDivElement>(null);
   const [contentsOpen, setContentsOpen] = useState(() => readJSON<boolean>(CONTENTS_KEY, false));
   const [sheet, setSheet] = useState<'outline' | 'notes' | null>(null);
+  /** Guideline whose summary sheet is open. */
+  const [gSheet, setGSheet] = useState<string | null>(null);
+  const [allGuides, setAllGuides] = useState(false);
   const [figuresOpen, setFiguresOpen] = useState(false);
   const [flowOpen, setFlowOpen] = useState(false);
   const [overviewOpen, setOverviewOpen] = useState(false);
@@ -68,6 +65,8 @@ export default function TopicDetailPage() {
     setFlowOpen(false);
     setOverviewOpen(false);
     setSheet(null);
+    setGSheet(null);
+    setAllGuides(false);
   }, [topic?.slug]);
 
   // Mobile: once the inline Contents block has scrolled away, a slim "Contents · current section" bar sticks under
@@ -108,6 +107,7 @@ export default function TopicDetailPage() {
   const scrollToId = (id: string) => window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   const jumpTo = (id: string) => {
     setSheet(null);
+    setGSheet(null);
     if (mode !== 'full') {
       scrollByMode.current[mode] = window.scrollY;
       scrollByMode.current.full = null;
@@ -119,7 +119,7 @@ export default function TopicDetailPage() {
   // Deep link: /topics/:slug#section-id scrolls to that section (used by Emergency).
   useEffect(() => {
     const id = decodeURIComponent(hash.slice(1));
-    if (id && topic?.sections.some((x) => x.id === id)) jumpTo(id);
+    if (id && (topic?.sections.some((x) => x.id === id) || id === 'key-steps' || (id === 'positions' && topic?.positions?.length))) jumpTo(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash, topic?.slug]);
 
@@ -131,6 +131,12 @@ export default function TopicDetailPage() {
         .sort((a, b) => getSource(a.sourceId).priority - getSource(b.sourceId).priority),
     [topic],
   );
+  // Summary by guideline: each guideline this topic quotes, with how many statements it supports.
+  const byGuideline = useMemo(() => {
+    if (!topic) return [];
+    const counts = guidelineCounts(topic);
+    return guidelines.filter((g) => counts.get(g.id)).map((g) => ({ g, n: counts.get(g.id)! }));
+  }, [topic, guidelines]);
   const sourceIds = useMemo(() => Array.from(new Set(guidelines.map((g) => g.sourceId))), [guidelines]);
 
   // The topic's main algorithm: first flowchart in a management section (else any section).
@@ -323,6 +329,62 @@ export default function TopicDetailPage() {
       </section>
     );
 
+  const GUIDE_LIMIT = 5;
+  const guideCard = byGuideline.length > 0 && (
+    <section className="overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70">
+      <div className="px-4 pb-2 pt-3">
+        <h2 className="flex items-center gap-2 text-[15px] font-bold text-navy">
+          <ListChecks className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden /> Summary by guideline
+        </h2>
+        <p className="mt-0.5 text-[12.5px] text-navy-500">Tap a guideline to see only what it says in this topic.</p>
+      </div>
+      <ul className="divide-y divide-navy-100/70 border-t border-navy-100/70">
+        {(allGuides ? byGuideline : byGuideline.slice(0, GUIDE_LIMIT)).map(({ g, n }) => (
+          <li key={g.id}>
+            <button type="button" onClick={() => setGSheet(g.id)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-canvas">
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <SourceBadge id={g.sourceId} />
+                  <span className="text-[12px] font-semibold text-navy-400">
+                    {[g.reference, g.year].filter(Boolean).join(' · ')}
+                  </span>
+                </span>
+                <span className="mt-1 block text-[14px] font-semibold leading-snug text-navy">{g.title}</span>
+              </span>
+              <span className="shrink-0 rounded-full bg-teal-50 px-2 py-0.5 text-[11.5px] font-bold text-teal-800 dark:text-teal-200">{n}</span>
+              <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {byGuideline.length > GUIDE_LIMIT && (
+        <button
+          type="button"
+          onClick={() => setAllGuides(!allGuides)}
+          aria-expanded={allGuides}
+          className="flex w-full items-center justify-center gap-1.5 border-t border-navy-100/70 px-4 py-2.5 text-sm font-bold text-teal-700 dark:text-teal-200"
+        >
+          {allGuides ? 'Show fewer' : `Show ${byGuideline.length - GUIDE_LIMIT} more`}
+          <ChevronDown className={cx('size-4 transition', allGuides && 'rotate-180')} aria-hidden />
+        </button>
+      )}
+      {byGuideline.length >= 2 && (
+        <Link
+          to={`/tools/compare?topic=${topic.slug}&view=vs`}
+          className="flex items-center gap-2.5 border-t border-navy-100/70 bg-amber-50/60 px-4 py-3 text-left hover:bg-amber-50"
+        >
+          <GitCompareArrows className="size-5 shrink-0 text-amber-700" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <strong className="block text-[14px] font-bold text-navy">Compare two guidelines</strong>
+            <span className="block text-[12.5px] text-navy-500">Side by side, differences marked</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+        </Link>
+      )}
+    </section>
+  );
+  const openGuide = gSheet ? getGuideline(gSheet) : undefined;
+
   const calcLinks = calcs.length > 0 && (
     <div className="flex flex-wrap gap-2">
       {calcs.map((c) => {
@@ -456,6 +518,7 @@ export default function TopicDetailPage() {
             <div className="mt-4 space-y-4">
               {keySteps}
               {flowchart(true)}
+              {guideCard}
               <button
                 type="button"
                 onClick={() => changeMode('full')}
@@ -595,6 +658,24 @@ export default function TopicDetailPage() {
       {sheet === 'outline' && (
         <Sheet title="Contents" onClose={() => setSheet(null)}>
           {outline('sheet')}
+        </Sheet>
+      )}
+      {openGuide && (
+        <Sheet title="What this guideline says here" onClose={() => setGSheet(null)}>
+          <div className="px-1 pb-2">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <SourceBadge id={openGuide.sourceId} />
+              <span className="text-[12px] font-semibold text-navy-400">{[openGuide.documentType, openGuide.reference, openGuide.year].filter(Boolean).join(' · ')}</span>
+            </div>
+            <p className="mt-1 text-[15px] font-bold leading-snug text-navy">{openGuide.title}</p>
+            <Link to={`/guidelines/${openGuide.id}`} className="mt-1 inline-flex items-center gap-0.5 text-[12.5px] font-bold text-teal-700 hover:underline dark:text-teal-200">
+              Whole guideline, all topics <ChevronRight className="size-3.5" aria-hidden />
+            </Link>
+            <SummaryShareButtons guidelineId={openGuide.id} slug={topic.slug} className="mt-2.5" />
+          </div>
+          <div className="border-t border-navy-100">
+            <GuidelineSummary key={openGuide.id} guidelineId={openGuide.id} slug={topic.slug} limit={12} onJump={jumpTo} bare />
+          </div>
         </Sheet>
       )}
       {sheet === 'notes' && (
