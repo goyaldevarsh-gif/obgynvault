@@ -552,6 +552,7 @@ export default function TopicDetailPage() {
 
               {keySteps}
               {flowchart(flowOpen)}
+              {guideCard}
               {calcs.length > 0 && <div className="xl:hidden">{calcLinks}</div>}
 
               {topic.overview && (
