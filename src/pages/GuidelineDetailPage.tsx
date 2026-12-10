@@ -2,7 +2,7 @@ import { CalendarDays, ExternalLink, FileText, Globe2, Share2 } from 'lucide-rea
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { BookmarkButton, NoteEditor, SourceBadge, TopicCard } from '@/components/content';
+import { BookmarkButton, GuidelineSummary, NoteEditor, SourceBadge, TopicCard } from '@/components/content';
 import { Card, SampleNotice, StatusBadge } from '@/components/ui';
 import { getGuideline, getSource, getTopic } from '@/data';
 import { useVault } from '@/store/VaultContext';
@@ -51,6 +51,11 @@ export default function GuidelineDetailPage() {
           <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-navy">{g.title}</h2>
         </header>
         <SampleNotice status={g.status} />
+        <section>
+          <h3 className="mb-1.5 text-sm font-bold text-navy">{g.status === 'sample' ? 'Scope' : 'About this document'}</h3>
+          <p className="text-sm leading-relaxed text-navy-600">{g.summary}</p>
+        </section>
+        <GuidelineSummary guidelineId={g.id} />
         <Card className="divide-y divide-navy-100">
           {meta.map(({ icon: Icon, label, value }) => (
             <div key={label} className="flex items-start gap-3 px-4 py-3">
@@ -62,10 +67,6 @@ export default function GuidelineDetailPage() {
             </div>
           ))}
         </Card>
-        <section>
-          <h3 className="mb-1.5 text-sm font-bold text-navy">{g.status === 'sample' ? 'Scope' : 'About this document'}</h3>
-          <p className="text-sm leading-relaxed text-navy-600">{g.summary}</p>
-        </section>
         {g.officialUrl ? (
           <a href={g.officialUrl} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ink px-4 py-3 text-sm font-bold text-white hover:bg-ink-800">
             <ExternalLink className="size-4" /> Open official source

@@ -11,3 +11,4 @@ export * from './PositionsTable';
 export * from './ReaderCheckCard';
 export * from './TopicRow';
 export { SpecialtyIcon } from './SpecialtyIcon';
+export * from './GuidelineSummary';
