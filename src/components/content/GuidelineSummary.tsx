@@ -87,15 +87,15 @@ export function GuidelineSummary({
     );
   }
 
-  const go = 'inline-flex items-center gap-0.5 text-[12px] font-bold text-teal-700 hover:underline dark:text-teal-200';
+  const go = 'inline-flex items-center gap-0.5 rounded-full px-1 py-0.5 text-[12.5px] font-bold text-teal-700 hover:underline dark:text-teal-200';
   const link = (it: DigestItem) =>
     onJump ? (
       <button type="button" onClick={() => onJump(it.anchor)} className={go}>
-        Read in topic <ChevronRight className="size-3.5" aria-hidden />
+        Read <ChevronRight className="size-3.5" aria-hidden />
       </button>
     ) : (
       <Link to={`/topics/${it.slug}#${it.anchor}`} className={go}>
-        Read in topic <ChevronRight className="size-3.5" aria-hidden />
+        Read <ChevronRight className="size-3.5" aria-hidden />
       </Link>
     );
 
@@ -116,37 +116,27 @@ export function GuidelineSummary({
               </li>
             )}
             {newPart && (
-              <li className={cx('px-4 pb-1 text-[11px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-200', i === 0 && !newTopic ? 'pt-3' : 'pt-4')}>
+              <li className={cx('flex items-center gap-2 px-4 pb-1 text-[11.5px] font-bold uppercase tracking-wider text-teal-800 dark:text-teal-200', i === 0 && !newTopic ? 'pt-4' : 'pt-6')}>
                 {PART_LABEL[it.part]}
+                <span className="h-px flex-1 bg-teal/25" aria-hidden />
               </li>
             )}
-            <li className="flex gap-2.5 px-4 py-2">
-              <span className="mt-[0.55rem] size-1.5 shrink-0 rounded-full bg-teal" aria-hidden />
-              <div className="min-w-0 flex-1">
-                {it.update && <UnverifiedUpdate update={it.update} slug={it.slug} />}
-                <p className="prose-read-sm text-navy-700">
-                  {it.part === 'positions' && <strong className="font-bold text-navy">{it.where}: </strong>}
-                  {it.text}
-                </p>
-                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  {it.locators.map((l) => (
-                    <span key={l} className="rounded-md bg-navy-100/60 px-1.5 py-0.5 text-[11px] font-semibold leading-4 text-navy-600 dark:bg-navy-100">
-                      {l}
-                    </span>
-                  ))}
+            <li className={cx('px-4 py-3', !newPart && 'border-t border-navy-100/70')}>
+              {it.update && <div className="mb-1"><UnverifiedUpdate update={it.update} slug={it.slug} /></div>}
+              <p className="text-[15px] leading-relaxed text-navy-700">
+                {it.part === 'positions' && <strong className="font-bold text-navy">{it.where}: </strong>}
+                {it.text}
+              </p>
+              <div className="mt-1.5 flex items-center gap-3">
+                <p className="min-w-0 flex-1 text-[12px] leading-snug text-navy-400">
+                  {[it.locators.join('; '), it.alsoCites.length ? `also ${it.alsoCites.join(', ')}` : ''].filter(Boolean).join(' · ')}
                   {it.extra && (
-                    <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-navy-400">
-                      <Extra className="size-3.5" aria-hidden /> {it.extra} in topic
+                    <span className="ml-1.5 inline-flex items-center gap-0.5 align-middle">
+                      <Extra className="size-3.5" aria-hidden /> {it.extra}
                     </span>
                   )}
-                  {it.part !== 'positions' && it.part !== 'key' && <span className="text-[11.5px] text-navy-400">{it.where}</span>}
-                  {it.alsoCites.length > 0 && (
-                    <span className="text-[11.5px] text-navy-400" title="This line is shared with other guidelines and may quote them too">
-                      Shared line · also {it.alsoCites.join(', ')}
-                    </span>
-                  )}
-                  <span className="ml-auto">{link(it)}</span>
-                </div>
+                </p>
+                <span className="shrink-0">{link(it)}</span>
               </div>
             </li>
           </Fragment>
