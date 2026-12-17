@@ -1,16 +1,17 @@
-import { Activity, ChevronRight, Search, Siren, Sparkles } from 'lucide-react';
+import { Activity, BellRing, ChevronRight, Search, Siren, Sparkles } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LogoMark, Wordmark } from '@/components/brand/Logo';
 import { VoiceButton } from '@/components/ui';
 import { MenuButton } from '@/components/layout/NavDrawer';
-import { getGuideline, getTopic } from '@/data';
+import { FEED, getGuideline, getTopic, WATCH } from '@/data';
 import { useUnreadCount } from '@/lib/feed';
+import { useReviews } from '@/store/ReviewContext';
 import { useVault } from '@/store/VaultContext';
 
 /**
  * Home, UpToDate-style: logo, one search, Ask AI, the two bedside shortcuts, and (only once you have read something)
- * a quiet Recent list. Everything else (Contents, calculators, Saved, notes, What's new, settings) lives in the ☰ menu,
- * so nothing competes with the search box.
+ * a compact What's new card (latest 3, unverified guideline changes flagged), then a quiet Recent list. Everything else
+ * (Contents, calculators, Saved, notes, settings) lives in the ☰ menu, so nothing competes with the search box.
  */
 export default function HomePage() {
   const navigate = useNavigate();
@@ -70,6 +71,8 @@ export default function HomePage() {
           </Link>
         </nav>
 
+        <WhatsNewCard unread={unread} />
+
         {/* Recent: only once there is something to show; plain text, no cards */}
         {recent.length > 0 && (
           <section aria-label="Recent" className="mt-12">
@@ -95,5 +98,79 @@ export default function HomePage() {
       {/* Keep the footer well below the fold-line so Home reads as open space */}
       <div aria-hidden className="h-16 md:h-24" />
     </div>
+  );
+}
+
+const KIND_DOT = { guideline: 'bg-amber', topic: 'bg-teal', app: 'bg-navy-300' } as const;
+const KIND_LABEL = { guideline: 'Guideline', topic: 'New topic', app: 'App' } as const;
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+
+/** Latest few What's new items. A guideline change whose topic is still awaiting an editor check carries the amber flag. */
+function WhatsNewCard({ unread }: { unread: number }) {
+  const { hasOpenUpdate } = useReviews();
+  const items = FEED.slice(0, 3);
+  if (!items.length) return null;
+  const unverified = (to?: string) => {
+    const slug = to?.startsWith('/topics/') ? to.slice('/topics/'.length) : undefined;
+    return !!slug && hasOpenUpdate(slug);
+  };
+
+  return (
+    <section aria-labelledby="home-whats-new" className="mt-8 overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/70">
+      <Link to="/updates" className="flex min-h-12 items-center gap-2.5 px-4 pb-1 pt-3">
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-amber-50 text-amber-700">
+          <BellRing className="size-4" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span id="home-whats-new" className="block text-[15px] font-extrabold text-navy">
+            What's new
+          </span>
+          <span className="block text-[12px] font-medium text-navy-400">Guidelines checked {shortDate(WATCH.lastChecked)}</span>
+        </span>
+        {unread > 0 && (
+          <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-700">{unread > 9 ? '9+' : unread} new</span>
+        )}
+      </Link>
+      <ul className="divide-y divide-navy-100/70 px-4">
+        {items.map((f) => {
+          const flag = f.kind === 'guideline' && unverified(f.to);
+          const inner = (
+            <>
+              <span aria-hidden className={`mt-[7px] size-2 shrink-0 rounded-full ${KIND_DOT[f.kind]}`} />
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-navy group-hover:text-teal-700">{f.title}</span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-navy-400">
+                  <span>
+                    {KIND_LABEL[f.kind]} · {shortDate(f.date)}
+                  </span>
+                  {flag && (
+                    <span className="rounded-full bg-amber-50 px-2 py-px text-[11px] font-bold text-amber-700 ring-1 ring-amber/30">Not yet verified</span>
+                  )}
+                </span>
+              </span>
+              {f.to && <ChevronRight className="mt-0.5 size-4 shrink-0 text-navy-300" aria-hidden />}
+            </>
+          );
+          return (
+            <li key={f.id}>
+              {f.to ? (
+                <Link to={f.to} className="group flex items-start gap-3 py-2.5">
+                  {inner}
+                </Link>
+              ) : (
+                <div className="flex items-start gap-3 py-2.5">{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <Link
+        to="/updates"
+        className="flex min-h-11 items-center justify-center gap-1 border-t border-navy-100/70 text-[13px] font-bold text-teal-700 hover:bg-teal-50/50 dark:text-teal-200"
+      >
+        See all updates
+        <ChevronRight className="size-4" aria-hidden />
+      </Link>
+    </section>
   );
 }
