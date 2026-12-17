@@ -4,7 +4,7 @@ import { FEED } from '@/data';
 const KEY = 'obgynvault.feed-seen.v1';
 const EVENT = 'obgynvault:feed-seen';
 
-function seenIds(): string[] {
+export function seenIds(): string[] {
   try {
     return JSON.parse(localStorage.getItem(KEY) || '[]');
   } catch {
