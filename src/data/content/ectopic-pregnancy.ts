@@ -16,7 +16,7 @@ const H = 'hse-ectopic-2024';
 
 export const ectopicPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-17',
   overview:
     'Ectopic pregnancy is implantation outside the endometrial cavity, most often in the fallopian tube. It accounts for about 1–2% of pregnancies in Indian studies, and genital tuberculosis is an important local risk factor. Diagnosis rests on transvaginal ultrasound interpreted with serial serum hCG, not on a single hCG value. Stable women with small, unruptured tubal ectopics and low hCG can be managed expectantly or with single-dose methotrexate. Surgery (laparoscopic salpingectomy in most cases) is needed for higher hCG, cardiac activity, pain or rupture.',
   keyPoints: [
@@ -26,7 +26,7 @@ export const ectopicPregnancy: Partial<Topic> = {
     { text: 'Methotrexate: stable, unruptured, mass <35 mm, no heartbeat, no intrauterine pregnancy, able to follow up. NICE offers it below 1500 IU/L and as a choice up to 5000. FOGSI uses ≤5000, single dose 50 mg/m² IM.', refs: [{ guidelineId: N, locator: '1.6.8–1.6.10' }, { guidelineId: F, locator: 'Medical management' }] },
     { text: 'After methotrexate, check hCG on days 4 and 7. A fall of 15% or more between them means weekly hCG until negative; a smaller fall means a second dose or surgery.', refs: [{ guidelineId: F, locator: 'Follow-up' }, { guidelineId: A }, { guidelineId: N, locator: '1.6.11' }] },
     { text: 'Surgery first line for significant pain, mass ≥35 mm, visible heartbeat, hCG ≥5000 IU/L, rupture or doubtful follow-up. Do it laparoscopically; salpingectomy unless the other tube is damaged.', refs: [{ guidelineId: N, locator: '1.6.9, 1.6.12–1.6.16' }, { guidelineId: F, locator: 'Surgical management' }] },
-    { text: 'Anti-D: NICE gives 250 IU only to Rh-negative women having surgery. FOGSI offers it to all Rh-negative women treated medically or surgically.', refs: [{ guidelineId: N, locator: '1.7.1–1.7.2' }, { guidelineId: F, locator: 'Rh prophylaxis' }] },
+    { text: 'Anti-D: NICE (2026) gives none up to 11+6 weeks, medical or surgical, and at least 250 IU at 12+0–12+6 weeks. FOGSI offers it to all Rh-negative women treated medically or surgically.', update: { date: '2026-12-17', guidelineId: N }, refs: [{ guidelineId: N, locator: '1.18.1–1.18.2 [2026]' }, { guidelineId: F, locator: 'Rh prophylaxis' }] },
   ],
   sections: [
     {
@@ -222,7 +222,7 @@ export const ectopicPregnancy: Partial<Topic> = {
       title: 'Anti-D, Counselling & Future Fertility',
       icon: 'followup',
       body: [
-        { text: 'NICE: give 250 IU (50 µg) anti-D to all Rh-negative women having surgery for ectopic pregnancy. Do not give it for medical management only, threatened or complete miscarriage, or pregnancy of unknown location, and do not use a Kleihauer test.', refs: [{ guidelineId: N, locator: '1.7.1–1.7.3' }] },
+        { text: 'NICE (2026): no anti-D for ectopic pregnancy or miscarriage, including threatened miscarriage, up to and including 11+6 weeks, whether managed medically or surgically; if scan and LMP dates differ, go by the scan. At 12+0–12+6 weeks, offer at least 250 IU (50 µg) to RhD-negative women having medical or surgical management, and consider it for threatened miscarriage with heavy or recurrent bleeding. Explain that anti-D is a filtered plasma product with no blood cells. No Kleihauer test.', update: { date: '2026-12-17', guidelineId: N }, refs: [{ guidelineId: N, locator: '1.18.1–1.18.5 [2026]' }] },
         { text: 'FOGSI: offer anti-D to all Rh-negative women treated medically or surgically.', refs: [{ guidelineId: F, locator: 'Rh prophylaxis' }] },
         { text: 'Future fertility is similar whichever management is used, unless there is previous subfertility or tubal disease; then expectant or medical management gives better reproductive outcomes (FOGSI).', refs: [{ guidelineId: F, locator: 'Counselling' }, { guidelineId: N, locator: '1.6.6' }] },
         { text: 'Treat women with dignity, give clear written information and a 24-hour contact number, offer follow-up, and let women with a previous ectopic self-refer early in future pregnancies.', refs: [{ guidelineId: N, locator: '1.1.1–1.1.4, 1.6.1–1.6.2' }] },
@@ -242,7 +242,7 @@ export const ectopicPregnancy: Partial<Topic> = {
       domain: 'Anti-D',
       entries: [
         { guidelineId: F, text: 'All Rh-negative women, medical or surgical.', locator: 'Rh prophylaxis' },
-        { guidelineId: N, text: '250 IU only with surgical management.', locator: '1.7.1–1.7.2' },
+        { guidelineId: N, text: 'None up to 11+6 weeks; 12+0–12+6: at least 250 IU (2026).', locator: '1.18.1–1.18.2' },
       ],
     },
     {
@@ -254,5 +254,5 @@ export const ectopicPregnancy: Partial<Topic> = {
     },
   ],
   editorNote:
-    'NICE NG126 lists a June 2026 update with new anti-D recommendations [2026]; on 4 Dec 2026 the NICE recommendations page still showed the 2012 anti-D wording, so the anti-D lines here are unchanged until the new text can be read. Sources read on 27 Nov 2026: FOGSI GCPR on Ectopic Pregnancy (2020) in full; NICE NG126 recommendations. ACOG positions come from the 2020 AAFP review because Practice Bulletin 193 could not be accessed; some AAFP details came from a partial summary. RCOG GTG 21 recommendations (Wiley) could not be accessed, so only its summary is cited. All doses are quoted from the source for clinician review.',
+    '17 Dec 2026 Guideline Watch: the NICE NG126 anti-D chapter (recs 1.18.1–1.18.5, June 2026) was read and the anti-D lines updated (not yet verified). Sources read on 27 Nov 2026: FOGSI GCPR on Ectopic Pregnancy (2020) in full; NICE NG126 recommendations. ACOG positions come from the 2020 AAFP review because Practice Bulletin 193 could not be accessed; some AAFP details came from a partial summary. RCOG GTG 21 recommendations (Wiley) could not be accessed, so only its summary is cited. All doses are quoted from the source for clinician review.',
 };

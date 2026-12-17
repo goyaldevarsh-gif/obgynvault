@@ -19,7 +19,7 @@ const FR = 'fogsi-kpp-rpl-2024';
 
 export const miscarriageRpl: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-17',
   overview:
     'Confirm miscarriage on transvaginal scan with NICE criteria (CRL 7 mm or more with no heartbeat, or MSD 25 mm or more with no fetal pole, needs a second opinion or a rescan at least 7 days later). Then offer a choice: expectant management for 7–14 days first line (NICE), medical management (missed miscarriage: mifepristone 200 mg then misoprostol 800 µg; incomplete: misoprostol 600 µg), or vacuum aspiration (MVA under local anaesthetic, up to 12 weeks in Indian CAC guidelines). Confirm completion with a urine pregnancy test at 3 weeks. Anti-D policies differ. Women with bleeding and a previous miscarriage may be offered vaginal progesterone 400 mg twice daily to 16 weeks (NICE). Recurrent pregnancy loss (RCOG 3 or more; ESHRE and RANZCOG 2 or more) needs antiphospholipid antibodies, thyroid tests and uterine imaging; treat APS with aspirin plus heparin, and avoid unproven treatments.',
   keyPoints: [
@@ -103,8 +103,8 @@ export const miscarriageRpl: Partial<Topic> = {
       title: 'Anti-D After Miscarriage',
       icon: 'injection',
       body: [
-        { text: 'NICE: 250 IU (50 µg) for Rh-negative women having surgical management; not after medical-only management, threatened, complete miscarriage or PUL; no Kleihauer test.', refs: [{ guidelineId: N, locator: '1.7.x (older numbering)' }] },
-        { text: 'Newer ACOG advice: the 2024 Clinical Practice Update suggests forgoing routine Rh testing and anti-D for pregnancy loss before 12+0 weeks, medical or surgical (see Rh Isoimmunisation). BSH (UK) still gives at least 500 IU before 12 weeks after surgical evacuation or miscarriage, which differs from NICE 250 IU.', refs: [{ guidelineId: 'acog-cpu-rh-2024' }, { guidelineId: 'bsh-antid-aide', locator: '<12 weeks' }] },
+        { text: 'NICE (2026): no anti-D for ectopic pregnancy or miscarriage, including threatened miscarriage, up to and including 11+6 weeks, whether managed medically or surgically; if scan and LMP dates differ, go by the scan. At 12+0–12+6 weeks, offer at least 250 IU (50 µg) to RhD-negative women having medical or surgical management, and consider it for threatened miscarriage with heavy or recurrent bleeding. Explain that anti-D is a filtered plasma product with no blood cells. No Kleihauer test.', update: { date: '2026-12-17', guidelineId: N }, refs: [{ guidelineId: N, locator: '1.18.1–1.18.5 [2026]' }] },
+        { text: 'Newer ACOG advice: the 2024 Clinical Practice Update suggests forgoing routine Rh testing and anti-D for pregnancy loss before 12+0 weeks, medical or surgical (see Rh Isoimmunisation). BSH (UK, 2023 aide memoire) still gives at least 500 IU before 12 weeks after surgical evacuation, which now differs from NICE 2026 (none up to 11+6).', update: { date: '2026-12-17', guidelineId: N }, refs: [{ guidelineId: 'acog-cpu-rh-2024' }, { guidelineId: 'bsh-antid-aide', locator: '<12 weeks' }, { guidelineId: N, locator: '1.18.1' }] },
         { text: 'Older ACOG PB 200 (2018): at least 50 µg within 72 hours of the first misoprostol dose, i.e. after medical management too. MoHFW: anti-D 50 µg for Rh-negative women. RANZCOG: 250 IU up to 12 weeks, 625 IU after 12 weeks.', refs: [{ guidelineId: A }, { guidelineId: MC, locator: 'Ch.6 §VIII, p.47' }, { guidelineId: RZ, locator: 'GPS 29' }] },
       ],
     },
@@ -177,7 +177,7 @@ export const miscarriageRpl: Partial<Topic> = {
     {
       domain: 'Anti-D after miscarriage',
       entries: [
-        { guidelineId: N, text: '250 IU only with surgical management.' },
+        { guidelineId: N, text: 'None up to 11+6 weeks; 12+0–12+6: at least 250 IU, medical or surgical (2026).', locator: '1.18.1–1.18.3' },
         { guidelineId: A, text: 'PB 200 (2018): at least 50 µg, including after medical management.' },
         { guidelineId: 'acog-cpu-rh-2024', text: 'Before 12 weeks: forgo routine anti-D (shared decision).' },
         { guidelineId: MC, text: '50 µg to Rh-negative women.', locator: 'p.47' },
@@ -186,5 +186,5 @@ export const miscarriageRpl: Partial<Topic> = {
     },
   ],
   editorNote:
-    'NICE NG126 lists a June 2026 update with new anti-D recommendations [2026]; on 4 Dec 2026 the NICE recommendations page still showed the 2012 anti-D wording, so the anti-D lines here are unchanged until the new text can be read. Read on 28 Nov 2026 through a summarising fetch tool; check every dose against the source. NICE NG126 recommendation numbers differ between the chapter page (1.9–1.12) and the older recommendations page (1.5.x, 1.7.x); confirm the current numbering. RCOG GTG 17 (2023) full text could not be opened (only the landing page and a NASGP summary); RANZCOG C-Gyn 38 (2025) is used instead. The WHO interval between mifepristone and misoprostol for missed abortion was not captured. MoHFW CAC 2023 chapter 7 (medical methods) was truncated. No FOGSI GCPR or FOCUS on miscarriage was found; the two FOGSI documents used are industry-sponsored 2024 Key Practice Points.',
+    '17 Dec 2026 Guideline Watch: the NICE NG126 anti-D chapter (recs 1.18.1–1.18.5, June 2026) was read and the anti-D lines updated (not yet verified). Read on 28 Nov 2026 through a summarising fetch tool; check every dose against the source. NICE NG126 recommendation numbers differ between the chapter page (1.9–1.12) and the older recommendations page (1.5.x, 1.7.x); confirm the current numbering. RCOG GTG 17 (2023) full text could not be opened (only the landing page and a NASGP summary); RANZCOG C-Gyn 38 (2025) is used instead. The WHO interval between mifepristone and misoprostol for missed abortion was not captured. MoHFW CAC 2023 chapter 7 (medical methods) was truncated. No FOGSI GCPR or FOCUS on miscarriage was found; the two FOGSI documents used are industry-sponsored 2024 Key Practice Points.',
 };

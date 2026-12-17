@@ -9,6 +9,7 @@ import type { Topic } from '@/types/content';
 const FF = 'fogsi-focus-aph-2010';
 const FP = 'fogsi-pas-gcpr';
 const R27a = 'rcog-gtg-27a';
+const R26 = 'rcog-gtg-27a-2026';
 const R27b = 'rcog-gtg-27b';
 const GG = 'nhs-ggc-aph-1036';
 const FR = 'frimley-aph-2023';
@@ -16,7 +17,7 @@ const AF = 'aafp-lpb-2025';
 
 export const antepartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-17',
   overview:
     'APH is bleeding from the genital tract from 24+0 weeks until birth. Resuscitate the mother first, quantify loss (spotting, minor under 50 mL, major 50–1000 mL, massive over 1000 mL or shock), and never do a digital vaginal examination until placenta praevia is excluded on scan. Take FBC and group and save (crossmatch for major or massive bleeds), Kleihauer and anti-D for Rh-negative women, CTG from 26 weeks, steroids if preterm birth is likely and MgSO4 for neuroprotection when delivery is imminent at early gestations. Deliver immediately if the mother or fetus is compromised. Plan delivery of uncomplicated praevia at 36+0–37+0 weeks (RCOG; FOGSI 2010: at 37 completed weeks), earlier (34+0–36+6) after bleeding; vasa praevia by caesarean at 34–36 weeks.',
   keyPoints: [
@@ -24,8 +25,8 @@ export const antepartumHaemorrhage: Partial<Topic> = {
     { text: 'No digital vaginal examination until the placental site is known; scan first, then speculum.', refs: [{ guidelineId: GG }, { guidelineId: FR }, { guidelineId: FF, locator: 'Placenta praevia' }, { guidelineId: AF, locator: 'SORT (C)' }] },
     { text: 'Mother first: resuscitate, then decide on delivery. Deliver immediately by caesarean if there is maternal or fetal compromise.', refs: [{ guidelineId: FR }, { guidelineId: GG }] },
     { text: 'Rh-negative women who bleed: Kleihauer and anti-D. FOGSI 2024: 300 µg (standard dose if Kleihauer unavailable).', refs: [{ guidelineId: FP, locator: 'p.5 (Grade D)' }, { guidelineId: GG }, { guidelineId: AF, locator: 'SORT (C)' }] },
-    { text: 'Placenta praevia: uncomplicated, deliver at 36+0–37+0 weeks; previous bleeding or other preterm risk, consider 34+0–36+6 weeks (RCOG). FOGSI 2010: planned caesarean at 37 completed weeks.', refs: [{ guidelineId: R27a, locator: '§4.8 (C)' }, { guidelineId: FF, locator: 'Placenta praevia' }] },
-    { text: 'Tocolysis in praevia only for up to 48 h to allow steroids; not to prolong pregnancy when delivery is indicated.', refs: [{ guidelineId: R27a, locator: '§4.7 (C)' }] },
+    { text: 'Placenta praevia or low-lying placenta: RCOG 2026 tailors timing to symptoms, with planned birth no later than 37+6 weeks (2018: 36+0–37+0). FOGSI 2010: planned caesarean at 37 completed weeks.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: 'Key recommendations; §6.1' }, { guidelineId: FF, locator: 'Placenta praevia' }] },
+    { text: 'Tocolysis in praevia only for up to 48 h to allow steroids; not to prolong pregnancy when delivery is indicated.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: '§5.2.2 (C)' }] },
     { text: 'Vasa praevia: consider admission from 30–32 weeks, steroids from 32 weeks, planned caesarean at 34–36 weeks; if membranes rupture or labour starts, caesarean without delay.', refs: [{ guidelineId: R27b }] },
   ],
   sections: [
@@ -83,8 +84,8 @@ export const antepartumHaemorrhage: Partial<Topic> = {
       body: [
         { heading: 'Diagnosis', text: 'Screen for placenta previa at the 18–22 week scan; do not diagnose before 18–20 weeks. Follow-up scan including TVS at 32 weeks; if still low-lying and asymptomatic, repeat TVS at about 36 weeks to plan mode of delivery. Low-lying: edge under 20 mm from the os.', refs: [{ guidelineId: FP, locator: 'pp.3–4' }, { guidelineId: R27a, locator: '§4.2–4.3 (D)' }] },
         { heading: 'Where', text: 'RCOG and FOGSI 2024: individualise admission. FOGSI 2010: major praevia with any bleeding admitted from 34 weeks; outpatient care reasonable in selected women after a first bleed. AAFP: no routine bed rest.', refs: [{ guidelineId: R27a, locator: '§4.4' }, { guidelineId: FP, locator: 'p.5' }, { guidelineId: FF }, { guidelineId: AF, locator: 'SORT (C)' }] },
-        { heading: 'Steroids & tocolysis', text: 'RCOG: a single course of steroids at 34+0–35+6 weeks (earlier if higher risk of preterm birth). Tocolysis may be considered for 48 h to allow steroids. A short cervix before 34 weeks raises the risk of preterm emergency delivery. Cerclage only in a trial.', refs: [{ guidelineId: R27a, locator: '§4.3, 4.5–4.7' }, { guidelineId: FP, locator: 'p.5 (GPP)' }] },
-        { heading: 'Optimise', text: 'Correct anaemia to keep Hb above 11 g/dL. Liaise with the transfusion lab; rapid infusers and fluid warmers available. FOGSI 2010: crossmatch at least 4 units, available in theatre. Regional anaesthesia is not contraindicated; cell salvage if blood is declined.', refs: [{ guidelineId: FP, locator: 'pp.5–6' }, { guidelineId: R27a, locator: '§6.3' }, { guidelineId: FF }] },
+        { heading: 'Steroids & tocolysis', text: 'RCOG 2026: offer steroids between 24+0 and 34+6 weeks when preterm birth is expected, and magnesium sulphate up to 30+0 weeks (2018: one course at 34+0–35+6). Tocolysis may be considered for 48 h to allow steroids. A cervical length of 30 mm or less at 28–34 weeks is linked to antenatal bleeding. Cerclage is not recommended.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: '§5.2.2–5.2.3, 5.1.2' }, { guidelineId: FP, locator: 'p.5 (GPP)' }] },
+        { heading: 'Optimise', text: 'Correct anaemia to keep Hb above 11 g/dL. Liaise with the transfusion lab; rapid infusers and fluid warmers available. FOGSI 2010: crossmatch at least 4 units, available in theatre. Regional anaesthesia is not contraindicated. RCOG 2026: intraoperative cell salvage is beneficial and safe in praevia, especially if blood is declined.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: FP, locator: 'pp.5–6' }, { guidelineId: R26, locator: '§7.3 (B)' }, { guidelineId: R27a, locator: '§6.3' }, { guidelineId: FF }] },
         {
           text: 'Timing of delivery.',
           refs: [{ guidelineId: R27a, locator: '§4.8, 7.4' }, { guidelineId: FF }, { guidelineId: FP, locator: 'pp.6, 8–9' }],
@@ -128,19 +129,19 @@ export const antepartumHaemorrhage: Partial<Topic> = {
       domain: 'Delivery of uncomplicated praevia',
       entries: [
         { guidelineId: FF, text: 'Planned caesarean at 37 completed weeks.' },
-        { guidelineId: R27a, text: '36+0 to 37+0 weeks.', locator: '§4.8' },
+        { guidelineId: R26, text: 'Tailored to symptoms; no later than 37+6 weeks (2026).', locator: '§6.1' },
         { guidelineId: FP, text: 'No week given; deliver for heavy bleeding, fetal or maternal compromise.', locator: 'p.6' },
       ],
     },
     {
       domain: 'Steroids',
       entries: [
-        { guidelineId: R27a, text: 'Praevia: one course at 34+0–35+6 (earlier if at risk).', locator: '§4.6' },
+        { guidelineId: R26, text: 'Praevia: 24+0–34+6 weeks if preterm birth expected (2026).', locator: '§5.2.3' },
         { guidelineId: AF, text: 'Late pregnancy bleeding: 24–34 weeks.' },
         { guidelineId: R27b, text: 'Vasa praevia: from 32 weeks.' },
       ],
     },
   ],
   editorNote:
-    'Read on 28 Nov 2026 through a summarising fetch tool. RCOG GTG 63 (APH, 2011) itself was not read; its content comes via NHS GG&C 1036 and Frimley Health guidelines. The FOGSI Focus 2010 is an educational monograph, not a GCPR, and its abruption chapter was cut off. RCOG 27b was read from a pre-publication copy. AAFP 2025 full text is paywalled. No source gave an anti-D dose except FOGSI 2024 (300 µg), and none covered tocolysis in abruption. No MoHFW or WHO source was read.',
+    '17 Dec 2026 Guideline Watch: RCOG GTG 27a 2026 update (PMC copy, to section 10.1) applied to praevia timing, steroids, tocolysis and cell salvage; other praevia lines still cite 2018. Read on 28 Nov 2026 through a summarising fetch tool. RCOG GTG 63 (APH, 2011) itself was not read; its content comes via NHS GG&C 1036 and Frimley Health guidelines. The FOGSI Focus 2010 is an educational monograph, not a GCPR, and its abruption chapter was cut off. RCOG 27b was read from a pre-publication copy. AAFP 2025 full text is paywalled. No source gave an anti-D dose except FOGSI 2024 (300 µg), and none covered tocolysis in abruption. No MoHFW or WHO source was read.',
 };

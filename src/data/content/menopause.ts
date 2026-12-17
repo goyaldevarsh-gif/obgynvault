@@ -8,6 +8,7 @@ import type { Topic } from '@/types/content';
  *  - The Menopause Society 2023 nonhormone statement (full); 2022 HT statement (secondary summary only)
  *  - AAFP 2023 review and 2026 editorial for US practice (ACOG paywalled)
  *  - Global consensus on testosterone for women (2019)
+ *  - ACOG CPG 13 (Oct 2026), via two news summaries only (added 17 Dec 2026)  -> acog-cpg-13
  *  No FOGSI menopause document was found.
  */
 const I = 'ims-menopause-2020';
@@ -18,10 +19,11 @@ const NH = 'nams-nonhormone-2023';
 const US = 'aafp-menopause-2023';
 const US26 = 'aafp-menopause-2026';
 const T = 'testosterone-consensus-2019';
+const AC = 'acog-cpg-13';
 
 export const menopause: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-17',
   overview:
     'Menopause is the last menstrual period, confirmed after 12 months without a period. In a healthy woman over 45 with typical symptoms it is a clinical diagnosis and needs no blood tests. Below 40, think of premature ovarian insufficiency (POI), confirmed by raised FSH on two samples weeks apart; these women need hormone replacement at least until the usual age of menopause. Menopausal hormone therapy (MHT/HRT) is the most effective treatment for hot flushes and night sweats and also protects bone. For healthy women under 60 or within 10 years of menopause, the benefits generally outweigh the risks. Women with a uterus need a progestogen with oestrogen. Transdermal oestrogen does not raise VTE or stroke risk the way oral oestrogen does. MHT is not used only to prevent heart disease or dementia. Vaginal oestrogen treats genitourinary symptoms safely, at any age and for as long as needed. When MHT is unsuitable, CBT, SSRIs/SNRIs, gabapentin or fezolinetant help vasomotor symptoms.',
   keyPoints: [
@@ -33,6 +35,7 @@ export const menopause: Partial<Topic> = {
     { text: 'Do not start MHT only to prevent heart disease or dementia, or only for bone more than 10 years after menopause.', refs: [{ guidelineId: I, locator: 'Grade A' }, { guidelineId: IO, locator: 'Grade B' }, { guidelineId: N }] },
     { text: 'Vaginal oestrogen first line for genitourinary syndrome, including in women on systemic HRT, for as long as needed. After breast cancer, only after non-hormonal options fail (NICE).', refs: [{ guidelineId: I, locator: 'Grade A' }, { guidelineId: N }, { guidelineId: H }] },
     { text: 'If MHT is not wanted or not safe: CBT, paroxetine, citalopram, escitalopram, venlafaxine, desvenlafaxine, gabapentin or fezolinetant (Menopause Society, level I).', refs: [{ guidelineId: NH }, { guidelineId: N }] },
+    { text: 'ACOG 2026 (CPG 13, replaces PB 141): systemic MHT recommended for hot flushes and related sleep disturbance, started before 60 or within 10 years of menopause. Without MHT: SSRIs/SNRIs or a neurokinin receptor antagonist (fezolinetant, elinzanetant) are strongly recommended; gabapentin only if these fail.', update: { date: '2026-12-17', guidelineId: AC }, refs: [{ guidelineId: AC, locator: 'Strong recommendations (news summary)' }] },
   ],
   sections: [
     {
@@ -197,6 +200,7 @@ export const menopause: Partial<Topic> = {
       title: 'Non-hormonal Options',
       icon: 'drug',
       body: [
+        { heading: 'ACOG 2026 (CPG 13)', text: 'Strongly recommended if MHT is not wanted or not possible: SSRIs or SNRIs (also treat depression; avoid fluoxetine and paroxetine with tamoxifen) and neurokinin receptor antagonists, fezolinetant (NK3; boxed warning, liver tests before and during the first 9 months) or elinzanetant (NK1 and NK3; liver tests at baseline and 3 months). Suggested: gabapentin at bedtime when other non-hormonal options fail or are not tolerated; CBT, mindfulness, exercise, hypnosis and acupuncture. Clonidine is not recommended as primary treatment; oxybutynin is limited by side effects. Phytoestrogens and herbal supplements are not supported.', update: { date: '2026-12-17', guidelineId: AC }, refs: [{ guidelineId: AC, locator: 'Strong and conditional recommendations (news summary)' }] },
         {
           text: 'For vasomotor symptoms (The Menopause Society 2023):',
           refs: [{ guidelineId: NH }],
@@ -284,5 +288,5 @@ export const menopause: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Sources read on 27 Nov 2026: Indian Menopause Society executive summary and osteoporosis guideline (2020) from PMC; NICE NG23 recommendations, rationale and update pages (the recommendations page appeared to use 2015 numbering, so NICE numbers are not quoted; PDF and MHRA tables not opened); The Menopause Society 2023 nonhormone statement in full, but its 2022 HT statement only via a secondary summary; AAFP 2023 and 2026 for US practice (ACOG paywalled); the 2019 global testosterone consensus. No FOGSI menopause document, IMS MHT monograph with Indian doses, BMS consensus or ESHRE 2024 POI guideline was read. The perimenopause/continuous-combined descriptions are standard summaries, not quotations. Absolute risks use different denominators; do not compare rows directly. Check all doses and numbers against the originals.',
+    '17 Dec 2026 Guideline Watch: ACOG CPG 13 (Obstet Gynecol 2026;148:e345–e369, October 2026) added from two news summaries (Patient Care, Contemporary OB/GYN); the guideline itself is paywalled and was not read. Sources read on 27 Nov 2026: Indian Menopause Society executive summary and osteoporosis guideline (2020) from PMC; NICE NG23 recommendations, rationale and update pages (the recommendations page appeared to use 2015 numbering, so NICE numbers are not quoted; PDF and MHRA tables not opened); The Menopause Society 2023 nonhormone statement in full, but its 2022 HT statement only via a secondary summary; AAFP 2023 and 2026 for US practice (ACOG paywalled); the 2019 global testosterone consensus. No FOGSI menopause document, IMS MHT monograph with Indian doses, BMS consensus or ESHRE 2024 POI guideline was read. The perimenopause/continuous-combined descriptions are standard summaries, not quotations. Absolute risks use different denominators; do not compare rows directly. Check all doses and numbers against the originals.',
 };

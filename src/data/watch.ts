@@ -25,8 +25,63 @@ export interface FeedItem {
 }
 
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
-  lastChecked: '2026-12-04',
+  lastChecked: '2026-12-17',
   pending: {
+    'placenta-accreta-spectrum': {
+      guidelineId: 'rcog-gtg-27a-2026',
+      note: 'RCOG GTG 27a 2026 update (June 2026) replaces 2018; PAS timing, steroids, cell salvage, MRI and risk factors updated from the PMC copy.',
+      detected: '2026-12-17',
+      changes: [
+        'PAS planned birth 36+1–37+0 weeks if no preterm or bleeding risk (was 35+0–36+6)',
+        'Steroids 24+0–34+6 weeks, MgSO4 to 30+0 (was 34+0–35+6)',
+        'New PAS risk factors: curettage, endometritis, hysteroscopic surgery, ablation, UAE, myomectomy',
+        'Caesarean scar pregnancy is a precursor of praevia and PAS',
+        'MRI not routine when expert ultrasound with TVS is available',
+        'Cervical length 30 mm or less at 28–34 weeks linked to antenatal bleeding',
+        'Cell salvage beneficial and safe (Grade B)',
+        'Anaesthesia: regional preferred, involve woman and partner',
+      ],
+    },
+    'antepartum-haemorrhage': {
+      guidelineId: 'rcog-gtg-27a-2026',
+      note: 'RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated.',
+      detected: '2026-12-17',
+      changes: [
+        'Praevia or low-lying placenta: planned birth no later than 37+6 weeks (was 36+0–37+0)',
+        'Steroids 24+0–34+6 weeks, MgSO4 to 30+0; cervical length 30 mm or less linked to bleeding',
+        'Tocolysis for 48 h only to allow steroids (§5.2.2)',
+        'Cell salvage beneficial and safe in praevia',
+      ],
+    },
+    'ectopic-pregnancy': {
+      guidelineId: 'nice-ng126',
+      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5).',
+      detected: '2026-12-17',
+      changes: [
+        'No anti-D up to and including 11+6 weeks, medical or surgical',
+        'At 12+0–12+6 weeks: at least 250 IU for medical or surgical management',
+      ],
+    },
+    'miscarriage-rpl': {
+      guidelineId: 'nice-ng126',
+      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5).',
+      detected: '2026-12-17',
+      changes: [
+        'No anti-D up to and including 11+6 weeks, including threatened miscarriage',
+        'At 12+0–12+6 weeks: offer at least 250 IU (medical or surgical); consider for heavy or recurrent threatened miscarriage',
+        'BSH line now notes the difference from NICE 2026',
+      ],
+    },
+    'menopause': {
+      guidelineId: 'acog-cpg-13',
+      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled.',
+      detected: '2026-12-17',
+      changes: [
+        'MHT before 60 or within 10 years of menopause (ACOG strong)',
+        'SSRIs/SNRIs and fezolinetant or elinzanetant strongly recommended if no MHT',
+        'Gabapentin, CBT, mindfulness, exercise, hypnosis, acupuncture suggested; clonidine and herbals not supported',
+      ],
+    },
     'shoulder-dystocia': {
       guidelineId: 'rcog-gtg-42-2026',
       note: 'RCOG GTG 42 third edition (Sept 2026) replaces 2012; definition, scope and maternal morbidity lines updated from the RCOG page; full text not yet read.',
@@ -41,6 +96,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'guideline-rcog-gtg27a-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'RCOG Placenta Praevia & PAS (GTG 27a) 2026 update', body: 'PAS birth now 36+1–37+0 weeks, praevia no later than 37+6, steroids 24+0–34+6, cell salvage Grade B, wider PAS risk factors. Not yet verified.', to: '/topics/placenta-accreta-spectrum' },
+  { id: 'guideline-rcog-gtg27a-aph-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'Praevia timing and steroids updated (RCOG 2026)', body: 'Antepartum haemorrhage topic: praevia birth no later than 37+6 weeks and steroids 24+0–34+6 weeks per the new GTG 27a. Not yet verified.', to: '/topics/antepartum-haemorrhage' },
+  { id: 'guideline-nice-ng126-antid-ectopic-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'NICE anti-D: none before 12 weeks (ectopic)', body: 'NICE NG126 June 2026: no anti-D up to 11+6 weeks; at least 250 IU at 12+0–12+6 weeks. Not yet verified.', to: '/topics/ectopic-pregnancy' },
+  { id: 'guideline-nice-ng126-antid-misc-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'NICE anti-D: none before 12 weeks (miscarriage)', body: 'NICE NG126 June 2026: no anti-D up to 11+6 weeks, even after surgery; 12+0–12+6 weeks offer at least 250 IU. Not yet verified.', to: '/topics/miscarriage-rpl' },
+  { id: 'guideline-acog-cpg13-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'ACOG menopause guideline (CPG 13, 2026)', body: 'MHT before 60 or within 10 years; SSRIs/SNRIs and fezolinetant or elinzanetant strongly recommended if no MHT. From news summaries; not yet verified.', to: '/topics/menopause' },
   { id: 'topic-labour-trio-2026-12-05', date: '2026-12-05', kind: 'topic', title: '3 new labour room topics (51 in all)', body: 'Normal Labour Care (WHO LCG, delay, AMTSL), Intrapartum Fetal Monitoring (CTG categories and actions from NICE, ACOG, FIGO) and Assisted Vaginal Birth (ventouse and forceps, stop rules, aftercare). Drafts, not yet verified.', to: '/library/obstetrics/labour-delivery' },
   { id: 'calc-2026-12-04', date: '2026-12-04', kind: 'app', title: 'New calculators + RCOG VTE interim statement', body: 'Five new bedside calculators: VTE risk score with LMWH dose, MgSO4 doses in mL, anti-D for a large FMH, hCG change and Robson group. VTE topic notes the RCOG September 2026 interim statement (BMI ≥50 rule; not yet verified).', to: '/tools/calculators' },
   { id: 'guideline-rcog-gtg42-2026-12-04', date: '2026-12-04', kind: 'guideline', title: 'RCOG Shoulder Dystocia GTG 42: 3rd edition', body: 'RCOG replaced the 2012 guideline in September 2026. Definition and morbidity lines updated (not yet verified); full recommendations to follow once read.', to: '/topics/shoulder-dystocia' },
