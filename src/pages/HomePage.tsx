@@ -1,21 +1,24 @@
-import { Activity, ChevronRight, Search, Siren, Sparkles } from 'lucide-react';
+import { Activity, BellRing, ChevronRight, Search, Siren, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LogoMark, Wordmark } from '@/components/brand/Logo';
-import { VoiceButton } from '@/components/ui';
+import { Sheet, VoiceButton } from '@/components/ui';
 import { MenuButton } from '@/components/layout/NavDrawer';
-import { getGuideline, getTopic } from '@/data';
-import { useUnreadCount } from '@/lib/feed';
+import { FEED, getGuideline, getTopic, WATCH } from '@/data';
+import { markFeedSeen, seenIds, useUnreadCount } from '@/lib/feed';
+import { useReviews } from '@/store/ReviewContext';
 import { useVault } from '@/store/VaultContext';
 
 /**
  * Home, UpToDate-style: logo, one search, Ask AI, the two bedside shortcuts, and (only once you have read something)
- * a quiet Recent list. Everything else (Contents, calculators, Saved, notes, What's new, settings) lives in the ☰ menu,
- * so nothing competes with the search box.
+ * a quiet Recent list. A small bell (top left, amber count) opens What's new in a sheet. Everything else
+ * (Contents, calculators, Saved, notes, settings) lives in the ☰ menu, so nothing competes with the search box.
  */
 export default function HomePage() {
   const navigate = useNavigate();
   const { history } = useVault();
   const unread = useUnreadCount();
+  const [newsOpen, setNewsOpen] = useState(false);
   const recent = history
     .map((h) => {
       const t = h.kind === 'topic' ? getTopic(h.id) : undefined;
@@ -27,9 +30,11 @@ export default function HomePage() {
 
   return (
     <div className="px-5 md:px-6">
-      <div className="flex justify-end pt-3 md:pt-5">
-        <MenuButton dot={unread > 0} label="always" hint />
+      <div className="flex items-center justify-between pt-3 md:pt-5">
+        <WhatsNewButton unread={unread} onOpen={() => setNewsOpen(true)} />
+        <MenuButton label="always" hint />
       </div>
+      {newsOpen && <WhatsNewSheet onClose={() => setNewsOpen(false)} />}
 
       <div className="mx-auto max-w-xl">
         {/* Brand */}
@@ -95,5 +100,95 @@ export default function HomePage() {
       {/* Keep the footer well below the fold-line so Home reads as open space */}
       <div aria-hidden className="h-16 md:h-24" />
     </div>
+  );
+}
+
+const KIND_DOT = { guideline: 'bg-amber', topic: 'bg-teal', app: 'bg-navy-300' } as const;
+const KIND_LABEL = { guideline: 'Guideline', topic: 'New topic', app: 'App' } as const;
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+
+/** Small bell at the top of Home; the amber count shows unread What's new items. */
+function WhatsNewButton({ unread, onOpen }: { unread: number; onOpen: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={unread > 0 ? `What's new, ${unread} new` : "What's new"}
+      className="relative grid size-10 place-items-center rounded-full bg-surface/70 text-navy ring-1 ring-navy-100 transition hover:ring-navy-200"
+    >
+      <BellRing className="size-[19px]" aria-hidden />
+      {unread > 0 && (
+        <span
+          aria-hidden
+          className="absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-amber px-1 text-[10.5px] font-extrabold leading-none text-ink ring-2 ring-canvas"
+        >
+          {unread > 9 ? '9+' : unread}
+        </span>
+      )}
+    </button>
+  );
+}
+
+/** What's new in a sheet: latest items, unverified guideline changes flagged, link to the full page. Opening marks them read. */
+function WhatsNewSheet({ onClose }: { onClose: () => void }) {
+  const { hasOpenUpdate } = useReviews();
+  // Remember what was unread at the moment the sheet opened, so the "New" marks stay visible while it is open.
+  const [fresh] = useState(() => {
+    const seen = new Set(seenIds());
+    return new Set(FEED.filter((f) => !seen.has(f.id)).map((f) => f.id));
+  });
+  useEffect(() => markFeedSeen(), []);
+  const items = FEED.slice(0, 6);
+  const unverified = (to?: string) => {
+    const slug = to?.startsWith('/topics/') ? to.slice('/topics/'.length) : undefined;
+    return !!slug && hasOpenUpdate(slug);
+  };
+
+  return (
+    <Sheet title="What's new" onClose={onClose}>
+      <p className="px-1 pb-1 text-[13px] text-navy-400">Guidelines checked {shortDate(WATCH.lastChecked)} · checked on the 2nd and 16th</p>
+      <ul className="divide-y divide-navy-100/70">
+        {items.map((f) => {
+          const flag = f.kind === 'guideline' && unverified(f.to);
+          const inner = (
+            <>
+              <span aria-hidden className={`mt-[7px] size-2 shrink-0 rounded-full ${KIND_DOT[f.kind]}`} />
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 text-[15px] font-semibold leading-snug text-navy group-hover:text-teal-700">{f.title}</span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-navy-400">
+                  <span>
+                    {KIND_LABEL[f.kind]} · {shortDate(f.date)}
+                  </span>
+                  {fresh.has(f.id) && <span className="font-bold text-teal-700 dark:text-teal-200">New</span>}
+                  {flag && (
+                    <span className="rounded-full bg-amber-50 px-2 py-px text-[11px] font-bold text-amber-700 ring-1 ring-amber/30">Not yet verified</span>
+                  )}
+                </span>
+              </span>
+              {f.to && <ChevronRight className="mt-0.5 size-4 shrink-0 text-navy-300" aria-hidden />}
+            </>
+          );
+          return (
+            <li key={f.id}>
+              {f.to ? (
+                <Link to={f.to} onClick={onClose} className="group flex items-start gap-3 px-1 py-3">
+                  {inner}
+                </Link>
+              ) : (
+                <div className="flex items-start gap-3 px-1 py-3">{inner}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <Link
+        to="/updates"
+        onClick={onClose}
+        className="mt-1 flex min-h-12 items-center justify-center gap-1 rounded-2xl bg-teal-50 text-[14px] font-bold text-teal-700 ring-1 ring-teal/30 dark:text-teal-200"
+      >
+        See all updates
+        <ChevronRight className="size-4" aria-hidden />
+      </Link>
+    </Sheet>
   );
 }
