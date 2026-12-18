@@ -1,4 +1,4 @@
-import { Bot, CheckCircle2, ClipboardCheck, Copy, Flag, RotateCcw, ShieldCheck } from 'lucide-react';
+import { Bot, CheckCircle2, ClipboardCheck, Copy, Flag, RefreshCcw, RotateCcw, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AccountCard } from '@/components/account/AccountCard';
@@ -6,9 +6,12 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { Chip } from '@/components/ui';
 import { TOPICS } from '@/data';
 import { useAuth } from '@/store/AuthContext';
-import { useReviews } from '@/store/ReviewContext';
+import { undoRestoreComment, useReviews } from '@/store/ReviewContext';
 import { useReaderChecks, type Report } from '@/store/ReaderChecksContext';
 import { EMERGENCIES, emergencyReviewSlug } from '@/data/emergencies';
+import { WATCH } from '@/data/watch';
+
+const dayLabel = (iso: string) => (iso ? new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '');
 
 /** Everything an editor can verify: topic reviews plus standalone emergency protocols (review slug em-<id>). */
 const VERIFIABLE = [
@@ -18,17 +21,18 @@ const VERIFIABLE = [
 const verifiable = (slug: string) => VERIFIABLE.find((v) => v.slug === slug);
 import { useToast } from '@/store/ToastContext';
 
+type Filter = 'pending' | 'recheck' | 'verified' | 'all';
+
 /** Phase 2 admin: clinical review queue. Editors record a decision per topic; the latest one sets its status. */
 export default function AdminPage() {
   const auth = useAuth();
-  const { statusFor } = useReviews();
-  const [filter, setFilter] = useState<'all' | 'pending' | 'verified'>('pending');
-  const rows = VERIFIABLE.filter((t) => {
-    const s = statusFor(t.slug, 'draft');
-    if (filter === 'verified') return s === 'verified';
-    if (filter === 'pending') return s !== 'verified';
-    return true;
-  });
+  const { statusFor, needsRecheck } = useReviews();
+  const [filter, setFilter] = useState<Filter>('pending');
+  // Three clear groups: never verified, verified but a newer guideline changed some lines, fully verified.
+  const groupOf = (slug: string): Exclude<Filter, 'all'> => (statusFor(slug, 'draft') === 'verified' ? 'verified' : needsRecheck(slug) ? 'recheck' : 'pending');
+  const counts = { pending: 0, recheck: 0, verified: 0 };
+  for (const t of VERIFIABLE) counts[groupOf(t.slug)] += 1;
+  const rows = VERIFIABLE.filter((t) => filter === 'all' || groupOf(t.slug) === filter);
 
   return (
     <div>
@@ -52,11 +56,18 @@ export default function AdminPage() {
           <>
             <AccountCard />
             <ReportsInbox />
-            <div className="flex gap-2">
-              <Chip active={filter === 'pending'} onClick={() => setFilter('pending')}>Not verified</Chip>
-              <Chip active={filter === 'verified'} onClick={() => setFilter('verified')}>Verified</Chip>
-              <Chip active={filter === 'all'} onClick={() => setFilter('all')}>All</Chip>
+            <div className="flex flex-wrap gap-2">
+              <Chip active={filter === 'pending'} onClick={() => setFilter('pending')}>To verify · {counts.pending}</Chip>
+              {counts.recheck > 0 && <Chip active={filter === 'recheck'} onClick={() => setFilter('recheck')}>Re-check · {counts.recheck}</Chip>}
+              <Chip active={filter === 'verified'} onClick={() => setFilter('verified')}>Verified · {counts.verified}</Chip>
+              <Chip active={filter === 'all'} onClick={() => setFilter('all')}>All · {VERIFIABLE.length}</Chip>
             </div>
+            {counts.recheck > 0 && (filter === 'recheck' || filter === 'verified') && (
+              <p className="rounded-2xl bg-amber-50 p-3.5 text-[13px] leading-snug text-amber-800 ring-1 ring-amber/40">
+                <strong className="font-bold">Why is a topic I verified not under Verified?</strong> A newer guideline changed a few of its lines after you verified it.
+                Those lines show “not yet verified” in the topic. Check just those lines, then tap <strong>Verify new lines</strong>. Your earlier verification is kept in the record.
+              </p>
+            )}
             <div className="space-y-2">
               {rows.map((t) => (
                 <ReviewRow key={t.slug} slug={t.slug} title={t.title} to={t.to} />
@@ -74,13 +85,15 @@ export default function AdminPage() {
 }
 
 function ReviewRow({ slug, title, to }: { slug: string; title: string; to: string }) {
-  const { latest, submit, statusFor, hasOpenUpdate } = useReviews();
+  const { latest, submit, statusFor, needsRecheck } = useReviews();
   const toast = useToast();
   const { summary, reports } = useReaderChecks();
   const checks = summary(slug);
   const openProblems = reports.filter((r) => r.topic_slug === slug && r.state !== 'closed').length;
   const verified = statusFor(slug, 'draft') === 'verified';
-  const openUpdate = hasOpenUpdate(slug);
+  const recheck = needsRecheck(slug);
+  const pending = WATCH.pending[slug];
+  const lastVerified = latest.get(slug)?.status === 'verified' ? latest.get(slug)!.created_at : null;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -97,20 +110,27 @@ function ReviewRow({ slug, title, to }: { slug: string; title: string; to: strin
   const toggle = async () => {
     const to = verified ? 'in_review' : 'verified';
     if (await set(to)) return;
-    const back = to === 'verified' ? 'in_review' : 'verified';
+    // Undo puts back exactly what was there: from "new lines to check", that is the earlier verification with its own date.
+    const restore = to === 'verified' && recheck && lastVerified;
+    const back = to === 'verified' ? (restore ? 'verified' : 'in_review') : 'verified';
     toast(to === 'verified' ? `Verified: ${title}` : `Not verified: ${title}`, {
-      undo: () => void set(back, 'Undo').then((e) => toast(e ?? 'Undone.')),
+      undo: () => void set(back, restore ? undoRestoreComment(lastVerified) : 'Undo').then((e) => toast(e ?? 'Undone.')),
     });
   };
 
   return (
     <article className="flex items-center gap-3 rounded-2xl bg-surface p-3.5 shadow-card ring-1 ring-navy-100/60">
-      <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${verified ? 'bg-teal-50 text-teal-700' : 'bg-navy-50 text-navy-400'}`}>
-        {verified ? <CheckCircle2 className="size-5" aria-hidden /> : <ClipboardCheck className="size-5" aria-hidden />}
+      <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${verified ? 'bg-teal-50 text-teal-700' : recheck ? 'bg-amber-50 text-amber-700' : 'bg-navy-50 text-navy-400'}`}>
+        {verified ? <CheckCircle2 className="size-5" aria-hidden /> : recheck ? <RefreshCcw className="size-5" aria-hidden /> : <ClipboardCheck className="size-5" aria-hidden />}
       </span>
       <div className="min-w-0 flex-1">
         <Link to={to} className="block line-clamp-2 text-[15px] font-bold text-navy hover:text-teal-700">{title}</Link>
-        <p className={`text-xs ${verified ? 'font-semibold text-teal-700' : 'text-navy-500'}`}>{verified ? 'Verified' : openUpdate && latest.get(slug)?.status === 'verified' ? 'New guideline lines to verify' : 'Not verified yet'}
+        <p className={`text-xs ${verified ? 'font-semibold text-teal-700' : recheck ? 'font-semibold text-amber-700' : 'text-navy-500'}`}>
+          {verified
+            ? `Verified ${dayLabel(lastVerified ?? '')}`
+            : recheck && lastVerified && pending
+              ? `Verified ${dayLabel(lastVerified)} · lines changed ${dayLabel(pending.detected)}`
+              : 'Not verified yet'}
           {checks.matches > 0 && <span className="font-normal text-navy-400"> · {checks.matches} reader check{checks.matches === 1 ? '' : 's'}</span>}
           {openProblems > 0 && <span className="font-semibold text-alert"> · {openProblems} report{openProblems === 1 ? '' : 's'}</span>}
         </p>
@@ -122,7 +142,7 @@ function ReviewRow({ slug, title, to }: { slug: string; title: string; to: strin
         onClick={toggle}
         className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold disabled:opacity-60 ${verified ? 'text-navy-500 ring-1 ring-navy-100' : 'bg-teal-solid text-white'}`}
       >
-        {verified ? 'Undo' : 'Mark verified'}
+        {verified ? 'Undo' : recheck ? 'Verify new lines' : 'Mark verified'}
       </button>
     </article>
   );

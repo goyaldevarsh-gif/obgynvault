@@ -51,7 +51,8 @@ export interface Backend {
   saveVault(uid: string, data: unknown): Promise<string | null>;
   listReviews(): Promise<ReviewRecord[]>;
   listReaderChecks(): Promise<ReaderCheck[]>;
-  setReaderCheck(c: { slug: string; uid: string; verdict: CheckVerdict; note: string | null; name: string | null }): Promise<string | null>;
+  /** `createdAt` (ISO) keeps a restored check's original time, so Undo does not turn an old report into a new one. */
+  setReaderCheck(c: { slug: string; uid: string; verdict: CheckVerdict; note: string | null; name: string | null; createdAt?: string }): Promise<string | null>;
   /** Removes the reader's own check (used by Undo). */
   deleteReaderCheck(slug: string, uid: string): Promise<string | null>;
   /** Closed reader reports (public read, editors write). */

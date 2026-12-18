@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Flag, Users } from 'lucide-react';
 import { useAuth } from '@/store/AuthContext';
 import { useReaderChecks } from '@/store/ReaderChecksContext';
-import { useReviews } from '@/store/ReviewContext';
+import { undoRestoreComment, useReviews } from '@/store/ReviewContext';
 import { useToast } from '@/store/ToastContext';
 import { cx } from '@/lib/format';
+
+const dayLabel = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 
 /**
  * "Help verify": any signed-in doctor compares the topic with its cited guidelines and records
@@ -29,7 +31,10 @@ export function ReaderCheckCard({ slug, className, noun = 'topic' }: { slug: str
     const prevCheck = s.mine;
     const prevReview = reviews.latest.get(slug);
     const editorVerify = verdict === 'matches' && auth.isEditor;
-    let err = await submit(slug, verdict, verdict === 'problem' ? note : '');
+    // An editor who reported a problem here and now verifies keeps that report: it stays in Reader reports
+    // until it is closed there, instead of being silently replaced by "matches".
+    const keepReport = editorVerify && prevCheck?.verdict === 'problem';
+    let err = keepReport ? null : await submit(slug, verdict, verdict === 'problem' ? note : '');
     // An editor's "Matches source" is the clinical verification itself: write it to the same review
     // record the Admin list reads, so the topic (and its "not yet verified" lines) shows as Verified everywhere.
     if (!err && editorVerify) err = await reviews.submit(slug, 'verified', 'Verified from topic page');
@@ -42,12 +47,16 @@ export function ReaderCheckCard({ slug, className, noun = 'topic' }: { slug: str
     setNote('');
     const undo = async () => {
       // Review history is append-only, so undo adds a record with the previous status.
-      let e = editorVerify ? await reviews.submit(slug, prevReview && prevReview.status !== 'verified' ? prevReview.status : 'in_review', 'Undo: verified by mistake') : null;
-      if (!e) e = await restore(slug, prevCheck);
+      // From "new lines to check" the previous state is the earlier verification: put it back with its own date.
+      const wasVerified = prevReview?.status === 'verified';
+      let e = editorVerify
+        ? await reviews.submit(slug, wasVerified ? 'verified' : (prevReview?.status ?? 'in_review'), wasVerified ? undoRestoreComment(prevReview.created_at) : 'Undo: verified by mistake')
+        : null;
+      if (!e && !keepReport) e = await restore(slug, prevCheck);
       toast(e ?? (editorVerify ? 'Undone: topic is not verified again.' : 'Undone: your check was removed.'));
     };
     toast(
-      verdict === 'matches' ? (editorVerify ? 'Marked verified for everyone.' : 'Thanks: your check is recorded.') : 'Thanks: problem sent to the editors.',
+      verdict === 'matches' ? (editorVerify ? (keepReport ? 'Marked verified. Your problem report stays open in Reader reports.' : 'Marked verified for everyone.') : 'Thanks: your check is recorded.') : 'Thanks: problem sent to the editors.',
       { undo: () => void undo() },
     );
   };
@@ -61,7 +70,11 @@ export function ReaderCheckCard({ slug, className, noun = 'topic' }: { slug: str
         <div className="min-w-0 text-sm">
           <p className="font-bold text-navy">Verify this {noun}</p>
           <p className="text-navy-500">
-            {reviews.hasOpenUpdate(slug) ? 'Some lines changed after a new guideline and are not verified yet. Compared them with the source? Tap one.' : 'Not checked by a doctor yet. Compared it with the guideline? Tap one.'}
+            {reviews.needsRecheck(slug)
+              ? `Verified on ${dayLabel(reviews.latest.get(slug)!.created_at)}. A newer guideline then changed a few lines (marked “not yet verified”). Check only those lines and tap one.`
+              : reviews.hasOpenUpdate(slug)
+                ? 'Some lines changed after a new guideline and are not verified yet. Compared them with the source? Tap one.'
+                : 'Not checked by a doctor yet. Compared it with the guideline? Tap one.'}
           </p>
           <p className="mt-1 text-xs font-semibold text-navy-600">
             Checked by {s.matches} reader{s.matches === 1 ? '' : 's'}

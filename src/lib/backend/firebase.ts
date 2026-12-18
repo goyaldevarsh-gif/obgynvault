@@ -155,7 +155,7 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
           verdict: c.verdict,
           note: c.note,
           readerName: c.name,
-          createdAt: serverTimestamp(),
+          createdAt: c.createdAt ? Timestamp.fromDate(new Date(c.createdAt)) : serverTimestamp(),
         });
         return null;
       } catch (e) {

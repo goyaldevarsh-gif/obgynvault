@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { getBackend, type ReviewRecord, type ReviewStatus } from '@/lib/backend';
 import type { VerificationStatus } from '@/types/content';
 import { WATCH } from '@/data/watch';
-import { updateCleared } from '@/lib/verify';
+import { restoredDate, updateCleared } from '@/lib/verify';
+export { undoRestoreComment } from '@/lib/verify';
 import { useAuth } from './AuthContext';
 
 /**
@@ -19,6 +20,8 @@ interface ReviewApi {
   isCleared: (slug: string, since: string) => boolean;
   /** The topic has a Guideline Watch update that no editor has verified yet. */
   hasOpenUpdate: (slug: string) => boolean;
+  /** Verified earlier, but a newer guideline update changed some lines: only those lines need a fresh check. */
+  needsRecheck: (slug: string) => boolean;
   history: (slug: string) => Promise<ReviewRecord[]>;
   submit: (slug: string, status: ReviewStatus, comment: string) => Promise<string | null>;
   refresh: () => void;
@@ -40,7 +43,7 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
         if (cancelled || !rows) return;
         setAll(rows);
         const m = new Map<string, ReviewRecord>();
-        for (const r of rows) if (!m.has(r.topic_slug)) m.set(r.topic_slug, r); // rows are newest first
+        for (const r of rows) if (!m.has(r.topic_slug)) m.set(r.topic_slug, restoredDate(r)); // rows are newest first
         setLatest(m);
       })
       .catch(() => undefined);
@@ -54,6 +57,8 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
     const p = WATCH.pending[slug];
     return !!p && !updateCleared(latest.get(slug), p.detected);
   }, [latest]);
+
+  const needsRecheck = useCallback((slug: string) => latest.get(slug)?.status === 'verified' && hasOpenUpdate(slug), [latest, hasOpenUpdate]);
 
   const statusFor = useCallback(
     (slug: string, fallback: VerificationStatus): VerificationStatus => {
@@ -80,7 +85,7 @@ export function ReviewProvider({ children }: { children: ReactNode }) {
     [userId, name, email],
   );
 
-  const api = useMemo<ReviewApi>(() => ({ latest, statusFor, isCleared, hasOpenUpdate, history, submit, refresh: () => setTick((t) => t + 1) }), [latest, statusFor, isCleared, hasOpenUpdate, history, submit]);
+  const api = useMemo<ReviewApi>(() => ({ latest, statusFor, isCleared, hasOpenUpdate, needsRecheck, history, submit, refresh: () => setTick((t) => t + 1) }), [latest, statusFor, isCleared, hasOpenUpdate, needsRecheck, history, submit]);
   return <ReviewCtx.Provider value={api}>{children}</ReviewCtx.Provider>;
 }
 
