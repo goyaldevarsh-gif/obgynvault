@@ -1,4 +1,4 @@
-import { CheckCircle2, ClipboardCheck, ShieldCheck } from 'lucide-react';
+import { Bot, CheckCircle2, ClipboardCheck, Copy, Flag, RotateCcw, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AccountCard } from '@/components/account/AccountCard';
@@ -7,7 +7,7 @@ import { Chip } from '@/components/ui';
 import { TOPICS } from '@/data';
 import { useAuth } from '@/store/AuthContext';
 import { useReviews } from '@/store/ReviewContext';
-import { useReaderChecks } from '@/store/ReaderChecksContext';
+import { useReaderChecks, type Report } from '@/store/ReaderChecksContext';
 import { EMERGENCIES, emergencyReviewSlug } from '@/data/emergencies';
 
 /** Everything an editor can verify: topic reviews plus standalone emergency protocols (review slug em-<id>). */
@@ -51,7 +51,7 @@ export default function AdminPage() {
         ) : (
           <>
             <AccountCard />
-            <ReaderProblems />
+            <ReportsInbox />
             <div className="flex gap-2">
               <Chip active={filter === 'pending'} onClick={() => setFilter('pending')}>Not verified</Chip>
               <Chip active={filter === 'verified'} onClick={() => setFilter('verified')}>Verified</Chip>
@@ -144,20 +144,129 @@ function SetupCard() {
   );
 }
 
-/** Problems reported by readers through "Help verify", newest first. */
-function ReaderProblems() {
-  const { allProblems } = useReaderChecks();
-  if (!allProblems.length) return null;
+/** Plain text an admin pastes into the Claude chat so Claude can fix the topic. */
+function claudeRequest(r: Report): string {
+  const v = verifiable(r.topic_slug);
+  const link = `${window.location.origin}${import.meta.env.BASE_URL}${(v?.to ?? `/topics/${r.topic_slug}`).replace(/^\//, '')}`;
+  return [
+    'ObGynVault reader report: please check and fix.',
+    `Topic: ${v?.title ?? r.topic_slug} (slug ${r.topic_slug})`,
+    `Link: ${link}`,
+    `Reported: ${new Date(r.created_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}`,
+    `Report id: ${r.id} (reportAt ${r.created_at})`,
+    `What the reader wrote: "${r.note ?? ''}"`,
+    '',
+    'Check it against the cited guideline, fix the topic text if the report is right, flag changed lines as not yet verified, record it in src/data/reportFixes.ts, and tell me what changed (or why no change is needed).',
+  ].join('\n');
+}
+
+const TABS = [
+  { key: 'open', label: 'Open' },
+  { key: 'fixed', label: 'Done by Claude' },
+  { key: 'closed', label: 'Closed' },
+] as const;
+
+/**
+ * Reader reports inbox. Problems sent from "Verify this topic" land here. Claude reads open reports
+ * every day and fixes them in the topic text (they then show as "Fixed by Claude"); an editor checks
+ * the change and closes the report. "Copy for Claude" sends one straight away. Close and Reopen both undo.
+ */
+function ReportsInbox() {
+  const { reports, closeReport, reopenReport } = useReaderChecks();
+  const toast = useToast();
+  const count = (k: Report['state']) => reports.filter((r) => r.state === k).length;
+  const [tab, setTab] = useState<Report['state']>(() => (count('open') ? 'open' : count('fixed') ? 'fixed' : 'open'));
+  const [busy, setBusy] = useState<string | null>(null);
+  const list = reports.filter((r) => r.state === tab);
+
+  const copy = async (r: Report) => {
+    try {
+      await navigator.clipboard.writeText(claudeRequest(r));
+      toast('Copied. Paste it in your Claude chat.');
+    } catch {
+      toast('Could not copy on this device.');
+    }
+  };
+  const act = async (r: Report, close: boolean) => {
+    setBusy(r.id);
+    const err = close ? await closeReport(r) : await reopenReport(r);
+    setBusy(null);
+    if (err) return toast(err);
+    const title = verifiable(r.topic_slug)?.title ?? r.topic_slug;
+    toast(close ? `Closed: ${title}` : `Reopened: ${title}`, {
+      undo: () => void (close ? reopenReport(r) : closeReport(r)).then((e) => toast(e ?? 'Undone.')),
+    });
+  };
+
   return (
-    <section className="space-y-2 rounded-2xl bg-alert-50 p-4 ring-1 ring-alert/20">
-      <h2 className="text-sm font-bold uppercase tracking-wide text-alert">Reader-reported problems ({allProblems.length})</h2>
-      {allProblems.map((p) => (
-        <Link key={`${p.topic_slug}-${p.user_id}`} to={verifiable(p.topic_slug)?.to ?? `/topics/${p.topic_slug}`} className="block rounded-xl bg-surface p-3 text-sm ring-1 ring-navy-100">
-          <span className="block font-bold text-navy">{verifiable(p.topic_slug)?.title ?? p.topic_slug}</span>
-          <span className="block text-navy-700">{p.note}</span>
-          <span className="block text-xs text-navy-400">{p.reader_name ?? 'Reader'} · {new Date(p.created_at).toLocaleDateString('en-IN')}</span>
-        </Link>
-      ))}
+    <section className="space-y-3 rounded-2xl bg-surface p-4 shadow-card ring-1 ring-navy-100/60">
+      <div className="flex items-start gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-alert-50 text-alert">
+          <Flag className="size-5" aria-hidden />
+        </span>
+        <div className="min-w-0">
+          <h2 className="text-[15px] font-extrabold text-navy">Reader reports</h2>
+          <p className="text-[13px] leading-snug text-navy-500">Claude checks new reports every evening and fixes the topic. You only check the fix and close it.</p>
+        </div>
+      </div>
+      <div className="flex gap-2 overflow-x-auto">
+        {TABS.map((t) => (
+          <Chip key={t.key} active={tab === t.key} onClick={() => setTab(t.key)}>
+            {t.label}
+            <span className={tab === t.key ? 'opacity-80' : t.key === 'open' && count('open') ? 'font-bold text-alert' : 'text-navy-400'}>{count(t.key)}</span>
+          </Chip>
+        ))}
+      </div>
+      {list.length === 0 ? (
+        <p className="rounded-xl bg-canvas px-3 py-4 text-center text-sm text-navy-500">
+          {tab === 'open' ? 'No open reports. All clear.' : tab === 'fixed' ? 'Nothing waiting for your check.' : 'No closed reports yet.'}
+        </p>
+      ) : (
+        <div className="space-y-2.5">
+          {list.map((r) => {
+            const v = verifiable(r.topic_slug);
+            return (
+              <article key={r.id} className="space-y-2.5 rounded-xl bg-canvas p-3.5 ring-1 ring-navy-100">
+                <div>
+                  <Link to={v?.to ?? `/topics/${r.topic_slug}`} className="line-clamp-2 text-[15px] font-bold text-navy hover:text-teal-700">
+                    {v?.title ?? r.topic_slug}
+                  </Link>
+                  <p className="text-xs text-navy-400">
+                    {r.reader_name ?? 'Reader'} · {new Date(r.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                  </p>
+                </div>
+                <p className="whitespace-pre-line border-l-2 border-alert/40 pl-3 text-[15px] leading-relaxed text-navy-700">{r.note}</p>
+                {r.fix && (
+                  <div className="flex gap-2 rounded-lg bg-teal-50 p-2.5 text-[13px] leading-snug text-teal-800 ring-1 ring-teal-100">
+                    <Bot className="mt-0.5 size-4 shrink-0" aria-hidden />
+                    <span>
+                      <span className="font-bold">Claude, {new Date(r.fix.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}:</span> {r.fix.summary}
+                    </span>
+                  </div>
+                )}
+                <div className="flex gap-2">
+                  {r.state === 'closed' ? (
+                    <button type="button" disabled={busy === r.id} onClick={() => act(r, false)} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold text-navy-600 ring-1 ring-navy-100 disabled:opacity-60">
+                      <RotateCcw className="size-4" aria-hidden /> Reopen
+                    </button>
+                  ) : (
+                    <>
+                      {r.state === 'open' && (
+                        <button type="button" onClick={() => copy(r)} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-surface px-3 py-2 text-sm font-bold text-teal-700 ring-1 ring-teal/30">
+                          <Copy className="size-4" aria-hidden /> Copy for Claude
+                        </button>
+                      )}
+                      <button type="button" disabled={busy === r.id} onClick={() => act(r, true)} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-solid px-3 py-2 text-sm font-bold text-white disabled:opacity-60">
+                        <CheckCircle2 className="size-4" aria-hidden /> {r.state === 'fixed' ? 'Fix is right, close' : 'Close'}
+                      </button>
+                    </>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
     </section>
   );
 }
