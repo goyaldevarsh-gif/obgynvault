@@ -76,7 +76,9 @@ export default function AdminPage() {
 function ReviewRow({ slug, title, to }: { slug: string; title: string; to: string }) {
   const { latest, submit, statusFor, hasOpenUpdate } = useReviews();
   const toast = useToast();
-  const checks = useReaderChecks().summary(slug);
+  const { summary, reports } = useReaderChecks();
+  const checks = summary(slug);
+  const openProblems = reports.filter((r) => r.topic_slug === slug && r.state !== 'closed').length;
   const verified = statusFor(slug, 'draft') === 'verified';
   const openUpdate = hasOpenUpdate(slug);
   const [busy, setBusy] = useState(false);
@@ -110,7 +112,7 @@ function ReviewRow({ slug, title, to }: { slug: string; title: string; to: strin
         <Link to={to} className="block line-clamp-2 text-[15px] font-bold text-navy hover:text-teal-700">{title}</Link>
         <p className={`text-xs ${verified ? 'font-semibold text-teal-700' : 'text-navy-500'}`}>{verified ? 'Verified' : openUpdate && latest.get(slug)?.status === 'verified' ? 'New guideline lines to verify' : 'Not verified yet'}
           {checks.matches > 0 && <span className="font-normal text-navy-400"> · {checks.matches} reader check{checks.matches === 1 ? '' : 's'}</span>}
-          {checks.problems.length > 0 && <span className="font-semibold text-alert"> · {checks.problems.length} problem{checks.problems.length === 1 ? '' : 's'}</span>}
+          {openProblems > 0 && <span className="font-semibold text-alert"> · {openProblems} report{openProblems === 1 ? '' : 's'}</span>}
         </p>
         {error && <p className="mt-1 text-xs font-semibold text-alert">{error}</p>}
       </div>
@@ -252,11 +254,11 @@ function ReportsInbox() {
                   ) : (
                     <>
                       {r.state === 'open' && (
-                        <button type="button" onClick={() => copy(r)} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-surface px-3 py-2 text-sm font-bold text-teal-700 ring-1 ring-teal/30">
+                        <button type="button" onClick={() => copy(r)} className="flex flex-[1.4] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-surface px-3 py-2.5 text-sm font-bold text-teal-700 ring-1 ring-teal/30">
                           <Copy className="size-4" aria-hidden /> Copy for Claude
                         </button>
                       )}
-                      <button type="button" disabled={busy === r.id} onClick={() => act(r, true)} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-solid px-3 py-2 text-sm font-bold text-white disabled:opacity-60">
+                      <button type="button" disabled={busy === r.id} onClick={() => act(r, true)} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-teal-solid px-3 py-2.5 text-sm font-bold text-white disabled:opacity-60">
                         <CheckCircle2 className="size-4" aria-hidden /> {r.state === 'fixed' ? 'Fix is right, close' : 'Close'}
                       </button>
                     </>
