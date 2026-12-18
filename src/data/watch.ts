@@ -27,6 +27,12 @@ export interface FeedItem {
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
   lastChecked: '2026-12-17',
   pending: {
+    'antenatal-care': {
+      guidelineId: 'isuog-11-14-2023',
+      note: 'Reader report: ISUOG 2023 11–14-week scan (NT, nasal bone) added to Ultrasound.',
+      detected: '2026-12-18',
+      changes: ['ISUOG 11–14-week scan at 11+0–14+0 weeks, CRL 45–84 mm; NT technique; nasal bone as additional marker'],
+    },
     'placenta-accreta-spectrum': {
       guidelineId: 'rcog-gtg-27a-2026',
       note: 'RCOG GTG 27a 2026 update (June 2026) replaces 2018; PAS timing, steroids, cell salvage, MRI and risk factors updated from the PMC copy.',
@@ -96,6 +102,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'report-anc-isuog-2026-12-18', date: '2026-12-18', kind: 'topic', title: 'Antenatal care: ISUOG 11–14-week scan added', body: 'From a reader report: scan window 11+0–14+0 weeks (CRL 45–84 mm), NT technique and nasal bone per ISUOG 2023. Not yet verified.', to: '/topics/antenatal-care' },
   { id: 'guideline-rcog-gtg27a-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'RCOG Placenta Praevia & PAS (GTG 27a) 2026 update', body: 'PAS birth now 36+1–37+0 weeks, praevia no later than 37+6, steroids 24+0–34+6, cell salvage Grade B, wider PAS risk factors. Not yet verified.', to: '/topics/placenta-accreta-spectrum' },
   { id: 'guideline-rcog-gtg27a-aph-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'Praevia timing and steroids updated (RCOG 2026)', body: 'Antepartum haemorrhage topic: praevia birth no later than 37+6 weeks and steroids 24+0–34+6 weeks per the new GTG 27a. Not yet verified.', to: '/topics/antepartum-haemorrhage' },
   { id: 'guideline-nice-ng126-antid-ectopic-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'NICE anti-D: none before 12 weeks (ectopic)', body: 'NICE NG126 June 2026: no anti-D up to 11+6 weeks; at least 250 IU at 12+0–12+6 weeks. Not yet verified.', to: '/topics/ectopic-pregnancy' },

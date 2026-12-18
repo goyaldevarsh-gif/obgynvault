@@ -11,7 +11,7 @@ import {
   signOut,
 } from 'firebase/auth';
 import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, Timestamp } from 'firebase/firestore';
-import type { Backend, ReaderCheck, Role, ReviewRecord } from './types';
+import type { Backend, ReaderCheck, ReportStatus, Role, ReviewRecord } from './types';
 
 const EMAIL_KEY = 'obgynvault.signin-email';
 
@@ -21,6 +21,7 @@ const EMAIL_KEY = 'obgynvault.signin-email';
  *   vaults/{uid}        { data, updatedAt }     owner only
  *   topicReviews/{id}   { topicSlug, status, comment, reviewerId, reviewerName, createdAt }   public read, editors write
  *   readerChecks/{slug}__{uid}  { topicSlug, uid, verdict, note, readerName, createdAt }   public read, each reader writes own
+ *   reportStatus/{slug}__{uid}  { topicSlug, reportAt, closedBy, closedAt }   public read, editors write (closed problem reports)
  */
 /** Gemini model for the AI Assistant (Gemini Developer API via Firebase AI Logic; Flash-Lite needs no billing). */
 export const AI_MODEL = 'gemini-3.5-flash-lite';
@@ -36,6 +37,8 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
   }
   const auth = getAuth(app);
   const db = getFirestore(app);
+  // Closing reports needs the reportStatus rule; until firestore.rules is re-published, say so plainly.
+  const permissionHint = (m: string) => (/permission/i.test(m) ? 'Could not save: publish the updated firestore.rules in the Firebase console first.' : m);
   const msg = (e: unknown) => (e instanceof Error ? e.message.replace(/^Firebase: /, '') : 'Something went wrong.');
 
   // Complete an email-link sign-in when the user opens the link.
@@ -165,6 +168,30 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
         return null;
       } catch (e) {
         return msg(e);
+      }
+    },
+    async listReportStatus() {
+      const snap = await getDocs(collection(db, 'reportStatus'));
+      return snap.docs.map((d): ReportStatus => {
+        const x = d.data();
+        const at = x.closedAt instanceof Timestamp ? x.closedAt.toDate().toISOString() : new Date().toISOString();
+        return { id: d.id, report_at: x.reportAt, closed_at: at };
+      });
+    },
+    async closeReport(r) {
+      try {
+        await setDoc(doc(db, 'reportStatus', r.id), { topicSlug: r.slug, reportAt: r.reportAt, closedBy: r.uid, closedAt: serverTimestamp() });
+        return null;
+      } catch (e) {
+        return permissionHint(msg(e));
+      }
+    },
+    async reopenReport(id) {
+      try {
+        await deleteDoc(doc(db, 'reportStatus', id));
+        return null;
+      } catch (e) {
+        return permissionHint(msg(e));
       }
     },
     async addReview(r) {

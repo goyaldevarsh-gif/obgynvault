@@ -18,10 +18,11 @@ const I = 'icmr-stw-anc';
 const N = 'nice-ng201';
 const W = 'who-anc-2016';
 const US = 'aafp-prenatal-2023';
+const IS = 'isuog-11-14-2023';
 
 export const antenatalCare: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-18',
   overview:
     'Routine antenatal care aims to keep a low-risk pregnancy healthy and to pick out women who need specialist care. Indian national guidance asks for at least four visits (first within 12 weeks), plus a doctor checkup under PMSMA on the 9th of every month; WHO recommends at least eight contacts and NICE ten for a first pregnancy. At booking, check Hb, blood group and Rh, urine, HIV, syphilis and hepatitis B, and screen for GDM (DIPSI in India). Every woman should get folic acid early, iron-folic acid from the second trimester, calcium, and two doses of Td (or one booster). At each visit check weight, BP, urine protein, fundal height and fetal heart, and teach the danger signs. Indian, WHO, UK and US advice differs on number of visits, scans, supplement doses and fetal movement counting; these differences are shown side by side below.',
   keyPoints: [
@@ -99,17 +100,29 @@ export const antenatalCare: Partial<Topic> = {
       body: [
         {
           text: 'Routine scans recommended:',
-          refs: [{ guidelineId: N, locator: '1.2.14–1.2.15' }, { guidelineId: W, locator: 'B.2.4' }, { guidelineId: I }, { guidelineId: P }, { guidelineId: US }],
+          refs: [{ guidelineId: N, locator: '1.2.14–1.2.15' }, { guidelineId: W, locator: 'B.2.4' }, { guidelineId: I }, { guidelineId: P }, { guidelineId: US }, { guidelineId: IS, locator: 'General considerations' }],
           table: {
             columns: ['Source', 'Scans'],
             rows: [
               ['NICE', '11+2–14+1 wk (dating, multiples, combined screening if chosen); 18+0–20+6 wk (anomaly, placenta)'],
+              ['ISUOG', '11–14-week scan at 11+0–14+0 wk (CRL 45–84 mm): viability, dating, number of fetuses, NT, early anatomy'],
               ['WHO', 'One scan before 24 weeks'],
               ['ICMR STW', 'Level II scan at 18–20 weeks (desirable)'],
               ['PMSMA', 'One scan in the 2nd or 3rd trimester for all'],
               ['US (AAFP)', 'Anatomy scan at 18–22 weeks; aneuploidy screening offered to all; cfDNA from 10 weeks'],
             ],
           },
+        },
+        {
+          heading: '11–14-week scan (ISUOG): NT and nasal bone',
+          text: 'Do the scan at 11+0–14+0 weeks and date the pregnancy by the best-quality CRL between 45 and 84 mm. NT measurement is part of the screening protocol and should be done only by trained staff: fetus in a neutral position, image magnified so calipers move in 0.1 mm steps, cross calipers on the echogenic margins, three measurements with the largest used for risk. NT cut-offs and follow-up follow local protocol.',
+          refs: [{ guidelineId: IS, locator: 'General considerations; Crown–rump length; Nuchal translucency' }],
+          update: { date: '2026-12-18', guidelineId: IS },
+        },
+        {
+          text: 'Nasal bone is an additional marker, not a minimum requirement: it needs extra skill. It is absent or hypoplastic when it is not more echogenic than the skin over it.',
+          refs: [{ guidelineId: IS, locator: 'Additional ultrasound markers' }],
+          update: { date: '2026-12-18', guidelineId: IS },
         },
         { text: 'Do not routinely scan after 28 weeks in an uncomplicated singleton pregnancy. WHO advises against routine Doppler and routine antenatal CTG.', refs: [{ guidelineId: N, locator: '1.2.33' }, { guidelineId: W, locator: 'B.2.3, B.2.5' }] },
         { text: 'After 36 weeks, check presentation by palpation; if breech is suspected, confirm by scan and offer external cephalic version.', refs: [{ guidelineId: N, locator: '1.2.36–1.2.38' }] },
@@ -258,5 +271,5 @@ export const antenatalCare: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Sources read on 27 Nov 2026: MoHFW ANC/SBA guidelines 2010 (about 91% read) and MO handbook 2009, PMSMA guidelines (year not printed), the MoHFW calcium guideline 2014, the ICMR STW (Dec 2025), NICE NG201 (recommendations page and most of the PDF) and the WHO 2016 executive summary. WHO contact timings and some doses come from a Harvard SPH briefing, not the full WHO document. US practice comes from the AAFP 2023 review because ACOG documents are paywalled. No FOGSI or ICOG antenatal document, the NICE week-by-week schedule, the MoHFW 2018 GDM guideline or the MoHFW Td notification was read. Check all numbers against the originals.',
+    'Sources read on 27 Nov 2026: MoHFW ANC/SBA guidelines 2010 (about 91% read) and MO handbook 2009, PMSMA guidelines (year not printed), the MoHFW calcium guideline 2014, the ICMR STW (Dec 2025), NICE NG201 (recommendations page and most of the PDF) and the WHO 2016 executive summary. WHO contact timings and some doses come from a Harvard SPH briefing, not the full WHO document. US practice comes from the AAFP 2023 review because ACOG documents are paywalled. No FOGSI or ICOG antenatal document, the NICE week-by-week schedule, the MoHFW 2018 GDM guideline or the MoHFW Td notification was read. Check all numbers against the originals. 18 Dec 2026 (reader report): added the ISUOG 2023 11–14-week scan guideline (window, CRL, NT technique, nasal bone), read from the ISUOG PDF; not yet verified.',
 };

@@ -30,6 +30,14 @@ export interface ReaderCheck {
   created_at: string;
 }
 
+/** An editor closed a reader's problem report. Tied to the report's own time, so a new report from the same reader reopens it. */
+export interface ReportStatus {
+  /** Same id as the reader check: `<slug>__<uid>`. */
+  id: string;
+  report_at: string;
+  closed_at: string;
+}
+
 export interface Backend {
   /** Calls back with the signed-in user (or null) now and on every change. Returns an unsubscribe. */
   onUser(cb: (u: BackendUser | null) => void): () => void;
@@ -46,6 +54,10 @@ export interface Backend {
   setReaderCheck(c: { slug: string; uid: string; verdict: CheckVerdict; note: string | null; name: string | null }): Promise<string | null>;
   /** Removes the reader's own check (used by Undo). */
   deleteReaderCheck(slug: string, uid: string): Promise<string | null>;
+  /** Closed reader reports (public read, editors write). */
+  listReportStatus(): Promise<ReportStatus[]>;
+  closeReport(r: { id: string; slug: string; reportAt: string; uid: string }): Promise<string | null>;
+  reopenReport(id: string): Promise<string | null>;
   /** True when App Check (reCAPTCHA Enterprise) is configured, which Firebase AI Logic requires. */
   aiReady: boolean;
   /** Asks Gemini (Firebase AI Logic) with a system instruction. Returns the answer text or an error. */

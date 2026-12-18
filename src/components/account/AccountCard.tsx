@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { useAuth } from '@/store/AuthContext';
 import { useVault } from '@/store/VaultContext';
+import { useReaderChecks } from '@/store/ReaderChecksContext';
 
 /** Sign-in and sync status. Hidden entirely when the backend is not configured. */
 export function AccountCard() {
   const auth = useAuth();
   const { sync, syncError } = useVault();
+  const { needsAttention } = useReaderChecks();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,6 +52,11 @@ export function AccountCard() {
         {auth.role === 'admin' || auth.role === 'editor' ? (
           <Link to="/tools/admin" className="flex items-center gap-1 rounded-full bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-700 ring-1 ring-teal-100 hover:bg-teal-100">
             <ShieldCheck className="size-3.5" aria-hidden /> Admin
+            {needsAttention > 0 && (
+              <span className="grid min-w-4 place-items-center rounded-full bg-alert-solid px-1 text-[10px] leading-4 text-white" aria-label={`${needsAttention} reader report${needsAttention === 1 ? '' : 's'}`}>
+                {needsAttention}
+              </span>
+            )}
           </Link>
         ) : null}
         <button type="button" onClick={() => auth.signOut()} className="flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold text-navy-600 ring-1 ring-navy-100 hover:bg-navy-50">
