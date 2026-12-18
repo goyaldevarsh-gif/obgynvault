@@ -94,7 +94,7 @@ export function ReaderChecksProvider({ children }: { children: ReactNode }) {
       const b = await getBackend();
       if (!b || !userId) return 'Please sign in first.';
       const err = prev
-        ? await b.setReaderCheck({ slug, uid: userId, verdict: prev.verdict, note: prev.note, name: prev.reader_name })
+        ? await b.setReaderCheck({ slug, uid: userId, verdict: prev.verdict, note: prev.note, name: prev.reader_name, createdAt: prev.created_at })
         : await b.deleteReaderCheck(slug, userId);
       if (!err) setTick((t) => t + 1);
       return err;

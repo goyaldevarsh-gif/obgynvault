@@ -15,3 +15,15 @@ export function localDay(iso: string): string {
 export function updateCleared(review: ReviewRecord | undefined, since: string): boolean {
   return !!review && review.status === 'verified' && localDay(review.created_at) >= since;
 }
+
+/** Comment written by Undo when it puts back an earlier verification; the date keeps that verification's own day. */
+export const undoRestoreComment = (verifiedAt: string) => `Undo: restored verification of ${verifiedAt}`;
+const RESTORED = /^Undo: restored verification of (\S+)$/;
+/**
+ * The review log is append-only, so Undo of "Verify new lines" adds a fresh `verified` record. Give it the date of
+ * the verification it restores: otherwise it would count as a new check and wrongly clear the newer guideline lines.
+ */
+export function restoredDate(r: ReviewRecord): ReviewRecord {
+  const m = r.status === 'verified' && r.comment ? RESTORED.exec(r.comment) : null;
+  return m && !Number.isNaN(new Date(m[1]).getTime()) ? { ...r, created_at: m[1] } : r;
+}
