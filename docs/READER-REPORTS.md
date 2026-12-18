@@ -7,7 +7,7 @@ Readers report problems from **Verify this topic → Found a problem**. Each rep
 
 1. **Daily job** (scheduled task "ObGynVault reader reports (daily)"): Claude reads all reports straight from Firestore,
    fixes open ones in the topic text and pushes to `main`. No setup or secret needed, because `readerChecks` and
-   `reportStatus` are public-read.
+   `topicReviews` are public-read.
 2. **Right away**: an admin taps **Copy for Claude** on a report and pastes it into the Claude chat.
 
 ## Reading reports (no auth needed)
@@ -16,11 +16,15 @@ Readers report problems from **Verify this topic → Found a problem**. Each rep
 KEY=$(grep -o 'VITE_FIREBASE_API_KEY: "[^"]*"' .github/workflows/deploy.yml | cut -d'"' -f2)
 BASE="https://firestore.googleapis.com/v1/projects/obgynvault-a4c7f/databases/(default)/documents"
 curl -s "$BASE/readerChecks?pageSize=300&key=$KEY"   # verdict, note, topicSlug, createdAt
-curl -s "$BASE/reportStatus?pageSize=300&key=$KEY"   # closed reports: reportAt
+curl -s "$BASE/topicReviews?pageSize=300&key=$KEY"   # close/reopen events: topicSlug "report:<id>"
 ```
 
-A report is **open** when its verdict is `problem`, no `reportStatus/<id>` has the same `reportAt` as the report's
-`createdAt`, and `src/data/reportFixes.ts` has no entry with that id and the same `reportAt`.
+Closing a report is an append-only event in `topicReviews` (works with the rules already published, no console step):
+`topicSlug: "report:<slug>__<uid>"`, `status: "verified"` = closed with `comment` = the report's `createdAt`,
+`status: "in_review"` = reopened. The newest event per report wins (`src/lib/reportEvents.ts`).
+
+A report is **open** when its verdict is `problem`, its newest `report:<id>` event is not a close with the same
+`reportAt` as the report's `createdAt`, and `src/data/reportFixes.ts` has no entry with that id and the same `reportAt`.
 
 ## Fixing a report
 

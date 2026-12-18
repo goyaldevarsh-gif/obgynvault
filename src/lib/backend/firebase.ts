@@ -11,7 +11,8 @@ import {
   signOut,
 } from 'firebase/auth';
 import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc, Timestamp } from 'firebase/firestore';
-import type { Backend, ReaderCheck, ReportStatus, Role, ReviewRecord } from './types';
+import { isReportEvent, reportEventSlug, reportStatusFromEvents } from '@/lib/reportEvents';
+import type { Backend, ReaderCheck, Role, ReviewRecord } from './types';
 
 const EMAIL_KEY = 'obgynvault.signin-email';
 
@@ -21,7 +22,8 @@ const EMAIL_KEY = 'obgynvault.signin-email';
  *   vaults/{uid}        { data, updatedAt }     owner only
  *   topicReviews/{id}   { topicSlug, status, comment, reviewerId, reviewerName, createdAt }   public read, editors write
  *   readerChecks/{slug}__{uid}  { topicSlug, uid, verdict, note, readerName, createdAt }   public read, each reader writes own
- *   reportStatus/{slug}__{uid}  { topicSlug, reportAt, closedBy, closedAt }   public read, editors write (closed problem reports)
+ *   Report close/reopen events live in topicReviews too (topicSlug `report:<slug>__<uid>`), so they work with the
+ *   rules already published: no Firebase console step. See lib/reportEvents.ts.
  */
 /** Gemini model for the AI Assistant (Gemini Developer API via Firebase AI Logic; Flash-Lite needs no billing). */
 export const AI_MODEL = 'gemini-3.5-flash-lite';
@@ -37,8 +39,34 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
   }
   const auth = getAuth(app);
   const db = getFirestore(app);
-  // Closing reports needs the reportStatus rule; until firestore.rules is re-published, say so plainly.
-  const permissionHint = (m: string) => (/permission/i.test(m) ? 'Could not save: publish the updated firestore.rules in the Firebase console first.' : m);
+  const permissionHint = (m: string) => (/permission/i.test(m) ? 'Could not save: only an editor or admin can close reports.' : m);
+  /** The whole review log, newest first (topic reviews and report close/reopen events). */
+  const readReviewLog = async (): Promise<ReviewRecord[]> => {
+    const snap = await getDocs(collection(db, 'topicReviews'));
+    return snap.docs
+      .map((d): ReviewRecord => {
+        const x = d.data();
+        const at = x.createdAt instanceof Timestamp ? x.createdAt.toDate().toISOString() : new Date().toISOString();
+        return { topic_slug: x.topicSlug, status: x.status, comment: x.comment ?? null, reviewer_name: x.reviewerName ?? null, created_at: at };
+      })
+      .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+  };
+  /** Close ('verified', comment = the report's time) or reopen ('in_review') a reader report: append-only, like reviews. */
+  const addEvent = async (id: string, status: 'verified' | 'in_review', reportAt: string | null, uid: string) => {
+    try {
+      await addDoc(collection(db, 'topicReviews'), {
+        topicSlug: reportEventSlug(id),
+        status,
+        comment: reportAt,
+        reviewerId: uid,
+        reviewerName: auth.currentUser?.displayName ?? auth.currentUser?.email ?? null,
+        createdAt: serverTimestamp(),
+      });
+      return null;
+    } catch (e) {
+      return permissionHint(msg(e));
+    }
+  };
   const msg = (e: unknown) => (e instanceof Error ? e.message.replace(/^Firebase: /, '') : 'Something went wrong.');
 
   // Complete an email-link sign-in when the user opens the link.
@@ -130,14 +158,7 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
       }
     },
     async listReviews() {
-      const snap = await getDocs(collection(db, 'topicReviews'));
-      return snap.docs
-        .map((d): ReviewRecord => {
-          const x = d.data();
-          const at = x.createdAt instanceof Timestamp ? x.createdAt.toDate().toISOString() : new Date().toISOString();
-          return { topic_slug: x.topicSlug, status: x.status, comment: x.comment ?? null, reviewer_name: x.reviewerName ?? null, created_at: at };
-        })
-        .sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+      return (await readReviewLog()).filter((r) => !isReportEvent(r));
     },
     async listReaderChecks() {
       const snap = await getDocs(collection(db, 'readerChecks'));
@@ -171,28 +192,14 @@ export function createFirebaseBackend(config: { apiKey: string; authDomain: stri
       }
     },
     async listReportStatus() {
-      const snap = await getDocs(collection(db, 'reportStatus'));
-      return snap.docs.map((d): ReportStatus => {
-        const x = d.data();
-        const at = x.closedAt instanceof Timestamp ? x.closedAt.toDate().toISOString() : new Date().toISOString();
-        return { id: d.id, report_at: x.reportAt, closed_at: at };
-      });
+      return reportStatusFromEvents((await readReviewLog()).filter(isReportEvent));
     },
     async closeReport(r) {
-      try {
-        await setDoc(doc(db, 'reportStatus', r.id), { topicSlug: r.slug, reportAt: r.reportAt, closedBy: r.uid, closedAt: serverTimestamp() });
-        return null;
-      } catch (e) {
-        return permissionHint(msg(e));
-      }
+      return addEvent(r.id, 'verified', r.reportAt, r.uid);
     },
     async reopenReport(id) {
-      try {
-        await deleteDoc(doc(db, 'reportStatus', id));
-        return null;
-      } catch (e) {
-        return permissionHint(msg(e));
-      }
+      const uid = auth.currentUser?.uid;
+      return uid ? addEvent(id, 'in_review', null, uid) : 'Please sign in first.';
     },
     async addReview(r) {
       try {
