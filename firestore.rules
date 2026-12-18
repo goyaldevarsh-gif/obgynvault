@@ -32,17 +32,8 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
-    // Closed reader reports: id matches the reader check (slug__uid). Anyone can read; editors close and reopen.
-    match /reportStatus/{id} {
-      allow read: if true;
-      allow create, update: if isEditor()
-        && request.resource.data.closedBy == request.auth.uid
-        && request.resource.data.reportAt is string
-        && id.matches(request.resource.data.topicSlug + '__.+');
-      allow delete: if isEditor();
-    }
-
     // Clinical review log: everyone can read statuses; editors add entries in their own name; nobody edits history.
+    // Reader-report close/reopen events are entries here too (topicSlug "report:<slug>__<uid>"), see src/lib/reportEvents.ts.
     match /topicReviews/{id} {
       allow read: if true;
       allow create: if isEditor()
