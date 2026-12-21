@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { getGuideline, getSource } from '@/data';
-import { ArrowDown, RefreshCcw } from 'lucide-react';
+import { ArrowDown, ExternalLink, RefreshCcw } from 'lucide-react';
+import { sourceHref } from '@/lib/sourceLink';
 import { formatDate } from '@/lib/format';
 import { SOURCE_TINT, tintStyle } from '@/lib/sourceColor';
 import type { Citation, CitedPoint, FlowChart } from '@/types/content';
@@ -21,16 +22,26 @@ export function CitationChips({ refs, inline = false }: { refs?: Citation[]; inl
     <span className={inline ? 'ml-1 inline-flex flex-wrap gap-1 align-middle' : 'mt-1.5 flex flex-wrap gap-1.5'}>
       {refs.map((c) => {
         const p = citeParts(c);
+        const ext = sourceHref(c.guidelineId, c.locator);
         return (
-          <Link
-            key={`${c.guidelineId}-${c.locator ?? ''}`}
-            to={`/guidelines/${c.guidelineId}`}
-            style={tintStyle(p.color)}
-            className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium leading-4 transition hover:brightness-95 ${SOURCE_TINT}`}
-          >
-            <span className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: p.color }} aria-hidden />
-            <span><b className="font-extrabold">{p.source}</b>{p.rest}</span>
-          </Link>
+          <span key={`${c.guidelineId}-${c.locator ?? ''}`} style={tintStyle(p.color)} className={`inline-flex items-center overflow-hidden rounded-md text-[11px] font-medium leading-4 ${SOURCE_TINT}`}>
+            <Link to={`/guidelines/${c.guidelineId}`} className="inline-flex items-center gap-1 px-1.5 py-0.5 transition hover:brightness-95">
+              <span className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: p.color }} aria-hidden />
+              <span><b className="font-extrabold">{p.source}</b>{p.rest}</span>
+            </Link>
+            {ext && (
+              <a
+                href={ext.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open ${p.source} source${c.locator ? ` (${c.locator})` : ''}`}
+                title={ext.exactPage ? 'Open the cited page' : `Open the guideline${c.locator ? `; look for ${c.locator}` : ''}`}
+                className="grid place-items-center self-stretch border-l border-black/10 px-1 transition hover:brightness-95 dark:border-white/15"
+              >
+                <ExternalLink className="size-3" aria-hidden />
+              </a>
+            )}
+          </span>
         );
       })}
     </span>

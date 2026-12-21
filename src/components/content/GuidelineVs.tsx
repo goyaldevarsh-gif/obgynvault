@@ -7,6 +7,8 @@ import { cx } from '@/lib/format';
 import { Chip, Picker } from '@/components/ui';
 import { SourceBadge } from './SourceBadge';
 import { UnverifiedUpdate } from './CitedText';
+import { SourceRef } from './SourceRef';
+import { figureVerdict, markFigures } from '@/lib/sourceLink';
 
 const short = (gid: string) => {
   const g = getGuideline(gid);
@@ -40,8 +42,28 @@ function Line({ it, gid, slug }: { it: DigestItem; gid?: string; slug: string })
     <li className={cx('rounded-xl px-3 py-2.5 ring-1', gid ? 'bg-surface ring-navy-100/80' : 'bg-teal-50/70 ring-teal/25')} style={color ? { boxShadow: `inset 3px 0 0 ${color}` } : undefined}>
       {it.update && <UnverifiedUpdate update={it.update} slug={slug} />}
       <p className="prose-read-sm text-navy-700">{it.text}</p>
-      {it.locators.length > 0 && <p className="mt-1 text-[11px] font-semibold text-navy-400">{it.locators.join('; ')}</p>}
+      {(it.locators.length > 0 || gid) && gid ? <SourceRef guidelineId={gid} locators={it.locators} className="mt-1" /> : it.locators.length > 0 && <p className="mt-1 text-[11px] font-semibold text-navy-400">{it.locators.join('; ')}</p>}
     </li>
+  );
+}
+
+const rank = (v: 'same' | 'differ' | null) => (v === 'differ' ? 0 : v === 'same' ? 2 : 1);
+
+/** Statement text with its figures (doses, thresholds, timings) marked: amber if the other guideline does not state the same figure. */
+function Figures({ text, other }: { text: string; other?: string }) {
+  if (!other) return <>{text}</>;
+  return (
+    <>
+      {markFigures(text, other).map((r, i) =>
+        r.fig ? (
+          <mark key={i} className={cx('rounded px-0.5 font-bold', r.fig === 'diff' ? 'bg-amber-100 text-amber-800' : 'bg-teal-50 text-teal-800 dark:text-teal-200')}>
+            {r.t}
+          </mark>
+        ) : (
+          <span key={i}>{r.t}</span>
+        ),
+      )}
+    </>
   );
 }
 
@@ -59,6 +81,11 @@ export function GuidelineVs({ slug, a, b, onChange }: { slug: string; a: string;
     if (side === 'a') onChange(v, v === b ? a : b);
     else onChange(v === a ? b : a, v);
   };
+  const questions = data.questions
+    .map((q) => ({ ...q, verdict: q.a && q.b ? figureVerdict(q.a.text, q.b.text) : null }))
+    .sort((x, y) => rank(x.verdict) - rank(y.verdict));
+  const nDiffer = questions.filter((q) => q.verdict === 'differ').length;
+  const nSame = questions.filter((q) => q.verdict === 'same').length;
   const blocks = data.blocks.filter((x) => !diffOnly || x.onlyA.length || x.onlyB.length);
 
   return (
@@ -93,31 +120,43 @@ export function GuidelineVs({ slug, a, b, onChange }: { slug: string; a: string;
         <Chip active={!diffOnly} onClick={() => setDiffOnly(false)}>Everything</Chip>
       </div>
 
-      {data.questions.length > 0 && (
+      {questions.length > 0 && (
         <section className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-amber/30">
           <h3 className="flex items-center gap-2 border-b border-navy-100 bg-amber-50 px-4 py-2.5 text-[15px] font-extrabold text-navy">
-            <Scale className="size-5 text-amber-700" aria-hidden /> Where they differ: key questions
+            <Scale className="size-5 text-amber-700" aria-hidden /> Key questions side by side
           </h3>
+          {(nDiffer > 0 || nSame > 0) && (
+            <p className="border-b border-navy-100 px-4 py-2 text-[12.5px] leading-snug text-navy-500">
+              {nDiffer > 0 && <b className="text-amber-700">{nDiffer} with different figures</b>}
+              {nDiffer > 0 && nSame > 0 && ' · '}
+              {nSame > 0 && <b className="text-teal-800 dark:text-teal-200">{nSame} with the same figures</b>}
+              . <mark className="rounded bg-amber-100 px-0.5 font-bold text-amber-800">Amber</mark> = a figure the other guideline does not state.
+            </p>
+          )}
           <ul className="divide-y divide-navy-100">
-            {data.questions.map((q) => (
+            {questions.map((q) => (
               <li key={q.domain} className="space-y-2 px-4 py-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <h4 className="text-[14.5px] font-bold text-navy">{q.domain}</h4>
+                  {q.verdict === 'differ' && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800">Figures differ</span>}
+                  {q.verdict === 'same' && <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] font-bold text-teal-800 dark:text-teal-200">Same figures</span>}
                   {(!q.a || !q.b) && (
-                    <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-800 ring-1 ring-amber/30">
+                    <span className="rounded-full bg-canvas px-2 py-0.5 text-[11px] font-bold text-navy-500 ring-1 ring-navy-100">
                       Only {short(q.a ? a : b)} addresses this
                     </span>
                   )}
                 </div>
-                {([['a', q.a, ga], ['b', q.b, gb]] as const).map(([side, it, g]) => (
-                  <div key={side} className="space-y-1 md:grid md:grid-cols-[110px_1fr] md:gap-2.5 md:space-y-0">
-                    <span className="block md:pt-0.5"><SourceBadge id={g.sourceId} /></span>
-                    <p className={cx('prose-read-sm', it ? 'text-navy-700' : 'text-navy-400')}>
-                      {it ? it.text : 'Not addressed in the parts read.'}
-                      {it?.locators[0] && <span className="ml-1 text-[11px] font-semibold text-navy-400">({it.locators[0]})</span>}
-                    </p>
-                  </div>
-                ))}
+                {([['a', q.a, ga, q.b], ['b', q.b, gb, q.a]] as const).map(([side, it, g, other]) =>
+                  it || q.a || q.b ? (
+                    <div key={side} className="space-y-1 md:grid md:grid-cols-[110px_1fr] md:gap-2.5 md:space-y-0">
+                      <span className="block md:pt-0.5"><SourceBadge id={g.sourceId} /></span>
+                      <p className={cx('prose-read-sm', it ? 'text-navy-700' : 'text-navy-400')}>
+                        {it ? <Figures text={it.text} other={other?.text} /> : 'Not addressed in the parts read.'}
+                        {it && it.locators.length > 0 && <SourceRef guidelineId={g.id} locators={it.locators} className="ml-1.5 align-middle" />}
+                      </p>
+                    </div>
+                  ) : null,
+                )}
               </li>
             ))}
           </ul>
@@ -157,10 +196,10 @@ export function GuidelineVs({ slug, a, b, onChange }: { slug: string; a: string;
           </div>
         </section>
       ))}
-      {!blocks.length && !data.questions.length && <p className="py-6 text-center text-sm text-navy-500">No differences found between these two in this topic.</p>}
+      {!blocks.length && !questions.length && <p className="py-6 text-center text-sm text-navy-500">No differences found between these two in this topic.</p>}
 
       <p className="text-xs leading-relaxed text-navy-400">
-        Lines are matched by what they cite, not by meaning. &quot;Only&quot; means this topic quotes that guideline there and not the other one; the other guideline may still cover it in parts not read. Nothing is merged or averaged.
+        Lines are matched by what they cite, not by meaning. Figure marking compares numbers and units only, so read both wordings before judging whether they really agree. &quot;Only&quot; means this topic quotes that guideline there and not the other one; the other guideline may still cover it in parts not read. Nothing is merged or averaged.
       </p>
     </div>
   );

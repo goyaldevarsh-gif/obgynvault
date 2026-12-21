@@ -76,6 +76,9 @@ export default function GuidelineDetailPage() {
             <ExternalLink className="size-4" /> Official link not yet added
           </button>
         )}
+        <p className="-mt-2 px-1 text-center text-[12px] leading-snug text-navy-400">
+          {g.officialUrl ? "Opens the document's main page. The page or section for each statement is shown beside it above." : 'No public link yet. The section for each statement is shown beside it above.'}
+        </p>
         {topics.length > 0 && (
           <section>
             <h3 className="mb-2 text-sm font-bold text-navy">Related topics</h3>
