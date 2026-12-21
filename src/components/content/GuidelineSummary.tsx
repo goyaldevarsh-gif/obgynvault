@@ -7,6 +7,7 @@ import { useReviews } from '@/store/ReviewContext';
 import { useToast } from '@/store/ToastContext';
 import { cx } from '@/lib/format';
 import { UnverifiedUpdate } from './CitedText';
+import { SourceRef } from './SourceRef';
 
 /** Copy or share a guideline's summary as text (WhatsApp-friendly), always with sources and the verification note. */
 export function SummaryShareButtons({ guidelineId, slug, className }: { guidelineId: string; slug?: string; className?: string }) {
@@ -129,7 +130,8 @@ export function GuidelineSummary({
               </p>
               <div className="mt-1.5 flex items-center gap-3">
                 <p className="min-w-0 flex-1 text-[12px] leading-snug text-navy-400">
-                  {[it.locators.join('; '), it.alsoCites.length ? `also ${it.alsoCites.join(', ')}` : ''].filter(Boolean).join(' · ')}
+                  <SourceRef guidelineId={guidelineId} locators={it.locators} />
+                  {it.alsoCites.length > 0 && <span>{it.locators.length ? ' · ' : ''}also {it.alsoCites.join(', ')}</span>}
                   {it.extra && (
                     <span className="ml-1.5 inline-flex items-center gap-0.5 align-middle">
                       <Extra className="size-3.5" aria-hidden /> {it.extra}

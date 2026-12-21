@@ -13,3 +13,4 @@ export * from './TopicRow';
 export { SpecialtyIcon } from './SpecialtyIcon';
 export * from './GuidelineSummary';
 export * from './GuidelineVs';
+export * from './SourceRef';
