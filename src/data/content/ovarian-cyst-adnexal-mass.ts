@@ -140,6 +140,7 @@ export const ovarianCystAdnexalMass: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Two classic benign cysts (O-RADS 2)', text: 'Endometrioma and dermoid.', refs: [{ guidelineId: 'acr-orads-us-2022', locator: 'Categories' }], update: { date: '2026-12-25', guidelineId: 'acr-orads-us-2022' }, figure: { src: 'photo-endometrioma-dermoid.webp', alt: 'Two ultrasound scans: a, a round cyst with even grey contents; b, a cyst with bright patches inside', caption: 'a: endometrioma, one cyst with ground-glass contents. b: dermoid, with bright fat inside.', credit: { text: 'D’Amario et al., Cancers 2026 (image: Dr Gilda Di Paolo)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12784820/', licence: 'CC BY 4.0' } } },
       ],
     },
   ],

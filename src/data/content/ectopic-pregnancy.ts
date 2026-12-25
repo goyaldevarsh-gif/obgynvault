@@ -230,6 +230,7 @@ export const ectopicPregnancy: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Scar pregnancy on scan', text: 'Transvaginal scan, long section of the uterus.', refs: [{ guidelineId: 'lit-csp-2023', locator: 'Classification' }], update: { date: '2026-12-25', guidelineId: 'lit-csp-2023' }, figure: { src: 'photo-scar-pregnancy-tvs.webp', alt: 'Transvaginal ultrasound with an arrow on a small sac in the front lower wall of the uterus, a red line along the outer surface and a green line along the cavity', caption: 'Arrow: sac in the niche of the old scar. Red line: outer (serosal) surface, which the sac crosses. Green line: the uterine cavity, not involved.', credit: { text: 'Rudaitis et al., Acta Med Litu 2022', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9428636/', licence: 'CC BY 4.0' } } },
       ],
     },
     {

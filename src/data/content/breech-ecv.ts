@@ -44,6 +44,7 @@ export const breechEcv: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'What each type looks like', text: 'Look at the hips, knees and feet.', refs: [{ guidelineId: 'emedicine-breech', locator: 'Types' }], update: { date: '2026-12-25', guidelineId: 'emedicine-breech' }, figure: { src: 'fig-breech-types.webp', alt: 'Five drawings of a fetus in breech: complete with crossed feet by the buttocks, frank with legs straight up, single footling with one leg down, one leg up with the other foot by the buttocks, and kneeling', caption: 'Top left: complete. Top right: frank. Centre: footling. Bottom left and bottom right (knee): incomplete.', credit: { text: 'Alves et al., Rev Bras Ginecol Obstet 2024 (drawing: Felipe L. Starling)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11075396/', licence: 'CC BY 4.0' } } },
       ],
     },
     {
@@ -130,6 +131,7 @@ export const breechEcv: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Delivering the head', text: 'The two methods RCOG names.', refs: [{ guidelineId: R, locator: '§6.6–6.8' }], update: { date: '2026-12-25', guidelineId: R }, figure: { src: 'fig-breech-head.webp', alt: 'Left, Mauriceau-Smellie-Veit: one hand under the baby on the cheekbones, the other over the shoulders. Right, Piper forceps applied to the after-coming head while the body is held up', caption: 'Add suprapubic pressure to keep the head flexed. Cropped and put side by side.', credit: { text: 'Alves et al., Rev Bras Ginecol Obstet 2024 (drawings: Felipe L. Starling)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11075396/', licence: 'CC BY 4.0' } } },
         { heading: 'Head entrapment (mainly preterm)', text: 'Lateral cervical incisions at 2, 6 and 10 o’clock; at caesarean, extend the uterine incision.', refs: [{ guidelineId: R, locator: '§6.8' }] },
       ],
     },

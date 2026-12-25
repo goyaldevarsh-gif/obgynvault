@@ -86,6 +86,7 @@ export const pcos: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Polycystic ovary on scan', text: 'Count follicles through the whole ovary, not in one frame.', refs: [{ guidelineId: F, locator: '3.5, 3.7' }, { guidelineId: I, locator: '1.4.4–1.5.6' }], update: { date: '2026-12-25', guidelineId: F }, figure: { src: 'photo-pcom-tvs.webp', alt: 'Three ultrasound frames through one ovary with many small dark follicles, which lie around the edge in the third frame', caption: 'One polycystic ovary, scanned from its end (A) to its centre (C). At the centre the follicles lie around the edge. Cropped to panels A to C.', credit: { text: 'Lujan et al., Reprod Biol Endocrinol 2008', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2503984/', licence: 'CC BY 2.0' } } },
         { text: 'Do not use ultrasound within 8 years of menarche, and do not use AMH in adolescents.', refs: [{ guidelineId: F, locator: '3.5' }, { guidelineId: I, locator: '1.4.6, 1.5.4' }] },
         { heading: 'Adolescents', text: 'Both irregular cycles and hyperandrogenism are needed. Girls with features who do not meet the criteria (for example, hirsutism or acne not responding to treatment, persistent menstrual problems, significant weight gain) are "at risk" and should be reassessed at or before 8 years after menarche.', refs: [{ guidelineId: F, locator: 'p.11' }, { guidelineId: A }] },
         {

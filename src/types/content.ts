@@ -44,7 +44,7 @@ export interface Citation {
 }
 
 /** One statement shown to the user. Clinical statements must carry at least one citation. */
-/** Source and courtesy line under a figure. Needed for every image that was not made for this app. */
+/** Source and courtesy line under a figure. Needed for every image that was not made for this app; list one per panel for combined images. */
 export interface FigureCredit {
   text: string;
   /** Where the original can be seen. */
@@ -66,7 +66,7 @@ export interface CitedPoint {
    */
   flow?: FlowChart;
   /** Optional illustration: file in public/figures/, with a caption. `dark` = same figure drawn for dark mode. */
-  figure?: { src: string; dark?: string; alt: string; caption?: string; credit?: FigureCredit };
+  figure?: { src: string; dark?: string; alt: string; caption?: string; credit?: FigureCredit | FigureCredit[] };
   /**
    * Set by the weekly Guideline Watch job when this statement was added or changed from a new guideline.
    * Shown to readers as "Updated <date> · not yet verified" until a clinician removes it.

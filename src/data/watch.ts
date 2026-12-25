@@ -29,6 +29,15 @@ export interface FeedItem {
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
   lastChecked: '2026-12-17',
   pending: {
+    'anaemia-in-pregnancy': {
+      guidelineId: 'fogsi-ida-gcpr',
+      kind: 'addition',
+      note: 'Added: photo of a blood film in iron deficiency.',
+      detected: '2026-12-25',
+      changes: [
+        'Photo: blood film in iron deficiency',
+      ],
+    },
     'amenorrhoea-poi': {
       guidelineId: 'figo-ovulatory-2022',
       kind: 'addition',
@@ -50,10 +59,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'breech-ecv': {
       guidelineId: 'emedicine-breech',
       kind: 'addition',
-      note: 'Added: Types of breech.',
+      note: 'Added: Types of breech, pictures: breech types and delivery of the head.',
       detected: '2026-12-25',
       changes: [
         'Types of breech',
+        'Pictures: breech types and delivery of the head',
       ],
     },
     'cervical-screening': {
@@ -86,11 +96,12 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'endometriosis': {
       guidelineId: 'lit-equsum-2020',
       kind: 'addition',
-      note: 'Added: rASRM stages, #Enzian: map the disease.',
+      note: 'Added: rASRM stages, #Enzian: map the disease, photo: endometrioma on scan.',
       detected: '2026-12-25',
       changes: [
         'rASRM stages',
         '#Enzian: map the disease',
+        'Photo: endometrioma on scan',
       ],
     },
     'fetal-growth-restriction': {
@@ -114,10 +125,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'gestational-trophoblastic-disease': {
       guidelineId: 'lit-joyce-gtd-2022',
       kind: 'addition',
-      note: 'Added: Complete vs Partial Mole.',
+      note: 'Added: Complete vs Partial Mole, photos: complete mole.',
       detected: '2026-12-25',
       changes: [
         'Complete vs Partial Mole',
+        'Photos: complete mole',
       ],
     },
     'heart-disease-pregnancy': {
@@ -141,11 +153,12 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'infertility-evaluation': {
       guidelineId: 'lit-poseidon-2019',
       kind: 'addition',
-      note: 'Added: POSEIDON groups, Uterine anomalies.',
+      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan.',
       detected: '2026-12-25',
       changes: [
         'POSEIDON groups',
         'Uterine anomalies',
+        'Photos: uterine shapes on 3D scan',
       ],
     },
     'intrapartum-fever-sepsis': {
@@ -160,29 +173,32 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'ovarian-cyst-adnexal-mass': {
       guidelineId: 'rcog-gtg-62',
       kind: 'addition',
-      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022).',
+      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid.',
       detected: '2026-12-25',
       changes: [
         'Figure: IOTA simple rules',
         'O-RADS ultrasound (v2022)',
+        'Photos: endometrioma and dermoid',
       ],
     },
     'pcos': {
       guidelineId: 'lit-mfg-india-2020',
       kind: 'addition',
-      note: 'Added: Modified Ferriman–Gallwey score.',
+      note: 'Added: Modified Ferriman–Gallwey score, photo: polycystic ovary on scan.',
       detected: '2026-12-25',
       changes: [
         'Modified Ferriman–Gallwey score',
+        'Photo: polycystic ovary on scan',
       ],
     },
     'pid-vaginal-discharge': {
       guidelineId: 'lit-nugent-table',
       kind: 'addition',
-      note: 'Added: Nugent score.',
+      note: 'Added: Nugent score, photos: clue cell, candida, trichomonas.',
       detected: '2026-12-25',
       changes: [
         'Nugent score',
+        'Photos: clue cell, candida, trichomonas',
       ],
     },
     'postpartum-haemorrhage': {
@@ -241,7 +257,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'placenta-accreta-spectrum': {
       guidelineId: 'rcog-gtg-27a-2026',
-      note: 'RCOG GTG 27a 2026 update (June 2026) replaces 2018; PAS timing, steroids, cell salvage, MRI and risk factors updated from the PMC copy. Also added 25 Dec: figure of depth of placental invasion.',
+      note: 'RCOG GTG 27a 2026 update (June 2026) replaces 2018; PAS timing, steroids, cell salvage, MRI and risk factors updated from the PMC copy. Also added 25 Dec: figure of depth of placental invasion, photo: placental lacunae.',
       detected: '2026-12-25',
       changes: [
         'PAS planned birth 36+1–37+0 weeks if no preterm or bleeding risk (was 35+0–36+6)',
@@ -253,11 +269,12 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
         'Cell salvage beneficial and safe (Grade B)',
         'Anaesthesia: regional preferred, involve woman and partner',
         'Figure: depth of placental invasion',
+        'Photo: placental lacunae',
       ],
     },
     'antepartum-haemorrhage': {
       guidelineId: 'rcog-gtg-27a-2026',
-      note: 'RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated. Also added 25 Dec: figure of placental edge distance, Abruption grades, Vasa praevia types.',
+      note: 'RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated. Also added 25 Dec: figure of placental edge distance, Abruption grades, Vasa praevia types, photo: vasa praevia on scan.',
       detected: '2026-12-25',
       changes: [
         'Praevia or low-lying placenta: planned birth no later than 37+6 weeks (was 36+0–37+0)',
@@ -267,17 +284,19 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
         'Figure: placental edge distance',
         'Abruption grades',
         'Vasa praevia types',
+        'Photo: vasa praevia on scan',
       ],
     },
     'ectopic-pregnancy': {
       guidelineId: 'nice-ng126',
-      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: figure of ectopic sites, Caesarean scar pregnancy types.',
+      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: figure of ectopic sites, Caesarean scar pregnancy types, photo: scar pregnancy on scan.',
       detected: '2026-12-25',
       changes: [
         'No anti-D up to and including 11+6 weeks, medical or surgical',
         'At 12+0–12+6 weeks: at least 250 IU for medical or surgical management',
         'Figure: ectopic sites',
         'Caesarean scar pregnancy types',
+        'Photo: scar pregnancy on scan',
       ],
     },
     'miscarriage-rpl': {
@@ -316,6 +335,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'app-photos-2026-12-25', date: '2026-12-25', kind: 'topic', title: 'Real photos and scans added', body: 'Slides, scans and drawings in 11 topics, each with its source and licence: clue cells, complete mole, vasa praevia, breech types and more. Not yet verified.', to: '/topics/pid-vaginal-discharge' },
   { id: 'app-classifications-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Classifications in one place', body: 'Tools has a new Classifications list, with new tables, labelled figures and 7 new calculators, each with its source. New items are not yet verified.', to: '/tools/classifications' },
   { id: 'app-parts-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Read topics part by part', body: 'Full topic now shows one part at a time: Next part at the end, and a dropdown at the top to jump to any part. Tap Show all on one page for the long view.', to: '/topics/postpartum-haemorrhage' },
   { id: 'app-progress-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Mark topics complete', body: 'Tap Mark complete at the end of any topic. The ring in front of each topic shows how much you have read, and Profile shows your totals.', to: '/vault' },
