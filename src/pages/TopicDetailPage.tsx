@@ -1,8 +1,8 @@
-import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, ListChecks, ListTree, NotebookPen, ShieldCheck, Table2, Workflow } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, ListChecks, ListTree, NotebookPen, Rows3, ShieldCheck, Table2, Workflow, GalleryHorizontalEnd, Zap } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumbs, PageHeader } from '@/components/layout/PageHeader';
-import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, MarkComplete, NoteEditor, SummaryShareButtons, PositionsTable, ReaderCheckCard, SourceBadge, TopicRing, UnverifiedUpdate } from '@/components/content';
+import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, MarkComplete, NoteEditor, PartBar, SummaryShareButtons, PositionsTable, ReaderCheckCard, SourceBadge, TopicRing, UnverifiedUpdate, type TopicPart } from '@/components/content';
 import { Sheet, SampleNotice, StatusBadge } from '@/components/ui';
 import { getGuideline, getSource, getTopic, WATCH } from '@/data';
 import { useVault } from '@/store/VaultContext';
@@ -20,7 +20,12 @@ import type { TopicSection } from '@/types/content';
 import { AFTER_ICONS, BG_ICONS, guidelineCounts, MGMT_ICONS } from '@/lib/guidelineDigest';
 
 const CONTENTS_KEY = 'obgynvault.jumpMenuOpen';
+const LAYOUT_KEY = 'obgynvault.topicLayout';
 type Mode = 'short' | 'full';
+/** Full topic: one part on screen at a time (default), or everything on one page. */
+type Layout = 'parts' | 'page';
+/** Part on screen per visit (history entry), so Back returns to the same part. */
+const partByVisit = new Map<string, string>();
 
 /** Bottom sheet on phones, centred dialog on desktop. Portalled to <body> so no page wrapper can trap it. */
 
@@ -36,12 +41,19 @@ const PART_TONE: Record<string, { box: string; label: string; line: string }> = 
 export default function TopicDetailPage() {
   const { slug = '' } = useParams();
   const topic = getTopic(slug);
-  const { hash } = useLocation();
-  const { recordView, noteFor } = useVault();
+  const { hash, key: visit } = useLocation();
+  const { recordView, noteFor, progress, markRead } = useVault();
   const { statusFor, hasOpenUpdate } = useReviews();
   useReadParts(topic?.slug);
 
   const [mode, setMode] = useState<Mode>('full');
+  const [layout, setLayout] = useState<Layout>(() => (readJSON<Layout>(LAYOUT_KEY, 'parts') === 'page' ? 'page' : 'parts'));
+  const byPart = mode === 'full' && layout === 'parts';
+  const [partId, setPartId] = useState(() => partByVisit.get(visit) ?? KEY_STEPS);
+  const [headerBottom, setHeaderBottom] = useState(64);
+  const partTop = useRef<HTMLDivElement>(null);
+  // Where the reader stopped on an earlier visit. Read once, so it does not move while reading.
+  const [readBefore] = useState(() => progress.find((p) => p.slug === slug));
   const scrollByMode = useRef<Record<Mode, number | null>>({ short: null, full: null });
   const switchRow = useRef<HTMLDivElement>(null);
   const [contentsOpen, setContentsOpen] = useState(() => readJSON<boolean>(CONTENTS_KEY, false));
@@ -53,7 +65,8 @@ export default function TopicDetailPage() {
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [statusInfo, setStatusInfo] = useState(false);
   const [stickyTop, setStickyTop] = useState<number | null>(null);
-  const [activeId, setActiveId] = useState('');
+  const [scrolledTo, setScrolledTo] = useState('');
+  const activeId = byPart ? partId : scrolledTo;
 
   // Reset per topic.
   useEffect(() => {
@@ -82,7 +95,8 @@ export default function TopicDetailPage() {
       document.querySelectorAll<HTMLElement>('[data-sec]').forEach((el) => {
         if (el.getBoundingClientRect().top < hb + 64) cur = el.dataset.sec ?? '';
       });
-      setActiveId(cur);
+      setScrolledTo(cur);
+      setHeaderBottom(Math.round(hb));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -91,7 +105,7 @@ export default function TopicDetailPage() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [mode, slug]);
+  }, [mode, layout, slug]);
 
   // Switching modes keeps each mode's own reading position.
   useLayoutEffect(() => {
@@ -105,7 +119,25 @@ export default function TopicDetailPage() {
     setMode(m);
   };
 
-  const scrollToId = (id: string) => window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  const scrollToId = (id: string) =>
+    window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      // Land below the header and the part bar, whatever height they have on this screen.
+      const bar = document.querySelector('[data-part-bar]')?.getBoundingClientRect().height ?? 48;
+      const header = document.querySelector('[data-page-header]')?.getBoundingClientRect().height ?? 64;
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - inset - header - bar - 12, behavior: 'smooth' });
+    }, 60);
+  /** Opens one part, at its top. */
+  const openPart = (id: string) => {
+    partByVisit.set(visit, id);
+    setPartId(id);
+    window.setTimeout(() => {
+      const el = partTop.current;
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' });
+    });
+  };
   const jumpTo = (id: string) => {
     setSheet(null);
     setGSheet(null);
@@ -114,7 +146,22 @@ export default function TopicDetailPage() {
       scrollByMode.current.full = null;
       setMode('full');
     }
+    if (layout === 'parts') {
+      // Section ids and "section--line" ids open their part; guideline table and references sit after the last part.
+      const sec = id.split('--')[0];
+      if (sec === KEY_STEPS || ordered.some((x) => x.id === sec)) {
+        openPart(sec);
+        if (sec === id) return;
+      } else openPart(ordered[ordered.length - 1]?.id ?? KEY_STEPS);
+    }
     scrollToId(id);
+  };
+  const changeLayout = (to: Layout) => {
+    writeJSON(LAYOUT_KEY, to);
+    setLayout(to);
+    // Stay at the section being read.
+    if (to === 'parts') openPart(scrolledTo || KEY_STEPS);
+    else if (partId !== KEY_STEPS) scrollToId(partId);
   };
 
   // Deep link: /topics/:slug#section-id scrolls to that section (used by Emergency).
@@ -192,6 +239,17 @@ export default function TopicDetailPage() {
   const hasNote = !!noteFor('topic', topic.slug)?.text;
   const shortLabel = topic.status === 'sample' ? 'Key points' : 'Management in short';
   const activeSec = ordered.find((s) => s.id === activeId);
+  const parts: TopicPart[] = [
+    { id: KEY_STEPS, title: shortLabel, group: 'Summary', tone: 'text-teal-700 dark:text-teal-200' },
+    ...groups.flatMap((g) => g.secs.map((x) => ({ id: x.id, title: x.title, group: g.label, tone: PART_TONE[g.key].label }))),
+  ];
+  const at = Math.max(0, parts.findIndex((p) => p.id === partId));
+  /** Part by part counts the summary as part 1, so section numbers match "Part n of m". */
+  const secNo = (id: string) => (numberOf.get(id) ?? 0) + (byPart ? 1 : 0);
+  const figureCount = graphics.length;
+  const nextPart = parts[at + 1];
+  const readNow = new Set(progress.find((p) => p.slug === topic.slug)?.read);
+  const resumeAt = readBefore && !readBefore.completedAt && readBefore.read.length > 1 ? parts.findIndex((p) => !readBefore.read.includes(p.id)) : -1;
 
   /** The article's outline: same list in the desktop panel, the mobile sheet and the inline Contents block. */
   const outline = (variant: 'panel' | 'sheet' | 'inline') => {
@@ -206,7 +264,7 @@ export default function TopicDetailPage() {
     const box = (k: string) => cx('rounded-xl ring-1', PART_TONE[k].box, variant === 'panel' ? 'p-1.5 pt-2' : 'p-2 pt-2.5');
     return (
       <div className={variant === 'panel' ? 'space-y-2' : 'space-y-2.5'}>
-        <button type="button" onClick={() => (mode === 'full' ? (setSheet(null), scrollToId('key-steps')) : changeMode('short'))} className={cx(row(false), 'bg-surface ring-1 ring-teal/30')}>
+        <button type="button" onClick={() => (mode === 'full' ? jumpTo(KEY_STEPS) : changeMode('short'))} className={cx(row(false), 'bg-surface ring-1 ring-teal/30')}>
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal" aria-hidden />
           <span className="min-w-0 text-teal-800 dark:text-teal-200">{shortLabel}</span>
         </button>
@@ -220,8 +278,9 @@ export default function TopicDetailPage() {
                 return (
                   <li key={s.id}>
                     <button type="button" onClick={() => jumpTo(s.id)} aria-current={activeId === s.id ? 'location' : undefined} className={row(activeId === s.id && mode === 'full')}>
-                      <span className="w-5 shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}</span>
+                      <span className="w-5 shrink-0 tabular-nums text-navy-400">{secNo(s.id)}</span>
                       <span className="min-w-0 flex-1">{s.title}</span>
+                      {readNow.has(s.id) && <Check className="mt-0.5 size-4 shrink-0 text-teal" strokeWidth={3} aria-label="Read" />}
                       {variant !== 'panel' && <ChevronRight className="mt-0.5 size-4 shrink-0 text-navy-300" aria-hidden />}
                     </button>
                     {showSubs && variant !== 'inline' && (
@@ -229,7 +288,7 @@ export default function TopicDetailPage() {
                         {subs.map((x, j) => (
                           <li key={x.id}>
                             <button type="button" onClick={() => jumpTo(x.id)} className={sub}>
-                              <span className="shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}.{j + 1}</span>
+                              <span className="shrink-0 tabular-nums text-navy-400">{secNo(s.id)}.{j + 1}</span>
                               <span className="min-w-0">{x.title}</span>
                             </button>
                           </li>
@@ -392,9 +451,9 @@ export default function TopicDetailPage() {
   );
 
   const section = (s: TopicSection) => (
-    <section key={s.id} id={s.id} data-sec={s.id} data-part={s.id} className="scroll-mt-32 border-t border-navy-100 pt-6 first:border-t-0 first:pt-0">
+    <section key={s.id} id={s.id} data-sec={s.id} data-part={s.id} className={cx('scroll-mt-32', !byPart && 'border-t border-navy-100 pt-6 first:border-t-0 first:pt-0')}>
       <h3 className="mb-3 flex gap-2 font-display text-[19px] font-extrabold leading-snug text-navy">
-        <span className="shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}.</span>
+        {!byPart && <span className="shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}.</span>}
         <span className="min-w-0">{s.title}</span>
       </h3>
       <div className="space-y-4 text-navy-700">
@@ -403,6 +462,63 @@ export default function TopicDetailPage() {
         ))}
       </div>
     </section>
+  );
+
+  const overview = topic.overview && (
+    <div>
+      <p className={cx('prose-read', !overviewOpen && 'line-clamp-3')}>{topic.overview}</p>
+      <button type="button" onClick={() => setOverviewOpen(!overviewOpen)} className="mt-1 text-sm font-bold text-teal-700 dark:text-teal-200">
+        {overviewOpen ? 'Show less' : 'Read more'}
+      </button>
+    </div>
+  );
+
+  /** After the last part: guideline table, references, Mark complete, related topics. */
+  const endMatter = (
+    <>
+      {topic.positions && (
+        <div id="positions" className="scroll-mt-32 pt-2">
+          <PositionsTable positions={topic.positions} />
+        </div>
+      )}
+      {topic.positions?.length ? (
+        <Link to={`/tools/compare?topic=${topic.slug}`} className="flex items-center gap-3 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber/30">
+          <GitCompareArrows className="size-6 shrink-0 text-amber-700" aria-hidden />
+          <span className="flex-1 text-sm">
+            <strong className="block font-bold text-navy">Compare FOGSI · ACOG · RCOG · NICE</strong>
+            <span className="text-navy-500">See every source side by side for this topic.</span>
+          </span>
+        </Link>
+      ) : null}
+
+      {topic.editorNote && (
+        <p className="flex gap-2 rounded-xl bg-navy-100/40 p-3.5 text-[13.5px] leading-relaxed text-navy-600">
+          <Info className="mt-px size-4 shrink-0 text-navy-400" aria-hidden />
+          {topic.editorNote}
+        </p>
+      )}
+
+      <section id="references" className="scroll-mt-32 border-t border-navy-100 pt-6">
+        <h3 className="mb-3 font-display text-[19px] font-extrabold text-navy">References</h3>
+        <div className="space-y-2.5">
+          {guidelines.length ? guidelines.map((g) => <GuidelineCard key={g.id} guideline={g} />) : <p className="text-sm text-navy-500">No guidelines linked yet.</p>}
+        </div>
+      </section>
+
+      <MarkComplete slug={topic.slug} />
+
+      {related.length > 0 && (
+        <section className="border-t border-navy-100 pt-6 xl:hidden">
+          <h3 className="mb-1 font-display text-[19px] font-extrabold text-navy">Related topics</h3>
+          {relatedList}
+        </section>
+      )}
+
+      <p className="text-xs text-navy-400">
+        Last updated {formatDate(topic.updatedAt)}
+        {topic.status === 'sample' ? ' (sample date)' : ''} · Guidelines last checked {formatDate(WATCH.lastChecked)}
+      </p>
+    </>
   );
 
   return (
@@ -504,7 +620,13 @@ export default function TopicDetailPage() {
                     mode === m ? 'bg-surface text-navy shadow-sm ring-1 ring-navy-100' : 'text-navy-500 hover:text-navy',
                   )}
                 >
-                  {m === 'short' ? shortLabel : 'Full topic'}
+                  <span className="flex items-center justify-center gap-1.5">
+                    {m === 'short' ? <Zap className="hidden size-4 shrink-0 sm:block text-teal" aria-hidden /> : <BookOpen className="hidden size-4 shrink-0 sm:block text-teal" aria-hidden />}
+                    {m === 'short' ? shortLabel : 'Full topic'}
+                  </span>
+                  <span className="mt-0.5 block text-[11.5px] font-medium text-navy-500">
+                    {m === 'short' ? 'One short page' : `${parts.length} parts${figureCount ? `, ${figureCount} figures & tables` : ''}`}
+                  </span>
                 </button>
               ))}
             </div>
@@ -526,6 +648,69 @@ export default function TopicDetailPage() {
           )}
 
           {mode === 'full' && (
+            <button
+              type="button"
+              onClick={() => changeLayout(byPart ? 'page' : 'parts')}
+              className="ml-auto mt-1.5 flex min-h-9 items-center gap-1.5 rounded-lg px-2 text-[12.5px] font-bold text-teal-700 hover:bg-surface dark:text-teal-200"
+            >
+              {byPart ? <Rows3 className="size-4" aria-hidden /> : <GalleryHorizontalEnd className="size-4" aria-hidden />}
+              {byPart ? 'Show all on one page' : 'Read part by part'}
+            </button>
+          )}
+
+          {byPart && (
+            <div ref={partTop} className="mt-1 space-y-5" style={{ scrollMarginTop: headerBottom }}>
+              <PartBar
+                parts={parts}
+                at={at}
+                read={readNow}
+                extras={[...(topic.positions?.length ? [{ id: 'positions', title: 'What each guideline says' }] : []), { id: 'references', title: 'References' }]}
+                top={headerBottom}
+                onGo={(i) => openPart(parts[i].id)}
+                onJump={jumpTo}
+              />
+              {at === 0 ? (
+                <>
+                  {resumeAt > 1 && (
+                    <button type="button" onClick={() => openPart(parts[resumeAt].id)} className="flex w-full items-center gap-3 rounded-2xl bg-teal-50 px-4 py-3 text-left ring-1 ring-teal/30">
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[12px] font-semibold text-navy-500">Continue where you left off</span>
+                        <span className="block text-[15px] font-bold leading-snug text-navy">{parts[resumeAt].title}</span>
+                      </span>
+                      <ArrowRight className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden />
+                    </button>
+                  )}
+                  {keySteps}
+                  {flowchart(flowOpen)}
+                  {calcs.length > 0 && <div className="xl:hidden">{calcLinks}</div>}
+                  {overview}
+                </>
+              ) : (
+                section(ordered[at - 1])
+              )}
+              {nextPart ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    // The button sits after the end of the part, so reaching it means the part was read.
+                    markRead(topic.slug, [parts[at].id]);
+                    openPart(nextPart.id);
+                  }}
+                  className="flex min-h-16 w-full items-center gap-3 rounded-2xl bg-teal-solid px-4 py-3 text-left text-white transition hover:brightness-95 active:scale-[0.99]"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[12px] font-semibold">Next part</span>
+                    <span className="block text-[16px] font-extrabold leading-snug">{nextPart.title}</span>
+                  </span>
+                  <ArrowRight className="size-5 shrink-0" aria-hidden />
+                </button>
+              ) : (
+                endMatter
+              )}
+            </div>
+          )}
+
+          {mode === 'full' && !byPart && (
             <div className="mt-4 space-y-5">
               {/* Mobile: the article's Contents, collapsed by default (choice remembered). */}
               <nav id="contents" aria-label="Topic contents" className="overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70 lg:hidden">
@@ -550,14 +735,7 @@ export default function TopicDetailPage() {
               {flowchart(flowOpen)}
               {calcs.length > 0 && <div className="xl:hidden">{calcLinks}</div>}
 
-              {topic.overview && (
-                <div>
-                  <p className={cx('prose-read', !overviewOpen && 'line-clamp-3')}>{topic.overview}</p>
-                  <button type="button" onClick={() => setOverviewOpen(!overviewOpen)} className="mt-1 text-sm font-bold text-teal-700 dark:text-teal-200">
-                    {overviewOpen ? 'Show less' : 'Read more'}
-                  </button>
-                </div>
-              )}
+              {overview}
 
               {groups.map((g) => (
                 <div key={g.key} className="space-y-6">
@@ -570,48 +748,7 @@ export default function TopicDetailPage() {
                 </div>
               ))}
 
-              {topic.positions && (
-                <div id="positions" className="scroll-mt-32 pt-2">
-                  <PositionsTable positions={topic.positions} />
-                </div>
-              )}
-              {topic.positions?.length ? (
-                <Link to={`/tools/compare?topic=${topic.slug}`} className="flex items-center gap-3 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber/30">
-                  <GitCompareArrows className="size-6 shrink-0 text-amber-700" aria-hidden />
-                  <span className="flex-1 text-sm">
-                    <strong className="block font-bold text-navy">Compare FOGSI · ACOG · RCOG · NICE</strong>
-                    <span className="text-navy-500">See every source side by side for this topic.</span>
-                  </span>
-                </Link>
-              ) : null}
-
-              {topic.editorNote && (
-                <p className="flex gap-2 rounded-xl bg-navy-100/40 p-3.5 text-[13.5px] leading-relaxed text-navy-600">
-                  <Info className="mt-px size-4 shrink-0 text-navy-400" aria-hidden />
-                  {topic.editorNote}
-                </p>
-              )}
-
-              <section id="references" className="scroll-mt-32 border-t border-navy-100 pt-6">
-                <h3 className="mb-3 font-display text-[19px] font-extrabold text-navy">References</h3>
-                <div className="space-y-2.5">
-                  {guidelines.length ? guidelines.map((g) => <GuidelineCard key={g.id} guideline={g} />) : <p className="text-sm text-navy-500">No guidelines linked yet.</p>}
-                </div>
-              </section>
-
-              <MarkComplete slug={topic.slug} />
-
-              {related.length > 0 && (
-                <section className="border-t border-navy-100 pt-6 xl:hidden">
-                  <h3 className="mb-1 font-display text-[19px] font-extrabold text-navy">Related topics</h3>
-                  {relatedList}
-                </section>
-              )}
-
-              <p className="text-xs text-navy-400">
-                Last updated {formatDate(topic.updatedAt)}
-                {topic.status === 'sample' ? ' (sample date)' : ''} · Guidelines last checked {formatDate(WATCH.lastChecked)}
-              </p>
+              {endMatter}
             </div>
           )}
         </article>
@@ -638,7 +775,7 @@ export default function TopicDetailPage() {
       </div>
 
       {/* Mobile: slim bar under the header once the Contents block has scrolled away. Shows where you are. */}
-      {mode === 'full' && stickyTop !== null && (
+      {mode === 'full' && !byPart && stickyTop !== null && (
         <div style={{ top: stickyTop }} className="fixed inset-x-0 z-20 border-b border-navy-100 bg-canvas shadow-[0_6px_12px_-8px_rgb(16_42_67/0.18)] lg:hidden">
           <button type="button" onClick={() => setSheet('outline')} className="mx-auto flex w-full max-w-3xl items-center gap-2 px-4 py-2.5 text-left">
             <ListTree className="size-4 shrink-0 text-teal-700 dark:text-teal" aria-hidden />
