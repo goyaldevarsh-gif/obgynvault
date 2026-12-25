@@ -16,3 +16,4 @@ export * from './GuidelineVs';
 export * from './SourceRef';
 export * from './ProgressRing';
 export * from './MarkComplete';
+export * from './PartBar';
