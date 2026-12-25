@@ -32,7 +32,7 @@ const FEATURES: Step[] = [
   { icon: Calculator, title: 'Calculators', text: 'EDD and gestational age, shock index, Bishop score, RMI and BMI. Each result shows the guideline threshold it uses.', to: '/tools/calculators', link: 'Open calculators' },
   { icon: Pill, title: 'Drug Vault', text: 'For each drug, what each topic and guideline in the app says about it, with links back to the source line.', to: '/tools/drug-vault', link: 'Open Drug Vault' },
   { icon: Newspaper, title: "What's new", text: 'New topics and guideline changes, newest first. Guidelines are checked twice a month and changes are added to topics straight away.', to: '/updates', link: "Open What's new" },
-  { icon: Bookmark, title: 'Profile & settings', text: 'Bookmark topics and guidelines, keep your own notes (e.g. local protocol), and see your reading history. Sign in to sync across devices.', to: '/vault', link: 'Open Profile' },
+  { icon: Bookmark, title: 'Profile & settings', text: 'Bookmark topics and guidelines, keep your own notes (e.g. local protocol), and see your reading history and progress. Tap Mark complete at the end of a topic when you have finished it. Sign in to sync across devices.', to: '/vault', link: 'Open Profile' },
   { icon: Type, title: 'Text size and theme', text: 'Menu (☰) → Profile & settings → "Text & theme" sets font size, spacing and light or dark mode.', to: '/vault?tab=display', link: 'Change display' },
   { icon: Download, title: 'Install as an app', text: 'Android (Chrome): menu ⋮ → "Add to Home screen" or "Install app". iPhone (Safari): Share → "Add to Home Screen". The app then opens full screen and updates itself.' },
   { icon: WifiOff, title: 'Works offline', text: 'Pages you have opened once stay available without internet, which helps in labour rooms and OTs with poor signal.' },
@@ -51,7 +51,7 @@ const FAQ: { q: string; a: string }[] = [
   { q: 'I found a mistake. What should I do?', a: 'At the end of every topic, use "Help verify this topic": tap "Found a problem" and write what is wrong (sign-in needed). If it matches the source, tap "Matches source". Reports go to the review queue.' },
   { q: 'What does the editor note at the bottom of a topic mean?', a: 'It lists which sources were read, which could not be read (for example paywalled documents), and any known gaps. Nothing is filled in from memory.' },
   { q: 'Are drug doses safe to use directly?', a: 'Doses are quoted exactly as the cited guideline states them. Always confirm against your local formulary, the product label and the patient in front of you.' },
-  { q: 'Is my data private?', a: 'Bookmarks, notes and history stay on your device unless you sign in to sync. Notes are visible only to you. Topic checks you submit show as counts, not names.' },
+  { q: 'Is my data private?', a: 'Bookmarks, notes, history and progress stay on your device unless you sign in to sync. Notes are visible only to you. Topic checks you submit show as counts, not names.' },
   { q: 'Is there an AI assistant?', a: 'Yes: Ask AI answers only from the topic text inside the app, with citations, and says so when a topic does not cover your question. Sign-in needed.' },
 ];
 

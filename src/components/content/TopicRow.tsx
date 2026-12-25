@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { cx } from '@/lib/format';
 import type { Topic } from '@/types/content';
 import { BookmarkButton } from './BookmarkButton';
+import { TallyRing, TopicRing } from './ProgressRing';
 
 /** A plain list (white panel, hairline separators): the UpToDate-style alternative to a stack of cards. */
 export function ListPanel({ children, className }: { children: ReactNode; className?: string }) {
@@ -15,11 +16,12 @@ export function ListHeading({ children }: { children: ReactNode }) {
   return <li className="bg-canvas/70 px-4 pb-1.5 pt-3 text-[11.5px] font-bold uppercase tracking-wider text-navy-400 dark:bg-navy-50">{children}</li>;
 }
 
-/** A navigation row: label, optional hint and count, chevron. Whole row is the tap target (min 52 px). */
-export function NavRow({ to, label, hint, count }: { to: string; label: string; hint?: string; count?: number }) {
+/** A navigation row: progress ring (when `slugs` is given), label, optional hint and count, chevron. Whole row is the tap target (min 52 px). */
+export function NavRow({ to, label, hint, count, slugs }: { to: string; label: string; hint?: string; count?: number; slugs?: string[] }) {
   return (
     <li>
       <Link to={to} className="group flex min-h-[52px] items-center gap-3 px-4 py-3 transition hover:bg-teal-50/60">
+        {slugs && <TallyRing slugs={slugs} />}
         <span className="min-w-0 flex-1">
           <span className="block text-[15.5px] font-semibold leading-snug text-navy">{label}</span>
           {hint && <span className="mt-0.5 block text-[12.5px] leading-snug text-navy-500">{hint}</span>}
@@ -31,11 +33,12 @@ export function NavRow({ to, label, hint, count }: { to: string; label: string; 
   );
 }
 
-/** A topic in a list: full title (never clipped to one line), one-line subtitle, bookmark, chevron. */
+/** A topic in a list: progress ring, full title (never clipped to one line), one-line subtitle, bookmark, chevron. */
 export function TopicRow({ topic }: { topic: Topic }) {
   return (
     <li className="flex items-center transition hover:bg-teal-50/60">
       <Link to={`/topics/${topic.slug}`} className="group flex min-h-[56px] min-w-0 flex-1 items-center gap-3 py-3 pl-4">
+        <TopicRing slug={topic.slug} />
         <span className="min-w-0 flex-1">
           <span className="flex items-start gap-1.5">
             <span className="line-clamp-2 text-[15.5px] font-semibold leading-snug text-navy">{topic.title}</span>
