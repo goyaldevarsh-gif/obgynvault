@@ -23,7 +23,7 @@ const AC = 'acog-cpg-13';
 
 export const menopause: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-17',
+  updatedAt: '2026-12-25',
   overview:
     'Menopause is the last menstrual period, confirmed after 12 months without a period. In a healthy woman over 45 with typical symptoms it is a clinical diagnosis and needs no blood tests. Below 40, think of premature ovarian insufficiency (POI), confirmed by raised FSH on two samples weeks apart; these women need hormone replacement at least until the usual age of menopause. Menopausal hormone therapy (MHT/HRT) is the most effective treatment for hot flushes and night sweats and also protects bone. For healthy women under 60 or within 10 years of menopause, the benefits generally outweigh the risks. Women with a uterus need a progestogen with oestrogen. Transdermal oestrogen does not raise VTE or stroke risk the way oral oestrogen does. MHT is not used only to prevent heart disease or dementia. Vaginal oestrogen treats genitourinary symptoms safely, at any age and for as long as needed. When MHT is unsuitable, CBT, SSRIs/SNRIs, gabapentin or fezolinetant help vasomotor symptoms.',
   keyPoints: [
@@ -47,6 +47,13 @@ export const menopause: Partial<Topic> = {
         { text: 'NICE: no laboratory tests needed in healthy women over 45 with symptoms. Do not use AMH, inhibin, oestradiol, antral follicle count or ovarian volume. Do not use FSH in women on combined contraception or high-dose progestogen.', refs: [{ guidelineId: N }] },
         { text: 'IMS: hormone tests are for special situations and fertility questions. FSH above 40 IU/L on two tests at least 4 weeks apart with low oestradiol reliably marks menopause; FSH above 20 IU/L with flushes suggests ovarian insufficiency in perimenopause.', refs: [{ guidelineId: I, locator: 'Section I' }] },
         { text: 'Vasomotor symptoms usually last from 6 months to 2 years, but in some women 10 years or more; about half have daily flushes that can persist 7–10 years.', refs: [{ guidelineId: I }, { guidelineId: US26 }] },
+        {
+          heading: 'STRAW+10 stages',
+          text: 'Stage by bleeding pattern first; hormones only support it.',
+          refs: [{ guidelineId: 'lit-straw10-2012' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-straw10-2012' },
+          figure: { src: 'fig-straw-stages.svg', dark: 'fig-straw-stages.dark.svg', alt: 'STRAW+10 stages from minus 3b late reproductive to plus 2 late postmenopause, with cycle pattern, hormones and symptoms', caption: 'Stages −5 and −4 (early and peak reproductive years) are not shown.', credit: { text: 'Harlow et al. 2012 (STRAW+10); drawn for ObGynVault' } },
+        },
       ],
     },
     {

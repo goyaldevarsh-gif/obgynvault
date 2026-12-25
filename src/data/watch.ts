@@ -13,6 +13,8 @@ export interface PendingUpdate {
   detected: string; // ISO date the change was applied
   /** Short list of the changed statements, shown on What's new and in the topic banner. */
   changes?: string[];
+  /** 'addition' = a classification or figure was added; no guideline changed. */
+  kind?: 'addition';
 }
 
 export interface FeedItem {
@@ -27,6 +29,210 @@ export interface FeedItem {
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
   lastChecked: '2026-12-17',
   pending: {
+    'amenorrhoea-poi': {
+      guidelineId: 'figo-ovulatory-2022',
+      kind: 'addition',
+      note: 'Added: FIGO Ovulatory Disorders (HyPO-P).',
+      detected: '2026-12-25',
+      changes: [
+        'FIGO Ovulatory Disorders (HyPO-P)',
+      ],
+    },
+    'assisted-vaginal-birth': {
+      guidelineId: 'nhs-borders-abp',
+      kind: 'addition',
+      note: 'Added: figure of ventouse flexion point.',
+      detected: '2026-12-25',
+      changes: [
+        'Figure: ventouse flexion point',
+      ],
+    },
+    'breech-ecv': {
+      guidelineId: 'emedicine-breech',
+      kind: 'addition',
+      note: 'Added: Types of breech.',
+      detected: '2026-12-25',
+      changes: [
+        'Types of breech',
+      ],
+    },
+    'cervical-screening': {
+      guidelineId: 'msd-bethesda',
+      kind: 'addition',
+      note: 'Added: Bethesda system.',
+      detected: '2026-12-25',
+      changes: [
+        'Bethesda system',
+      ],
+    },
+    'contraception-ec': {
+      guidelineId: 'cdc-usmec-2024',
+      kind: 'addition',
+      note: 'Added: MEC categories 1–4.',
+      detected: '2026-12-25',
+      changes: [
+        'MEC categories 1–4',
+      ],
+    },
+    'endometrial-ovarian-cancer': {
+      guidelineId: 'figo-ovary-2021',
+      kind: 'addition',
+      note: 'Added: FIGO Ovarian, Tube and Peritoneal Staging.',
+      detected: '2026-12-25',
+      changes: [
+        'FIGO Ovarian, Tube and Peritoneal Staging',
+      ],
+    },
+    'endometriosis': {
+      guidelineId: 'lit-equsum-2020',
+      kind: 'addition',
+      note: 'Added: rASRM stages, #Enzian: map the disease.',
+      detected: '2026-12-25',
+      changes: [
+        'rASRM stages',
+        '#Enzian: map the disease',
+      ],
+    },
+    'fetal-growth-restriction': {
+      guidelineId: 'smfm-cs-52',
+      kind: 'addition',
+      note: 'Added: figure of umbilical artery waveforms.',
+      detected: '2026-12-25',
+      changes: [
+        'Figure: umbilical artery waveforms',
+      ],
+    },
+    'fetal-monitoring-labour': {
+      guidelineId: 'figo-ctg-2015',
+      kind: 'addition',
+      note: 'Added: figure of CTG decelerations.',
+      detected: '2026-12-25',
+      changes: [
+        'Figure: CTG decelerations',
+      ],
+    },
+    'gestational-trophoblastic-disease': {
+      guidelineId: 'lit-joyce-gtd-2022',
+      kind: 'addition',
+      note: 'Added: Complete vs Partial Mole.',
+      detected: '2026-12-25',
+      changes: [
+        'Complete vs Partial Mole',
+      ],
+    },
+    'heart-disease-pregnancy': {
+      guidelineId: 'lit-carpreg2',
+      kind: 'addition',
+      note: 'Added: CARPREG II score.',
+      detected: '2026-12-25',
+      changes: [
+        'CARPREG II score',
+      ],
+    },
+    'induction-of-labour': {
+      guidelineId: 'lit-bishop-table',
+      kind: 'addition',
+      note: 'Added: Bishop score.',
+      detected: '2026-12-25',
+      changes: [
+        'Bishop score',
+      ],
+    },
+    'infertility-evaluation': {
+      guidelineId: 'lit-poseidon-2019',
+      kind: 'addition',
+      note: 'Added: POSEIDON groups, Uterine anomalies.',
+      detected: '2026-12-25',
+      changes: [
+        'POSEIDON groups',
+        'Uterine anomalies',
+      ],
+    },
+    'intrapartum-fever-sepsis': {
+      guidelineId: 'lit-omqsofa-2019',
+      kind: 'addition',
+      note: 'Added: omqSOFA (SOMANZ).',
+      detected: '2026-12-25',
+      changes: [
+        'omqSOFA (SOMANZ)',
+      ],
+    },
+    'ovarian-cyst-adnexal-mass': {
+      guidelineId: 'rcog-gtg-62',
+      kind: 'addition',
+      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022).',
+      detected: '2026-12-25',
+      changes: [
+        'Figure: IOTA simple rules',
+        'O-RADS ultrasound (v2022)',
+      ],
+    },
+    'pcos': {
+      guidelineId: 'lit-mfg-india-2020',
+      kind: 'addition',
+      note: 'Added: Modified Ferriman–Gallwey score.',
+      detected: '2026-12-25',
+      changes: [
+        'Modified Ferriman–Gallwey score',
+      ],
+    },
+    'pid-vaginal-discharge': {
+      guidelineId: 'lit-nugent-table',
+      kind: 'addition',
+      note: 'Added: Nugent score.',
+      detected: '2026-12-25',
+      changes: [
+        'Nugent score',
+      ],
+    },
+    'postpartum-haemorrhage': {
+      guidelineId: 'blynch-shah-pph-ch51',
+      kind: 'addition',
+      note: 'Added: figure of B-Lynch suture.',
+      detected: '2026-12-25',
+      changes: [
+        'Figure: B-Lynch suture',
+      ],
+    },
+    'preeclampsia': {
+      guidelineId: 'lit-haram-hellp-2009',
+      kind: 'addition',
+      note: 'Added: HELLP classes.',
+      detected: '2026-12-25',
+      changes: [
+        'HELLP classes',
+      ],
+    },
+    'stillbirth-iufd': {
+      guidelineId: 'lit-recode-2005',
+      kind: 'addition',
+      note: 'Added: ReCoDe classification.',
+      detected: '2026-12-25',
+      changes: [
+        'ReCoDe classification',
+      ],
+    },
+    'twin-pregnancy': {
+      guidelineId: 'isuog-twins-2025',
+      kind: 'addition',
+      note: 'Added: Quintero stages (TTTS), Selective FGR types, TAPS stages.',
+      detected: '2026-12-25',
+      changes: [
+        'Quintero stages (TTTS)',
+        'Selective FGR types',
+        'TAPS stages',
+      ],
+    },
+    'vbac': {
+      guidelineId: 'fogsi-vbac-gcpr',
+      kind: 'addition',
+      note: 'Added: figure of uterine scars and VBAC, Flamm score.',
+      detected: '2026-12-25',
+      changes: [
+        'Figure: uterine scars and VBAC',
+        'Flamm score',
+      ],
+    },
     'antenatal-care': {
       guidelineId: 'isuog-11-14-2023',
       note: 'Reader report: ISUOG 2023 11–14-week scan (NT, nasal bone) added to Ultrasound.',
@@ -35,8 +241,8 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'placenta-accreta-spectrum': {
       guidelineId: 'rcog-gtg-27a-2026',
-      note: 'RCOG GTG 27a 2026 update (June 2026) replaces 2018; PAS timing, steroids, cell salvage, MRI and risk factors updated from the PMC copy.',
-      detected: '2026-12-17',
+      note: 'RCOG GTG 27a 2026 update (June 2026) replaces 2018; PAS timing, steroids, cell salvage, MRI and risk factors updated from the PMC copy. Also added 25 Dec: figure of depth of placental invasion.',
+      detected: '2026-12-25',
       changes: [
         'PAS planned birth 36+1–37+0 weeks if no preterm or bleeding risk (was 35+0–36+6)',
         'Steroids 24+0–34+6 weeks, MgSO4 to 30+0 (was 34+0–35+6)',
@@ -46,46 +252,54 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
         'Cervical length 30 mm or less at 28–34 weeks linked to antenatal bleeding',
         'Cell salvage beneficial and safe (Grade B)',
         'Anaesthesia: regional preferred, involve woman and partner',
+        'Figure: depth of placental invasion',
       ],
     },
     'antepartum-haemorrhage': {
       guidelineId: 'rcog-gtg-27a-2026',
-      note: 'RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated.',
-      detected: '2026-12-17',
+      note: 'RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated. Also added 25 Dec: figure of placental edge distance, Abruption grades, Vasa praevia types.',
+      detected: '2026-12-25',
       changes: [
         'Praevia or low-lying placenta: planned birth no later than 37+6 weeks (was 36+0–37+0)',
         'Steroids 24+0–34+6 weeks, MgSO4 to 30+0; cervical length 30 mm or less linked to bleeding',
         'Tocolysis for 48 h only to allow steroids (§5.2.2)',
         'Cell salvage beneficial and safe in praevia',
+        'Figure: placental edge distance',
+        'Abruption grades',
+        'Vasa praevia types',
       ],
     },
     'ectopic-pregnancy': {
       guidelineId: 'nice-ng126',
-      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5).',
-      detected: '2026-12-17',
+      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: figure of ectopic sites, Caesarean scar pregnancy types.',
+      detected: '2026-12-25',
       changes: [
         'No anti-D up to and including 11+6 weeks, medical or surgical',
         'At 12+0–12+6 weeks: at least 250 IU for medical or surgical management',
+        'Figure: ectopic sites',
+        'Caesarean scar pregnancy types',
       ],
     },
     'miscarriage-rpl': {
       guidelineId: 'nice-ng126',
-      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5).',
-      detected: '2026-12-17',
+      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: Types of Miscarriage.',
+      detected: '2026-12-25',
       changes: [
         'No anti-D up to and including 11+6 weeks, including threatened miscarriage',
         'At 12+0–12+6 weeks: offer at least 250 IU (medical or surgical); consider for heavy or recurrent threatened miscarriage',
         'BSH line now notes the difference from NICE 2026',
+        'Types of Miscarriage',
       ],
     },
     'menopause': {
       guidelineId: 'acog-cpg-13',
-      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled.',
-      detected: '2026-12-17',
+      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled. Also added 25 Dec: STRAW+10 stages.',
+      detected: '2026-12-25',
       changes: [
         'MHT before 60 or within 10 years of menopause (ACOG strong)',
         'SSRIs/SNRIs and fezolinetant or elinzanetant strongly recommended if no MHT',
         'Gabapentin, CBT, mindfulness, exercise, hypnosis, acupuncture suggested; clonidine and herbals not supported',
+        'STRAW+10 stages',
       ],
     },
     'shoulder-dystocia': {
@@ -102,6 +316,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'app-classifications-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Classifications in one place', body: 'Tools has a new Classifications list, with new tables, labelled figures and 7 new calculators, each with its source. New items are not yet verified.', to: '/tools/classifications' },
   { id: 'app-parts-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Read topics part by part', body: 'Full topic now shows one part at a time: Next part at the end, and a dropdown at the top to jump to any part. Tap Show all on one page for the long view.', to: '/topics/postpartum-haemorrhage' },
   { id: 'app-progress-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Mark topics complete', body: 'Tap Mark complete at the end of any topic. The ring in front of each topic shows how much you have read, and Profile shows your totals.', to: '/vault' },
   { id: 'report-anc-isuog-2026-12-18', date: '2026-12-18', kind: 'topic', title: 'Antenatal care: ISUOG 11–14-week scan added', body: 'From a reader report: scan window 11+0–14+0 weeks (CRL 45–84 mm), NT technique and nasal bone per ISUOG 2023. Not yet verified.', to: '/topics/antenatal-care' },

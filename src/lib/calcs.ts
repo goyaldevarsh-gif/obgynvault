@@ -252,3 +252,79 @@ export function swedeBand(total: number) {
   if (total >= 5) return { level: 'intermediate' as const, text: '5–7: suspicious for high-grade: biopsy' };
   return { level: 'low' as const, text: '0–4: low-grade or normal more likely' };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Classification scores added 25 Dec 2026. Each table is printed in the cited topic section.
+// ---------------------------------------------------------------------------------------------
+
+/** omqSOFA (SOMANZ): one point each; senior review at 2 or more, or for altered mentation alone. */
+export function omqSofa(v: { sbp: boolean; rr: boolean; mental: boolean }) {
+  const score = Number(v.sbp) + Number(v.rr) + Number(v.mental);
+  return { score, positive: score >= 2 || v.mental };
+}
+
+/** Flamm admission score for VBAC, 0 to 10. */
+export function flammScore(v: { under40: boolean; vaginalBirth: 'both' | 'after' | 'before' | 'none'; otherIndication: boolean; effacement: 'over75' | '25to75' | 'under25'; dilated4: boolean }) {
+  return (
+    (v.under40 ? 2 : 0) +
+    { both: 4, after: 2, before: 1, none: 0 }[v.vaginalBirth] +
+    (v.otherIndication ? 1 : 0) +
+    { over75: 2, '25to75': 1, under25: 0 }[v.effacement] +
+    (v.dilated4 ? 1 : 0)
+  );
+}
+
+/** CARPREG II predictors and points. */
+export const CARPREG_ITEMS: { id: string; label: string; points: 1 | 2 | 3 }[] = [
+  { id: 'event', label: 'Previous cardiac event or arrhythmia', points: 3 },
+  { id: 'nyha', label: 'NYHA III–IV or cyanosis (at first visit)', points: 3 },
+  { id: 'mech', label: 'Mechanical valve', points: 3 },
+  { id: 'vent', label: 'Ventricular dysfunction', points: 2 },
+  { id: 'left', label: 'High-risk left-sided valve disease or LVOT obstruction', points: 2 },
+  { id: 'ph', label: 'Pulmonary hypertension', points: 2 },
+  { id: 'cad', label: 'Coronary artery disease', points: 2 },
+  { id: 'aorta', label: 'High-risk aortopathy', points: 2 },
+  { id: 'noint', label: 'No previous cardiac intervention', points: 1 },
+  { id: 'late', label: 'Late first pregnancy assessment (after 20 weeks)', points: 1 },
+];
+export function carpreg2(ids: string[]) {
+  const score = CARPREG_ITEMS.filter((i) => ids.includes(i.id)).reduce((a, i) => a + i.points, 0);
+  return { score, risk: score <= 1 ? 5 : score === 2 ? 10 : score === 3 ? 15 : score === 4 ? 22 : 41 };
+}
+
+/** PUQE-24: three items, 1 to 5 points each. Bands from NHS Borders and FOGSI, which differ. */
+export const PUQE_ITEMS: { id: string; label: string; options: string[] }[] = [
+  { id: 'nausea', label: 'Hours of nausea', options: ['None', 'Up to 1 h', '2–3 h', '4–6 h', 'Over 6 h'] },
+  { id: 'vomit', label: 'Vomiting episodes', options: ['None', '1–2', '3–4', '5–6', '7 or more'] },
+  { id: 'retch', label: 'Retching or dry heaves', options: ['None', '1–2', '3–4', '5–6', '7 or more'] },
+];
+export const puqeBand = (total: number) => (total <= 6 ? 'mild' : total <= 12 ? 'moderate' : 'severe');
+
+/** Modified Ferriman–Gallwey: nine areas, 0 to 4 each. */
+export const MFG_ITEMS: { id: string; label: string; options: [string, string, string, string] }[] = [
+  { id: 'lip', label: 'Upper lip', options: ['Few hairs at the outer edge', 'Small moustache at the outer edge', 'Halfway to the midline', 'Reaches the midline'] },
+  { id: 'chin', label: 'Chin', options: ['Few scattered hairs', 'Scattered, small clusters', 'Complete cover, light', 'Complete cover, heavy'] },
+  { id: 'chest', label: 'Chest', options: ['Around the areolae', 'Plus midline hair', 'Three-quarter cover', 'Complete cover'] },
+  { id: 'upabdo', label: 'Upper abdomen', options: ['Few midline hairs', 'More, still midline', 'Half cover', 'Full cover'] },
+  { id: 'lowabdo', label: 'Lower abdomen', options: ['Few midline hairs', 'Midline streak', 'Midline band', 'Inverted V'] },
+  { id: 'arm', label: 'Upper arm', options: ['Up to a quarter of the surface', 'More, but incomplete', 'Complete cover, light', 'Complete cover, heavy'] },
+  { id: 'thigh', label: 'Thigh', options: ['Up to a quarter of the surface', 'More, but incomplete', 'Complete cover, light', 'Complete cover, heavy'] },
+  { id: 'upback', label: 'Upper back', options: ['Few scattered hairs', 'More, still scattered', 'Complete cover, light', 'Complete cover, heavy'] },
+  { id: 'lowback', label: 'Lower back', options: ['Sacral tuft', 'Plus some to the sides', 'Three-quarter cover', 'Complete cover'] },
+];
+
+/** IOTA simple rules. */
+export const IOTA_B: string[] = ['Unilocular cyst', 'Solid parts, all under 7 mm', 'Acoustic shadows', 'Smooth multilocular, under 100 mm', 'No blood flow (colour score 1)'];
+export const IOTA_M: string[] = ['Irregular solid tumour', 'Ascites', '4 or more papillary structures', 'Irregular multilocular solid, 100 mm or more', 'Very strong flow (colour score 4)'];
+export const iotaResult = (b: number, m: number): 'benign' | 'malignant' | 'inconclusive' => (b > 0 && m === 0 ? 'benign' : m > 0 && b === 0 ? 'malignant' : 'inconclusive');
+
+/** POP-Q stage from the points (cm; hymen = 0, above negative, below positive). `apex` = C (or D). */
+export function popqStage(p: { Aa: number; Ba: number; Ap: number; Bp: number; C: number; D?: number; tvl: number }): 0 | 1 | 2 | 3 | 4 {
+  const apical = p.D === undefined ? [p.C] : [p.C, p.D];
+  const lead = Math.max(p.Aa, p.Ba, p.Ap, p.Bp, ...apical);
+  const supported = Math.min(...apical) <= -(p.tvl - 2);
+  if ([p.Aa, p.Ba, p.Ap, p.Bp].every((x) => x === -3) && supported) return 0;
+  if (lead < -1) return 1;
+  if (lead <= 1) return 2;
+  return lead >= p.tvl - 2 ? 4 : 3;
+}

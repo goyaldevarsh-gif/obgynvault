@@ -39,7 +39,7 @@ export default function UpdatesPage() {
         {pending.length > 0 && (
           <section>
             <h2 className="mb-1 text-sm font-bold uppercase tracking-wide text-amber-700">Updated, not yet verified</h2>
-            <p className="mb-2 text-xs text-navy-500">These topics were updated from a new guideline. Changed lines are marked in the topic; check them against the source.</p>
+            <p className="mb-2 text-xs text-navy-500">These topics were updated from a new guideline, or had a classification or figure added. Changed lines are marked in the topic; check them against the source.</p>
             <div className="space-y-2">
               {pending.map(([slug, p]) => (
                 <Link key={slug} to={`/topics/${slug}`} className="flex items-center gap-3 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber/30">

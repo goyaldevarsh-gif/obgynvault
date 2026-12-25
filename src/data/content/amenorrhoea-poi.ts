@@ -12,7 +12,7 @@ const A = 'acog-co-605';
 
 export const amenorrhoeaPoi: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Amenorrhoea is a sign, not a diagnosis: rule out pregnancy first, then measure FSH, LH, prolactin and TSH (with oestradiol), add androgens only if there are signs of excess, and scan the pelvis. Low or normal FSH with low oestrogen points to a hypothalamic or pituitary cause; high FSH points to ovarian failure; a normal hormone picture with no bleed may mean an outflow tract problem. Functional hypothalamic amenorrhoea is managed by restoring energy balance, psychological support and bone protection, not by the pill alone. Premature ovarian insufficiency (POI) is diagnosed before 40 with at least 4 months of disordered cycles and one FSH over 25 IU/L (ESHRE 2024); do a karyotype and FMR1 premutation test, give oestrogen replacement (at least 2 mg oral or 100 µg transdermal oestradiol, with progestogen) until the usual age of menopause, check bone density, and discuss egg donation for fertility.',
   keyPoints: [
@@ -84,6 +84,27 @@ export const amenorrhoeaPoi: Partial<Topic> = {
       icon: 'drug',
       body: [
         { text: 'Normal prolactin about 5–25 ng/mL; take a morning sample. Dopamine agonists are first line: bromocriptine 1.25 mg at bedtime for a week then increased gradually, or cabergoline 0.25 mg once or twice weekly (more effective, better tolerated). Transsphenoidal surgery for intolerance, resistance or compressive non-secreting lesions.', refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }] },
+      ],
+    },
+    {
+      id: 'ovulatory',
+      title: 'FIGO Ovulatory Disorders (HyPO-P)',
+      icon: 'classification',
+      body: [
+        {
+          text: 'FIGO 2022 replaces the WHO groups. Types I–III are then sub-coded by cause (GAIN-FIT-PIE), for example 2-N = pituitary tumour.',
+          refs: [{ guidelineId: 'figo-ovulatory-2022', locator: 'Classification' }],
+          update: { date: '2026-12-25', guidelineId: 'figo-ovulatory-2022' },
+          table: {
+            columns: ['Type', 'Site', 'Common examples'],
+            rows: [
+              ['I', 'Hypothalamus', 'Functional (stress, low weight, exercise)'],
+              ['II', 'Pituitary', 'Prolactinoma'],
+              ['III', 'Ovary', 'Premature ovarian insufficiency'],
+              ['IV', 'PCOS', 'PCOS, coded on its own'],
+            ],
+          },
+        },
       ],
     },
     {

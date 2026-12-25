@@ -152,7 +152,7 @@ export function matchSnippet(topic: Topic, raw: string): { text: string; where: 
 /* ---------- Everything else search can find: tools, sections, spelling ---------- */
 
 export interface ToolHit {
-  kind: 'emergency' | 'drug' | 'calculator' | 'labour';
+  kind: 'emergency' | 'drug' | 'calculator' | 'classification' | 'labour';
   key: string;
   title: string;
   hint: string;
@@ -174,6 +174,7 @@ export function searchTools(raw: string, deps: {
   emergencies: Array<{ id: string; title: string; chip: string; terms: string[] }>;
   drugs: Array<{ slug: string; name: string; terms: string[]; aka?: string }>;
   calcs: Array<{ key: string; label: string; hint: string; terms: string[] }>;
+  classes?: Array<{ name: string; hint: string; terms?: string; to: string }>;
 }): ToolHit[] {
   const terms = words(raw);
   if (!terms.length || norm(raw).trim().length < 2) return [];
@@ -190,6 +191,10 @@ export function searchTools(raw: string, deps: {
   for (const c of deps.calcs) {
     const score = scoreText(terms, [[c.label, 10], ...c.terms.map((t) => [t, 8] as [string, number])]);
     if (score) out.push({ kind: 'calculator', key: c.key, title: c.label, hint: `Calculator · ${c.hint}`, to: `/tools/calculators?c=${c.key}`, score });
+  }
+  for (const c of deps.classes ?? []) {
+    const score = scoreText(terms, [[c.name, 10], [c.terms ?? '', 7]]);
+    if (score) out.push({ kind: 'classification', key: c.name, title: c.name, hint: `Classification · ${c.hint}`, to: c.to, score });
   }
   for (const l of LABOUR_TOOLS) {
     const score = scoreText(terms, [[l.title, 10], ...l.terms.map((t) => [t, 9] as [string, number])]);

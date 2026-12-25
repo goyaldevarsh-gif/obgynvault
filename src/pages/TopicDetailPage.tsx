@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, ListChecks, ListTree, NotebookPen, Rows3, ShieldCheck, Table2, Workflow, GalleryHorizontalEnd, Zap } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, GitCompareArrows, Image as ImageIcon, Info, Layers, ListChecks, ListTree, NotebookPen, Rows3, ShieldCheck, Table2, Workflow, GalleryHorizontalEnd, Zap } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumbs, PageHeader } from '@/components/layout/PageHeader';
@@ -14,6 +14,7 @@ import { useReadParts } from '@/hooks/useReadParts';
 import { KEY_STEPS } from '@/lib/progress';
 import NotFoundPage from './NotFoundPage';
 import { calcsForTopic } from '@/config/calculators';
+import { classificationAnchor, classificationsForTopic } from '@/config/classifications';
 import { categorySlugs, locateTopic } from '@/config/contents';
 import { readJSON, writeJSON } from '@/lib/storage';
 import type { TopicSection } from '@/types/content';
@@ -57,7 +58,7 @@ export default function TopicDetailPage() {
   const scrollByMode = useRef<Record<Mode, number | null>>({ short: null, full: null });
   const switchRow = useRef<HTMLDivElement>(null);
   const [contentsOpen, setContentsOpen] = useState(() => readJSON<boolean>(CONTENTS_KEY, false));
-  const [sheet, setSheet] = useState<'outline' | 'notes' | null>(null);
+  const [sheet, setSheet] = useState<'outline' | 'notes' | 'classes' | null>(null);
   /** Guideline whose summary sheet is open. */
   const [gSheet, setGSheet] = useState<string | null>(null);
   const [figuresOpen, setFiguresOpen] = useState(false);
@@ -167,7 +168,7 @@ export default function TopicDetailPage() {
   // Deep link: /topics/:slug#section-id scrolls to that section (used by Emergency).
   useEffect(() => {
     const id = decodeURIComponent(hash.slice(1));
-    if (id && (topic?.sections.some((x) => x.id === id) || id === 'key-steps' || (id === 'positions' && topic?.positions?.length))) jumpTo(id);
+    if (id && (topic?.sections.some((x) => x.id === id.split('--')[0]) || id === 'key-steps' || (id === 'positions' && topic?.positions?.length))) jumpTo(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash, topic?.slug]);
 
@@ -236,6 +237,7 @@ export default function TopicDetailPage() {
     : [{ label: 'Contents', to: '/library' }];
   const related = where ? categorySlugs(where.category).filter((s) => s !== topic.slug).map(getTopic).filter(Boolean) : [];
   const calcs = calcsForTopic(topic.slug);
+  const classes = classificationsForTopic(topic.slug);
   const hasNote = !!noteFor('topic', topic.slug)?.text;
   const shortLabel = topic.status === 'sample' ? 'Key points' : 'Management in short';
   const activeSec = ordered.find((s) => s.id === activeId);
@@ -423,8 +425,17 @@ export default function TopicDetailPage() {
   );
   const openGuide = gSheet && gSheet !== 'list' ? getGuideline(gSheet) : undefined;
 
-  const calcLinks = calcs.length > 0 && (
+  const calcLinks = calcs.length + classes.length > 0 && (
     <div className="flex flex-wrap gap-2">
+      {classes.length > 0 && (
+        <button
+          type="button"
+          onClick={() => (classes.length === 1 ? jumpTo(classificationAnchor(classes[0])) : setSheet('classes'))}
+          className="flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-2 text-left text-[13px] font-bold text-teal-700 ring-1 ring-teal/30 hover:bg-teal-100 dark:text-teal-200"
+        >
+          <Layers className="size-4 shrink-0" aria-hidden /> {classes.length === 1 ? classes[0].name : `Classifications (${classes.length})`}
+        </button>
+      )}
       {calcs.map((c) => {
         const CIcon = c.icon;
         return (
@@ -599,7 +610,7 @@ export default function TopicDetailPage() {
           {statusInfo && status !== 'verified' && topic.status !== 'sample' && <div className="mt-3"><ReaderCheckCard slug={topic.slug} /></div>}
           {WATCH.pending[topic.slug] && hasOpenUpdate(topic.slug) && (
             <Link to={`/guidelines/${WATCH.pending[topic.slug].guidelineId}`} className="mt-3 block rounded-2xl bg-amber-50 px-4 py-3 text-sm ring-1 ring-amber/30">
-              <strong className="block font-bold text-amber-800">Updated {formatDate(WATCH.pending[topic.slug].detected)} from a new guideline: not yet verified</strong>
+              <strong className="block font-bold text-amber-800">Updated {formatDate(WATCH.pending[topic.slug].detected)} {WATCH.pending[topic.slug].kind === 'addition' ? '· classification or figure added' : 'from a new guideline'}: not yet verified</strong>
               <span className="block text-navy-600">{WATCH.pending[topic.slug].note}</span>
               <span className="mt-1 block text-xs font-semibold text-amber-700">Changed lines are marked. Please check them against the original guideline before relying on them.</span>
             </Link>
@@ -682,7 +693,7 @@ export default function TopicDetailPage() {
                   )}
                   {keySteps}
                   {flowchart(flowOpen)}
-                  {calcs.length > 0 && <div className="xl:hidden">{calcLinks}</div>}
+                  {calcLinks && <div className="xl:hidden">{calcLinks}</div>}
                   {overview}
                 </>
               ) : (
@@ -733,7 +744,7 @@ export default function TopicDetailPage() {
 
               {keySteps}
               {flowchart(flowOpen)}
-              {calcs.length > 0 && <div className="xl:hidden">{calcLinks}</div>}
+              {calcLinks && <div className="xl:hidden">{calcLinks}</div>}
 
               {overview}
 
@@ -754,12 +765,12 @@ export default function TopicDetailPage() {
         </article>
 
         {/* Wide desktop: tools and related reading for this topic. */}
-        {(calcs.length > 0 || related.length > 0) && (
+        {(calcLinks || related.length > 0) && (
           <aside aria-label="For this topic" className="hidden xl:block">
             <div className="sticky top-[calc(env(safe-area-inset-top)+4.75rem)] space-y-5">
-              {calcs.length > 0 && (
+              {calcLinks && (
                 <div>
-                  <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-navy-400">Calculators</p>
+                  <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-navy-400">Classifications &amp; calculators</p>
                   {calcLinks}
                 </div>
               )}
@@ -821,6 +832,23 @@ export default function TopicDetailPage() {
           <div className="border-t border-navy-100">
             <GuidelineSummary key={openGuide.id} guidelineId={openGuide.id} slug={topic.slug} limit={10} onJump={jumpTo} bare />
           </div>
+        </Sheet>
+      )}
+      {sheet === 'classes' && (
+        <Sheet title="Classifications" onClose={() => setSheet(null)}>
+          <ul className="-mx-3 divide-y divide-navy-100/70">
+            {classes.map((c) => (
+              <li key={c.name}>
+                <button type="button" onClick={() => jumpTo(classificationAnchor(c))} className="flex w-full items-center gap-3 px-4 py-3.5 text-left hover:bg-canvas">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[15px] font-semibold leading-snug text-navy">{c.name}</span>
+                    <span className="mt-0.5 block text-[12.5px] text-navy-500">{c.hint}</span>
+                  </span>
+                  <ChevronRight className="size-5 shrink-0 text-navy-300" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
         </Sheet>
       )}
       {sheet === 'notes' && (

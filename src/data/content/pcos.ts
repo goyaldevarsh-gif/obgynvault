@@ -21,7 +21,7 @@ const N = 'nice-pcos-dev';
 
 export const pcos: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-25',
   overview:
     'Polycystic ovary syndrome is the commonest endocrine disorder of reproductive-age women. It is diagnosed with the Rotterdam criteria (two of: ovulatory dysfunction, clinical or biochemical hyperandrogenism, polycystic ovarian morphology on ultrasound or raised AMH) after excluding other causes. Indian women develop more hirsutism, insulin resistance and metabolic syndrome than other groups, so FOGSI adds acanthosis nigricans as a supportive feature and screens every woman with an OGTT. Management is lifestyle first, then targeted treatment for the main complaint: COCs for cycles and hirsutism, metformin for metabolic risk, letrozole for ovulation induction, plus lifelong screening for diabetes, cardiovascular risk, endometrial hyperplasia and depression.',
   keyPoints: [
@@ -88,6 +88,25 @@ export const pcos: Partial<Topic> = {
         },
         { text: 'Do not use ultrasound within 8 years of menarche, and do not use AMH in adolescents.', refs: [{ guidelineId: F, locator: '3.5' }, { guidelineId: I, locator: '1.4.6, 1.5.4' }] },
         { heading: 'Adolescents', text: 'Both irregular cycles and hyperandrogenism are needed. Girls with features who do not meet the criteria (for example, hirsutism or acne not responding to treatment, persistent menstrual problems, significant weight gain) are "at risk" and should be reassessed at or before 8 years after menarche.', refs: [{ guidelineId: F, locator: 'p.11' }, { guidelineId: A }] },
+        {
+          heading: 'Modified Ferriman–Gallwey score',
+          text: 'Count thick, dark (terminal) hair only. Score each of the nine areas 0–4 and add (maximum 36).',
+          refs: [{ guidelineId: 'lit-mfg-india-2020', locator: 'Table 1' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-mfg-india-2020' },
+          table: {
+            columns: ['Area', 'Points (no terminal hair = 0)'],
+            rows: [
+              ['Upper lip', 'Few hairs at outer edge = 1 · small moustache = 2 · halfway to midline = 3 · reaches midline = 4'],
+              ['Chin', 'Few hairs = 1 · small clusters = 2 · full, light = 3 · full, heavy = 4'],
+              ['Chest', 'Around areolae = 1 · plus midline = 2 · three-quarter cover = 3 · full = 4'],
+              ['Upper back', 'Few hairs = 1 · more, scattered = 2 · full, light = 3 · full, heavy = 4'],
+              ['Lower back', 'Sacral tuft = 1 · plus sides = 2 · three-quarter cover = 3 · full = 4'],
+              ['Upper abdomen', 'Few midline hairs = 1 · more, midline = 2 · half cover = 3 · full = 4'],
+              ['Lower abdomen', 'Few midline hairs = 1 · midline streak = 2 · midline band = 3 · inverted V = 4'],
+              ['Upper arm; thigh (score each)', 'Up to a quarter = 1 · more, incomplete = 2 · full, light = 3 · full, heavy = 4'],
+            ],
+          },
+        },
       ],
     },
     {

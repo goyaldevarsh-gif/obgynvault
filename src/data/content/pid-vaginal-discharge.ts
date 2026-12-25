@@ -14,7 +14,7 @@ const CT = 'cdc-trich-2021';
 
 export const pidVaginalDischarge: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'In India, NACO manages reproductive tract infections syndromically with pre-packaged colour-coded kits: Kit 2 (green) for vaginitis and Kit 6 (yellow) for lower abdominal pain (PID). Treat PID presumptively when a sexually active woman has pelvic pain with cervical motion, uterine or adnexal tenderness and no other cause. Most women can be treated as outpatients; admit for pregnancy, tubo-ovarian abscess, severe illness, a possible surgical emergency or failure of oral treatment, and review at 72 hours. For discharge, separate bacterial vaginosis, candidiasis and trichomoniasis by examination and simple tests; avoid oral fluconazole, tinidazole and secnidazole in pregnancy (CDC). Treat partners for PID and trichomonas, not for BV or candida.',
   keyPoints: [
@@ -76,6 +76,20 @@ export const pidVaginalDischarge: Partial<Topic> = {
           },
         },
         { heading: 'Syndromic kit (NACO)', text: 'Kit 2 (green) for vaginitis: secnidazole 1 g (two tablets) and fluconazole 150 mg (one tablet). Kit 1 (grey) for cervicitis: azithromycin 1 g and cefixime 400 mg, one tablet each.', refs: [{ guidelineId: NK, locator: 'pp.2–4' }] },
+        {
+          heading: 'Nugent score',
+          text: 'Gram stain under oil immersion. Add the three rows: 0–3 normal, 4–6 intermediate, 7–10 bacterial vaginosis.',
+          refs: [{ guidelineId: 'lit-nugent-table', locator: 'Table 1' }, { guidelineId: 'cdc-bv-2021', locator: 'Diagnosis' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-nugent-table' },
+          table: {
+            columns: ['Bacteria per field', 'Points'],
+            rows: [
+              ['Lactobacilli', 'Over 30 = 0 · 5–30 = 1 · 1–4 = 2 · under 1 = 3 · none = 4'],
+              ['Gardnerella, Bacteroides', 'None = 0 · under 1 = 1 · 1–4 = 2 · 5–30 = 3 · over 30 = 4'],
+              ['Curved rods (Mobiluncus)', 'None = 0 · 1–4 = 1 · 5 or more = 2'],
+            ],
+          },
+        },
       ],
     },
     {

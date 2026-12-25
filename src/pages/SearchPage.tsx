@@ -1,4 +1,4 @@
-import { Activity, BookOpen, Calculator, ChevronRight, Clock, CornerDownRight, ListTree, Pill, SearchX, Siren, Sparkles, X } from 'lucide-react';
+import { Activity, BookOpen, Calculator, ChevronRight, Clock, CornerDownRight, ListTree, Pill, SearchX, Siren, Sparkles, X, Layers } from 'lucide-react';
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -10,16 +10,20 @@ import { useToast } from '@/store/ToastContext';
 import { DRUGS, getSource } from '@/data';
 import { EMERGENCIES } from '@/data/emergencies';
 import { CALCULATORS } from '@/config/calculators';
+import { CLASSIFICATIONS, classificationAnchor } from '@/config/classifications';
 import { locateTopic } from '@/config/contents';
 import { cx } from '@/lib/format';
 import type { Guideline, Topic } from '@/types/content';
 
 type Filter = 'all' | 'topic' | 'tool' | 'guideline';
 
+const CLASS_LINKS = CLASSIFICATIONS.map((c) => ({ ...c, to: `/topics/${c.topic}#${classificationAnchor(c)}` }));
+
 const TOOL_META: Record<ToolHit['kind'], { label: string; icon: typeof Siren; tone: string }> = {
   emergency: { label: 'Emergency protocols', icon: Siren, tone: 'text-alert' },
   drug: { label: 'Drugs', icon: Pill, tone: 'text-amber-700' },
   calculator: { label: 'Calculators', icon: Calculator, tone: 'text-teal-700 dark:text-teal' },
+  classification: { label: 'Classifications', icon: Layers, tone: 'text-teal-700 dark:text-teal' },
   labour: { label: 'Labour room', icon: Activity, tone: 'text-teal-700 dark:text-teal' },
 };
 
@@ -146,7 +150,7 @@ export default function SearchPage() {
   useEffect(() => setMore({}), [query]);
 
   const results = useMemo(() => search(query), [query]);
-  const tools = useMemo(() => searchTools(query, { emergencies: EMERGENCIES, drugs: DRUGS, calcs: CALCULATORS }), [query]);
+  const tools = useMemo(() => searchTools(query, { emergencies: EMERGENCIES, drugs: DRUGS, calcs: CALCULATORS, classes: CLASS_LINKS }), [query]);
   const topics = results.flatMap((r) => (r.kind === 'topic' ? [r.item] : []));
   const guidelines = results.flatMap((r) => (r.kind === 'guideline' ? [r.item] : []));
   const total = topics.length + guidelines.length + tools.length;
@@ -161,7 +165,7 @@ export default function SearchPage() {
     setFilter('all');
     addRecentSearch(q);
   };
-  const toolGroups = (['emergency', 'drug', 'calculator', 'labour'] as const)
+  const toolGroups = (['emergency', 'drug', 'calculator', 'classification', 'labour'] as const)
     .map((k) => ({ k, hits: tools.filter((t) => t.kind === k) }))
     .filter((g) => g.hits.length);
   const show = (f: Filter) => filter === 'all' || filter === f;

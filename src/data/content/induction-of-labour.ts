@@ -24,7 +24,7 @@ const FG = 'figo-miso-2023';
 
 export const inductionOfLabour: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Induction of labour (IOL) should be done only for a clear indication, after accurate dating, in a facility that can do a caesarean section and monitor the fetus. Indian guidance (MoHFW 2015, WHO) recommends induction for uncomplicated pregnancies once 41 weeks is reached with certainty, and not routinely before that; FOGSI 2018 and ACOG accept elective induction from 39 weeks in low-risk women where the setting is safe. Assess the cervix with the Bishop score. With an unfavourable cervix, ripen with prostaglandins (dinoprostone, or low-dose misoprostol) or a balloon catheter; with a favourable cervix, use amniotomy followed by oxytocin. Misoprostol is not approved by DCGI for induction (used off label) and is not used in women with a previous caesarean, where a balloon catheter followed by amniotomy and oxytocin is preferred. Watch continuously for tachysystole and fetal heart rate changes, and stop the uterotonic if they occur.',
   keyPoints: [
@@ -72,6 +72,22 @@ export const inductionOfLabour: Partial<Topic> = {
         { text: 'Assess the cervix by vaginal examination and record the Bishop score. NICE uses ≤6 vs >6 to choose the method; ACOG notes thresholds of 3 to 8 have been used.', refs: [{ guidelineId: N, locator: '1.3.4, 1.3.7–1.3.9' }, { guidelineId: A9 }] },
         { text: 'FOGSI recommends a non-stress test before induction; NICE recommends CTG to confirm the absence of significant contractions, and CTG facilities wherever induction starts.', refs: [{ guidelineId: F, locator: '§7' }, { guidelineId: N, locator: '1.5.1–1.5.2' }] },
         { text: 'Induce only in a facility with caesarean capability (FOGSI; MoHFW: First Referral Unit or District Hospital).', refs: [{ guidelineId: F, locator: '§2' }, { guidelineId: M, locator: 'p. 6, Annexure II' }] },
+        {
+          heading: 'Bishop score',
+          text: 'Add the five items (maximum 13).',
+          refs: [{ guidelineId: 'lit-bishop-table', locator: 'Table 1' }, { guidelineId: 'nice-ng207', locator: '1.3.4' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-bishop-table' },
+          table: {
+            columns: ['Item', 'Points'],
+            rows: [
+              ['Dilatation (cm)', 'Closed = 0 · 1–2 = 1 · 3–4 = 2 · 5 or more = 3'],
+              ['Effacement (%)', '0–30 = 0 · 40–50 = 1 · 60–70 = 2 · 80 or more = 3'],
+              ['Station', '−3 = 0 · −2 = 1 · −1 or 0 = 2 · +1 or +2 = 3'],
+              ['Consistency', 'Firm = 0 · medium = 1 · soft = 2'],
+              ['Position', 'Posterior = 0 · mid = 1 · anterior = 2'],
+            ],
+          },
+        },
       ],
     },
     {

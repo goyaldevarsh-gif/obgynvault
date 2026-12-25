@@ -31,6 +31,7 @@ const AboutPage = lazy(() => import('@/pages/AboutPage'));
 const AiAssistantPage = lazy(() => import('@/pages/AiAssistantPage'));
 const LabourRoomPage = lazy(() => import('@/pages/LabourRoomPage'));
 const DrugVaultPage = lazy(() => import('@/pages/DrugVaultPage'));
+const ClassificationsPage = lazy(() => import('@/pages/ClassificationsPage'));
 
 // Fetch every screen in the background after the first paint, so opening a page later never flashes a loader.
 if (typeof window !== 'undefined') {
@@ -79,6 +80,7 @@ const router = createRouter(
         { path: 'tools/labour-room', element: s(<LabourRoomPage />) },
         { path: 'tools/drug-vault', element: s(<DrugVaultPage />) },
         { path: 'tools/drug-vault/:slug', element: s(<DrugVaultPage />) },
+        { path: 'tools/classifications', element: s(<ClassificationsPage />) },
         { path: 'tools/:module', element: s(<ComingSoonPage />) },
         { path: '*', element: <NotFoundPage /> },
       ],

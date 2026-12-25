@@ -95,6 +95,36 @@ export const twinPregnancy: Partial<Topic> = {
         { heading: 'TAPS', text: 'ISUOG: record MCA-PSV from 20 weeks in all MC twins to screen for TAPS (donor ≥1.5 MoM and recipient ≤0.8 MoM, or delta ≥1.0 MoM). NICE does not recommend routine screening: weekly MCA-PSV from 16 weeks only after treated TTTS or with sFGR, and seek advice immediately if advanced TAPS is suspected. FOGSI: refer suspected TAPS to tertiary care.', refs: [{ guidelineId: I, locator: 'TAPS' }, { guidelineId: N, locator: '1.4.37–1.4.38' }, { guidelineId: F, locator: 'p.8' }] },
         { heading: 'Selective FGR', text: 'One twin below the 10th centile with discordance of 25% or more (ISUOG; 20% acceptable). Classify by umbilical artery end-diastolic flow (Gratacós I–III) and refer to fetal medicine.', refs: [{ guidelineId: I, locator: 'sFGR' }, { guidelineId: F, locator: 'p.7, 12.2' }] },
         { heading: 'Single twin death (MC)', text: 'ISUOG: plan delivery at 34–36 weeks.', refs: [{ guidelineId: I, locator: 'Timing' }] },
+        {
+          heading: 'Quintero stages (TTTS)',
+          text: 'ISUOG still uses Quintero to stage TTTS.',
+          refs: [{ guidelineId: 'isuog-twins-2025', locator: 'Table 1' }],
+          update: { date: '2026-12-25', guidelineId: 'isuog-twins-2025' },
+          figure: { src: 'fig-ttts-quintero.svg', dark: 'fig-ttts-quintero.dark.svg', alt: 'Five diagrams of monochorionic twins showing Quintero stages I to V', caption: 'Schematic, not to scale.', credit: { text: 'ISUOG 2025, Table 1; drawn for ObGynVault' } },
+        },
+        {
+          heading: 'Selective FGR types',
+          text: 'Growth-restricted twin (EFW below the 10th centile with discordance): type by umbilical artery flow in the smaller twin.',
+          refs: [{ guidelineId: 'isuog-twins-2025', locator: 'Figure 4' }],
+          update: { date: '2026-12-25', guidelineId: 'isuog-twins-2025' },
+          figure: { src: 'fig-sfgr-gratacos.svg', dark: 'fig-sfgr-gratacos.dark.svg', alt: 'Three umbilical artery waveforms: type I end-diastolic flow present, type II absent or reversed, type III intermittent', caption: 'Schematic waveforms.', credit: { text: 'ISUOG 2025; drawn for ObGynVault' } },
+        },
+        {
+          heading: 'TAPS stages',
+          text: 'Antenatal staging uses MCA-PSV in both twins.',
+          refs: [{ guidelineId: 'isuog-twins-2025', locator: 'Table 2' }],
+          update: { date: '2026-12-25', guidelineId: 'isuog-twins-2025' },
+          table: {
+            columns: ['Stage', 'Antenatal finding', 'Hb gap after birth (g/dL)'],
+            rows: [
+              ['1', 'Donor over 1.5 MoM and recipient under 1.0 MoM', 'Over 8'],
+              ['2', 'Donor over 1.7 MoM and recipient under 0.8 MoM', 'Over 11'],
+              ['3', 'Stage 1 or 2 with cardiac compromise of the donor', 'Over 14'],
+              ['4', 'Hydrops of the donor', 'Over 17'],
+              ['5', 'Death of one or both twins after TAPS', 'Over 20'],
+            ],
+          },
+        },
       ],
     },
     {

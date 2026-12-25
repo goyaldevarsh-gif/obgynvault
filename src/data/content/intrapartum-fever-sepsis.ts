@@ -25,7 +25,7 @@ const W15 = 'who-peripartum-infection-2015';
 
 export const intrapartumFeverSepsis: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Fever in labour is 38°C or above once, or 37.5°C or above on two readings an hour apart (NICE). Suspected intra-amniotic infection (chorioamnionitis) is fever with another sign such as fetal tachycardia, maternal leukocytosis or purulent discharge (ACOG). Start intrapartum antibiotics as soon as infection is suspected and continue until birth; chorioamnionitis alone is rarely an indication for caesarean. Maternal sepsis is a time-critical emergency: think sepsis, use an early warning score, take blood cultures and lactate, and give a broad-spectrum antibiotic within 1 hour of meeting high-risk criteria, with senior obstetric, anaesthetic and (if organ dysfunction) critical care input. If the genital tract is the source, expedite birth. Tell the neonatal team.',
   keyPoints: [
@@ -74,6 +74,20 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
           },
         },
         { text: 'RCOG (2012) red flags prompting urgent hospital assessment include temperature over 38°C and sustained tachycardia over 90/min.', refs: [{ guidelineId: R, locator: '10' }] },
+        {
+          heading: 'omqSOFA (SOMANZ)',
+          text: 'Quick bedside screen, 1 point each. A score of 2 or more, or altered mentation alone, needs senior review.',
+          refs: [{ guidelineId: 'lit-omqsofa-2019', locator: 'Table 1' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-omqsofa-2019' },
+          table: {
+            columns: ['Sign', 'Scores 1 if'],
+            rows: [
+              ['Systolic BP', 'Under 90 mmHg'],
+              ['Respiratory rate', '25 or more a minute'],
+              ['Mental state', 'Not alert'],
+            ],
+          },
+        },
       ],
     },
     {

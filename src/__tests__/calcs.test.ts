@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { antiDForFmh, hcg48h, hcgMtx, infusionRate, lmwhProphylaxis, mlFor, robsonGroup, vteAdvice, vteScore } from '@/lib/calcs';
+import { carpreg2, flammScore, iotaResult, MFG_ITEMS, omqSofa, popqStage, puqeBand, antiDForFmh, hcg48h, hcgMtx, infusionRate, lmwhProphylaxis, mlFor, robsonGroup, vteAdvice, vteScore } from '@/lib/calcs';
 import { CALCULATORS } from '@/config/calculators';
 import { GUIDELINES } from '@/data/guidelines';
 
@@ -89,5 +89,37 @@ describe('calculator registry', () => {
   it('cites only guidelines that exist', () => {
     const ids = new Set(GUIDELINES.map((g) => g.id));
     for (const id of ['rcog-gtg-37a', 'rcog-vte-interim-2026', 'icog-antid-gcpr', 'acog-pb-181', 'fogsi-antid-2022', 'nice-ng126', 'fogsi-ectopic', 'fogsi-hdp', 'nice-ng133', 'who-robson-2017']) expect(ids.has(id)).toBe(true);
+  });
+});
+
+describe('classification scores (Dec 2026)', () => {
+  it('omqSOFA is positive at 2, or for altered mentation alone', () => {
+    expect(omqSofa({ sbp: true, rr: false, mental: false })).toEqual({ score: 1, positive: false });
+    expect(omqSofa({ sbp: false, rr: false, mental: true }).positive).toBe(true);
+    expect(omqSofa({ sbp: true, rr: true, mental: false }).positive).toBe(true);
+  });
+  it('Flamm runs 0 to 10', () => {
+    expect(flammScore({ under40: true, vaginalBirth: 'both', otherIndication: true, effacement: 'over75', dilated4: true })).toBe(10);
+    expect(flammScore({ under40: false, vaginalBirth: 'none', otherIndication: false, effacement: 'under25', dilated4: false })).toBe(0);
+  });
+  it('CARPREG II risk bands', () => {
+    expect([[], ['noint'], ['cad'], ['mech'], ['mech', 'late'], ['mech', 'cad']].map((x) => carpreg2(x).risk)).toEqual([5, 5, 10, 15, 22, 41]);
+  });
+  it('PUQE bands and mFG maximum', () => {
+    expect([3, 6, 7, 12, 13, 15].map(puqeBand)).toEqual(['mild', 'mild', 'moderate', 'moderate', 'severe', 'severe']);
+    expect(MFG_ITEMS.length * 4).toBe(36);
+  });
+  it('IOTA simple rules', () => {
+    expect([iotaResult(1, 0), iotaResult(0, 2), iotaResult(1, 1), iotaResult(0, 0)]).toEqual(['benign', 'malignant', 'inconclusive', 'inconclusive']);
+  });
+  it('POP-Q stage', () => {
+    const n = { Aa: -3, Ba: -3, Ap: -3, Bp: -3, C: -8, D: -9, tvl: 9 };
+    expect(popqStage(n)).toBe(0);
+    expect(popqStage({ ...n, C: -5, D: undefined })).toBe(1);
+    expect(popqStage({ ...n, Ba: -2 })).toBe(1);
+    expect(popqStage({ ...n, Ba: -1 })).toBe(2);
+    expect(popqStage({ ...n, Ba: 1 })).toBe(2);
+    expect(popqStage({ ...n, Ba: 2 })).toBe(3);
+    expect(popqStage({ ...n, C: 7, D: 5, Ba: 6 })).toBe(4);
   });
 });

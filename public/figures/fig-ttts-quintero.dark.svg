@@ -1,0 +1,69 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 848' width='720' height='848' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='848' fill='#16212D'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#E7EEF6' text-anchor='start'>TTTS: Quintero stages</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#A7B6C6' text-anchor='start'>Monochorionic twins. Donor on the left, recipient on the right.</text>
+<rect x='24.0' y='92.0' width='672.0' height='128.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<rect x='24.0' y='92.0' width='7.0' height='128.0' rx='3' fill='#E9AD5C' />
+<rect x='44.0' y='102.0' width='256.0' height='108.0' rx='26' fill='#1B2C3B' stroke='#C2577A' stroke-width='4' />
+<path d='M122,103 Q132,156.0 122,209' fill='none' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='84' cy='165.2' rx='13.8' ry='17.48' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='84.0' cy='140.4' r='11.0' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<circle cx='84.0' cy='171.6' r='5.1' fill='#6B6232' stroke='#E7EEF6' stroke-width='1.2' />
+<ellipse cx='216' cy='167.5' rx='17.25' ry='21.849999999999998' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='216.0' cy='136.4' r='13.8' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<circle cx='216.0' cy='175.6' r='6.3' fill='#6B6232' stroke='#E7EEF6' stroke-width='1.2' />
+<text x='326.0' y='134.0' font-size='22' font-weight='800' fill='#F3C98D' text-anchor='start'>Stage I</text>
+<text x='326.0' y='160.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Fluid mismatch</text>
+<text x='326.0' y='184.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>Donor pocket 2 cm or less,</text>
+<text x='326.0' y='204.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>recipient pocket 8 cm or more.</text>
+<rect x='24.0' y='230.0' width='672.0' height='128.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<rect x='24.0' y='230.0' width='7.0' height='128.0' rx='3' fill='#E9AD5C' />
+<rect x='44.0' y='240.0' width='256.0' height='108.0' rx='26' fill='#1B2C3B' stroke='#C2577A' stroke-width='4' />
+<path d='M122,241 Q132,294.0 122,347' fill='none' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='84' cy='303.2' rx='13.8' ry='17.48' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='84.0' cy='278.4' r='11.0' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<ellipse cx='216' cy='305.5' rx='17.25' ry='21.849999999999998' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='216.0' cy='274.4' r='13.8' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<circle cx='216.0' cy='313.6' r='6.3' fill='#6B6232' stroke='#E7EEF6' stroke-width='1.2' />
+<text x='326.0' y='272.0' font-size='22' font-weight='800' fill='#F3C98D' text-anchor='start'>Stage II</text>
+<text x='326.0' y='298.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Donor bladder not seen</text>
+<text x='326.0' y='322.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>Not visible on ultrasound.</text>
+<rect x='24.0' y='368.0' width='672.0' height='128.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<rect x='24.0' y='368.0' width='7.0' height='128.0' rx='3' fill='#F07070' />
+<rect x='44.0' y='378.0' width='256.0' height='108.0' rx='26' fill='#1B2C3B' stroke='#C2577A' stroke-width='4' />
+<path d='M122,379 Q132,432.0 122,485' fill='none' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='84' cy='441.2' rx='13.8' ry='17.48' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='84.0' cy='416.4' r='11.0' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<ellipse cx='216' cy='443.5' rx='17.25' ry='21.849999999999998' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='216.0' cy='412.4' r='13.8' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<circle cx='216.0' cy='451.6' r='6.3' fill='#6B6232' stroke='#E7EEF6' stroke-width='1.2' />
+<text x='326.0' y='410.0' font-size='22' font-weight='800' fill='#F8A0A0' text-anchor='start'>Stage III</text>
+<text x='326.0' y='436.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Critical Doppler, either twin</text>
+<text x='326.0' y='460.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>UA absent or reversed flow, DV reversed</text>
+<text x='326.0' y='480.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>a-wave, or pulsatile umbilical vein.</text>
+<rect x='24.0' y='506.0' width='672.0' height='128.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<rect x='24.0' y='506.0' width='7.0' height='128.0' rx='3' fill='#F07070' />
+<rect x='44.0' y='516.0' width='256.0' height='108.0' rx='26' fill='#1B2C3B' stroke='#C2577A' stroke-width='4' />
+<path d='M122,517 Q132,570.0 122,623' fill='none' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='84' cy='579.2' rx='13.8' ry='17.48' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='84.0' cy='554.4' r='11.0' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<ellipse cx='216' cy='579.2' rx='31.049999999999997' ry='28.749999999999996' fill='none' stroke='#F07070' stroke-width='3' stroke-dasharray='4 4'/>
+<ellipse cx='216' cy='581.5' rx='17.25' ry='21.849999999999998' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='216.0' cy='550.5' r='13.8' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<circle cx='216.0' cy='589.5' r='6.3' fill='#6B6232' stroke='#E7EEF6' stroke-width='1.2' />
+<text x='326.0' y='548.0' font-size='22' font-weight='800' fill='#F8A0A0' text-anchor='start'>Stage IV</text>
+<text x='326.0' y='574.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Hydrops</text>
+<text x='326.0' y='598.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>In one or both twins.</text>
+<rect x='24.0' y='644.0' width='672.0' height='128.0' rx='14' fill='#16212D' stroke='#3D4D5E' stroke-width='1.2' />
+<rect x='24.0' y='644.0' width='7.0' height='128.0' rx='3' fill='#F07070' />
+<rect x='44.0' y='654.0' width='256.0' height='108.0' rx='26' fill='#1B2C3B' stroke='#C2577A' stroke-width='4' />
+<path d='M122,655 Q132,708.0 122,761' fill='none' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='84' cy='717.2' rx='13.8' ry='17.48' fill='#3D4D5E' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='84.0' cy='692.4' r='11.0' fill='#3D4D5E' stroke='#E7EEF6' stroke-width='1.8' />
+<line x1='65.6' y1='684.1' x2='102.4' y2='733.8' stroke='#F07070' stroke-width='3.5' stroke-linecap='round' />
+<line x1='102.4' y1='684.1' x2='65.6' y2='733.8' stroke='#F07070' stroke-width='3.5' stroke-linecap='round' />
+<ellipse cx='216' cy='719.5' rx='17.25' ry='21.849999999999998' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8'/>
+<circle cx='216.0' cy='688.5' r='13.8' fill='#7A4448' stroke='#E7EEF6' stroke-width='1.8' />
+<text x='326.0' y='686.0' font-size='22' font-weight='800' fill='#F8A0A0' text-anchor='start'>Stage V</text>
+<text x='326.0' y='712.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Death</text>
+<text x='326.0' y='736.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>Of one or both twins.</text>
+<rect x='24.0' y='788.0' width='672.0' height='45.0' rx='14' fill='#132E2C' stroke='#2BB8AB' stroke-width='1.5' />
+<text x='42.0' y='819.0' font-size='17' font-weight='600' fill='#E7EEF6' text-anchor='start'>Laser ablation is the treatment for stages II–IV (ISUOG).</text></svg>

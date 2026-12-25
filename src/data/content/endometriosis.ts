@@ -16,7 +16,7 @@ const A = 'acog-endo-aafp';
 
 export const endometriosis: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-25',
   overview:
     'Endometriosis affects about 10–15% of women of reproductive age and up to 70% of those with chronic pelvic pain, yet diagnosis is often delayed by 4–11 years. Current guidance has moved away from diagnostic laparoscopy as the first step: suspect it from symptoms, examine, scan every woman with transvaginal ultrasound, and start empirical treatment (analgesia plus combined hormonal contraception or a progestogen) without waiting for surgical proof. Laparoscopy is kept for negative imaging with failed treatment, or for treatment itself. Surgery for endometriomas and deep disease should be done once, well, by an experienced team, followed by long-term hormonal suppression unless the woman is trying to conceive.',
   keyPoints: [
@@ -61,6 +61,39 @@ export const endometriosis: Partial<Topic> = {
         { text: 'Do not exclude endometriosis because examination and ultrasound are normal; refer if symptoms persist.', refs: [{ guidelineId: N, locator: '1.5.4' }, { guidelineId: E }] },
         { heading: 'Laparoscopy', text: 'Consider diagnostic laparoscopy when imaging is negative and empirical treatment has failed or is unsuitable. Inspect the pelvis systematically, record findings with images, and take biopsies; negative histology does not fully exclude disease. If a thorough laparoscopy is normal, tell the woman endometriosis is unlikely.', refs: [{ guidelineId: N, locator: '1.5.11–1.5.15' }, { guidelineId: F, locator: 'p.5' }, { guidelineId: E }] },
         { heading: 'Classification', text: 'FOGSI uses rASRM staging and the Endometriosis Fertility Index (EFI, 0–10) after surgery to predict non-IVF pregnancy; an EFI of 0–3 may be offered early ART. NICE: treat by symptoms and priorities, not by stage.', refs: [{ guidelineId: F, locator: 'p.8 (LE 3, Grade C)' }, { guidelineId: N, locator: '1.6.1–1.6.2' }] },
+        {
+          heading: 'rASRM stages',
+          text: 'Points come from the size and depth of implants and adhesions at surgery. NICE: treat by symptoms, not by stage.',
+          refs: [{ guidelineId: 'lit-equsum-2020', locator: 'r-ASRM' }, { guidelineId: 'nice-ng73', locator: '1.6.1–1.6.2' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-equsum-2020' },
+          table: {
+            columns: ['Stage', 'Points'],
+            rows: [
+              ['I minimal', '1–5'],
+              ['II mild', '6–15'],
+              ['III moderate', '16–40'],
+              ['IV severe', 'Over 40'],
+            ],
+          },
+        },
+        {
+          heading: '#Enzian: map the disease',
+          text: 'Works for scan, MRI and surgery. Write the letter with its grade, for example O2, B1, C2. Sides are recorded separately.',
+          refs: [{ guidelineId: 'lit-enzian-2021', locator: 'Figures and Table' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-enzian-2021' },
+          table: {
+            columns: ['Compartment', 'Grade'],
+            rows: [
+              ['P: peritoneum (total size)', 'Under 3 cm = 1 · 3–7 cm = 2 · over 7 cm = 3'],
+              ['O: ovary (total size, each side)', 'Under 3 cm = 1 · 3–7 cm = 2 · over 7 cm = 3'],
+              ['T: tube and ovary adhesions', 'To side wall = 1 · plus uterus = 2 · plus uterosacral ligament or bowel = 3'],
+              ['A: vagina, rectovaginal space', 'Under 1 cm = 1 · 1–3 cm = 2 · over 3 cm = 3'],
+              ['B: uterosacral, side wall', 'Under 1 cm = 1 · 1–3 cm = 2 · over 3 cm = 3'],
+              ['C: rectum', 'Under 1 cm = 1 · 1–3 cm = 2 · over 3 cm = 3'],
+              ['F: far sites (no grade)', 'FA adenomyosis · FB bladder · FU ureter · FI other bowel · FO other sites'],
+            ],
+          },
+        },
       ],
     },
     {

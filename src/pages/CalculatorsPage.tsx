@@ -11,6 +11,7 @@ import { CALCULATORS, CALC_GROUPS, type CalcKey } from '@/config/calculators';
 import { VteCalc, AntiDCalc, HcgCalc, MgCalc, RobsonCalc, GestosisCalc } from '@/pages/MoreCalcs';
 import { DatingPage } from '@/pages/DateCalcs';
 import { BppCalc, GtnCalc, SwedeCalc } from '@/pages/ScoreCalcs';
+import { CarpregCalc, FlammCalc, IotaCalc, MfgCalc, OmqSofaCalc, PopqCalc, PuqeCalc } from '@/pages/ClassCalcs';
 
 /**
  * Phase 4 calculators. Only standard arithmetic or scores; any interpretation, formula or limit
@@ -79,6 +80,13 @@ export default function CalculatorsPage() {
                 {calc === 'bpp' && <BppCalc />}
                 {calc === 'gtn' && <GtnCalc />}
                 {calc === 'swede' && <SwedeCalc />}
+                {calc === 'omqsofa' && <OmqSofaCalc />}
+                {calc === 'flamm' && <FlammCalc />}
+                {calc === 'carpreg' && <CarpregCalc />}
+                {calc === 'puqe' && <PuqeCalc />}
+                {calc === 'mfg' && <MfgCalc />}
+                {calc === 'iota' && <IotaCalc />}
+                {calc === 'popq' && <PopqCalc />}
               </ClearableCalc>
             )}
           </>
