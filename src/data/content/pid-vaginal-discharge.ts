@@ -75,6 +75,7 @@ export const pidVaginalDischarge: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Under the microscope', text: 'What to look for on the slide.', refs: [{ guidelineId: CB, locator: 'Diagnosis' }, { guidelineId: CV, locator: 'Diagnosis' }, { guidelineId: CT, locator: 'Diagnosis' }], update: { date: '2026-12-25', guidelineId: CB }, figure: { src: 'photo-discharge-microscopy.webp', alt: 'Three microscope photos: a vaginal cell covered with bacteria (clue cell), dark branching candida filaments, and a trichomonas with its nucleus and axostyle labelled', caption: 'Clue cell: a vaginal cell covered with bacteria (Gram stain). Candida: branching filaments (Gram stain). Trichomonas: wet mount. Cropped and put side by side; not to the same scale.', credit: [{ text: 'Shanmugam et al., Cureus 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9938849/', licence: 'CC BY 3.0' }, { text: 'Pawar et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13579120/', licence: 'CC BY 4.0' }, { text: 'Hussein et al., Iran J Parasitol 2015', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4662743/', licence: 'CC BY 3.0' }] } },
         { heading: 'Syndromic kit (NACO)', text: 'Kit 2 (green) for vaginitis: secnidazole 1 g (two tablets) and fluconazole 150 mg (one tablet). Kit 1 (grey) for cervicitis: azithromycin 1 g and cefixime 400 mg, one tablet each.', refs: [{ guidelineId: NK, locator: 'pp.2–4' }] },
         {
           heading: 'Nugent score',

@@ -48,6 +48,7 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'What a complete mole looks like', text: 'On scan and to the naked eye. Histology is still needed to confirm.', refs: [{ guidelineId: 'lit-joyce-gtd-2022' }], update: { date: '2026-12-25', guidelineId: 'lit-joyce-gtd-2022' }, figure: { src: 'photo-complete-mole.webp', alt: 'Left, ultrasound of a uterus filled with many small echo-free spaces. Right, a mass of yellow grape-like vesicles above a normal placenta and cord', caption: 'Left: snowstorm pattern. Right: vesicles like a bunch of grapes; the normal placenta and cord below belong to a co-twin. Cropped and put side by side.', credit: [{ text: 'Mujkanovic-Dzino et al., Cureus 2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12685411/', licence: 'CC BY 4.0' }, { text: 'Abou Chakra et al., Case Rep Obstet Gynecol 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13125939/', licence: 'CC BY 4.0' }] } },
       ],
     },
     {

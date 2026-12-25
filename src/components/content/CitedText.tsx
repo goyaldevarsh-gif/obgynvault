@@ -192,6 +192,7 @@ export function CitedParagraph({ point, anchorId, slug }: { point: CitedPoint; a
 /** Figure with an optional dark-mode drawing: the reader sees the version that matches the theme, tap opens it full size. */
 function FigureCard({ figure }: { figure: NonNullable<CitedPoint['figure']> }) {
   const base = `${import.meta.env.BASE_URL}figures/`;
+  const credits = figure.credit ? [figure.credit].flat() : [];
   const versions = figure.dark
     ? [
         { file: figure.src, cls: 'dark:hidden' },
@@ -209,17 +210,22 @@ function FigureCard({ figure }: { figure: NonNullable<CitedPoint['figure']> }) {
         {figure.caption ? `${figure.caption} ` : ''}
         <span className={figure.dark ? 'text-[#57708a] dark:text-navy-400' : 'text-[#57708a]'}>Tap to enlarge.</span>
         <span className={`mt-0.5 block text-[11.5px] leading-snug ${figure.dark ? 'text-[#57708a] dark:text-navy-400' : 'text-[#57708a]'}`}>
-          {figure.credit ? (
+          {credits.length ? (
             <>
-              {figure.credit.url ? 'Courtesy: ' : 'Source: '}
-              {figure.credit.url ? (
-                <a href={figure.credit.url} target="_blank" rel="noreferrer" className="underline">
-                  {figure.credit.text}
-                </a>
-              ) : (
-                figure.credit.text
-              )}
-              {figure.credit.licence ? ` (${figure.credit.licence})` : ''}
+              {credits[0].url ? 'Courtesy: ' : 'Source: '}
+              {credits.map((c, i) => (
+                <span key={c.url ?? c.text}>
+                  {i > 0 ? '; ' : ''}
+                  {c.url ? (
+                    <a href={c.url} target="_blank" rel="noreferrer" className="underline">
+                      {c.text}
+                    </a>
+                  ) : (
+                    c.text
+                  )}
+                  {c.licence ? ` (${c.licence})` : ''}
+                </span>
+              ))}
             </>
           ) : (
             'Made for ObGynVault from the sources cited here.'

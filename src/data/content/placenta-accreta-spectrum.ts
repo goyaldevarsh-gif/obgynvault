@@ -100,6 +100,7 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Lacunae on scan', text: 'Compare with the “moth-eaten” spaces in the table above.', refs: [{ guidelineId: FD, locator: 'Table 2' }], update: { date: '2026-12-25', guidelineId: FD }, figure: { src: 'photo-pas-lacunae.webp', alt: 'Transvaginal ultrasound of a placenta with several large, irregular dark spaces that run into each other', caption: 'Large, joined lacunae in a placenta that had grown through the uterine wall to the bladder (found at caesarean). Cropped to panel B.', credit: { text: 'Zhang et al., BMC Pregnancy Childbirth 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10405485/', licence: 'CC BY 4.0' } } },
         {
           text: 'Accuracy of single signs (FIGO pooled data):',
           refs: [{ guidelineId: FD, locator: 'Table 1' }],
