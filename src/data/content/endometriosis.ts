@@ -63,7 +63,7 @@ export const endometriosis: Partial<Topic> = {
         { heading: 'Classification', text: 'FOGSI uses rASRM staging and the Endometriosis Fertility Index (EFI, 0–10) after surgery to predict non-IVF pregnancy; an EFI of 0–3 may be offered early ART. NICE: treat by symptoms and priorities, not by stage.', refs: [{ guidelineId: F, locator: 'p.8 (LE 3, Grade C)' }, { guidelineId: N, locator: '1.6.1–1.6.2' }] },
         {
           heading: 'rASRM stages',
-          text: 'Points come from the size and depth of implants and adhesions at surgery. Stage does not match pain.',
+          text: 'Points come from the size and depth of implants and adhesions at surgery. NICE: treat by symptoms, not by stage.',
           refs: [{ guidelineId: 'lit-equsum-2020', locator: 'r-ASRM' }, { guidelineId: 'nice-ng73', locator: '1.6.1–1.6.2' }],
           update: { date: '2026-12-25', guidelineId: 'lit-equsum-2020' },
           table: {
