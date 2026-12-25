@@ -2,7 +2,7 @@ import { CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, GitCompareArrows,
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumbs, PageHeader } from '@/components/layout/PageHeader';
-import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, NoteEditor, SummaryShareButtons, PositionsTable, ReaderCheckCard, SourceBadge, UnverifiedUpdate } from '@/components/content';
+import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, MarkComplete, NoteEditor, SummaryShareButtons, PositionsTable, ReaderCheckCard, SourceBadge, TopicRing, UnverifiedUpdate } from '@/components/content';
 import { Sheet, SampleNotice, StatusBadge } from '@/components/ui';
 import { getGuideline, getSource, getTopic, WATCH } from '@/data';
 import { useVault } from '@/store/VaultContext';
@@ -10,6 +10,8 @@ import { useReviews } from '@/store/ReviewContext';
 import { TopicShareButton } from '@/components/content/ShareSheet';
 import { cx, formatDate } from '@/lib/format';
 import { ReadingSettingsButton } from '@/components/settings/ReadingSettings';
+import { useReadParts } from '@/hooks/useReadParts';
+import { KEY_STEPS } from '@/lib/progress';
 import NotFoundPage from './NotFoundPage';
 import { calcsForTopic } from '@/config/calculators';
 import { categorySlugs, locateTopic } from '@/config/contents';
@@ -37,6 +39,7 @@ export default function TopicDetailPage() {
   const { hash } = useLocation();
   const { recordView, noteFor } = useVault();
   const { statusFor, hasOpenUpdate } = useReviews();
+  useReadParts(topic?.slug);
 
   const [mode, setMode] = useState<Mode>('full');
   const scrollByMode = useRef<Record<Mode, number | null>>({ short: null, full: null });
@@ -285,7 +288,7 @@ export default function TopicDetailPage() {
   };
 
   const keySteps = (
-    <section id="key-steps" className="scroll-mt-32 overflow-hidden rounded-2xl bg-surface ring-1 ring-teal/30">
+    <section id="key-steps" data-part={KEY_STEPS} className="scroll-mt-32 overflow-hidden rounded-2xl bg-surface ring-1 ring-teal/30">
       <h2 className="flex items-center gap-2 bg-ink px-4 py-3 text-[16.5px] font-extrabold text-white dark:bg-teal-900">
         <CheckCircle2 className="size-5 fill-teal text-ink dark:text-teal-900" aria-hidden />
         {shortLabel}
@@ -379,6 +382,7 @@ export default function TopicDetailPage() {
       {related.map((t) => (
         <li key={t!.slug}>
           <Link to={`/topics/${t!.slug}`} className="flex items-center gap-2 py-2.5 text-[14.5px] font-semibold text-teal-700 hover:underline dark:text-teal-200">
+            <TopicRing slug={t!.slug} size={18} />
             <span className="min-w-0 flex-1">{t!.title}</span>
             <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
           </Link>
@@ -388,7 +392,7 @@ export default function TopicDetailPage() {
   );
 
   const section = (s: TopicSection) => (
-    <section key={s.id} id={s.id} data-sec={s.id} className="scroll-mt-32 border-t border-navy-100 pt-6 first:border-t-0 first:pt-0">
+    <section key={s.id} id={s.id} data-sec={s.id} data-part={s.id} className="scroll-mt-32 border-t border-navy-100 pt-6 first:border-t-0 first:pt-0">
       <h3 className="mb-3 flex gap-2 font-display text-[19px] font-extrabold leading-snug text-navy">
         <span className="shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}.</span>
         <span className="min-w-0">{s.title}</span>
@@ -517,6 +521,7 @@ export default function TopicDetailPage() {
               >
                 Read the full topic <ChevronRight className="size-4" aria-hidden />
               </button>
+              <MarkComplete slug={topic.slug} />
             </div>
           )}
 
@@ -593,6 +598,8 @@ export default function TopicDetailPage() {
                   {guidelines.length ? guidelines.map((g) => <GuidelineCard key={g.id} guideline={g} />) : <p className="text-sm text-navy-500">No guidelines linked yet.</p>}
                 </div>
               </section>
+
+              <MarkComplete slug={topic.slug} />
 
               {related.length > 0 && (
                 <section className="border-t border-navy-100 pt-6 xl:hidden">

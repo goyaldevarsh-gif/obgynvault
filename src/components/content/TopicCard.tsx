@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Topic } from '@/types/content';
 import { SPECIALTY } from './specialtyStyle';
 import { BookmarkButton } from './BookmarkButton';
+import { TopicRing } from './ProgressRing';
 import { cx } from '@/lib/format';
 import { TOPIC_ICONS } from './topicIcons';
 import { getGuideline, getSource } from '@/data';
@@ -23,6 +24,7 @@ export function TopicCard({ topic, showBookmark = true, highlight = false, snipp
         highlight ? 'bg-amber-50 ring-amber/30' : 'bg-surface ring-navy-100/60',
       )}
     >
+      <TopicRing slug={topic.slug} />
       <span className={cx('grid size-11 shrink-0 place-items-center rounded-xl', topic.emergency ? 'bg-alert-50 text-alert' : cx(sp.tint, sp.fg))}>
         <Icon className="size-5" aria-hidden />
       </span>

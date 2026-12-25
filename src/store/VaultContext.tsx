@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import type { Bookmark, BookmarkKind, HistoryEntry, Note } from '@/types/content';
+import type { Bookmark, BookmarkKind, HistoryEntry, Note, TopicProgress } from '@/types/content';
 import { readJSON, writeJSON } from '@/lib/storage';
+import { mergeProgress, withCompleted, withRead } from '@/lib/progress';
 import { getBackend, isBackendConfigured } from '@/lib/backend';
 import { useAuth } from './AuthContext';
 
 /**
- * My Vault state (bookmarks, notes, history, recent searches).
+ * My Vault state (bookmarks, notes, history, recent searches, reading progress).
  * Always persisted to localStorage. When signed in (Phase 2), also synced to the backend
  * (Firestore `vaults/{uid}`), with localStorage as the offline cache.
  */
@@ -14,6 +15,7 @@ interface VaultState {
   notes: Note[];
   history: HistoryEntry[];
   recentSearches: string[];
+  progress: TopicProgress[];
 }
 
 export type SyncState = 'local' | 'syncing' | 'synced' | 'error';
@@ -29,6 +31,10 @@ interface VaultApi extends VaultState {
   deleteNote: (noteId: string) => void;
   noteFor: (kind: BookmarkKind, targetId: string) => Note | undefined;
   recordView: (kind: BookmarkKind, id: string) => void;
+  /** Adds parts of a topic the reader has read. */
+  markRead: (slug: string, parts: string[]) => void;
+  /** Marks a topic complete (ISO time) or not complete (null). */
+  setCompleted: (slug: string, completedAt: string | null) => void;
   clearHistory: () => void;
   addRecentSearch: (q: string) => void;
   clearRecentSearches: () => void;
@@ -37,7 +43,7 @@ interface VaultApi extends VaultState {
 }
 
 const KEY = 'obgynvault.vault.v1';
-const EMPTY: VaultState = { bookmarks: [], notes: [], history: [], recentSearches: [] };
+const EMPTY: VaultState = { bookmarks: [], notes: [], history: [], recentSearches: [], progress: [] };
 
 const VaultCtx = createContext<VaultApi | null>(null);
 
@@ -156,6 +162,17 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     }));
   }, []);
 
+  const markRead = useCallback((slug: string, parts: string[]) => {
+    setState((s) => {
+      const progress = withRead(s.progress, slug, parts);
+      return progress === s.progress ? s : { ...s, progress };
+    });
+  }, []);
+
+  const setCompleted = useCallback((slug: string, completedAt: string | null) => {
+    setState((s) => ({ ...s, progress: withCompleted(s.progress, slug, completedAt, new Date().toISOString()) }));
+  }, []);
+
   const clearHistory = useCallback(() => setState((s) => ({ ...s, history: [] })), []);
 
   const addRecentSearch = useCallback((q: string) => {
@@ -171,8 +188,8 @@ export function VaultProvider({ children }: { children: ReactNode }) {
   const restore = useCallback((snap: Partial<VaultState>) => setState((s) => ({ ...s, ...snap })), []);
 
   const api = useMemo<VaultApi>(
-    () => ({ ...state, sync, syncError, isBookmarked, toggleBookmark, removeBookmark, saveNote, deleteNote, noteFor, recordView, clearHistory, addRecentSearch, clearRecentSearches, restore }),
-    [state, sync, syncError, isBookmarked, toggleBookmark, removeBookmark, saveNote, deleteNote, noteFor, recordView, clearHistory, addRecentSearch, clearRecentSearches, restore],
+    () => ({ ...state, sync, syncError, isBookmarked, toggleBookmark, removeBookmark, saveNote, deleteNote, noteFor, recordView, markRead, setCompleted, clearHistory, addRecentSearch, clearRecentSearches, restore }),
+    [state, sync, syncError, isBookmarked, toggleBookmark, removeBookmark, saveNote, deleteNote, noteFor, recordView, markRead, setCompleted, clearHistory, addRecentSearch, clearRecentSearches, restore],
   );
 
   return <VaultCtx.Provider value={api}>{children}</VaultCtx.Provider>;
@@ -194,6 +211,7 @@ function mergeVaults(local: VaultState, remote: Partial<VaultState>): VaultState
     notes: byKey([...local.notes, ...(remote.notes ?? [])], (n) => `${n.kind}:${n.targetId}`, (n) => n.updatedAt),
     history: byKey([...local.history, ...(remote.history ?? [])], (h) => `${h.kind}:${h.id}`, (h) => h.viewedAt).slice(0, 30),
     recentSearches: [...new Set([...local.recentSearches, ...(remote.recentSearches ?? [])])].slice(0, 8),
+    progress: mergeProgress(local.progress, remote.progress ?? []),
   };
 }
 

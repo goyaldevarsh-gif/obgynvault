@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { TallyRing, TopicRing } from '@/components/content/ProgressRing';
 import { SpecialtyIcon } from '@/components/content/SpecialtyIcon';
 import { CONTENTS, categorySlugs, getSpecialty, locateTopic, specialtySlugs } from '@/config/contents';
 import { getTopic } from '@/data';
@@ -46,6 +47,7 @@ export function ContentsTree({ pathname, onNavigate }: { pathname: string; onNav
               <SpecialtyIcon id={s.id} size="sm" />
               <span className="min-w-0 flex-1 text-[15px] font-semibold leading-tight text-navy">{s.label}</span>
               <span className="text-[12px] font-bold tabular-nums text-navy-400">{specialtySlugs(s).length}</span>
+              <TallyRing slugs={specialtySlugs(s)} size={20} />
               <ChevronDown className={cx('size-4 shrink-0 text-navy-400 transition-transform', sOpen && 'rotate-180')} aria-hidden />
             </button>
             {sOpen && (
@@ -71,6 +73,7 @@ export function ContentsTree({ pathname, onNavigate }: { pathname: string; onNav
                       >
                         <span className="min-w-0 flex-1 text-[14px] font-semibold leading-snug text-navy-700">{c.label}</span>
                         <span className="text-[11.5px] font-bold tabular-nums text-navy-400">{slugs.length}</span>
+                        <TallyRing slugs={slugs} size={18} />
                         <ChevronDown className={cx('size-4 shrink-0 text-navy-300 transition-transform', cOpen && 'rotate-180')} aria-hidden />
                       </button>
                       {cOpen && (
@@ -115,12 +118,13 @@ function TopicLink({ slug, label, active, strong, onNavigate }: { slug: string; 
       onClick={onNavigate}
       aria-current={active ? 'page' : undefined}
       className={cx(
-        'flex min-h-10 items-center rounded-lg px-2 py-1.5 text-[14px] leading-snug transition',
+        'flex min-h-10 items-center gap-2.5 rounded-lg px-2 py-1.5 text-[14px] leading-snug transition',
         strong ? 'font-semibold text-navy-700' : 'font-medium text-navy-600',
         active ? 'bg-teal-50 font-bold text-teal-700 dark:text-white' : 'hover:bg-canvas',
       )}
     >
-      {label ?? t.title}
+      <TopicRing slug={slug} size={18} />
+      <span className="min-w-0 flex-1">{label ?? t.title}</span>
     </Link>
   );
 }

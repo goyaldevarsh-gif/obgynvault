@@ -25,7 +25,7 @@ export default function SpecialtyLibraryPage() {
         <div className="px-4 md:px-6">
           <ListPanel>
             {specialty.categories.map((c) => (
-              <NavRow key={c.id} to={categoryHref(specialty, c)} label={c.label} count={categorySlugs(c).length} />
+              <NavRow key={c.id} to={categoryHref(specialty, c)} label={c.label} count={categorySlugs(c).length} slugs={categorySlugs(c)} />
             ))}
           </ListPanel>
         </div>

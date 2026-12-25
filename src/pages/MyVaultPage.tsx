@@ -5,6 +5,7 @@ import { showGettingStarted } from '@/components/onboarding/GettingStarted';
 import { saveName, useName } from '@/lib/profile';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { ProgressCard } from '@/components/account/ProgressCard';
 import { AccountCard } from '@/components/account/AccountCard';
 import { GuidelineCard, TopicCard } from '@/components/content';
 import { Card, EmptyState } from '@/components/ui';
@@ -130,6 +131,8 @@ export default function MyVaultPage() {
         </section>
 
         <h2 className="px-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-navy-400">My reading</h2>
+
+        <ProgressCard />
 
         {/* Three equal segments: always fit the screen width, nothing cut off at the edge. */}
         <div role="tablist" aria-label="My reading" className="grid grid-cols-3 gap-1 rounded-2xl bg-surface p-1 shadow-card ring-1 ring-navy-100/60">

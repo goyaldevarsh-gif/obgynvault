@@ -2,7 +2,7 @@ import { ChevronRight, Images } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { ListPanel, NavRow, SpecialtyIcon, TopicRow } from '@/components/content';
+import { ListPanel, NavRow, SpecialtyIcon, TallyRing, TopicRow } from '@/components/content';
 import { SearchField } from '@/components/ui';
 import { CONTENTS, categoryHref, categorySlugs, locateTopic, specialtySlugs } from '@/config/contents';
 import { GUIDELINES, SOURCES, TOPICS } from '@/data';
@@ -67,6 +67,7 @@ export default function LibraryPage() {
                           {specialtySlugs(s).length} topics · {s.categories.length} categories
                         </span>
                       </span>
+                      <TallyRing slugs={specialtySlugs(s)} size={26} />
                       <ChevronRight className="size-5 shrink-0 text-navy-300 group-hover:text-teal" aria-hidden />
                     </Link>
                     <ul className="flex flex-wrap gap-1.5 border-t border-navy-100/70 px-4 py-3">

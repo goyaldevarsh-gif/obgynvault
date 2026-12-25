@@ -14,3 +14,5 @@ export { SpecialtyIcon } from './SpecialtyIcon';
 export * from './GuidelineSummary';
 export * from './GuidelineVs';
 export * from './SourceRef';
+export * from './ProgressRing';
+export * from './MarkComplete';

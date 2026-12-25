@@ -2,7 +2,7 @@ import { Activity, BookOpen, Calculator, ChevronRight, Clock, CornerDownRight, L
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
-import { BookmarkButton } from '@/components/content';
+import { BookmarkButton, TopicRing } from '@/components/content';
 import { Chip, SampleNotice, SearchField, StatusBadge, VoiceButton } from '@/components/ui';
 import { matchSnippet, search, searchTools, sectionHits, suggestSpelling, TRENDING_SEARCHES, type ToolHit } from '@/lib/search';
 import { useVault } from '@/store/VaultContext';
@@ -56,7 +56,8 @@ function TopicResult({ topic, query }: { topic: Topic; query: string }) {
   const secs = sectionHits(topic, query).filter((s) => s.id !== snippet?.anchor);
   return (
     <li className="px-4 py-3 transition hover:bg-teal-50/40">
-      <div className="flex items-start gap-2">
+      <div className="flex items-start gap-3">
+        <TopicRing slug={topic.slug} />
         <Link to={`/topics/${topic.slug}${snippet?.anchor ? `#${snippet.anchor}` : ''}`} className="min-w-0 flex-1">
           <span className="flex items-start gap-1.5">
             <span className="line-clamp-2 text-[15.5px] font-semibold leading-snug text-navy">{topic.title}</span>
@@ -75,7 +76,7 @@ function TopicResult({ topic, query }: { topic: Topic; query: string }) {
         <BookmarkButton kind="topic" id={topic.slug} label={topic.title} />
       </div>
       {secs.length > 0 && (
-        <ul className="mt-1.5 space-y-0.5">
+        <ul className="ml-[34px] mt-1.5 space-y-0.5">
           {secs.map((s) => (
             <li key={s.id}>
               <Link to={`/topics/${topic.slug}#${s.id.split('--')[0]}`} className="flex items-start gap-1.5 rounded-md py-1 text-[13px] font-semibold text-teal-700 hover:underline dark:text-teal-200">
