@@ -23,7 +23,7 @@ const AS = 'asccp-2019';
 
 export const cervicalScreening: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-25',
   overview:
     'Cervical cancer is largely preventable by HPV vaccination and by screening to find and treat pre-cancer. The best screening test is high-risk HPV DNA testing, which WHO strongly recommends over VIA or cytology; a sample can be taken by the provider or by the woman herself. In India the national programme still screens women aged 30 and above with VIA every five years at primary care level, treating eligible lesions by ablation; FOGSI recommends HPV testing every 5–10 years where available, cytology every 3 years or VIA every 3–5 years, from 30 (25 in well-resourced settings) to 65. HPV-positive women are either treated directly after checking eligibility for ablation (screen-and-treat) or triaged first by VIA, colposcopy, cytology or genotyping. Women living with HIV start at 25 and are screened more often. India began single-dose HPV vaccination of 14-year-old girls in February 2026. Vaccinated women still need screening.',
   keyPoints: [
@@ -77,6 +77,25 @@ export const cervicalScreening: Partial<Topic> = {
         { heading: 'HPV DNA', text: 'Use a clinically validated PCR-based high-risk HPV test. Provider-collected or self-collected samples are both acceptable.', refs: [{ guidelineId: F, locator: 'p. 6' }, { guidelineId: W, locator: 'Ch. 4' }] },
         { heading: 'VIA', text: 'Apply about 5% acetic acid and inspect after 1 minute. Needs space for a speculum examination and sterilisation; staff are trained for about 2 weeks.', refs: [{ guidelineId: F, locator: 'p. 6' }, { guidelineId: M, locator: 'vii' }] },
         { heading: 'Cytology', text: 'Conventional Pap or liquid-based cytology, reported using the Bethesda system.', refs: [{ guidelineId: F, locator: 'p. 6' }] },
+        {
+          heading: 'Bethesda system',
+          text: 'What the report means, from normal to cancer.',
+          refs: [{ guidelineId: 'msd-bethesda', locator: 'Table' }],
+          update: { date: '2026-12-25', guidelineId: 'msd-bethesda' },
+          table: {
+            columns: ['Report', 'Meaning'],
+            rows: [
+              ['NILM', 'No intraepithelial lesion or cancer; may list infection or atrophy'],
+              ['ASC-US', 'Atypical squamous cells, undetermined significance'],
+              ['ASC-H', 'Atypical squamous cells, cannot exclude HSIL'],
+              ['LSIL', 'Low grade: HPV change, CIN 1'],
+              ['HSIL', 'High grade: CIN 2, CIN 3, carcinoma in situ'],
+              ['AGC', 'Atypical glandular cells'],
+              ['AIS', 'Endocervical adenocarcinoma in situ'],
+              ['Cancer', 'Squamous cell carcinoma or adenocarcinoma'],
+            ],
+          },
+        },
       ],
     },
     {

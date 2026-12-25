@@ -14,7 +14,7 @@ const G549 = 'nhs-ggc-549';
 
 export const ovarianCystAdnexalMass: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Assess every adnexal mass with transvaginal ultrasound, a pregnancy test in women of reproductive age, and a risk-of-malignancy assessment (IOTA simple rules or RMI I). Before the menopause, simple cysts under 5 cm need no follow-up, 5–7 cm are rescanned, and over 7 cm need MRI or surgery; CA-125 is not needed for a clear simple cyst, and women under 40 with a complex mass need LDH, AFP and hCG. After the menopause, simple cysts under 3 cm need no follow-up, 3–5 cm are followed with CA-125 and scans, and over 5 cm are referred. A high RMI (200 locally; NICE 250) or any IOTA M feature means gynae-oncology referral. Operate laparoscopically where possible, avoid spillage, and consent for oophorectomy. Torsion is an emergency and surgery should not wait.',
   keyPoints: [
@@ -120,9 +120,26 @@ export const ovarianCystAdnexalMass: Partial<Topic> = {
           },
         },
         { text: 'RMI I is the most effective RMI but less useful before the menopause; RMI II–IV add no benefit.', refs: [{ guidelineId: R62, locator: '5.1' }, { guidelineId: G549 }] },
-        { text: 'IOTA simple rules: usable without CA-125; masses that cannot be classified go to a gynaecological ultrasound specialist; any M feature goes to gynae-oncology.', refs: [{ guidelineId: R62, locator: '5.2' }, { guidelineId: 'iota-simple-rules', locator: 'Table 1' }], figure: { src: 'fig-iota-simple-rules.svg', dark: 'fig-iota-simple-rules.dark.svg', alt: 'Ten ultrasound sketches: benign features B1 to B5 (unilocular cyst, solid parts under 7 mm, acoustic shadows, smooth multilocular under 100 mm, no flow) and malignant features M1 to M5 (irregular solid, ascites, 4 or more papillary structures, irregular multilocular solid 100 mm or more, very strong flow)', caption: 'Schematic ultrasound sketches, not real scans.' } },
+        { text: 'IOTA simple rules: usable without CA-125; masses that cannot be classified go to a gynaecological ultrasound specialist; any M feature goes to gynae-oncology.', refs: [{ guidelineId: R62, locator: '5.2' }, { guidelineId: 'iota-simple-rules', locator: 'Table 1' }], update: { date: '2026-12-25', guidelineId: R62 }, figure: { src: 'fig-iota-simple-rules.svg', dark: 'fig-iota-simple-rules.dark.svg', alt: 'Ten ultrasound sketches: benign features B1 to B5 (unilocular cyst, solid parts under 7 mm, acoustic shadows, smooth multilocular under 100 mm, no flow) and malignant features M1 to M5 (irregular solid, ascites, 4 or more papillary structures, irregular multilocular solid 100 mm or more, very strong flow)', caption: 'Schematic ultrasound sketches, not real scans.', credit: { text: 'IOTA simple rules (Timmerman et al.); drawn for ObGynVault' } } },
         { text: 'CA-125 is unreliable before the menopause; a rising level is more worrying than a static one. NICE: measure CA-125 in secondary care for suspected ovarian cancer, ultrasound first, CT if cancer is suggested, and do not use MRI routinely.', refs: [{ guidelineId: R62, locator: '4.2' }, { guidelineId: N, locator: '1.2.1.1' }] },
         { text: 'AAFP high-risk features: size over 10 cm, solid components, high colour flow. Do not screen asymptomatic average-risk women.', refs: [{ guidelineId: AF, locator: 'Abstract; SORT (A)' }] },
+        {
+          heading: 'O-RADS ultrasound (v2022)',
+          text: 'For average-risk women without acute symptoms.',
+          refs: [{ guidelineId: 'acr-orads-us-2022', locator: 'Categories' }],
+          update: { date: '2026-12-25', guidelineId: 'acr-orads-us-2022' },
+          table: {
+            columns: ['Category (cancer risk)', 'Typical scan', 'Next step'],
+            rows: [
+              ['0', 'Incomplete scan', 'Repeat or other imaging'],
+              ['1 (normal)', 'Follicle or corpus luteum up to 3 cm', 'None'],
+              ['2 (under 1%)', 'Simple cyst under 10 cm; smooth unilocular or bilocular cyst under 10 cm', 'None or follow-up scan by size and menopausal status'],
+              ['3 (1 to under 10%)', 'Smooth cyst 10 cm or more; smooth multilocular under 10 cm; smooth solid with low flow', 'Ultrasound specialist or MRI; gynaecologist'],
+              ['4 (10 to under 50%)', 'Irregular multilocular; cyst with solid part', 'Specialist scan or MRI; gynae-oncology input'],
+              ['5 (50% or more)', '4 or more papillary projections; solid with strong flow; irregular solid; ascites or nodules', 'Gynae-oncologist'],
+            ],
+          },
+        },
       ],
     },
   ],

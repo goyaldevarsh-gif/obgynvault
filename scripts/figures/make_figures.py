@@ -640,6 +640,213 @@ def fig_iota(c):
     return s
 
 
+# ---------------------------------------------------------------- 10. Müllerian anomalies (ASRM 2021)
+def fig_mullerian(c):
+    W, cw, ch = 720, 224, 262
+    s = Svg(W, 96 + 2 * (ch + 8) + 84, c)
+    s.title('Uterine anomalies: tell them apart', 'Look at two lines: the outer fundus and the cavity (ASRM 2021).')
+    wall = lambda d: s.path(d, fill='wall', stroke='ink', sw=2.2)
+    cav = lambda d: s.path(d, fill='bg', stroke='placenta', sw=2)
+    items = [
+        ('Normal', 'teal', 'Flat fundus, flat cavity', 'n'),
+        ('Arcuate', 'teal', 'Dip 1 cm or less: normal variant', 'a'),
+        ('Septate', 'red', 'Dip over 1 cm, angle under 90°', 's'),
+        ('Bicornuate', 'amber', 'Outer cleft over 1 cm', 'b'),
+        ('Unicornuate', 'amber', 'One horn, ± rudimentary horn', 'u'),
+        ('Didelphys', 'amber', 'Two uteri, two cervices', 'd'),
+    ]
+    for i, (name, tone, sub, k) in enumerate(items):
+        x0, y0 = 24 + (i % 3) * cw, 92 + (i // 3) * (ch + 8)
+        s.rect(x0, y0, cw - 6, ch, fill='bg', stroke='line', sw=1.2, rx=14)
+        s.rect(x0 + 14, y0, cw - 34, 5, fill=tone, rx=2)
+        m, t = x0 + (cw - 6) / 2, y0 + 26
+        body = f'M{m-74},{t+30} Q{m-72},{t+2} {m-40},{t+2} L{m+40},{t+2} Q{m+72},{t+2} {m+74},{t+30} Q{m+50},{t+78} {m+22},{t+112} L{m+22},{t+158} L{m-22},{t+158} L{m-22},{t+112} Q{m-50},{t+78} {m-74},{t+30} Z'
+        tail = f'L{m+4},{t+108} L{m+4},{t+158} L{m-4},{t+158} L{m-4},{t+108} Z'
+        if k == 'n':
+            wall(body); cav(f'M{m-50},{t+26} L{m+50},{t+26} ' + tail)
+        if k == 'a':
+            wall(body); cav(f'M{m-50},{t+24} Q{m},{t+44} {m+50},{t+24} ' + tail)
+        if k == 's':
+            wall(body); cav(f'M{m-52},{t+24} L{m-34},{t+22} L{m},{t+92} L{m+34},{t+22} L{m+52},{t+24} ' + tail)
+        if k == 'b':
+            wall(f'M{m-84},{t+20} Q{m-84},{t-6} {m-56},{t-4} Q{m-30},{t-2} {m},{t+52} Q{m+30},{t-2} {m+56},{t-4} Q{m+84},{t-6} {m+84},{t+20} Q{m+56},{t+80} {m+22},{t+116} L{m+22},{t+158} L{m-22},{t+158} L{m-22},{t+116} Q{m-56},{t+80} {m-84},{t+20} Z')
+            cav(f'M{m-64},{t+14} L{m-52},{t+14} L{m},{t+92} L{m+52},{t+14} L{m+64},{t+14} ' + tail)
+        if k == 'u':
+            wall(f'M{m+20},{t+158} L{m-18},{t+158} L{m-18},{t+108} Q{m-14},{t+56} {m+20},{t+14} Q{m+44},{t-6} {m+62},{t+10} Q{m+72},{t+28} {m+48},{t+56} Q{m+24},{t+86} {m+20},{t+112} Z')
+            cav(f'M{m-2},{t+158} L{m-2},{t+108} Q{m+2},{t+66} {m+44},{t+20} Q{m+18},{t+70} {m+6},{t+108} L{m+6},{t+158} Z')
+            wall(f'M{m-18},{t+104} Q{m-50},{t+84} {m-62},{t+58} Q{m-60},{t+40} {m-42},{t+48} Q{m-24},{t+66} {m-17},{t+88} Z')
+        if k == 'd':
+            for g in (-1, 1):
+                q = lambda a, b: f'{m + g * a:.0f},{t + b:.0f}'
+                wall(f'M{q(4,158)} L{q(34,158)} L{q(34,108)} Q{q(60,70)} {q(84,30)} Q{q(88,2)} {q(66,0)} Q{q(44,4)} {q(22,48)} Q{q(6,84)} {q(4,108)} Z')
+                cav(f'M{q(16,158)} L{q(16,108)} Q{q(30,62)} {q(68,16)} Q{q(48,72)} {q(23,108)} L{q(23,158)} Z')
+        s.text(m, y0 + 212, name, size=20, weight=800, anchor='middle')
+        words, out = sub.split(), ['']
+        for w in words:
+            if len(out[-1] + ' ' + w) > 25:
+                out.append(w)
+            else:
+                out[-1] = (out[-1] + ' ' + w).strip()
+        s.lines(m, y0 + 233, out, size=15, lh=18, weight=600, fill='muted', anchor='middle')
+    s.footer(96 + 2 * (ch + 8) + 2, ['The OUTER fundus separates septate (no cleft over 1 cm) from', 'bicornuate (cleft over 1 cm). The cavity alone can look the same.'], tone='amber', size=16)
+    return s
+
+
+# ---------------------------------------------------------------- 11. STRAW+10
+def fig_straw(c):
+    W, rh = 720, 58
+    rows = [
+        ('−3b', 'Late reproductive', 'Regular cycles', 'AMH, AFC low; FSH normal', 'teal'),
+        ('−3a', 'Late reproductive', 'Subtle change, shorter cycles', 'FSH variable', 'teal'),
+        ('−2', 'Early transition', 'Length varies by 7 days or more', 'FSH raised, variable', 'amber'),
+        ('−1', 'Late transition · 1–3 years', 'Gap of 60 days or more', 'FSH over 25 IU/L; flushes likely', 'amber'),
+        ('0', 'Final menstrual period', 'Known only after 12 months', '', 'ink'),
+        ('+1a, 1b', 'Early postmenopause · 2 years', 'No periods', 'FSH still rising; flushes most likely', 'red'),
+        ('+1c', 'Early postmenopause · 3–6 years', 'No periods', 'FSH stable and high', 'red'),
+        ('+2', 'Late postmenopause · lifelong', 'No periods', 'Vaginal dryness, urinary symptoms', 'red'),
+    ]
+    s = Svg(W, 100 + len(rows) * (rh + 8) + 70, c)
+    s.title('STRAW+10: where is she?', 'Stages of reproductive ageing around the final menstrual period (FMP).')
+    s.line(68, 118, 68, 100 + len(rows) * (rh + 8) - 24, stroke='line', sw=4)
+    for i, (st, name, cyc, horm, tone) in enumerate(rows):
+        y = 94 + i * (rh + 8)
+        if tone == 'ink':
+            s.rect(24, y, W - 48, rh, fill='ink', rx=12)
+            s.text(68, y + 37, st, size=22, weight=800, fill='bg', anchor='middle')
+            s.text(126, y + 25, name + ' (FMP)', size=18, weight=800, fill='bg')
+            s.text(126, y + 46, cyc, size=16, weight=600, fill='bg')
+            continue
+        s.rect(24, y, 88, rh, fill=f'{tone}_soft', stroke=tone, sw=1.5, rx=12)
+        s.text(68, y + 36, st, size=20 if len(st) < 5 else 16, weight=800, fill=f'{tone}_ink', anchor='middle')
+        s.rect(118, y, W - 142, rh, fill='panel', rx=12)
+        s.text(132, y + 24, name, size=17.5, weight=800)
+        s.text(132, y + 46, cyc, size=15.5, weight=600, fill='muted')
+        s.text(W - 34, y + 46, horm, size=15.5, weight=700, fill=f'{tone}_ink', anchor='end')
+    s.footer(100 + len(rows) * (rh + 8) + 2, ['Bleeding pattern leads; hormones only support the stage.'], tone='teal', size=17)
+    return s
+
+
+# ---------------------------------------------------------------- 12. TTTS: Quintero
+def fig_quintero(c):
+    W, rowh = 720, 138
+    s = Svg(W, 96 + 5 * rowh + 62, c)
+    s.title('TTTS: Quintero stages', 'Monochorionic twins. Donor on the left, recipient on the right.')
+    rows = [
+        ('I', 'amber', 'Fluid mismatch', ['Donor pocket 2 cm or less,', 'recipient pocket 8 cm or more.']),
+        ('II', 'amber', 'Donor bladder not seen', ['Not visible on ultrasound.']),
+        ('III', 'red', 'Critical Doppler, either twin', ['UA absent or reversed flow, DV reversed', 'a-wave, or pulsatile umbilical vein.']),
+        ('IV', 'red', 'Hydrops', ['In one or both twins.']),
+        ('V', 'red', 'Death', ['Of one or both twins.']),
+    ]
+
+    def baby(x, y, k, bladder=None, hydrops=False, dead=False):
+        col = 'line' if dead else 'tissue'
+        if hydrops:
+            s.add(f"<ellipse cx='{x}' cy='{y + 8 * k}' rx='{27 * k}' ry='{25 * k}' fill='none' stroke='{c['red']}' stroke-width='3' stroke-dasharray='4 4'/>")
+        s.add(f"<ellipse cx='{x}' cy='{y + 10 * k}' rx='{15 * k}' ry='{19 * k}' fill='{c[col]}' stroke='{c['ink']}' stroke-width='1.8'/>")
+        s.circle(x, y - 17 * k, round(12 * k, 1), fill=col, stroke='ink', sw=1.8)
+        if bladder:
+            s.circle(x, y + 17 * k, round(5.5 * k, 1), fill='bladder', stroke='ink', sw=1.2)
+        if dead:
+            s.line(x - 20 * k, y - 26 * k, x + 20 * k, y + 28 * k, stroke='red', sw=3.5)
+            s.line(x + 20 * k, y - 26 * k, x - 20 * k, y + 28 * k, stroke='red', sw=3.5)
+    for i, (st, tone, name, txt) in enumerate(rows):
+        y0 = 92 + i * rowh
+        s.rect(24, y0, W - 48, rowh - 10, fill='bg', stroke='line', sw=1.2, rx=14)
+        s.rect(24, y0, 7, rowh - 10, fill=tone, rx=3)
+        x, y, h = 44, y0 + 10, rowh - 30
+        s.rect(x, y, 256, h, fill='fluid', stroke='placenta', sw=4, rx=26)
+        s.path(f'M{x + 78},{y + 1} Q{x + 88},{y + h / 2} {x + 78},{y + h - 1}', stroke='ink', sw=2)
+        baby(x + 40, y + h / 2, 0.92, bladder=(i == 0), dead=(i == 4))
+        baby(x + 172, y + h / 2, 1.15, bladder=(i < 4), hydrops=(i == 3))
+        s.text(326, y0 + 42, f'Stage {st}', size=22, weight=800, fill=f'{tone}_ink')
+        s.text(326, y0 + 68, name, size=18, weight=800)
+        s.lines(326, y0 + 92, txt, size=16, lh=20, weight=500, fill='muted')
+    s.footer(96 + 5 * rowh + 2, ['Laser ablation is the treatment for stages II–IV (ISUOG).'], tone='teal', size=17)
+    return s
+
+
+# ---------------------------------------------------------------- 13. Selective FGR: Gratacós
+def fig_sfgr(c):
+    W, rowh = 720, 172
+    s = Svg(W, 96 + 3 * rowh + 62, c)
+    s.title('Selective FGR in MC twins: Gratacós types', 'Umbilical artery Doppler of the smaller twin, end-diastolic flow (EDF).')
+    rows = [
+        ('I', 'teal', 'EDF always present', ['Best outlook: both twins survive', 'in over 90%.'], lambda n: 0.42),
+        ('II', 'red', 'EDF always absent or reversed', ['Death of either twin in up to 29%.'], lambda n: -0.24),
+        ('III', 'amber', 'EDF comes and goes', ['Unpredictable: sudden death of the', 'small twin in 10–20%.'], lambda n: [0.40, 0.22, 0.0, -0.22, 0.0, 0.26][n % 6]),
+    ]
+    for i, (st, tone, name, txt, ed) in enumerate(rows):
+        y0 = 92 + i * rowh
+        s.rect(24, y0, W - 48, rowh - 10, fill='bg', stroke='line', sw=1.2, rx=14)
+        s.rect(24, y0, 7, rowh - 10, fill=tone, rx=3)
+        px, py, pw, ph = 44, y0 + 14, 300, rowh - 38
+        s.rect(px, py, pw, ph, fill='scan', rx=8)
+        base, peak, cyc = py + ph * 0.72, ph * 0.60, pw / 6
+        P = []
+        for k in range(pw):
+            n, q = int(k // cyc), (k % cyc) / cyc
+            e = ed(n)
+            if q < 0.12:
+                prev = ed(n - 1) if n else e
+                a = prev + (1 - prev) * q / 0.12
+            else:
+                a = e + (1 - e) * math.exp(-5 * (q - 0.12) / 0.88)
+            P.append((px + k, base - a * peak))
+        s.path(f'M{px},{base} ' + ' '.join(f'L{x:.1f},{y:.1f}' for x, y in P) + f' L{px + pw - 1},{base} Z', fill='teal', extra="fill-opacity='0.30'")
+        s.add(f"<polyline points='{pts(P)}' fill='none' stroke='#EAF6F5' stroke-width='2.2' stroke-linejoin='round'/>")
+        s.line(px + 4, base, px + pw - 4, base, stroke='scan_line', sw=1.6, dash='6 5')
+        s.text(364, y0 + 42, f'Type {st}', size=22, weight=800, fill=f'{tone}_ink')
+        s.text(364, y0 + 70, name, size=18, weight=800)
+        s.lines(364, y0 + 98, txt, size=16, lh=21, weight=500, fill='muted')
+    s.footer(96 + 3 * rowh + 2, ['Dashed line = zero flow. Waveforms below it are reversed.'], tone='teal', size=17)
+    return s
+
+
+# ---------------------------------------------------------------- 14. Vasa praevia types
+def fig_vasa(c):
+    W, cw = 720, 224
+    s = Svg(W, 470, c)
+    s.title('Vasa praevia: three types', 'Unprotected fetal vessels in the membranes, over or near the internal os.')
+    items = [
+        ('Type 1', 'Velamentous cord', ['Cord inserts into the', 'membranes; vessels run', 'to the placental edge.'], 1),
+        ('Type 2', 'Two-lobed placenta', ['Vessels run between the', 'lobes (bilobed or', 'succenturiate).'], 2),
+        ('Type 3', 'Boomerang vessels', ['Normal cord insertion;', 'vessels leave one edge', 'and return to another.'], 3),
+    ]
+    for i, (name, sub, txt, k) in enumerate(items):
+        x0, y0 = 24 + i * cw, 92
+        s.rect(x0, y0, cw - 6, 300, fill='bg', stroke='line', sw=1.2, rx=14)
+        m, t = x0 + (cw - 6) / 2, y0 + 14
+        s.path(f'M{m-88},{t+70} Q{m-88},{t} {m},{t} Q{m+88},{t} {m+88},{t+70} Q{m+80},{t+128} {m+18},{t+140} L{m+18},{t+166} L{m-18},{t+166} L{m-18},{t+140} Q{m-80},{t+128} {m-88},{t+70} Z', fill='fluid', stroke='wall', sw=9)
+        s.line(m, t + 138, m, t + 168, stroke='ink', sw=2)
+
+        def lobe(cx, cy, rx, ry, rot):
+            s.add(f"<ellipse cx='{cx}' cy='{cy}' rx='{rx}' ry='{ry}' fill='{c['placenta']}' stroke='{c['ink']}' stroke-width='1.8' transform='rotate({rot} {cx} {cy})'/>")
+
+        def vessels(d):
+            s.path(d, stroke='red', sw=4)
+            s.path(d, stroke='#3B82F6', sw=2, extra="transform='translate(0 5)'")
+        if k == 1:
+            vessels(f'M{m-60},{t+92} Q{m-20},{t+134} {m+40},{t+118}')
+            lobe(m - 68, t + 66, 13, 42, 0)
+            s.path(f'M{m+40},{t+118} Q{m+66},{t+90} {m+34},{t+64} Q{m+10},{t+44} {m+30},{t+24}', stroke='bladder', sw=8)
+        if k == 2:
+            vessels(f'M{m-62},{t+94} Q{m},{t+146} {m+62},{t+94}')
+            lobe(m - 68, t + 66, 13, 42, 0)
+            lobe(m + 69, t + 80, 12, 26, 0)
+            s.path(f'M{m-56},{t+60} Q{m-10},{t+80} {m+4},{t+40}', stroke='bladder', sw=8)
+        if k == 3:
+            vessels(f'M{m-80},{t+90} Q{m-20},{t+150} {m+30},{t+118} Q{m+62},{t+70} {m-24},{t+13}')
+            lobe(m - 56, t + 48, 14, 50, 38)
+            s.path(f'M{m-44},{t+54} Q{m-6},{t+84} {m+14},{t+74}', stroke='bladder', sw=8)
+        s.text(m, y0 + 210, name, size=20, weight=800, anchor='middle')
+        s.text(m, y0 + 230, sub, size=15.5, weight=700, fill='teal_ink', anchor='middle')
+        s.lines(m, y0 + 250, txt, size=14.5, lh=18, weight=500, fill='muted', anchor='middle')
+    s.footer(402, ['Red and blue = bare fetal vessels. Yellow = cord. Dark red = placenta.'], tone='amber', size=16)
+    return s
+
+
+
 FIGS = {
     'fig-ctg-decelerations': fig_ctg,
     'fig-ua-doppler': fig_ua,
@@ -650,6 +857,11 @@ FIGS = {
     'fig-ventouse-flexion-point': fig_flexion,
     'fig-b-lynch': fig_blynch,
     'fig-iota-simple-rules': fig_iota,
+    'fig-mullerian-anomalies': fig_mullerian,
+    'fig-straw-stages': fig_straw,
+    'fig-ttts-quintero': fig_quintero,
+    'fig-sfgr-gratacos': fig_sfgr,
+    'fig-vasa-praevia-types': fig_vasa,
 }
 
 if __name__ == '__main__':

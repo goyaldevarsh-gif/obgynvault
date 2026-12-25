@@ -17,7 +17,7 @@ const AF = 'aafp-lpb-2025';
 
 export const antepartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-17',
+  updatedAt: '2026-12-25',
   overview:
     'APH is bleeding from the genital tract from 24+0 weeks until birth. Resuscitate the mother first, quantify loss (spotting, minor under 50 mL, major 50–1000 mL, massive over 1000 mL or shock), and never do a digital vaginal examination until placenta praevia is excluded on scan. Take FBC and group and save (crossmatch for major or massive bleeds), Kleihauer and anti-D for Rh-negative women, CTG from 26 weeks, steroids if preterm birth is likely and MgSO4 for neuroprotection when delivery is imminent at early gestations. Deliver immediately if the mother or fetus is compromised. Plan delivery of uncomplicated praevia at 36+0–37+0 weeks (RCOG; FOGSI 2010: at 37 completed weeks), earlier (34+0–36+6) after bleeding; vasa praevia by caesarean at 34–36 weeks.',
   keyPoints: [
@@ -82,7 +82,7 @@ export const antepartumHaemorrhage: Partial<Topic> = {
       title: 'Placenta Praevia',
       icon: 'management',
       body: [
-        { heading: 'Diagnosis', text: 'Screen for placenta previa at the 18–22 week scan; do not diagnose before 18–20 weeks. Follow-up scan including TVS at 32 weeks; if still low-lying and asymptomatic, repeat TVS at about 36 weeks to plan mode of delivery. Low-lying: edge under 20 mm from the os.', refs: [{ guidelineId: FP, locator: 'pp.3–4' }, { guidelineId: R27a, locator: '§4.2–4.3 (D)' }], figure: { src: 'fig-placenta-edge.svg', dark: 'fig-placenta-edge.dark.svg', alt: 'Three sagittal diagrams of the lower uterus and cervix: placental edge 20 mm or more from the internal os (normal), edge under 20 mm (low-lying), and placenta over the os (praevia)', caption: 'Schematic, not to scale.' } },
+        { heading: 'Diagnosis', text: 'Screen for placenta previa at the 18–22 week scan; do not diagnose before 18–20 weeks. Follow-up scan including TVS at 32 weeks; if still low-lying and asymptomatic, repeat TVS at about 36 weeks to plan mode of delivery. Low-lying: edge under 20 mm from the os.', refs: [{ guidelineId: FP, locator: 'pp.3–4' }, { guidelineId: R27a, locator: '§4.2–4.3 (D)' }], update: { date: '2026-12-25', guidelineId: FP }, figure: { src: 'fig-placenta-edge.svg', dark: 'fig-placenta-edge.dark.svg', alt: 'Three sagittal diagrams of the lower uterus and cervix: placental edge 20 mm or more from the internal os (normal), edge under 20 mm (low-lying), and placenta over the os (praevia)', caption: 'Schematic, not to scale.', credit: { text: 'RCOG GTG 27a; drawn for ObGynVault' } } },
         { heading: 'Where', text: 'RCOG and FOGSI 2024: individualise admission. FOGSI 2010: major praevia with any bleeding admitted from 34 weeks; outpatient care reasonable in selected women after a first bleed. AAFP: no routine bed rest.', refs: [{ guidelineId: R27a, locator: '§4.4' }, { guidelineId: FP, locator: 'p.5' }, { guidelineId: FF }, { guidelineId: AF, locator: 'SORT (C)' }] },
         { heading: 'Steroids & tocolysis', text: 'RCOG 2026: offer steroids between 24+0 and 34+6 weeks when preterm birth is expected, and magnesium sulphate up to 30+0 weeks (2018: one course at 34+0–35+6). Tocolysis may be considered for 48 h to allow steroids. A cervical length of 30 mm or less at 28–34 weeks is linked to antenatal bleeding. Cerclage is not recommended.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: '§5.2.2–5.2.3, 5.1.2' }, { guidelineId: FP, locator: 'p.5 (GPP)' }] },
         { heading: 'Optimise', text: 'Correct anaemia to keep Hb above 11 g/dL. Liaise with the transfusion lab; rapid infusers and fluid warmers available. FOGSI 2010: crossmatch at least 4 units, available in theatre. Regional anaesthesia is not contraindicated. RCOG 2026: intraoperative cell salvage is beneficial and safe in praevia, especially if blood is declined.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: FP, locator: 'pp.5–6' }, { guidelineId: R26, locator: '§7.3 (B)' }, { guidelineId: R27a, locator: '§6.3' }, { guidelineId: FF }] },
@@ -107,6 +107,21 @@ export const antepartumHaemorrhage: Partial<Topic> = {
       title: 'Placental Abruption',
       icon: 'emergency',
       body: [
+        {
+          heading: 'Clinical grading',
+          text: 'Visible bleeding does not match severity: any class can have little or no bleeding.',
+          refs: [{ guidelineId: 'statpearls-abruption', locator: 'Classification' }],
+          update: { date: '2026-12-25', guidelineId: 'statpearls-abruption' },
+          table: {
+            columns: ['Class', 'Mother', 'Fetus'],
+            rows: [
+              ['0 (no symptoms)', 'Found after birth: clot on the placenta', '–'],
+              ['1 (mild)', 'Slight uterine tenderness; normal pulse and BP', 'No distress'],
+              ['2 (moderate)', 'Marked tenderness, tetanic contractions, tachycardia, postural BP drop, low fibrinogen', 'Distress'],
+              ['3 (severe)', 'Board-like uterus, shock, low fibrinogen and coagulopathy', 'Death'],
+            ],
+          },
+        },
         { text: 'Suspected abruption with a live fetus: emergency caesarean with senior staff. With fetal death, consider vaginal birth if the mother is stable. (Frimley flowchart; reading of the chart, to verify.)', refs: [{ guidelineId: FR }] },
         { text: 'Consider DIC: coagulation screen, fibrinogen and early haematology input. Kleihauer for Rh-negative women.', refs: [{ guidelineId: GG }, { guidelineId: FF }] },
         { text: 'After abruption or unexplained APH: consultant-led care with serial growth scans.', refs: [{ guidelineId: GG }] },
@@ -117,6 +132,13 @@ export const antepartumHaemorrhage: Partial<Topic> = {
       title: 'Vasa Praevia',
       icon: 'delivery',
       body: [
+        {
+          heading: 'Types',
+          text: 'Three types, by where the bare vessels come from. Type 1 is the most common.',
+          refs: [{ guidelineId: 'lit-oyelese-vasa-2023', locator: 'Classification' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-oyelese-vasa-2023' },
+          figure: { src: 'fig-vasa-praevia-types.svg', dark: 'fig-vasa-praevia-types.dark.svg', alt: 'Three diagrams of the uterus: type 1 velamentous cord insertion, type 2 vessels between two placental lobes, type 3 vessels looping from one placental edge to another', caption: 'Schematic, not to scale.', credit: { text: 'Oyelese et al. 2023; drawn for ObGynVault' } },
+        },
         { text: 'No universal screening; targeted mid-pregnancy screening in higher-risk pregnancies. Combined transabdominal and transvaginal colour Doppler; confirm persistence in the third trimester (follow-up scan at 32 weeks suggested).', refs: [{ guidelineId: R27b, locator: 'D, GPP' }] },
         { text: 'Prophylactic admission from 30–32 weeks is individual. Steroids from 32 weeks. Planned caesarean before labour at 34–36 weeks.', refs: [{ guidelineId: R27b, locator: 'GPP, D' }] },
         { text: 'Rupture of membranes or labour at a viable gestation: caesarean without delay; do not delay to confirm the diagnosis. Have neonatal resuscitation including transfusion ready.', refs: [{ guidelineId: R27b, locator: 'D, B, GPP' }] },

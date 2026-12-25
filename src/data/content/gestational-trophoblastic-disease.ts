@@ -14,7 +14,7 @@ const CX = 'charing-cross-mole-guide';
 
 export const gestationalTrophoblasticDisease: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Suspect molar pregnancy on ultrasound but confirm it on histology of all products of conception. Evacuate by suction curettage (avoid medical evacuation for complete mole), give anti-D to Rh-negative women, and do not repeat evacuation routinely. Follow serum hCG every 1–2 weeks until normal, then as per mole type: partial mole stops after a confirmatory normal value; complete mole continues monthly for about 6 months (RCOG: 6 months from evacuation if normal within 56 days). Use reliable contraception during follow-up; combined pills are acceptable. Diagnose post-molar GTN on an hCG plateau or rise (FIGO 2000), stage with FIGO anatomy and the WHO/FIGO prognostic score: 6 or less is low risk (single-agent methotrexate or actinomycin D), 7 or more is high risk (EMA-CO) and needs referral to a specialist centre.',
   keyPoints: [
@@ -27,6 +27,29 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
     { text: 'Avoid pregnancy until follow-up is complete and for 1 year after chemotherapy. Recurrence risk about 1% (FIGO 0.6–2%).', refs: [{ guidelineId: R }, { guidelineId: F, locator: 'pp.6, 8' }, { guidelineId: FI }] },
   ],
   sections: [
+    {
+      id: 'types',
+      title: 'Complete vs Partial Mole',
+      icon: 'definition',
+      body: [
+        {
+          text: 'The two moles differ in genetics, scan and cancer risk.',
+          refs: [{ guidelineId: 'lit-joyce-gtd-2022', locator: 'Table 1' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-joyce-gtd-2022' },
+          table: {
+            columns: ['Feature', 'Complete mole', 'Partial mole'],
+            rows: [
+              ['Karyotype', '46,XX or 46,XY (all paternal)', '69,XXX / XXY / XYY (triploid)'],
+              ['Fetal tissue', 'Usually none', 'May be present, often abnormal'],
+              ['Villi', 'Diffusely swollen', 'Mixed swollen and small'],
+              ['p57 stain', 'Lost', 'Present'],
+              ['hCG', 'Often over 100,000 IU/L', 'Usually under 100,000 IU/L'],
+              ['Risk of GTN', '15–20%', '0.5–1%'],
+            ],
+          },
+        },
+      ],
+    },
     {
       id: 'stepwise',
       title: 'Step-by-step Management of Molar Pregnancy',

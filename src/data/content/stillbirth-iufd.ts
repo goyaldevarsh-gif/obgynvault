@@ -12,7 +12,7 @@ const FG = 'figo-miso-2023';
 
 export const stillbirthIufd: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Confirm intrauterine fetal death with real-time ultrasound (not CTG or auscultation) and offer a second opinion. Deliver promptly if she has pre-eclampsia, sepsis, abruption, ruptured membranes or DIC; otherwise a short delay of up to 48 hours is unlikely to harm, and coagulation should be checked if birth is delayed beyond that. Vaginal birth is recommended for most women: mifepristone 200 mg followed by misoprostol in a gestation-based dose. With a previous caesarean, FOGSI advises against prostaglandins and uses Foley and oxytocin, while RCOG allows misoprostol up to 26 weeks. Investigate for the cause (including post-mortem, placental histology and genetics), give anti-D after a Kleihauer test if Rh negative, offer cabergoline for lactation suppression, and plan bereavement care and a 6-week follow-up visit.',
   keyPoints: [
@@ -105,6 +105,26 @@ export const stillbirthIufd: Partial<Topic> = {
         { text: 'RCOG lists a broader panel, including CRP, Kleihauer, bacteriology, serology, anti-Ro/La, parental karyotype and toxicology where indicated. A possible or probable cause can be found in up to three-quarters (FOGSI: no cause in about 45–50%).', refs: [{ guidelineId: R, locator: 'Table 2, §7.1' }, { guidelineId: F, locator: 'p.7' }] },
         { heading: 'Genetic samples', text: 'FOGSI: 1 cm thigh skin biopsy and 1 cm placental biopsy near the cord insertion, in saline with gentamicin (no formalin), processed within 48 hours. RCOG: placental biopsy about 1 cm, cord about 0.5 cm, with written consent.', refs: [{ guidelineId: F, locator: 'p.8' }, { guidelineId: R, locator: '§7.5' }] },
         { heading: 'Post-mortem', text: 'Full autopsy is the gold standard; if declined, offer limited autopsy (external examination, X-ray, photographs) or MRI. Always recommend placental pathology. Allow at least an hour for the consent discussion, by trained staff.', refs: [{ guidelineId: F, locator: 'pp.7–9' }, { guidelineId: R, locator: '§7.6' }, { guidelineId: NW, locator: '§5.10' }] },
+        {
+          heading: 'ReCoDe classification',
+          text: 'Record the most relevant condition present at death, starting from group A.',
+          refs: [{ guidelineId: 'lit-recode-2005', locator: 'Table 1' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-recode-2005' },
+          table: {
+            columns: ['Group', 'Examples'],
+            rows: [
+              ['A. Fetus', 'Lethal anomaly, infection, hydrops, isoimmunisation, fetomaternal haemorrhage, TTTS, growth restriction'],
+              ['B. Cord', 'Prolapse, tight loop or knot, velamentous insertion'],
+              ['C. Placenta', 'Abruption, praevia, vasa praevia, insufficiency'],
+              ['D. Amniotic fluid', 'Chorioamnionitis, oligohydramnios, polyhydramnios'],
+              ['E. Uterus', 'Rupture, uterine anomaly'],
+              ['F. Mother', 'Diabetes, thyroid disease, hypertension, lupus or APS, cholestasis, drug misuse'],
+              ['G. Intrapartum', 'Asphyxia, birth trauma'],
+              ['H. Trauma', 'External, iatrogenic'],
+              ['I. Unclassified', 'No condition found, or no information'],
+            ],
+          },
+        },
       ],
     },
     {

@@ -22,7 +22,7 @@ const F = 'fogsi-pcos-focus';
 
 export const infertilityEvaluation: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-25',
   overview:
     'Infertility is failure to conceive after 12 months of regular unprotected intercourse, and it affects up to 15% of couples. Evaluate after 12 months if the woman is under 35, after 6 months if she is 35 or older, and straight away if she is over 40 or there is a known cause (irregular cycles, tubal or pelvic disease, endometriosis, previous surgery or chemotherapy, or a male problem). Always assess both partners together; male factor is the sole cause in about 20% and contributes in another 30%. The core work-up is a semen analysis, confirmation of ovulation (mid-luteal progesterone), tubal patency (HSG or HyCoSy) and a transvaginal scan with antral follicle count. Ovarian reserve tests predict response to IVF, not natural conception, and should not be used to deny treatment. First-line treatment is letrozole for anovulation (PCOS), with IUI or IVF chosen by cause, age and duration.',
   keyPoints: [
@@ -114,6 +114,21 @@ export const infertilityEvaluation: Partial<Topic> = {
         { text: 'Age is the best initial predictor. Do not use AMH to predict natural conception; use AMH or AFC to predict response to IVF stimulation. NICE says not to use FSH.', refs: [{ guidelineId: N, locator: '1.18.2–1.18.5' }, { guidelineId: W }] },
         { text: 'ASRM: if FSH is used, measure it with oestradiol on cycle days 2–4. Inhibin B and the clomiphene challenge test are not recommended. Ovarian reserve tests must not be used to exclude women from treatment.', refs: [{ guidelineId: A }] },
         { text: 'ICMR: AFC on day 2–5 is part of the essential scan; AMH and day 2/3 FSH/LH are optional. Poor reserve is taken as AFC below 5 or AMH below 1.2 ng/mL.', refs: [{ guidelineId: IF }] },
+        {
+          heading: 'POSEIDON groups',
+          text: 'Groups women with a poor or expected poor response to IVF stimulation. Cut-offs: AFC 5, AMH 1.2 ng/mL.',
+          refs: [{ guidelineId: 'lit-poseidon-2019', locator: 'Table 1' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-poseidon-2019' },
+          table: {
+            columns: ['Group', 'Age', 'Reserve'],
+            rows: [
+              ['1', 'Under 35', 'Normal, but unexpectedly poor response'],
+              ['2', '35 or older', 'Normal, but unexpectedly poor response'],
+              ['3', 'Under 35', 'Low (AFC under 5, AMH under 1.2)'],
+              ['4', '35 or older', 'Low (AFC under 5, AMH under 1.2)'],
+            ],
+          },
+        },
       ],
     },
     {
@@ -135,6 +150,13 @@ export const infertilityEvaluation: Partial<Topic> = {
         },
         { text: 'ESHRE: in low-risk women without hydrosalpinx, tubal testing can wait until male factor has been ruled out.', refs: [{ guidelineId: E }] },
         { text: 'Uterus: transvaginal ultrasound for fibroids, adenomyosis, polyps, Müllerian anomalies and hydrosalpinx (ICMR). Saline sonography or 3D scanning is better than 2D (WHO, ESHRE). Hysteroscopy only if a cavity problem is suspected (NICE); it is the definitive test and treatment (ASRM).', refs: [{ guidelineId: IF }, { guidelineId: W }, { guidelineId: E }, { guidelineId: N, locator: '1.18.16' }, { guidelineId: A }] },
+        {
+          heading: 'Uterine anomalies',
+          text: 'ASRM 2021 has nine groups: the uterine shapes below plus Müllerian agenesis, cervical agenesis, longitudinal and transverse vaginal septum, and complex anomalies.',
+          refs: [{ guidelineId: 'asrm-mac-2021', locator: 'Classification' }],
+          update: { date: '2026-12-25', guidelineId: 'asrm-mac-2021' },
+          figure: { src: 'fig-mullerian-anomalies.svg', dark: 'fig-mullerian-anomalies.dark.svg', alt: 'Six uterine shapes: normal, arcuate, septate, bicornuate, unicornuate and didelphys, with the ASRM 2021 measurements', caption: 'Schematic, not to scale.', credit: { text: 'ASRM 2021; drawn for ObGynVault' } },
+        },
       ],
     },
     {

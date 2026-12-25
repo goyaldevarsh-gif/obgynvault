@@ -13,7 +13,7 @@ const A = 'acog-pb-212';
 
 export const heartDiseasePregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Assess every woman with heart disease before or early in pregnancy with a cardiologist and classify risk with the modified WHO (mWHO) classification; ESC 2025 now uses "mWHO 2.0" and mandates a Pregnancy Heart Team for class II–III and above. Pregnancy is contraindicated in mWHO IV (e.g. severe mitral stenosis, pulmonary hypertension). In India, rheumatic mitral stenosis is the common lesion: beta-blockers and balloon mitral valvotomy are safe in pregnancy, and intervention is recommended before pregnancy when the valve area is under 1.0 cm². Women with mechanical valves need a planned anticoagulation schedule (switching to heparin around delivery). Vaginal birth is preferred for most, with epidural analgesia, a shortened second stage, slow oxytocin infusion and no ergometrine; caesarean is mainly for obstetric reasons, aortic disease, severe heart failure or labour on warfarin. The early postpartum period is a common time for decompensation.',
   keyPoints: [
@@ -48,6 +48,20 @@ export const heartDiseasePregnancy: Partial<Topic> = {
         { text: 'Examples: moderate mitral stenosis is mWHO III; severe mitral stenosis is mWHO IV. Predictors of maternal events include previous cardiac event, NYHA III–IV, left heart obstruction, mechanical valve, EF under 40% and NT-proBNP over 128 pg/mL at 20 weeks.', refs: [{ guidelineId: E, locator: 'Tables 3–4' }] },
         { text: 'MoHFW risk groups by maternal mortality: Group 1 (0–1%) includes MS NYHA I–II and bioprosthetic valves; Group 2 (5–15%) includes MS NYHA III–IV, aortic stenosis, MS with AF and artificial valves; Group 3 (25–50%) includes pulmonary hypertension, coarctation with valve involvement and Marfan with aortic involvement.', refs: [{ guidelineId: M, locator: 'pp.31–32' }] },
         { text: 'Counsel termination for pulmonary hypertension, severe left-sided obstruction, aortic dilatation over 4 cm or severe systemic ventricular dysfunction (MoHFW). ACOG: avoid pregnancy with EF under 30% or NYHA III–IV in dilated cardiomyopathy.', refs: [{ guidelineId: M }, { guidelineId: A, locator: 'e333' }] },
+        {
+          heading: 'CARPREG II score',
+          text: 'Add the points. Predicted risk of a cardiac event: 0–1 point 5%, 2 points 10%, 3 points 15%, 4 points 22%, over 4 points 41%.',
+          refs: [{ guidelineId: 'lit-carpreg2', locator: 'Table 3' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-carpreg2' },
+          table: {
+            columns: ['Points', 'Predictor'],
+            rows: [
+              ['3 each', 'Previous cardiac event or arrhythmia; NYHA III–IV or cyanosis; mechanical valve'],
+              ['2 each', 'Ventricular dysfunction; high-risk left-sided valve disease or LVOT obstruction; pulmonary hypertension; coronary artery disease; high-risk aortopathy'],
+              ['1 each', 'No previous cardiac intervention; late first pregnancy assessment'],
+            ],
+          },
+        },
       ],
     },
     {

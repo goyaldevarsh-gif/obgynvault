@@ -20,7 +20,7 @@ const W = 'who-iol-2011';
 
 export const vbac: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Most women with one previous lower-segment caesarean, a singleton cephalic pregnancy at term and no contraindication can be offered a planned vaginal birth after caesarean (VBAC). Success is about 72–75%, rising to 85–90% after a previous vaginal birth; the main risk is uterine rupture, about 1 in 200 (0.5%). Labour must be in a unit with continuous electronic fetal monitoring, immediate caesarean capability and on-site blood. Spontaneous labour is safest; induction or augmentation raises rupture risk 2–3-fold, misoprostol must not be used, mechanical ripening is preferred, and oxytocin is used cautiously. An abnormal CTG, usually a prolonged deceleration, is the most consistent sign of rupture. If a repeat caesarean is chosen, plan it after 39+0 weeks.',
   keyPoints: [
@@ -40,7 +40,7 @@ export const vbac: Partial<Topic> = {
       icon: 'risk',
       body: [
         { heading: 'Suitable', text: 'Singleton, cephalic, at term (37+0 weeks or more), one previous lower-segment caesarean, no contraindication to vaginal birth.', refs: [{ guidelineId: R, locator: '6.1' }, { guidelineId: F, locator: 'Grade B' }, { guidelineId: FG, locator: 'Rec 5' }] },
-        { heading: 'Contraindicated', text: 'Previous classical scar or uterine rupture (recurrent rupture risk 5% or more); complex scars (inverted-T/J); myomectomy entering the cavity; placenta praevia; repaired VVF; cephalopelvic disproportion. RCOG: caution with low vertical incisions or significant extension.', refs: [{ guidelineId: F, locator: 'Grade C' }, { guidelineId: R, locator: '6.2' }, { guidelineId: FG, locator: 'Rec 9' }, { guidelineId: AF }], figure: { src: 'fig-uterine-scars.svg', dark: 'fig-uterine-scars.dark.svg', alt: 'Four uterus outlines showing a lower-segment transverse incision (VBAC can be offered) and classical, J-shaped and inverted-T incisions (planned repeat caesarean)', caption: 'Schematic. Confirm the incision from the previous operation note.' } },
+        { heading: 'Contraindicated', text: 'Previous classical scar or uterine rupture (recurrent rupture risk 5% or more); complex scars (inverted-T/J); myomectomy entering the cavity; placenta praevia; repaired VVF; cephalopelvic disproportion. RCOG: caution with low vertical incisions or significant extension.', refs: [{ guidelineId: F, locator: 'Grade C' }, { guidelineId: R, locator: '6.2' }, { guidelineId: FG, locator: 'Rec 9' }, { guidelineId: AF }], update: { date: '2026-12-25', guidelineId: F }, figure: { src: 'fig-uterine-scars.svg', dark: 'fig-uterine-scars.dark.svg', alt: 'Four uterus outlines showing a lower-segment transverse incision (VBAC can be offered) and classical, J-shaped and inverted-T incisions (planned repeat caesarean)', caption: 'Schematic. Confirm the incision from the previous operation note.', credit: { text: 'the guidelines cited below; drawn for ObGynVault' } } },
         { heading: 'Inter-delivery interval', text: 'FOGSI and FIGO: an interval of at least 18 months is ideal; under 18 months triples rupture risk (FOGSI). RCOG: under 12 months is a risk factor to weigh but not a contraindication.', refs: [{ guidelineId: F, locator: 'Grade C' }, { guidelineId: FG, locator: 'Rec 11' }, { guidelineId: R, locator: '6.4' }] },
         { heading: 'Big baby', text: 'FIGO: 4000 g or more lowers success; offer planned repeat caesarean when the estimated fetal weight is over 4500 g.', refs: [{ guidelineId: FG, locator: 'Rec 2–3' }] },
         { text: 'Routine measurement of lower-segment scar thickness is not recommended.', refs: [{ guidelineId: FG, locator: 'Rec 13' }, { guidelineId: F }] },
@@ -69,6 +69,24 @@ export const vbac: Partial<Topic> = {
         { text: 'Less likely to succeed: no previous vaginal birth, previous caesarean for dystocia, induction, obesity, older age, hypertension, diabetes, baby 4 kg or more. More likely: previous vaginal birth, previous caesarean for breech or fetal distress, spontaneous labour, favourable Bishop score.', refs: [{ guidelineId: F, locator: 'Counselling' }] },
         { text: 'NICE: for women with up to 4 caesareans, fever, bladder and surgical injury risks do not differ by planned mode of birth, but uterine rupture is higher with planned vaginal birth.', refs: [{ guidelineId: N, locator: '1.8.2' }] },
         { text: 'Use a VBAC checklist and give written information; agree the final decision by 36+0 weeks and plan for labour starting before a booked caesarean.', refs: [{ guidelineId: F, locator: 'Grade B, GPP' }, { guidelineId: R, locator: '7.1' }] },
+        {
+          heading: 'Flamm score',
+          text: 'Scored on admission in labour (maximum 10). A higher total means a better chance; a total of 3 is about 60%.',
+          refs: [{ guidelineId: 'lit-flamm-aafp-2007', locator: 'Table 2' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-flamm-aafp-2007' },
+          table: {
+            columns: ['Factor', 'Points'],
+            rows: [
+              ['Age under 40', '2'],
+              ['Vaginal birth before and after the first caesarean', '4'],
+              ['Vaginal birth after the first caesarean only', '2'],
+              ['Vaginal birth before the first caesarean only', '1'],
+              ['First caesarean not for failure to progress', '1'],
+              ['Effacement over 75% / 25–75% / under 25%', '2 / 1 / 0'],
+              ['Dilatation 4 cm or more on admission', '1'],
+            ],
+          },
+        },
       ],
     },
     {

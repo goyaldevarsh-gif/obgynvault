@@ -13,7 +13,7 @@ const EO = 'esgo-esmo-ovarian-2024';
 
 export const endometrialOvarianCancer: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Endometrial cancer: once office sampling shows cancer, a D&C is not needed; get MRI pelvis where available and plan total hysterectomy with BSO and node staging. ESGO 2025 prefers minimally invasive surgery and sentinel node staging for disease presumed confined to the uterus, and asks for molecular classification and MMR testing in every case; ICMR (2019) still uses FIGO 2009, laparotomy and selective lymphadenectomy. Adjuvant treatment follows the risk group. Ovarian cancer: a suspicious adnexal mass (RMI over 250, complex mass, ascites) goes to a gynae-oncologist without FNAC. Treatment is staging or cytoreductive surgery aiming for no visible residual disease, or neoadjuvant chemotherapy when that is unlikely, with carboplatin-paclitaxel for 6 cycles. Test every high-grade non-mucinous cancer for BRCA, since PARP inhibitor maintenance depends on it.',
   keyPoints: [
@@ -111,6 +111,30 @@ export const endometrialOvarianCancer: Partial<Topic> = {
       body: [
         { heading: 'Fertility-sparing (ICMR)', text: 'Young women with stage IA grade 1 disease without myometrial or cervical involvement: MPA 400–600 mg/day or megestrol 160–320 mg/day, with or without GnRH analogue or LNG-IUS. Endometrial biopsy ± hysteroscopy every 3 months; stop if disease persists beyond 6–12 months; hysterectomy after childbearing.', refs: [{ guidelineId: IU, locator: 'p.17' }] },
         { heading: 'Lynch syndrome', text: 'If MLH1 (or MLH1 + PMS2) is lost, test MLH1 promoter methylation. Carriers: surveillance from about 30 (ESGO) or annual sampling from 35 (ICMR); colonoscopy every 1–2 years; hysterectomy + BSO preferably before 40 for MLH1/MSH2/MSH6 and around menopause for PMS2.', refs: [{ guidelineId: EE, locator: 'Lynch' }, { guidelineId: IU, locator: 'pp.18–19' }] },
+      ],
+    },
+    {
+      id: 'ov-staging',
+      title: 'FIGO Ovarian, Tube and Peritoneal Staging',
+      icon: 'classification',
+      body: [
+        {
+          text: 'Surgical staging, same table for ovary, tube and peritoneum. In use since 2014.',
+          refs: [{ guidelineId: 'figo-ovary-2021', locator: 'Table 1' }],
+          update: { date: '2026-12-25', guidelineId: 'figo-ovary-2021' },
+          table: {
+            columns: ['Stage', 'Definition'],
+            rows: [
+              ['IA / IB', 'One / both ovaries or tubes; capsule intact, surface clean, washings negative'],
+              ['IC1 / IC2 / IC3', 'Surgical spill / capsule ruptured before surgery or surface tumour / positive ascites or washings'],
+              ['IIA / IIB', 'Uterus, tubes or ovaries / other pelvic tissue'],
+              ['IIIA1', 'Retroperitoneal nodes only: (i) 10 mm or less, (ii) over 10 mm'],
+              ['IIIA2', 'Microscopic peritoneal spread beyond the pelvis'],
+              ['IIIB / IIIC', 'Visible peritoneal spread beyond the pelvis: 2 cm or less / over 2 cm (IIIC includes liver or spleen capsule)'],
+              ['IVA / IVB', 'Pleural effusion with positive cytology / liver or spleen tissue, or outside the abdomen (includes groin nodes)'],
+            ],
+          },
+        },
       ],
     },
     {

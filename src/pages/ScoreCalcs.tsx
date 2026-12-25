@@ -8,9 +8,9 @@ import { SWEDE_ITEMS, bppBand, gtnAgePoints, gtnHcgPoints, gtnIntervalPoints, gt
 
 /** Scores added 2026-12-04 on Devarsh's request: BPP, FIGO/WHO GTN prognostic score, Swede score. */
 
-const tone = { high: 'bg-alert-50 text-alert', intermediate: 'bg-amber-50 text-amber-700', low: 'bg-teal-50 text-teal-700 dark:text-white' } as const;
+export const tone = { high: 'bg-alert-50 text-alert', intermediate: 'bg-amber-50 text-amber-700', low: 'bg-teal-50 text-teal-700 dark:text-white' } as const;
 
-function Pick<T extends string | number>({ label, value, options, onChange, info, stack }: { label: string; value: T | undefined; options: [T, string, number?][]; onChange: (v: T) => void; info?: string; stack?: boolean }) {
+export function Pick<T extends string | number>({ label, value, options, onChange, info, stack }: { label: string; value: T | undefined; options: [T, string, number?][]; onChange: (v: T) => void; info?: string; stack?: boolean }) {
   return (
     <div>
       {info ? <InfoLabel label={label} info={info} /> : <p className="text-xs font-bold uppercase tracking-wide text-navy-400">{label}</p>}

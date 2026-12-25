@@ -16,7 +16,7 @@ const H = 'hse-ectopic-2024';
 
 export const ectopicPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-17',
+  updatedAt: '2026-12-25',
   overview:
     'Ectopic pregnancy is implantation outside the endometrial cavity, most often in the fallopian tube. It accounts for about 1–2% of pregnancies in Indian studies, and genital tuberculosis is an important local risk factor. Diagnosis rests on transvaginal ultrasound interpreted with serial serum hCG, not on a single hCG value. Stable women with small, unruptured tubal ectopics and low hCG can be managed expectantly or with single-dose methotrexate. Surgery (laparoscopic salpingectomy in most cases) is needed for higher hCG, cardiac activity, pain or rupture.',
   keyPoints: [
@@ -186,7 +186,8 @@ export const ectopicPregnancy: Partial<Topic> = {
       body: [
         {
           text: 'FOGSI management by site (refer to a tertiary centre):',
-          figure: { src: 'fig-ectopic-sites.svg', dark: 'fig-ectopic-sites.dark.svg', alt: 'Front view of the uterus, tubes and ovaries marking six ectopic sites: ampullary tube, interstitial, caesarean scar, cervical, ovarian and abdominal, with the management for each', caption: 'Schematic. Tubal management follows the medical and surgical criteria in this topic.' },
+          update: { date: '2026-12-25', guidelineId: F },
+          figure: { src: 'fig-ectopic-sites.svg', dark: 'fig-ectopic-sites.dark.svg', alt: 'Front view of the uterus, tubes and ovaries marking six ectopic sites: ampullary tube, interstitial, caesarean scar, cervical, ovarian and abdominal, with the management for each', caption: 'Schematic. Tubal management follows the medical and surgical criteria in this topic.', credit: { text: 'the guidelines cited below; drawn for ObGynVault' } },
           refs: [{ guidelineId: F, locator: 'Special sites' }],
           table: {
             columns: ['Site', 'Diagnostic clue', 'Management'],
@@ -216,6 +217,19 @@ export const ectopicPregnancy: Partial<Topic> = {
           },
         },
         { text: 'After surgical management, give anti-D to non-sensitised RhD-negative women, review at 6–9 weeks, and offer an early scan at 6 weeks in every future pregnancy.', refs: [{ guidelineId: H, locator: 'Rec 38, 39, 42' }] },
+        {
+          heading: 'Caesarean scar pregnancy types',
+          text: 'Look at the myometrium between the sac and the bladder.',
+          refs: [{ guidelineId: 'lit-csp-2023', locator: 'Classification' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-csp-2023' },
+          table: {
+            columns: ['Type', 'Scan', 'Behaviour'],
+            rows: [
+              ['On the scar (type I, endogenic)', 'Measurable myometrium in front; grows towards the cavity', 'Better outlook, may progress to later pregnancy'],
+              ['In the niche (types II–III, exogenic)', 'Little or no myometrium (under 3 mm); grows towards the bladder', 'Early rupture or placenta accreta more likely'],
+            ],
+          },
+        },
       ],
     },
     {

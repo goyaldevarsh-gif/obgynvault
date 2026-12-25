@@ -13,7 +13,7 @@ const J = 'jogi-parikh-2005';
 
 export const breechEcv: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'Breech falls from about 20% at 28 weeks to 3–4% at term. Check presentation by palpation from 36+0 weeks and confirm suspected breech by ultrasound. Offer external cephalic version (ECV) to women without contraindications, from 36+0 weeks in nulliparous and 37+0 in multiparous women, where caesarean is available; tocolysis improves success (about 50% overall) and Rh-negative women need anti-D. If ECV fails or is declined, discuss planned caesarean (perinatal mortality about 0.5/1000 after 39 weeks) against planned vaginal breech birth (about 2.0/1000, with about 40% needing emergency caesarean), which needs careful selection and an experienced attendant.',
   keyPoints: [
@@ -26,6 +26,26 @@ export const breechEcv: Partial<Topic> = {
     { text: 'Routine caesarean is not recommended for spontaneous preterm breech labour or for a breech second twin.', refs: [{ guidelineId: R, locator: '§7–8' }] },
   ],
   sections: [
+    {
+      id: 'types',
+      title: 'Types of Breech',
+      icon: 'definition',
+      body: [
+        {
+          text: 'The type decides the risk of cord prolapse.',
+          refs: [{ guidelineId: 'emedicine-breech', locator: 'Types' }],
+          update: { date: '2026-12-25', guidelineId: 'emedicine-breech' },
+          table: {
+            columns: ['Type', 'Legs', 'Share', 'Cord prolapse'],
+            rows: [
+              ['Frank (extended)', 'Hips flexed, knees straight', '65%', '0.5%'],
+              ['Complete (flexed)', 'Hips and knees flexed', '10%', '5%'],
+              ['Footling or incomplete', 'One or both feet or knees lowest', '25%', '17% (footling)'],
+            ],
+          },
+        },
+      ],
+    },
     {
       id: 'stepwise',
       title: 'Step-by-step Management',

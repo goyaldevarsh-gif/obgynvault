@@ -15,7 +15,7 @@ const CB = 'nhsrc-fp-cho';
 
 export const contraceptionEc: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-25',
   overview:
     'India’s national programme offers condoms, combined pills (Mala-N), weekly ormeloxifene (Chhaya), injectable DMPA (Antara), copper IUCDs (380A for 10 years, 375 for 5 years), emergency pills and sterilisation. Start most methods any time you are reasonably sure she is not pregnant: within the first 5 days of the cycle for pills (7 days for DMPA) no backup is needed; later, use condoms for 7 days. Check eligibility with WHO MEC: no combined pills with BP 160/100 or more, migraine with aura, current VTE, breast cancer, or smoking at 35 or older. For emergency contraception, the copper IUD is most effective (up to 5 days after sex or expected ovulation); levonorgestrel 1.5 mg works best within 72 hours (ineffective beyond 96 hours) and ulipristal 30 mg up to 120 hours, and both may be less effective at higher body weight.',
   keyPoints: [
@@ -131,6 +131,21 @@ export const contraceptionEc: Partial<Topic> = {
       title: 'Eligibility Updates (WHO MEC 2025)',
       icon: 'classification',
       body: [
+        {
+          heading: 'What categories 1–4 mean',
+          text: 'How to read a MEC category.',
+          refs: [{ guidelineId: 'cdc-usmec-2024', locator: 'How to use' }],
+          update: { date: '2026-12-25', guidelineId: 'cdc-usmec-2024' },
+          table: {
+            columns: ['Category', 'Meaning', 'In practice'],
+            rows: [
+              ['1', 'No restriction', 'Use'],
+              ['2', 'Benefits generally outweigh risks', 'Generally use'],
+              ['3', 'Risks usually outweigh benefits', 'Usually avoid, unless nothing else suits'],
+              ['4', 'Unacceptable health risk', 'Do not use'],
+            ],
+          },
+        },
         { text: 'WHO MEC 6th edition changes: DMPA (IM and SC) and NET-EN while breastfeeding under 6 weeks moved from category 3 to 2; nevirapine and protease inhibitors moved to category 1. Cu-IUD within 48 h postpartum is category 1; LNG-IUD category 2. PrEP is category 1 for all methods.', refs: [{ guidelineId: M, locator: 'Web annex pp.5–6, 15–16, 24–25' }] },
         { text: 'The 2016 Indian DMPA manual still lists breastfeeding under 6 weeks, BP 160/100 or more and unexplained vaginal bleeding as category 4 for DMPA.', refs: [{ guidelineId: D, locator: '§1.3.1, 4.1' }] },
       ],

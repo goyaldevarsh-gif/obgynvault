@@ -208,6 +208,23 @@ function FigureCard({ figure }: { figure: NonNullable<CitedPoint['figure']> }) {
       <figcaption className={`px-3 py-2 text-[12.5px] ${figure.dark ? 'border-t border-navy-100/70 text-[#334e68] dark:text-navy-600' : 'text-[#334e68]'}`}>
         {figure.caption ? `${figure.caption} ` : ''}
         <span className={figure.dark ? 'text-[#57708a] dark:text-navy-400' : 'text-[#57708a]'}>Tap to enlarge.</span>
+        <span className={`mt-0.5 block text-[11.5px] leading-snug ${figure.dark ? 'text-[#57708a] dark:text-navy-400' : 'text-[#57708a]'}`}>
+          {figure.credit ? (
+            <>
+              {figure.credit.url ? 'Courtesy: ' : 'Source: '}
+              {figure.credit.url ? (
+                <a href={figure.credit.url} target="_blank" rel="noreferrer" className="underline">
+                  {figure.credit.text}
+                </a>
+              ) : (
+                figure.credit.text
+              )}
+              {figure.credit.licence ? ` (${figure.credit.licence})` : ''}
+            </>
+          ) : (
+            'Made for ObGynVault from the sources cited here.'
+          )}
+        </span>
       </figcaption>
     </figure>
   );

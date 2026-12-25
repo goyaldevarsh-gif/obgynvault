@@ -15,7 +15,7 @@ const A = 'acog-pb-202';
 
 export const preeclampsia: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-25',
   overview:
     'Preeclampsia is new-onset hypertension after 20 weeks of pregnancy with proteinuria or other maternal organ or uteroplacental dysfunction. FOGSI, NICE and ACOG agree on the core definition, urgent treatment of severe-range blood pressure, magnesium sulphate for severe disease, and delivery at 37 weeks for disease without severe features. They differ on aspirin dose and duration, the treatment target after severe hypertension, and how severity is named. This review brings their recommendations together, with the FOGSI 2026 recommendations given first for Indian practice.',
   keyPoints: [
@@ -238,6 +238,20 @@ export const preeclampsia: Partial<Topic> = {
       icon: 'complications',
       body: [
         { text: 'HELLP is diagnosed with LDH ≥600 U/L, AST ≥70 U/L and platelets <100 × 10⁹/L. Manage it as severe preeclampsia and anticipate coagulopathy and liver complications.', refs: [{ guidelineId: F, locator: 'Annexure 2C, p.41' }] },
+        {
+          heading: 'HELLP classes',
+          text: 'Mississippi classes grade HELLP by the lowest platelet count. All need LDH 600 IU/L or more. Tennessee (complete HELLP): platelets 100 or less, AST 70 or more, LDH 600 or more.',
+          refs: [{ guidelineId: 'lit-haram-hellp-2009', locator: 'Classification' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-haram-hellp-2009' },
+          table: {
+            columns: ['Class', 'Platelets (× 10⁹/L)', 'AST or ALT (IU/L)'],
+            rows: [
+              ['1 (severe)', '50 or less', '70 or more'],
+              ['2 (moderate)', 'Over 50 to 100', '70 or more'],
+              ['3 (mild)', 'Over 100 to 150', '40 or more'],
+            ],
+          },
+        },
         { text: 'HELLP is an indication for immediate delivery after stabilisation.', refs: [{ guidelineId: F, locator: '§9.1.3, p.24' }] },
         { text: 'Do not give corticosteroids to speed up resolution of HELLP; give them only for fetal lung maturity where indicated.', refs: [{ guidelineId: F, locator: '§8.6, p.22' }] },
         { text: 'Regional anaesthesia needs platelets above 70–80 × 10⁹/L and normal coagulation; general anaesthesia is recommended in HELLP with severe thrombocytopenia.', refs: [{ guidelineId: F, locator: '§9.3, p.24' }] },

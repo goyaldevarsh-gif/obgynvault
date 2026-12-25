@@ -19,7 +19,7 @@ const FR = 'fogsi-kpp-rpl-2024';
 
 export const miscarriageRpl: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-17',
+  updatedAt: '2026-12-25',
   overview:
     'Confirm miscarriage on transvaginal scan with NICE criteria (CRL 7 mm or more with no heartbeat, or MSD 25 mm or more with no fetal pole, needs a second opinion or a rescan at least 7 days later). Then offer a choice: expectant management for 7–14 days first line (NICE), medical management (missed miscarriage: mifepristone 200 mg then misoprostol 800 µg; incomplete: misoprostol 600 µg), or vacuum aspiration (MVA under local anaesthetic, up to 12 weeks in Indian CAC guidelines). Confirm completion with a urine pregnancy test at 3 weeks. Anti-D policies differ. Women with bleeding and a previous miscarriage may be offered vaginal progesterone 400 mg twice daily to 16 weeks (NICE). Recurrent pregnancy loss (RCOG 3 or more; ESHRE and RANZCOG 2 or more) needs antiphospholipid antibodies, thyroid tests and uterine imaging; treat APS with aspirin plus heparin, and avoid unproven treatments.',
   keyPoints: [
@@ -34,6 +34,30 @@ export const miscarriageRpl: Partial<Topic> = {
     { text: 'APS with recurrent loss: low-dose aspirin (ESHRE 75–100 mg; RANZCOG 75–150 mg) plus prophylactic heparin from a positive pregnancy test (RANZCOG: until at least 34 weeks). Unexplained RPL: no heparin, aspirin, steroids or intralipid.', refs: [{ guidelineId: E, locator: 'Recs 45, 70, 71, 74' }, { guidelineId: RZ, locator: 'Rec 10' }] },
   ],
   sections: [
+    {
+      id: 'types',
+      title: 'Types of Miscarriage',
+      icon: 'definition',
+      body: [
+        {
+          text: 'Examine the cervix and scan: the os and the uterine contents give the type.',
+          refs: [{ guidelineId: 'msd-abortion-types', locator: 'Table' }, { guidelineId: 'statpearls-epl', locator: 'Evaluation' }],
+          update: { date: '2026-12-25', guidelineId: 'msd-abortion-types' },
+          table: {
+            columns: ['Type', 'Cervical os', 'Findings'],
+            rows: [
+              ['Threatened', 'Closed', 'Bleeding, pregnancy still viable'],
+              ['Inevitable', 'Open', 'Bleeding or ruptured membranes, nothing passed yet'],
+              ['Incomplete', 'Open', 'Some tissue passed, some still in the uterus'],
+              ['Complete', 'Closed', 'All tissue passed; empty uterus on scan'],
+              ['Missed', 'Closed', 'Embryo or fetus has died, nothing passed'],
+              ['Anembryonic', 'Closed or open', 'Sac with no yolk sac or embryo'],
+              ['Septic', 'Variable', 'Infected uterus: tenderness, fever, purulent discharge'],
+            ],
+          },
+        },
+      ],
+    },
     {
       id: 'choosing',
       title: 'Confirmed Miscarriage: Choosing Management',
