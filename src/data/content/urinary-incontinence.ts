@@ -11,7 +11,7 @@ const E = 'eau-fluts-2026';
 
 export const urinaryIncontinence: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Classify the incontinence as stress, urgency (overactive bladder) or mixed from the history, a bladder diary (at least 3 days, NICE), urine dipstick and examination; measure post-void residual if voiding dysfunction or recurrent UTI is suspected. Urodynamics is not needed before first surgery for clear stress incontinence. Start with conservative care: supervised pelvic floor muscle training for at least 3 months for stress or mixed incontinence, bladder training for at least 6 weeks for urgency, weight loss if BMI over 30, and caffeine and fluid review. For overactive bladder, add an anticholinergic (extended-release, mindful of anticholinergic burden and avoiding immediate-release oxybutynin in frail older women) or mirabegron, and vaginal oestrogen for genitourinary syndrome of menopause. Refractory urgency: botulinum toxin 100 units or sacral neuromodulation. Stress incontinence surgery: retropubic mid-urethral sling, colposuspension or autologous fascial sling after counselling, with bulking agents for women unfit for surgery.',
   keyPoints: [
@@ -24,6 +24,29 @@ export const urinaryIncontinence: Partial<Topic> = {
     { text: 'Do not offer systemic HRT for incontinence; offer vaginal oestrogen for genitourinary syndrome of menopause.', refs: [{ guidelineId: N, locator: '1.4.36' }, { guidelineId: F, locator: 'pp.4–7' }, { guidelineId: E, locator: '4.1.4.b.4' }] },
   ],
   sections: [
+    {
+      id: 'stress-or-urgency',
+      title: 'Stress or Urgency?',
+      icon: 'diagnosis',
+      body: [
+        {
+          text: 'Sort it out from the history, then confirm with a bladder diary and cough test. Both together means mixed: treat the more bothersome first.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 23-3, p.617' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            columns: ['Ask about', 'Urgency', 'Stress'],
+            rows: [
+              ['Sudden strong urge', 'Yes', 'No'],
+              ['Leak with cough, sneeze or lifting', 'No', 'Yes'],
+              ['Amount lost', 'Large', 'Small'],
+              ['Reaches the toilet in time', 'Often not', 'Yes'],
+              ['Frequency', 'Yes', 'No'],
+              ['Wakes at night to pass urine', 'Usually', 'Seldom'],
+            ],
+          },
+        },
+      ],
+    },
     {
       id: 'stepwise',
       title: 'Step-by-step Management',

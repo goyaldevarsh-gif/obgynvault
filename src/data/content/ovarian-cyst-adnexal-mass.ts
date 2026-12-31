@@ -14,7 +14,7 @@ const G549 = 'nhs-ggc-549';
 
 export const ovarianCystAdnexalMass: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Assess every adnexal mass with transvaginal ultrasound, a pregnancy test in women of reproductive age, and a risk-of-malignancy assessment (IOTA simple rules or RMI I). Before the menopause, simple cysts under 5 cm need no follow-up, 5–7 cm are rescanned, and over 7 cm need MRI or surgery; CA-125 is not needed for a clear simple cyst, and women under 40 with a complex mass need LDH, AFP and hCG. After the menopause, simple cysts under 3 cm need no follow-up, 3–5 cm are followed with CA-125 and scans, and over 5 cm are referred. A high RMI (200 locally; NICE 250) or any IOTA M feature means gynae-oncology referral. Operate laparoscopically where possible, avoid spillage, and consent for oophorectomy. Torsion is an emergency and surgery should not wait.',
   keyPoints: [
@@ -141,6 +141,24 @@ export const ovarianCystAdnexalMass: Partial<Topic> = {
           },
         },
         { heading: 'Two classic benign cysts (O-RADS 2)', text: 'Endometrioma and dermoid.', refs: [{ guidelineId: 'acr-orads-us-2022', locator: 'Categories' }], update: { date: '2026-12-25', guidelineId: 'acr-orads-us-2022' }, figure: { src: 'photo-endometrioma-dermoid.webp', alt: 'Two ultrasound scans: a, a round cyst with even grey contents; b, a cyst with bright patches inside', caption: 'a: endometrioma, one cyst with ground-glass contents. b: dermoid, with bright fat inside.', credit: { text: 'D’Amario et al., Cancers 2026 (image: Dr Gilda Di Paolo)', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12784820/', licence: 'CC BY 4.0' } } },
+        {
+          heading: 'Tumour markers when a solid mass is found in a young woman',
+          text: 'Send before surgery. Normal markers do not exclude cancer. ± means sometimes raised.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Tables 36-1 and 36-4' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            columns: ['Tumour', 'AFP', 'hCG', 'Other'],
+            rows: [
+              ['Dysgerminoma', 'No', '±', '–'],
+              ['Yolk sac tumour', 'Yes', 'No', '–'],
+              ['Choriocarcinoma', 'No', 'Yes', '–'],
+              ['Embryonal carcinoma', 'Yes', 'Yes', '–'],
+              ['Immature teratoma', '±', 'No', '–'],
+              ['Granulosa cell', 'No', 'No', 'Inhibin A and B; oestradiol less reliable'],
+              ['Sertoli–Leydig', 'Occasionally', 'No', 'Inhibin; testosterone may be high'],
+            ],
+          },
+        },
       ],
     },
   ],

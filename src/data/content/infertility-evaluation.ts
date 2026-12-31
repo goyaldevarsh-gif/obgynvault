@@ -22,7 +22,7 @@ const F = 'fogsi-pcos-focus';
 
 export const infertilityEvaluation: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Infertility is failure to conceive after 12 months of regular unprotected intercourse, and it affects up to 15% of couples. Evaluate after 12 months if the woman is under 35, after 6 months if she is 35 or older, and straight away if she is over 40 or there is a known cause (irregular cycles, tubal or pelvic disease, endometriosis, previous surgery or chemotherapy, or a male problem). Always assess both partners together; male factor is the sole cause in about 20% and contributes in another 30%. The core work-up is a semen analysis, confirmation of ovulation (mid-luteal progesterone), tubal patency (HSG or HyCoSy) and a transvaginal scan with antral follicle count. Ovarian reserve tests predict response to IVF, not natural conception, and should not be used to deny treatment. First-line treatment is letrozole for anovulation (PCOS), with IUI or IVF chosen by cause, age and duration.',
   keyPoints: [
@@ -104,6 +104,18 @@ export const infertilityEvaluation: Partial<Topic> = {
         { text: 'Regular cycles usually mean ovulation, but NICE still offers a mid-luteal progesterone (day 21 of a 28-day cycle). With irregular cycles test later and repeat weekly until the next period.', refs: [{ guidelineId: N, locator: '1.18.7–1.18.8' }] },
         { text: 'ASRM: draw it about 1 week before the expected period; above 3 ng/mL is presumptive evidence of ovulation. Testing is often unnecessary when the history is clearly normal or clearly abnormal.', refs: [{ guidelineId: A }] },
         { text: 'Do not use basal body temperature charts.', refs: [{ guidelineId: N, locator: '1.18.9' }] },
+        {
+          heading: 'Which test, which day',
+          text: 'The luteal phase stays near 13–14 days, so in a 35-day cycle check progesterone around day 28, not day 21.',
+          refs: [{ guidelineId: 'speroff-9', locator: 'Ch 25' }],
+          update: { date: '2026-12-31', guidelineId: 'speroff-9' },
+          figure: {
+            src: 'fig-cycle-tests.svg',
+            dark: 'fig-cycle-tests.dark.svg',
+            alt: '28-day cycle with LH, oestradiol, progesterone and womb lining, and windows for HSG, urine LH and mid-luteal progesterone',
+            credit: { text: 'Drawn for ObGynVault. Facts from Speroff 9e, Ch 5 and Ch 25.' },
+          },
+        },
       ],
     },
     {

@@ -16,7 +16,7 @@ const A = 'acog-endo-aafp';
 
 export const endometriosis: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Endometriosis affects about 10–15% of women of reproductive age and up to 70% of those with chronic pelvic pain, yet diagnosis is often delayed by 4–11 years. Current guidance has moved away from diagnostic laparoscopy as the first step: suspect it from symptoms, examine, scan every woman with transvaginal ultrasound, and start empirical treatment (analgesia plus combined hormonal contraception or a progestogen) without waiting for surgical proof. Laparoscopy is kept for negative imaging with failed treatment, or for treatment itself. Surgery for endometriomas and deep disease should be done once, well, by an experienced team, followed by long-term hormonal suppression unless the woman is trying to conceive.',
   keyPoints: [
@@ -37,6 +37,18 @@ export const endometriosis: Partial<Topic> = {
         { text: 'About 10–15% of women of reproductive age are affected, up to 70% of women with chronic pelvic pain, and 20–50% of subfertile women. Diagnosis is delayed by 4–11 years, and by 6–8 years in adolescents. FOGSI gives no India-specific prevalence figure.', refs: [{ guidelineId: F, locator: 'p.3, p.6–7' }] },
         { text: 'Symptoms: dysmenorrhoea, deep dyspareunia, dysuria, dyschezia, chronic pelvic pain, subfertility, abnormal bleeding, painful rectal bleeding or haematuria. Rarer: shoulder-tip pain, catamenial pneumothorax, cyclical cough or haemoptysis, cyclical swelling in a scar. Suggest a pain and symptom diary.', refs: [{ guidelineId: F, locator: 'p.4 (GPP)' }, { guidelineId: N, locator: '1.3.1–1.3.3' }] },
         { text: 'Ask about endometriosis in first-degree relatives, which raises the likelihood. Remember that pain is expressed differently across cultures and in neurodiverse people.', refs: [{ guidelineId: N, locator: '1.3.2, 1.3.4' }] },
+        {
+          heading: 'Where to look',
+          text: 'Check these sites on examination, scan and laparoscopy. Stage predicts symptoms poorly: stage I can hurt a lot, stage IV very little.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 10, pp.283–285' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          figure: {
+            src: 'fig-endometriosis-sites.svg',
+            dark: 'fig-endometriosis-sites.dark.svg',
+            alt: 'Front view of the uterus with common sites: ovary, pouch of Douglas, uterosacral ligaments, anterior pouch; and less common sites',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Gynecology 2e, Ch 10, pp.283–286.' },
+          },
+        },
       ],
     },
     {

@@ -15,7 +15,7 @@ const CB = 'nhsrc-fp-cho';
 
 export const contraceptionEc: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'India’s national programme offers condoms, combined pills (Mala-N), weekly ormeloxifene (Chhaya), injectable DMPA (Antara), copper IUCDs (380A for 10 years, 375 for 5 years), emergency pills and sterilisation. Start most methods any time you are reasonably sure she is not pregnant: within the first 5 days of the cycle for pills (7 days for DMPA) no backup is needed; later, use condoms for 7 days. Check eligibility with WHO MEC: no combined pills with BP 160/100 or more, migraine with aura, current VTE, breast cancer, or smoking at 35 or older. For emergency contraception, the copper IUD is most effective (up to 5 days after sex or expected ovulation); levonorgestrel 1.5 mg works best within 72 hours (ineffective beyond 96 hours) and ulipristal 30 mg up to 120 hours, and both may be less effective at higher body weight.',
   keyPoints: [
@@ -78,6 +78,31 @@ export const contraceptionEc: Partial<Topic> = {
         { heading: 'DMPA side effects', text: 'Managing common DMPA problems:', table: { columns: ['Problem', 'Action'], rows: [['Irregular bleeding', 'Ibuprofen 400 mg three times daily or tranexamic acid 500 mg three times daily for 5 days'], ['Prolonged or heavy bleeding (over 8 days or twice usual)', 'Same first; if no response, EE 50 µg daily for 21 days or refer, plus iron'], ['Amenorrhoea', 'Reassure'], ['Weight gain', 'About 1–2 kg in a year'], ['Migraine with aura', 'Stop DMPA'], ['Bone density', 'Falls 5–6% over 5 years and recovers; routine BMD checks not needed']] }, refs: [{ guidelineId: D, locator: '§7.1–7.2, 8.1' }] },
         { heading: 'Chhaya missed pill', text: 'Less than 7 days late: take and continue with backup until next period. More than 7 days: restart as a new user. Periods delayed over 15 days: rule out pregnancy.', refs: [{ guidelineId: C, locator: 'pp.21–22' }] },
         { heading: 'Chhaya in breastfeeding', text: 'Safe for breastfeeding women: no effect on the quantity or quality of milk. Expected effects are delayed, prolonged or, over time, scanty periods; these are not harmful and reverse on stopping.', refs: [{ guidelineId: CB }] },
+        {
+          heading: 'How well each method works',
+          text: 'US figures: pregnancies per 100 women in the first year. Numbers vary slightly between sources.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 38-2, p.696' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Method', 'Perfect use', 'Typical use'],
+            rows: [
+              ['Implant', '0.05', '0.05'],
+              ['LNG-IUS 52 mg', '0.2', '0.2'],
+              ['Copper T 380A', '0.6', '0.8'],
+              ['Vasectomy', '0.1', '0.15'],
+              ['Female sterilisation', '0.5', '0.5'],
+              ['DMPA injection', '0.2', '6'],
+              ['Pill, patch or ring', '0.3', '9'],
+              ['Male condom', '2', '18'],
+              ['Female condom', '5', '21'],
+              ['Diaphragm', '6', '12'],
+              ['Withdrawal', '4', '22'],
+              ['Fertility awareness', '–', '24'],
+              ['Spermicide', '18', '28'],
+              ['No method', '85', '85'],
+            ],
+          },
+        },
       ],
     },
     {

@@ -23,7 +23,7 @@ const AC = 'acog-cpg-13';
 
 export const menopause: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Menopause is the last menstrual period, confirmed after 12 months without a period. In a healthy woman over 45 with typical symptoms it is a clinical diagnosis and needs no blood tests. Below 40, think of premature ovarian insufficiency (POI), confirmed by raised FSH on two samples weeks apart; these women need hormone replacement at least until the usual age of menopause. Menopausal hormone therapy (MHT/HRT) is the most effective treatment for hot flushes and night sweats and also protects bone. For healthy women under 60 or within 10 years of menopause, the benefits generally outweigh the risks. Women with a uterus need a progestogen with oestrogen. Transdermal oestrogen does not raise VTE or stroke risk the way oral oestrogen does. MHT is not used only to prevent heart disease or dementia. Vaginal oestrogen treats genitourinary symptoms safely, at any age and for as long as needed. When MHT is unsuitable, CBT, SSRIs/SNRIs, gabapentin or fezolinetant help vasomotor symptoms.',
   keyPoints: [
@@ -250,6 +250,20 @@ export const menopause: Partial<Topic> = {
         { text: 'Calcium: total intake over 800 mg/day, with no more than 500 mg in a single dose.', refs: [{ guidelineId: IO, locator: 'Grade B' }] },
         { text: 'Vitamin D: for deficiency 60,000 IU weekly for 8 weeks; maintenance 2,000 IU daily or 60,000 IU once or twice a month. Upper limit 4,000 IU/day.', refs: [{ guidelineId: IO, locator: 'Grade B' }] },
         { text: 'HRT lowers fragility fracture risk while it is taken.', refs: [{ guidelineId: N }, { guidelineId: US26 }] },
+        {
+          heading: 'Reading the DXA',
+          text: 'Use the T-score after menopause and the Z-score (same age) before it. The score is only part of the risk: add age, previous fracture and FRAX.',
+          refs: [{ guidelineId: 'speroff-9', locator: 'Ch 17, Table 17.15' }],
+          update: { date: '2026-12-31', guidelineId: 'speroff-9' },
+          table: {
+            columns: ['T-score', 'Meaning'],
+            rows: [
+              ['−1.0 or higher', 'Normal'],
+              ['Between −1.0 and −2.5', 'Osteopenia (low bone mass)'],
+              ['−2.5 or lower', 'Osteoporosis'],
+            ],
+          },
+        },
       ],
     },
     {

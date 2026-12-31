@@ -29,6 +29,43 @@ export interface FeedItem {
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
   lastChecked: '2026-12-17',
   pending: {
+    'uterine-fibroids': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: fibroid degeneration.',
+      detected: '2026-12-31',
+      changes: [
+        'Fibroid degeneration',
+      ],
+    },
+    'urinary-incontinence': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: stress or urgency incontinence.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: stress or urgency incontinence',
+      ],
+    },
+    'cervical-vulval-cancer': {
+      guidelineId: 'figo-cervix-2021',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: cervical cancer stages; table: types of hysterectomy.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: cervical cancer stages',
+        'Table: types of hysterectomy',
+      ],
+    },
+    'pelvic-organ-prolapse': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: DeLancey levels of support.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: DeLancey levels of support',
+      ],
+    },
     'cholestasis-of-pregnancy': {
       guidelineId: 'williams-obs-24',
       kind: 'addition',
@@ -99,10 +136,12 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'amenorrhoea-poi': {
       guidelineId: 'figo-ovulatory-2022',
       kind: 'addition',
-      note: 'Added: FIGO Ovulatory Disorders (HyPO-P).',
-      detected: '2026-12-25',
+      note: 'Added: FIGO Ovulatory Disorders (HyPO-P). Also added 31 Dec from a standard textbook: flowchart: absent or blocked vagina; table: Müllerian agenesis or androgen insensitivity.',
+      detected: '2026-12-31',
       changes: [
         'FIGO Ovulatory Disorders (HyPO-P)',
+        'Flowchart: absent or blocked vagina',
+        'Table: Müllerian agenesis or androgen insensitivity',
       ],
     },
     'assisted-vaginal-birth': {
@@ -136,10 +175,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'contraception-ec': {
       guidelineId: 'cdc-usmec-2024',
       kind: 'addition',
-      note: 'Added: MEC categories 1–4.',
-      detected: '2026-12-25',
+      note: 'Added: MEC categories 1–4. Also added 31 Dec from a standard textbook: table: failure rates, perfect and typical use.',
+      detected: '2026-12-31',
       changes: [
         'MEC categories 1–4',
+        'Table: failure rates, perfect and typical use',
       ],
     },
     'endometrial-ovarian-cancer': {
@@ -154,12 +194,13 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'endometriosis': {
       guidelineId: 'lit-equsum-2020',
       kind: 'addition',
-      note: 'Added: rASRM stages, #Enzian: map the disease, photo: endometrioma on scan.',
-      detected: '2026-12-25',
+      note: 'Added: rASRM stages, #Enzian: map the disease, photo: endometrioma on scan. Also added 31 Dec from a standard textbook: figure: where endometriosis is found.',
+      detected: '2026-12-31',
       changes: [
         'rASRM stages',
         '#Enzian: map the disease',
         'Photo: endometrioma on scan',
+        'Figure: where endometriosis is found',
       ],
     },
     'fetal-growth-restriction': {
@@ -215,12 +256,13 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'infertility-evaluation': {
       guidelineId: 'lit-poseidon-2019',
       kind: 'addition',
-      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan.',
-      detected: '2026-12-25',
+      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan. Also added 31 Dec from a standard textbook: figure: which test on which day.',
+      detected: '2026-12-31',
       changes: [
         'POSEIDON groups',
         'Uterine anomalies',
         'Photos: uterine shapes on 3D scan',
+        'Figure: which test on which day',
       ],
     },
     'intrapartum-fever-sepsis': {
@@ -235,22 +277,24 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'ovarian-cyst-adnexal-mass': {
       guidelineId: 'rcog-gtg-62',
       kind: 'addition',
-      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid.',
-      detected: '2026-12-25',
+      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid. Also added 31 Dec from a standard textbook: table: tumour markers in young women.',
+      detected: '2026-12-31',
       changes: [
         'Figure: IOTA simple rules',
         'O-RADS ultrasound (v2022)',
         'Photos: endometrioma and dermoid',
+        'Table: tumour markers in young women',
       ],
     },
     'pcos': {
       guidelineId: 'lit-mfg-india-2020',
       kind: 'addition',
-      note: 'Added: Modified Ferriman–Gallwey score, photo: polycystic ovary on scan.',
-      detected: '2026-12-25',
+      note: 'Added: Modified Ferriman–Gallwey score, photo: polycystic ovary on scan. Also added 31 Dec from a standard textbook: figure: insulin and androgen loop.',
+      detected: '2026-12-31',
       changes: [
         'Modified Ferriman–Gallwey score',
         'Photo: polycystic ovary on scan',
+        'Figure: insulin and androgen loop',
       ],
     },
     'pid-vaginal-discharge': {
@@ -385,13 +429,14 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'menopause': {
       guidelineId: 'acog-cpg-13',
-      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled. Also added 25 Dec: STRAW+10 stages.',
-      detected: '2026-12-25',
+      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled. Also added 25 Dec: STRAW+10 stages. Also added 31 Dec from a standard textbook: table: reading the DXA T-score.',
+      detected: '2026-12-31',
       changes: [
         'MHT before 60 or within 10 years of menopause (ACOG strong)',
         'SSRIs/SNRIs and fezolinetant or elinzanetant strongly recommended if no MHT',
         'Gabapentin, CBT, mindfulness, exercise, hypnosis, acupuncture suggested; clonidine and herbals not supported',
         'STRAW+10 stages',
+        'Table: reading the DXA T-score',
       ],
     },
     'shoulder-dystocia': {
@@ -408,6 +453,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'app-textbook-gyn-2026-12-31', date: '2026-12-31', kind: 'topic', title: 'Textbook figures and tables: gynaecology', body: 'New drawings and tables in 11 topics: cervical cancer stages, prolapse support levels, endometriosis sites, PCOS loop, cycle and tests, tumour markers and more. From Williams and Speroff, redrawn for ObGynVault. Not yet verified.', to: '/topics/cervical-vulval-cancer' },
   { id: 'app-textbook-obs-2026-12-31', date: '2026-12-31', kind: 'topic', title: 'Textbook figures and tables: obstetrics', body: 'New drawings and tables in 17 topics: station, head diameters, cerclage, vessel ligation, cord gases, normal blood results and more. From Williams, redrawn for ObGynVault. Not yet verified.', to: '/topics/normal-labour' },
   { id: 'app-photos-2026-12-25', date: '2026-12-25', kind: 'topic', title: 'Real photos and scans added', body: 'Slides, scans and drawings in 11 topics, each with its source and licence: clue cells, complete mole, vasa praevia, breech types and more. Not yet verified.', to: '/topics/pid-vaginal-discharge' },
   { id: 'app-classifications-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Classifications in one place', body: 'Tools has a new Classifications list, with new tables, labelled figures and 7 new calculators, each with its source. New items are not yet verified.', to: '/tools/classifications' },
