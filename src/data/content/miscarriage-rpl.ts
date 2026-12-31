@@ -19,7 +19,7 @@ const FR = 'fogsi-kpp-rpl-2024';
 
 export const miscarriageRpl: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Confirm miscarriage on transvaginal scan with NICE criteria (CRL 7 mm or more with no heartbeat, or MSD 25 mm or more with no fetal pole, needs a second opinion or a rescan at least 7 days later). Then offer a choice: expectant management for 7–14 days first line (NICE), medical management (missed miscarriage: mifepristone 200 mg then misoprostol 800 µg; incomplete: misoprostol 600 µg), or vacuum aspiration (MVA under local anaesthetic, up to 12 weeks in Indian CAC guidelines). Confirm completion with a urine pregnancy test at 3 weeks. Anti-D policies differ. Women with bleeding and a previous miscarriage may be offered vaginal progesterone 400 mg twice daily to 16 weeks (NICE). Recurrent pregnancy loss (RCOG 3 or more; ESHRE and RANZCOG 2 or more) needs antiphospholipid antibodies, thyroid tests and uterine imaging; treat APS with aspirin plus heparin, and avoid unproven treatments.',
   keyPoints: [
@@ -162,6 +162,22 @@ export const miscarriageRpl: Partial<Topic> = {
               ['Parental karyotype', 'After individual risk assessment'],
               ['Pregnancy tissue genetics', 'Not routine'],
               ['Hereditary thrombophilia, NK cells, HLA, prolactin', 'Not routine'],
+            ],
+          },
+        },
+        {
+          heading: 'Risk in the next pregnancy',
+          text: 'Useful for counselling. Scottish data; the pattern is the same whether or not the losses were consecutive.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 18-4, p.358' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Previous losses', 'Risk next time'],
+            rows: [
+              ['0', '7%'],
+              ['1', '14%'],
+              ['2', '26%'],
+              ['3', '28%'],
             ],
           },
         },

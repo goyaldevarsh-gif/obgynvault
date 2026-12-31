@@ -66,6 +66,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'IOTA simple rules', hint: 'Ovarian mass on scan', topic: 'ovarian-cyst-adnexal-mass', section: 'risk-assessment', group: 'Gynaecology', terms: 'b features m features' },
   { name: 'O-RADS ultrasound', hint: 'Cancer risk 0 to 5', topic: 'ovarian-cyst-adnexal-mass', section: 'risk-assessment', heading: 'O-RADS ultrasound (v2022)', group: 'Gynaecology', terms: 'acr adnexal' },
   { name: 'MEC categories 1–4', hint: 'Is this contraceptive safe', topic: 'contraception-ec', section: 'mec', heading: 'What categories 1–4 mean', group: 'Gynaecology', terms: 'medical eligibility criteria who cdc' },
+  { name: 'Von Willebrand disease types', hint: 'Types 1, 2 and 3', topic: 'abnormal-uterine-bleeding', section: 'assessment', heading: 'Von Willebrand types', group: 'Gynaecology', terms: 'vwd bleeding disorder' },
   // Cancer & pre-cancer
   { name: 'Bethesda system', hint: 'Cervical cytology report', topic: 'cervical-screening', section: 'tests', heading: 'Bethesda system', group: 'Cancer & pre-cancer', terms: 'pap smear lsil hsil ascus' },
   { name: 'Transformation zone types', hint: 'Types 1, 2 and 3', topic: 'cervical-screening', section: 'treatment', heading: 'Transformation zone types', group: 'Cancer & pre-cancer', terms: 'colposcopy tz' },
@@ -76,6 +77,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'Ovarian cancer (FIGO)', hint: 'Ovary, tube, peritoneum', topic: 'endometrial-ovarian-cancer', section: 'ov-staging', group: 'Cancer & pre-cancer', terms: 'staging' },
   { name: 'Endometrial hyperplasia', hint: 'Without atypia or atypical', topic: 'endometrial-hyperplasia', section: 'diagnosis', group: 'Cancer & pre-cancer', terms: 'who 2014 ein' },
   { name: 'GTN stage and score', hint: 'FIGO / WHO', topic: 'gestational-trophoblastic-disease', section: 'gtn', group: 'Cancer & pre-cancer', terms: 'choriocarcinoma' },
+  { name: 'Endometrial cancer type I and II', hint: 'Oestrogen-driven or not', topic: 'endometrial-ovarian-cancer', section: 'ec-staging', heading: 'Type I and type II', group: 'Cancer & pre-cancer', terms: 'bokhman uterine' },
   // Fertility & hormones
   { name: 'PCOS phenotypes A–D', hint: 'Which features are present', topic: 'pcos', section: 'epidemiology', group: 'Fertility & hormones', terms: 'rotterdam' },
   { name: 'Ferriman–Gallwey score', hint: 'Hirsutism, nine areas', topic: 'pcos', section: 'diagnosis', heading: 'Modified Ferriman–Gallwey score', group: 'Fertility & hormones', terms: 'mfg hair' },

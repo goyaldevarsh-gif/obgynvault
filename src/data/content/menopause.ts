@@ -265,6 +265,21 @@ export const menopause: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'Oestrogen, tamoxifen or raloxifene?',
+          text: '+ acts like oestrogen, − blocks it. Raloxifene protects bone without stimulating the endometrium, but it does not help hot flushes.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 15-4, p.411' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Drug', 'Breast', 'Bone', 'Uterus'],
+            rows: [
+              ['Oestradiol', '+', '+', '+'],
+              ['Tamoxifen', '−', '+', '+'],
+              ['Raloxifene', '−', '+', '−'],
+            ],
+          },
+        },
       ],
     },
     {

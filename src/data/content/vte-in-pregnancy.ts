@@ -18,7 +18,7 @@ const AT = 'acog-pb-197';
 
 export const vteInPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'Pregnancy and the first 6 weeks after birth carry an increased risk of venous thromboembolism, and VTE remains a leading direct cause of maternal death (9.3% of US maternal deaths). Every woman should have a documented risk assessment at booking, on any admission, and again after birth. Prophylaxis with low-molecular-weight heparin (LMWH) is dosed by weight and started antenatally or postnatally according to the risk score. When DVT or PE is suspected, start treatment-dose LMWH straight away and confirm with compression duplex ultrasound, or with chest X-ray and V/Q scan or CTPA for PE; D-dimer is not used. Treatment continues for the rest of pregnancy and at least 6 weeks after birth. Warfarin and DOACs are avoided in pregnancy.',
   keyPoints: [
@@ -165,6 +165,43 @@ export const vteInPregnancy: Partial<Topic> = {
           },
         },
         { text: 'Do not screen for thrombophilia before starting treatment for an acute VTE; test after anticoagulation stops, and only if the result would change management.', refs: [{ guidelineId: RB, locator: '5, 12' }] },
+        {
+          heading: 'Clot risk in pregnancy by thrombophilia',
+          text: 'Chance of VTE per pregnancy.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 52-2, p.1029' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Thrombophilia', 'No past VTE', 'Past VTE'],
+            rows: [
+              ['Factor V Leiden, one copy', '0.5–1.2%', '10%'],
+              ['Factor V Leiden, two copies', '4%', '17%'],
+              ['Prothrombin, one copy', 'under 0.5%', 'over 10%'],
+              ['Prothrombin, two copies', '2–4%', 'over 17%'],
+              ['Both (double heterozygote)', '4–5%', 'over 20%'],
+              ['Antithrombin deficiency', '3–7%', '40%'],
+              ['Protein C deficiency', '0.1–0.8%', '4–17%'],
+              ['Protein S deficiency', '0.1%', '0–22%'],
+            ],
+          },
+        },
+        {
+          heading: 'Can I trust the test now?',
+          text: 'Best sent at least 6 weeks after the clot, off anticoagulants and not pregnant. Only the DNA tests are reliable at any time.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 52-4, p.1034' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Test', 'Pregnant', 'Acute clot', 'On anticoagulant'],
+            rows: [
+              ['Factor V Leiden DNA', 'Yes', 'Yes', 'Yes'],
+              ['Prothrombin DNA', 'Yes', 'Yes', 'Yes'],
+              ['Protein C', 'Yes', 'No', 'No'],
+              ['Protein S', 'No', 'No', 'No'],
+              ['Antithrombin', 'Yes', 'No', 'No'],
+            ],
+          },
+        },
       ],
     },
     {

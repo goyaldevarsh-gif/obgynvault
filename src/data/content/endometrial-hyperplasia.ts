@@ -9,7 +9,7 @@ const R = 'rcog-gtg-67';
 
 export const endometrialHyperplasia: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Endometrial hyperplasia is classified by the WHO 2014 system into hyperplasia without atypia and atypical hyperplasia, and diagnosis needs histology. Without atypia, the risk of progression to cancer is under 5% over 20 years: correct risk factors (obesity, unopposed oestrogen), then treat with the LNG-IUS first line (continuous oral progestogens if declined) for at least 6 months, with biopsy every 6 months until two are negative. Atypical hyperplasia is managed by total hysterectomy, preferably laparoscopic; women who want fertility or are unfit for surgery can have LNG-IUS or oral progestogens after MDT discussion, with 3-monthly biopsies.',
   keyPoints: [
@@ -106,6 +106,22 @@ export const endometrialHyperplasia: Partial<Topic> = {
         },
         { text: 'Diagnosis requires histology. Surveillance is by outpatient endometrial biopsy; use diagnostic hysteroscopy if outpatient sampling fails or is non-diagnostic, and hysteroscopy with directed biopsy when hyperplasia is in a polyp or other focal lesion. TVS may help in pre- and postmenopausal women. CT, diffusion-weighted MRI and biomarkers are not routinely recommended.', refs: [{ guidelineId: R, locator: '§6' }] },
         { text: 'Endometrial polyps: remove completely and biopsy the background endometrium.', refs: [{ guidelineId: R, locator: '§12' }] },
+        {
+          heading: 'If the report uses the old names',
+          text: 'The 1994 four-type system, matched to the current two groups. Percentages are progression to cancer in one classic series.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 33-2, p.819' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Old name', 'Now called', 'Became cancer'],
+            rows: [
+              ['Simple', 'Without atypia', '1%'],
+              ['Complex', 'Without atypia', '3%'],
+              ['Simple atypical', 'Atypical', '8%'],
+              ['Complex atypical', 'Atypical', '29%'],
+            ],
+          },
+        },
       ],
     },
   ],

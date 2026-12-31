@@ -13,7 +13,7 @@ const EO = 'esgo-esmo-ovarian-2024';
 
 export const endometrialOvarianCancer: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Endometrial cancer: once office sampling shows cancer, a D&C is not needed; get MRI pelvis where available and plan total hysterectomy with BSO and node staging. ESGO 2025 prefers minimally invasive surgery and sentinel node staging for disease presumed confined to the uterus, and asks for molecular classification and MMR testing in every case; ICMR (2019) still uses FIGO 2009, laparotomy and selective lymphadenectomy. Adjuvant treatment follows the risk group. Ovarian cancer: a suspicious adnexal mass (RMI over 250, complex mass, ascites) goes to a gynae-oncologist without FNAC. Treatment is staging or cytoreductive surgery aiming for no visible residual disease, or neoadjuvant chemotherapy when that is unlikely, with carboplatin-paclitaxel for 6 cycles. Test every high-grade non-mucinous cancer for BRCA, since PARP inhibitor maintenance depends on it.',
   keyPoints: [
@@ -102,6 +102,38 @@ export const endometrialOvarianCancer: Partial<Topic> = {
           },
         },
         { text: 'ICMR uses FIGO 2009 with stage and grade; stage IA grade 1–2 is observed (pelvic node positivity under 3%). Vault HDR brachytherapy 7 Gy × 3, 4–6 weeks after surgery and not beyond 12 weeks; EBRT 45–50 Gy.', refs: [{ guidelineId: IU, locator: 'pp.6, 10, 16' }] },
+        {
+          heading: 'Type I and type II',
+          text: 'The older two-type model. FIGO 2023 and molecular class now guide treatment, but it still explains who gets which cancer.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 33-3, p.823' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            columns: ['Feature', 'Type I', 'Type II'],
+            rows: [
+              ['Oestrogen', 'Driven by unopposed oestrogen', 'Not related'],
+              ['Age', 'Before or around menopause', 'After menopause'],
+              ['Background', 'Hyperplasia', 'No hyperplasia'],
+              ['Histology', 'Endometrioid, low grade', 'Serous or clear cell, high grade'],
+              ['Invasion', 'Minimal', 'Deep'],
+              ['Behaviour', 'Slow', 'Aggressive'],
+            ],
+          },
+        },
+        {
+          heading: 'Chance of pelvic node spread',
+          text: 'Apparent stage I disease, by grade and myometrial invasion.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 33-7, p.829' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Invasion', 'Grade 1', 'Grade 2', 'Grade 3'],
+            rows: [
+              ['None', '1%', '7%', '16%'],
+              ['Inner half', '2%', '6%', '10%'],
+              ['Outer half', '11%', '21%', '37%'],
+            ],
+          },
+        },
       ],
     },
     {

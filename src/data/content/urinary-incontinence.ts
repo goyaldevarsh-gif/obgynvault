@@ -46,6 +46,22 @@ export const urinaryIncontinence: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'Is a medicine causing it?',
+          text: 'Check the drug list before any test.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 23-4, p.619' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            columns: ['Medicine', 'What it does'],
+            rows: [
+              ['Diuretics, caffeine, alcohol', 'More urine, more urgency'],
+              ['Alpha-blockers (prazosin, terazosin)', 'Relax the bladder neck: leaking'],
+              ['ACE inhibitors', 'Chronic cough: stress leaking'],
+              ['Antihistamines, tricyclics, antipsychotics, opioids', 'Weak bladder and constipation: retention with overflow'],
+              ['Calcium-channel blockers', 'Retention, and more urine at night from oedema'],
+            ],
+          },
+        },
       ],
     },
     {

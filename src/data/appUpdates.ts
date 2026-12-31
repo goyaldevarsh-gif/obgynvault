@@ -32,6 +32,32 @@ const at = (topic: string, section: string, what: string): UpdatePlace => ({ top
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    id: 'app-textbook-set2-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
+    title: 'More textbook tables',
+    body: 'New tables from Williams, in our own words. Tap one to open it. Not yet verified.',
+    where: 'In the topics below',
+    places: [
+      at('fetal-growth-restriction', 'surveillance', 'Table: biophysical profile scoring'),
+      at('miscarriage-rpl', 'rpl-workup', 'Table: risk of another miscarriage'),
+      at('hiv-hbv-syphilis-pregnancy', 'hbv', 'Table: reading the tests'),
+      at('vte-in-pregnancy', 'thrombophilia', 'Tables: clot risk, and when tests can be trusted'),
+      at('hyperemesis-gravidarum', 'complications', 'Table: complications not to miss'),
+      at('vbac', 'selection', 'Table: rupture risk by scar'),
+      at('antenatal-care', 'investigations', 'Table: Down syndrome screening compared'),
+      at('antenatal-care', 'each-visit', 'Table: weight gain by BMI'),
+      at('antenatal-care', 'supplements', 'Table: medicines that harm the fetus'),
+      at('cervical-screening', 'positive', 'Table: if left untreated'),
+      at('urinary-incontinence', 'stress-or-urgency', 'Table: medicines that cause leaking'),
+      at('endometrial-ovarian-cancer', 'ec-staging', 'Tables: type I and II, and node risk'),
+      at('abnormal-uterine-bleeding', 'assessment', 'Table: von Willebrand types'),
+      at('abnormal-uterine-bleeding', 'surgery', 'Table: when not to ablate'),
+      at('postmenopausal-bleeding', 'causes', 'Table: endometrial cancer risk factors'),
+      at('endometrial-hyperplasia', 'diagnosis', 'Table: older four-type classification'),
+      at('menopause', 'bone', 'Table: oestrogen, tamoxifen, raloxifene'),
+      at('infertility-evaluation', 'lifestyle', 'Table: lifestyle and fertility'),
+    ],
+  },
+  {
     id: 'app-textbook-labour-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
     title: 'Normal labour: pelvis types and head position',
     body: 'Four pelvic shapes, pelvic diameters, and how to read the head position by the fontanelles. Not yet verified.',
