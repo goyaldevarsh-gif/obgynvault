@@ -36,6 +36,16 @@ export interface FeedItem {
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
   lastChecked: '2026-12-17',
   pending: {
+    'rh-isoimmunisation': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: how Rh disease develops; table: which other red cell antibodies matter.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: how Rh disease develops',
+        'Table: which other red cell antibodies matter',
+      ],
+    },
     'uterine-fibroids': {
       guidelineId: 'williams-gyn-2',
       kind: 'addition',

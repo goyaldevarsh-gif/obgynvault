@@ -738,6 +738,57 @@ def fig_plexus(c):
     s.footer(622, ['Most recover, because the nerve is stretched. A torn-out (avulsed)', 'root does not.'])
     return s
 
+# ------------------------------------------------ Rh alloimmunisation (Obs Ch 15)
+def fig_rh(c):
+    s = Svg(W, 740, c)
+    s.title('How Rh disease develops', 'And the one step that anti-D blocks.')
+
+    def cell(x, y, pos, r=15):
+        s.circle(x, y, r, fill='red_soft' if pos else 'panel', stroke='red' if pos else 'faint', sw=2.5)
+        s.text(x, y + 6, 'D+' if pos else 'D−', size=13.5, weight=800, fill='red_ink' if pos else 'muted', anchor='middle')
+
+    def ab(x, y, a=0):
+        s.add(f"<g transform='rotate({a} {x} {y})'>")
+        s.path(f'M{x},{y+14} L{x},{y} L{x-10},{y-12} M{x},{y} L{x+10},{y-12}', stroke='teal', sw=4.5)
+        s.add('</g>')
+
+    rows = [('1. Sensitising event', ['D-positive fetal cells enter a', 'D-negative mother: birth, bleed,', 'miscarriage, procedure, trauma.']),
+            ('2. She makes antibody', ['First pregnancy is usually safe.', 'Memory stays for life. Only IgG', 'crosses the placenta, not IgM.']),
+            ('3. Next D-positive baby', ['IgG crosses and destroys fetal', 'red cells: anaemia, then heart', 'failure, hydrops and death.'])]
+    for i, (n, t) in enumerate(rows):
+        y = 96 + i * 184
+        card(s, 20, y, W - 40, 168)
+        s.rect(40, y + 18, 146, 132, fill='tissue', rx=12)
+        s.rect(186, y + 18, 16, 132, fill='placenta')
+        s.rect(202, y + 18, 142, 132, fill='fluid', rx=12)
+        s.text(52, y + 40, 'Mother', size=14.5, weight=800)
+        s.text(332, y + 40, 'Baby', size=14.5, weight=800, anchor='end')
+        if i == 0:
+            for p in ((74, 70), (64, 118), (112, 128)):
+                cell(p[0], y + p[1], False)
+            for p in ((240, 72), (300, 96), (244, 122)):
+                cell(p[0], y + p[1], True)
+            s.arrow(222, y + 96, 158, y + 96, stroke='red', sw=3)
+            cell(136, y + 92, True)
+        elif i == 1:
+            for p in ((74, 70), (70, 122)):
+                cell(p[0], y + p[1], False)
+            for p in ((120, 72, 0), (154, 96, 30), (112, 118, -20), (152, 134, 10)):
+                ab(p[0], y + p[1], p[2])
+            for p in ((244, 80), (298, 112)):
+                cell(p[0], y + p[1], True)
+        else:
+            for p in ((70, 82, 0), (112, 66, 20), (92, 124, -20)):
+                ab(p[0], y + p[1], p[2])
+            s.arrow(136, y + 96, 226, y + 96, stroke='teal', sw=3.5)
+            for p in ((262, 74), (298, 118), (250, 126)):
+                s.circle(p[0], y + p[1], 15, fill='red_soft', stroke='red', sw=2.5, extra="stroke-dasharray='5 5'")
+                ab(p[0] + 20, y + p[1] - 8, 60)
+        s.text(366, y + 44, n, size=18.5, weight=800)
+        s.lines(366, y + 74, t, size=16.5, lh=26, weight=500)
+    s.footer(654, ['Anti-D works between steps 1 and 2, before she makes her own', 'antibody. Once she is sensitised it does not help.'], tone='teal')
+    return s
+
 
 FIGS = {
     'fig-labour-station': fig_station, 'fig-head-diameters': fig_diameters, 'fig-spiral-arteries': fig_spiral,
@@ -748,6 +799,7 @@ FIGS = {
     'fig-heart-pregnancy': fig_haemo,
     'fig-newborn-scalp': fig_scalp, 'fig-forceps-check': fig_forceps,
     'fig-brachial-plexus': fig_plexus,
+    'fig-rh-disease': fig_rh,
 }
 
 if __name__ == '__main__':
