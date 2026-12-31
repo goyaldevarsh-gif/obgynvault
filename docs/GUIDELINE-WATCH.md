@@ -17,6 +17,7 @@ Changed on 5 Dec 2026 from monthly on the 4th (owner wanted a check every 15 day
 A clinician removes `update` from the checked points and deletes the `WATCH.pending[slug]` entry, then pushes.
 
 ## Rules
+- If a section has a `lead` (key figures above the text), update it together with the text. A test fails when a number in it is no longer in the section.
 - Never invent recommendations or doses; cite guidelineId + locator for every point.
 - Record unread sources in the topic's `editorNote`.
 - Run `npx tsc --noEmit -p .` and `npx vitest run` before pushing (tests enforce the flag rules).

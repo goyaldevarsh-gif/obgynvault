@@ -19,6 +19,7 @@ const V = 'scv-secondary-pph-2018';
 
 export const postpartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Postpartum haemorrhage is the leading cause of maternal death worldwide. Most women who bleed have no identifiable risk factor, so every birth needs active management of the third stage and close monitoring. Current guidance replaces visual estimates with measured blood loss, and replaces slow step-by-step escalation with an immediate first-response bundle. The 2025 FOGSI–FIGO protocol puts this into one pathway for Indian labour rooms: measured blood loss with trigger lines at 300 and 500 mL, the obstetric shock index, colour-coded escalation zones, uterotonics with tranexamic acid, tamponade, then surgery.',
@@ -36,6 +37,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       id: 'definition',
       title: 'Definition & Classification',
       icon: 'definition',
+      lead: { title: 'Blood loss within 24 hours of birth', refs: [{ guidelineId: W }, { guidelineId: F, locator: 'Definition' }, { guidelineId: R, locator: 'Summary' }, { guidelineId: A, locator: 'Summary' }, { guidelineId: M, locator: 'p.1' }], tiles: [{ value: '300 mL', label: 'Act now if any vital sign is abnormal (WHO 2025)' }, { value: '500 mL', label: 'PPH after vaginal birth (FOGSI, RCOG, MoHFW)' }, { value: '1000 mL', label: 'PPH for ACOG; over this is PPH after caesarean (FOGSI) and major PPH (RCOG)' }, { value: '2000 mL', label: 'Over this is severe PPH (RCOG)' }] },
       body: [
         { text: 'RCOG: primary PPH is loss of 500 mL or more from the genital tract within 24 hours of birth. Minor PPH is 500–1000 mL; major PPH is over 1000 mL, divided into moderate (1000–2000 mL) and severe (over 2000 mL).', refs: [{ guidelineId: R, locator: 'Summary' }] },
         { text: 'FOGSI 2025: ≥500 mL after a vaginal birth, >1000 mL after caesarean, or any blood loss that could cause haemodynamic instability.', refs: [{ guidelineId: F, locator: 'Definition' }] },
@@ -53,6 +55,8 @@ export const postpartumHaemorrhage: Partial<Topic> = {
           text: 'FOGSI groups causes as the Four Ts. Most PPH happens in women with no identifiable risk factor.',
           refs: [{ guidelineId: F, locator: 'Risk factor table' }],
           table: {
+            look: 'bars',
+            caption: 'Causes of PPH (Four Ts)',
             columns: ['Cause', 'Share'],
             rows: [['Tone (atony)', '~70%'], ['Trauma', '~20%'], ['Tissue (retained placenta or fragments)', '~10%'], ['Thrombin (coagulopathy)', '~1%']],
           },
@@ -76,6 +80,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       id: 'prevention',
       title: 'Prevention',
       icon: 'drug',
+      lead: { title: 'One uterotonic at every birth', refs: [{ guidelineId: 'mohfw-uterotonics-2015', locator: 'pp.2–5' }, { guidelineId: 'who-pph-quick-card', locator: 'Section 1' }, { guidelineId: W }], tiles: [{ value: '10 IU IM', label: 'Oxytocin within 1 minute of birth: first choice' }, { value: '100 µg', label: 'Carbetocin IM or IV, heat-stable' }, { value: '600 µg oral', label: 'Misoprostol only when the injections are not available' }] },
       body: [
         { heading: 'Active management of the third stage', text: 'MoHFW strongly recommends oxytocin for active management of the third stage of labour (AMTSL), together with controlled cord traction and uterine massage. This reduces PPH by more than 60%. Oxytocin is the uterotonic of choice.', refs: [{ guidelineId: M, locator: 'p.3' }] },
         { text: 'WHO 2025: give every woman a quality-assured uterotonic in the third stage, preferably oxytocin or heat-stable carbetocin. Use misoprostol only as a last resort, when injectable options and a reliable cold chain are not available.', refs: [{ guidelineId: W }] },
@@ -90,6 +95,12 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       title: 'Recognition & Measuring Blood Loss',
       icon: 'diagnosis',
       body: [
+        {
+          heading: 'Obstetric shock index',
+          text: 'Shock index = heart rate ÷ systolic BP. Tachycardia is the most important early sign of falling blood volume.',
+          refs: [{ guidelineId: F, locator: 'Shock classification' }],
+          table: { look: 'scale', caption: 'Shock index = heart rate ÷ systolic BP', columns: ['Shock index', 'Meaning'], rows: [['0.7–0.9', 'Normal in pregnancy'], ['≥0.9', 'Risk of needing transfusion'], ['≥1.4', 'Needs urgent aggressive treatment'], ['≥1.7', 'High risk of adverse outcome']] },
+        },
         { text: 'Monitor closely after birth and measure loss with calibrated drapes, which collect and quantify blood.', refs: [{ guidelineId: W }] },
         { text: 'FOGSI: use calibrated drapes or trays with trigger lines at 300 mL and 500 mL.', refs: [{ guidelineId: F, locator: 'Blood loss measurement' }] },
         { heading: 'Quantified blood loss (QBL)', text: 'QBL = (weight of soaked items − dry weight of those items) + blood collected in containers, taking 1 g as 1 mL. For example, 300 g of extra weight means 300 mL of blood.', refs: [{ guidelineId: F, locator: 'QBL formula' }] },
@@ -106,12 +117,6 @@ export const postpartumHaemorrhage: Partial<Topic> = {
               ['Deep red: severe', '>2000 mL', 'Lethargic or unconscious', '>120', '<70', 'Capillary refill >3 s', 'Necessary; massive transfusion protocol'],
             ],
           },
-        },
-        {
-          heading: 'Obstetric shock index',
-          text: 'Shock index = heart rate ÷ systolic BP. Tachycardia is the most important early sign of falling blood volume.',
-          refs: [{ guidelineId: F, locator: 'Shock classification' }],
-          table: { columns: ['Shock index', 'Meaning'], rows: [['0.7–0.9', 'Normal in pregnancy'], ['≥0.9', 'Risk of needing transfusion'], ['≥1.4', 'Needs urgent aggressive treatment'], ['≥1.7', 'High risk of adverse outcome']] },
         },
         { heading: 'Bedside clotting test', text: 'Put 2–5 mL of blood in a plain glass tube, keep it warm in a closed fist, and tilt it every 30 seconds after 4 minutes. No clot within 5–10 minutes suggests coagulation failure; over 10 minutes indicates hypofibrinogenaemia.', refs: [{ guidelineId: F, locator: 'Point-of-care test' }] },
       ],
@@ -201,6 +206,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       title: 'Mechanical & Surgical Management',
       icon: 'surgery',
       body: [
+        { heading: 'Bimanual compression and balloon', text: 'Bimanual compression is a bridging measure while definitive care is arranged; uterine tamponade uses a balloon catheter.', refs: [{ guidelineId: F, locator: 'Mechanical & surgical' }], figure: { src: 'fig-pph-compression.webp', alt: 'Bimanual uterine compression with a fist in the anterior fornix and the abdominal hand behind the fundus; uterine balloon tamponade filled with saline draining to a bag', caption: 'Illustration of the technique: fist in the anterior fornix, abdominal hand behind the fundus; balloon filled with saline.' } },
         { heading: 'Tissue and trauma', text: 'Check the placenta for completeness (ultrasound if needed); perform manual removal of the placenta and curettage for retained tissue; examine the vagina and cervix, exclude uterine rupture, and repair genital tract trauma.', refs: [{ guidelineId: F, locator: 'Placenta & trauma' }] },
         { heading: 'Tamponade', text: 'Uterine tamponade with a balloon catheter or suction cannula.', refs: [{ guidelineId: F, locator: 'Mechanical & surgical' }] },
         { heading: 'Bridging measures', text: 'Non-pneumatic anti-shock garment (NASG), external aortic compression, or bimanual uterine compression while definitive care is arranged.', refs: [{ guidelineId: F, locator: 'Mechanical & surgical' }] },
@@ -220,7 +226,6 @@ export const postpartumHaemorrhage: Partial<Topic> = {
             ],
           },
         },
-        { heading: 'Bimanual compression and balloon', text: 'Bimanual compression is a bridging measure while definitive care is arranged; uterine tamponade uses a balloon catheter.', refs: [{ guidelineId: F, locator: 'Mechanical & surgical' }], figure: { src: 'fig-pph-compression.webp', alt: 'Bimanual uterine compression with a fist in the anterior fornix and the abdominal hand behind the fundus; uterine balloon tamponade filled with saline draining to a bag', caption: 'Illustration of the technique: fist in the anterior fornix, abdominal hand behind the fundus; balloon filled with saline.' } },
         {
           heading: 'Vessel ligation',
           text: 'Uterine artery ligation helps most with a torn hysterotomy angle and less in atony. Internal iliac ligation needs an experienced surgeon and controls bleeding in about half.',
@@ -235,13 +240,13 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       title: 'Coagulopathy & Blood Products',
       icon: 'fluids',
       body: [
+        {
+          text: 'Aim for these targets while replacing blood and clotting factors.',
+          refs: [{ guidelineId: F, locator: 'Fluids & resuscitation' }],
+          table: { look: 'tiles', caption: 'Resuscitation targets', columns: ['Target', 'Parameter'], rows: [['>8.5 g/dL', 'Haemoglobin (85 g/L)'], ['>50 × 10⁹/L', 'Platelets'], ['>1 g/L', 'Fibrinogen'], ['≥50 mmHg', 'Mean arterial pressure'], ['>7.2', 'pH']] },
+        },
         { text: 'Order products early: 4 RBC, 4 FFP and 1 platelet unit (SDP or 4 RDP), plus cryoprecipitate.', refs: [{ guidelineId: F, locator: 'Coagulopathy & blood products' }] },
         { text: 'After 4 units of RBC, 4 FFP and 1 platelet unit, consider calcium gluconate 1 g. Give fibrinogen 2 g IV if fibrinogen is below 1 g/L. Use rFVIIa if available and bleeding persists.', refs: [{ guidelineId: F, locator: 'Coagulopathy & blood products' }] },
-        {
-          text: 'Resuscitation targets:',
-          refs: [{ guidelineId: F, locator: 'Fluids & resuscitation' }],
-          table: { columns: ['Parameter', 'Target'], rows: [['Platelets', '>50 × 10⁹/L'], ['Fibrinogen', '>1 g/L'], ['Mean arterial pressure', '≥50 mmHg'], ['pH', '>7.2'], ['Haemoglobin', '>85 g/L (8.5 g/dL)']] },
-        },
         { text: 'Repeat coagulation tests every 1–2 hours and after each haemostatic intervention. FOGSI gives no fixed RBC:FFP:platelet ratio and no fixed cryoprecipitate dose.', refs: [{ guidelineId: F, locator: 'Coagulopathy & blood products' }] },
         {
           heading: 'What one unit gives you',
@@ -284,7 +289,6 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       title: 'Secondary PPH',
       icon: 'emergency',
       body: [
-        { text: 'Abnormal or excessive vaginal bleeding from 24 hours to 12 weeks after birth. Main causes: endometritis, retained products of conception (RPOC) and subinvolution of the placental site.', refs: [{ guidelineId: G, locator: 'Severe secondary PPH' }] },
         {
           text: 'Stepwise management (NHS GGC, based on RCOG GTG 52):',
           refs: [{ guidelineId: G, locator: 'Severe secondary PPH' }],
@@ -301,6 +305,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Abnormal or excessive vaginal bleeding from 24 hours to 12 weeks after birth. Main causes: endometritis, retained products of conception (RPOC) and subinvolution of the placental site.', refs: [{ guidelineId: G, locator: 'Severe secondary PPH' }] },
         {
           text: 'Antibiotic regimens (Safer Care Victoria; check against your hospital policy). Admit every woman with secondary PPH after caesarean birth.',
           refs: [{ guidelineId: V }],
@@ -319,7 +324,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       title: 'Complications',
       icon: 'complications',
       body: [
-        { text: 'Complications of PPH include ARDS, shock, DIC, acute renal failure, loss of fertility, and pituitary necrosis (Sheehan syndrome).', refs: [{ guidelineId: A, locator: 'Summary' }] },
+        { text: 'Sheehan syndrome is pituitary necrosis after PPH.', refs: [{ guidelineId: A, locator: 'Summary' }], table: { look: 'tiles', caption: 'What PPH can lead to', columns: ['Complication', 'System'], rows: [['Shock', 'Circulation'], ['DIC', 'Clotting'], ['ARDS', 'Lungs'], ['Acute renal failure', 'Kidneys'], ['Sheehan syndrome', 'Pituitary'], ['Loss of fertility', 'Reproductive']] } },
       ],
     },
     {
@@ -327,7 +332,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       title: 'After PPH',
       icon: 'followup',
       body: [
-        { text: 'Monitor temperature, pulse, respiration, BP, SpO2 and urine output, and repeat labs (Hb, platelets, coagulation, fibrinogen, blood gas, calcium). Provide pain relief and watch for complications.', refs: [{ guidelineId: F, locator: 'Monitoring' }] },
+        { text: 'Provide pain relief and watch for complications.', table: { look: 'tiles', caption: 'Keep checking after PPH', columns: ['Check', 'What'], rows: [['Vitals', 'Temperature, pulse, respiration, BP, SpO2, urine output'], ['Repeat labs', 'Hb, platelets, coagulation, fibrinogen, blood gas, calcium']] }, refs: [{ guidelineId: F, locator: 'Monitoring' }] },
         { text: 'Correct anaemia after PPH with iron and folate; use IV iron when rapid correction is needed.', refs: [{ guidelineId: W }] },
       ],
     },
@@ -335,6 +340,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
       id: 'epidemiology',
       title: 'Background: Burden',
       icon: 'epidemiology',
+      lead: { title: 'Why it matters', refs: [{ guidelineId: A, locator: 'Summary' }], tiles: [{ value: 'Leading cause', label: 'of maternal death worldwide: haemorrhage' }, { value: '26% rise', label: 'in PPH in the US, 1994 to 2006, mainly from atony' }] },
       body: [
         { text: 'Maternal haemorrhage is the leading cause of maternal mortality worldwide. In the US, haemorrhage requiring transfusion is the leading cause of severe maternal morbidity, and PPH rates rose 26% between 1994 and 2006, mainly from more uterine atony.', refs: [{ guidelineId: A, locator: 'Summary' }] },
         { text: 'Blood loss after birth is seldom measured in practice, and visual estimates underestimate it.', refs: [{ guidelineId: M, locator: 'p.2' }] },

@@ -4,7 +4,7 @@ import { ArrowDown, ExternalLink, RefreshCcw } from 'lucide-react';
 import { sourceHref } from '@/lib/sourceLink';
 import { cx, formatDate } from '@/lib/format';
 import { SOURCE_TINT, tintStyle } from '@/lib/sourceColor';
-import type { Citation, CitedPoint, FlowChart } from '@/types/content';
+import type { Citation, CitedPoint, FlowChart, SectionLead } from '@/types/content';
 import { useReviews } from '@/store/ReviewContext';
 
 function citeParts(c: Citation) {
@@ -48,7 +48,77 @@ export function CitationChips({ refs, inline = false }: { refs?: Citation[]; inl
   );
 }
 
+/** Large figure or word on top, short label under it. An odd last tile takes the full width. */
+function Tiles({ items }: { items: Array<{ value: string; label: string }> }) {
+  return (
+    <ul className="grid grid-cols-2 gap-2">
+      {items.map((t) => (
+        <li key={t.value + t.label} className="rounded-xl bg-surface px-3 py-2.5 ring-1 ring-navy-100 last:odd:col-span-2">
+          <span className="block font-display text-[18px] font-extrabold leading-tight text-teal-700 dark:text-teal-200">{t.value}</span>
+          <span className="prose-read-sm mt-0.5 block leading-snug text-navy-700">{t.label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const VISUAL_BOX = 'rounded-2xl bg-canvas p-3 ring-1 ring-navy-100/80';
+const VISUAL_CAPTION = 'mb-2 px-1 text-[11px] font-bold uppercase tracking-wide text-teal-700';
+
+/** Key figures that open a section with no image, flowchart or table of its own. */
+export function SectionLeadCard({ lead }: { lead: SectionLead }) {
+  return (
+    <div className="mb-4">
+      <figure className={VISUAL_BOX}>
+        <figcaption className={VISUAL_CAPTION}>{lead.title}</figcaption>
+        <Tiles items={lead.tiles} />
+      </figure>
+      <CitationChips refs={lead.refs} />
+    </div>
+  );
+}
+
+/** Rows from safe to dangerous: green, amber, light red, red. The words carry the meaning, colour only adds to it. */
+const SCALE = ['bg-teal-solid text-white', 'bg-amber text-ink', 'bg-alert-50 text-alert ring-1 ring-inset ring-alert/50', 'bg-alert-solid text-white'];
+
+/** A two-column table drawn as bars, a severity scale or tiles. */
+function TableVisual({ table }: { table: NonNullable<CitedPoint['table']> }) {
+  const caption = table.caption ?? table.columns.join(' · ');
+  return (
+    <figure className={VISUAL_BOX}>
+      <figcaption className={VISUAL_CAPTION}>{caption}</figcaption>
+      {table.look === 'tiles' && <Tiles items={table.rows.map(([value, label]) => ({ value, label }))} />}
+      {table.look === 'bars' && (
+        <ul className="space-y-2.5 px-1 pb-1">
+          {table.rows.map(([label, value]) => (
+            <li key={label}>
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="prose-read-sm font-semibold text-navy">{label}</span>
+                <span className="shrink-0 text-[15px] font-extrabold tabular-nums text-navy">{value}</span>
+              </span>
+              <span className="mt-1 block h-2.5 overflow-hidden rounded-full bg-navy-100" aria-hidden>
+                <span className="block h-full rounded-full bg-teal" style={{ width: `${parseFloat(value.replace(/[^\d.]/g, ''))}%` }} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {table.look === 'scale' && (
+        <ol className="space-y-1.5">
+          {table.rows.map(([level, meaning], i) => (
+            <li key={level} className="flex items-stretch overflow-hidden rounded-xl bg-surface ring-1 ring-navy-100">
+              <span className={cx('grid w-24 shrink-0 place-items-center px-2 py-3 font-display text-[17px] font-extrabold tabular-nums', SCALE[Math.min(i, SCALE.length - 1)])}>{level}</span>
+              <span className="prose-read-sm self-center px-3 py-2 font-semibold text-navy">{meaning}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </figure>
+  );
+}
+
 function PointTable({ table }: { table: NonNullable<CitedPoint['table']> }) {
+  if (table.look) return <TableVisual table={table} />;
   const rest = table.columns.slice(1);
   return (
     <>
@@ -155,7 +225,15 @@ export function UnverifiedUpdate({ update, slug }: { update: NonNullable<CitedPo
   );
 }
 
-export function CitedParagraph({ point, anchorId, slug }: { point: CitedPoint; anchorId?: string; slug?: string }) {
+/** `figureFirst` puts the image above the text; `visualFirst` also does that for a table or flowchart, unless the text introduces it. */
+export function CitedParagraph({ point, anchorId, slug, figureFirst, visualFirst }: { point: CitedPoint; anchorId?: string; slug?: string; figureFirst?: boolean; visualFirst?: boolean }) {
+  const textLast = visualFirst && !point.text.endsWith(':') && !!(point.table || point.flow);
+  const text = point.text && (
+    <div className="relative pl-4 before:absolute before:left-0 before:top-[0.72em] before:size-1.5 before:rounded-full before:bg-teal/70">
+      <p className="prose-read">{point.text}</p>
+      {!point.table && !point.flow && <CitationChips refs={point.refs} />}
+    </div>
+  );
   return (
     <div id={anchorId} className="scroll-mt-28 space-y-2">
       {point.update && <UnverifiedUpdate update={point.update} slug={slug} />}
@@ -165,12 +243,8 @@ export function CitedParagraph({ point, anchorId, slug }: { point: CitedPoint; a
           {point.heading}
         </h4>
       )}
-      {point.text && (
-        <div className="relative pl-4 before:absolute before:left-0 before:top-[0.72em] before:size-1.5 before:rounded-full before:bg-teal/70">
-          <p className="prose-read">{point.text}</p>
-          {!point.table && !point.flow && <CitationChips refs={point.refs} />}
-        </div>
-      )}
+      {figureFirst && point.figure && <FigureCard figure={point.figure} />}
+      {!textLast && text}
       {point.table && (
         <>
           <PointTable table={point.table} />
@@ -183,7 +257,8 @@ export function CitedParagraph({ point, anchorId, slug }: { point: CitedPoint; a
           {!point.table && <CitationChips refs={point.refs} />}
         </>
       )}
-      {point.figure && <FigureCard figure={point.figure} />}
+      {textLast && text}
+      {!figureFirst && point.figure && <FigureCard figure={point.figure} />}
       {!point.text && !point.table && !point.flow && <CitationChips refs={point.refs} />}
     </div>
   );

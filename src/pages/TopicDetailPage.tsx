@@ -2,7 +2,7 @@ import { ArrowRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronLeft, Ch
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Breadcrumbs, PageHeader } from '@/components/layout/PageHeader';
-import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, MarkComplete, NoteEditor, PartBar, SummaryShareButtons, PositionsTable, ReaderCheckCard, SourceBadge, TopicRing, UnverifiedUpdate, type TopicPart } from '@/components/content';
+import { BookmarkButton, CitationChips, CitedParagraph, FlowDiagram, GuidelineCard, GuidelineSummary, MarkComplete, NoteEditor, PartBar, SummaryShareButtons, PositionsTable, ReaderCheckCard, SectionLeadCard, SourceBadge, TopicRing, UnverifiedUpdate, type TopicPart } from '@/components/content';
 import { Sheet, SampleNotice, StatusBadge } from '@/components/ui';
 import { getGuideline, getSource, getTopic, WATCH } from '@/data';
 import { useVault } from '@/store/VaultContext';
@@ -467,9 +467,10 @@ export default function TopicDetailPage() {
         {!byPart && <span className="shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}.</span>}
         <span className="min-w-0">{s.title}</span>
       </h3>
+      {s.lead && <SectionLeadCard lead={s.lead} />}
       <div className="space-y-4 text-navy-700">
         {s.body.map((p, pi) => (
-          <CitedParagraph key={`${pi}-${p.text}`} point={p} slug={topic.slug} anchorId={p.heading ? `${s.id}--${pi}` : undefined} />
+          <CitedParagraph key={`${pi}-${p.text}`} point={p} slug={topic.slug} figureFirst={topic.pictureFirst} visualFirst={topic.pictureFirst && pi === 0} anchorId={p.heading ? `${s.id}--${pi}` : undefined} />
         ))}
       </div>
     </section>
