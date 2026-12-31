@@ -60,7 +60,11 @@ export interface CitedPoint {
   refs?: Citation[];
   /** Optional table shown under the text (e.g. shock classification, monitoring schedule). */
   /** `compact` keeps a real table on phones; only for short cells (numbers, yes/no). Others stack as cards there. */
-  table?: { caption?: string; columns: string[]; rows: string[][]; compact?: boolean };
+  /**
+   * `look` draws a two-column table as a picture instead: `bars` (second column is a percentage), `scale` (rows run from
+   * safe to dangerous) or `tiles` (first column large, second column small).
+   */
+  table?: { caption?: string; columns: string[]; rows: string[][]; compact?: boolean; look?: 'bars' | 'scale' | 'tiles' };
   /**
    * Optional flowchart (stepwise algorithm) shown under the text. Use only where a
    * guideline sets out an ordered pathway; every step must come from the cited source.
@@ -90,10 +94,21 @@ export interface FlowChart {
   steps: FlowStep[];
 }
 
+export interface SectionLead {
+  title: string;
+  tiles: Array<{ value: string; label: string }>;
+  refs: Citation[];
+}
+
 export interface TopicSection {
   id: string;
   title: string;
   icon: string; // lucide icon key, resolved in components/content/sectionIcons
+  /**
+   * Key figures shown above the text, for a section with no image, flowchart or table to open with.
+   * A summary of the section only: a test checks that every number here is also in the section's text.
+   */
+  lead?: SectionLead;
   body: CitedPoint[];
 }
 
@@ -113,6 +128,8 @@ export interface Topic {
   overview: string;
   keyPoints: CitedPoint[];
   sections: TopicSection[];
+  /** Every section opens with something to look at (image, flowchart, classification, key figures), then the text. */
+  pictureFirst?: boolean;
   positions?: GuidelinePosition[];
   /** Plain-language note on what was and wasn't verifiable when the draft was written. */
   editorNote?: string;

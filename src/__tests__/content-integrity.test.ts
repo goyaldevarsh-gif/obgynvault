@@ -53,6 +53,18 @@ describe('content integrity', () => {
         for (const p of points(t)) if (p.table) for (const row of p.table.rows) expect(row.length, `${t.slug}: ${p.table.caption ?? p.text.slice(0, 40)}`).toBe(p.table.columns.length);
       });
 
+      it('opens every section with something to look at, and key figures match the text', () => {
+        for (const s of t.sections) {
+          const first = s.body[0];
+          if (t.pictureFirst) expect(Boolean(s.lead || first.figure || first.table || first.flow), `${t.slug}/${s.id}: opens with text`).toBe(true);
+          for (const r of s.lead?.refs ?? []) expect(getGuideline(r.guidelineId), `${t.slug}/${s.id}: ${r.guidelineId}`).toBeDefined();
+          const nums = (x: string) => x.match(/\d+(?:\.\d+)?/g) ?? [];
+          const body = new Set(nums(JSON.stringify(s.body.map((p) => [p.text, p.table?.rows, p.flow]))));
+          for (const tile of s.lead?.tiles ?? []) for (const n of nums(`${tile.value} ${tile.label}`)) expect(body.has(n), `${t.slug}/${s.id}: ${n} in "${tile.value} ${tile.label}" is not in the text`).toBe(true);
+          for (const p of s.body) if (p.table?.look) expect(p.table.columns.length, `${t.slug}/${s.id}: look needs two columns`).toBe(2);
+        }
+      });
+
       it('is not marked verified in the content file', () => {
         expect(t.status).not.toBe('verified');
       });

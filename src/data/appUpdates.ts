@@ -32,6 +32,18 @@ const at = (topic: string, section: string, what: string): UpdatePlace => ({ top
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    id: 'app-picture-first-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'improved',
+    title: 'Picture first, then the text',
+    body: 'Every part now opens with an image, flowchart, chart or key figures, with the text below. Started with two topics. Not yet verified.',
+    where: 'In the topics below',
+    places: [
+      at('postpartum-haemorrhage', 'risk-factors', 'Chart: causes of PPH'),
+      at('postpartum-haemorrhage', 'recognition', 'Shock index scale'),
+      at('ectopic-pregnancy', 'presentation', 'Flowchart: where should she go?'),
+      at('ectopic-pregnancy', 'methotrexate', 'Chart: methotrexate success by hCG'),
+    ],
+  },
+  {
     id: 'app-real-images-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'improved',
     title: 'Real clinical images in place of drawings',
     body: 'Scans, operative photos and medical illustrations from open-access journals, each with its source. Not yet verified.',
@@ -43,7 +55,7 @@ export const APP_UPDATES: AppUpdate[] = [
       at('postpartum-haemorrhage', 'mechanical-surgical', 'B-Lynch suture in place, with steps'),
       at('antepartum-haemorrhage', 'abruption', 'Clot behind the placenta'),
       at('antepartum-haemorrhage', 'praevia', 'Low-lying placenta on TVS'),
-      at('ectopic-pregnancy', 'special-sites', 'Tubal ectopic at laparoscopy'),
+      at('ectopic-pregnancy', 'epidemiology', 'Tubal ectopic at laparoscopy'),
       at('endometriosis', 'epidemiology', 'Where endometriosis is found'),
       at('perineal-tears-oasis', 'prevention', 'Episiotomy angle'),
       at('perineal-tears-oasis', 'stepwise', 'Sphincter tear grades'),

@@ -16,6 +16,7 @@ const H = 'hse-ectopic-2024';
 
 export const ectopicPregnancy: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Ectopic pregnancy is implantation outside the endometrial cavity, most often in the fallopian tube. It accounts for about 1–2% of pregnancies in Indian studies, and genital tuberculosis is an important local risk factor. Diagnosis rests on transvaginal ultrasound interpreted with serial serum hCG, not on a single hCG value. Stable women with small, unruptured tubal ectopics and low hCG can be managed expectantly or with single-dose methotrexate. Surgery (laparoscopic salpingectomy in most cases) is needed for higher hCG, cardiac activity, pain or rupture.',
@@ -34,7 +35,7 @@ export const ectopicPregnancy: Partial<Topic> = {
       title: 'Definition & Epidemiology',
       icon: 'epidemiology',
       body: [
-        { text: 'Ectopic pregnancy is implantation outside the uterine cavity. About 97% are in the fallopian tube; the rest are in the cervix, ovary, peritoneal cavity or a uterine scar.', refs: [{ guidelineId: F, locator: 'Definition' }] },
+        { text: 'Ectopic pregnancy is implantation outside the uterine cavity. About 97% are in the fallopian tube; the rest are in the cervix, ovary, peritoneal cavity or a uterine scar.', figure: { src: 'photo-tubal-ectopic.webp', alt: 'Laparoscopic view of a swollen, congested right fallopian tube, marked by an arrow', caption: 'Unruptured tubal ectopic at laparoscopy: swollen, congested right tube (arrow).', credit: { text: 'Shrivastava et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13356928/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: F, locator: 'Definition' }] },
         { text: 'Incidence is 0.25–2.0% of pregnancies worldwide and 1–2% in Indian studies. Case fatality in Indian series ranges from 0% to 3.5%. Genital tuberculosis was found in 13.2% of cases in one Indian study.', refs: [{ guidelineId: F, locator: 'Incidence' }] },
         { text: 'In the UK the incidence is about 11 per 1000 pregnancies, about 11,000 diagnoses a year.', refs: [{ guidelineId: R, locator: 'Summary' }] },
       ],
@@ -44,19 +45,32 @@ export const ectopicPregnancy: Partial<Topic> = {
       title: 'Risk Factors',
       icon: 'risk',
       body: [
-        { text: 'Pelvic inflammatory disease including pelvic tuberculosis; previous ectopic pregnancy; pregnancy with an IUD in place; tubal surgery; sexually transmitted infections; smoking; infertility; ovulation induction or ART.', refs: [{ guidelineId: F, locator: 'Risk factors' }, { guidelineId: R, locator: 'Summary' }] },
+        { text: 'Ask about each of these in the history.', refs: [{ guidelineId: F, locator: 'Risk factors' }, { guidelineId: R, locator: 'Summary' }], table: { look: 'tiles', caption: 'Risk factors', columns: ['Group', 'Risk factors'], rows: [['Infection', 'PID including pelvic tuberculosis; sexually transmitted infections'], ['Past history', 'Previous ectopic pregnancy; tubal surgery'], ['Fertility', 'Infertility; ovulation induction or ART'], ['This pregnancy', 'IUD in place; smoking']] } },
         { text: 'Most women have no identifiable risk factor; NICE says about a third have none, so exclude ectopic pregnancy even without them.', refs: [{ guidelineId: N, locator: '1.3.8' }, { guidelineId: F, locator: 'Risk factors' }] },
       ],
     },
     {
       id: 'presentation',
       title: 'Clinical Presentation & Referral',
-      icon: 'emergency',
+      icon: 'diagnosis',
       body: [
+        {
+          text: 'Symptoms can be vague, so keep a low threshold for a pregnancy test.',
+          refs: [{ guidelineId: N, locator: '1.3.1–1.3.7, 1.3.10–1.3.11' }],
+          flow: {
+            caption: 'Where should she go? (NICE NG126)',
+            steps: [
+              { title: 'Positive pregnancy test with pain or bleeding', tone: 'start' },
+              { title: 'Haemodynamically unstable, or significant pain or bleeding', text: 'Straight to emergency care.', tone: 'urgent' },
+              { title: 'Otherwise', tone: 'decision', branches: [
+                { when: 'Pain, abdominal or pelvic tenderness, or cervical motion tenderness', then: 'Refer immediately to an early pregnancy assessment service' },
+                { when: 'Bleeding without pain, under 6 weeks, no risk factors', then: 'Can be managed expectantly: repeat urine pregnancy test after 7–10 days, return if symptoms worsen' },
+              ] },
+            ],
+          },
+        },
         { text: 'Common symptoms: abdominal or pelvic pain, missed period, vaginal bleeding with or without clots. Others: breast tenderness, GI symptoms, dizziness or fainting, shoulder-tip pain, urinary symptoms, passing tissue, rectal pressure or pain on defecation.', refs: [{ guidelineId: N, locator: '1.3.2–1.3.3' }] },
         { text: 'Signs: pelvic, adnexal or abdominal tenderness; cervical motion tenderness; rebound or peritonism; pallor; distension; pulse over 100 or BP under 100/60; shock or collapse; orthostatic hypotension.', refs: [{ guidelineId: N, locator: '1.3.4' }] },
-        { text: 'Send a woman who is haemodynamically unstable, or with significant pain or bleeding, straight to emergency care. With a positive test plus pain, abdominal or pelvic tenderness, or cervical motion tenderness, refer immediately to an early pregnancy assessment service.', refs: [{ guidelineId: N, locator: '1.3.1, 1.3.7' }] },
-        { text: 'Bleeding without pain under 6 weeks with no risk factors can be managed expectantly with a repeat urine pregnancy test after 7–10 days; return if symptoms worsen.', refs: [{ guidelineId: N, locator: '1.3.10–1.3.11' }] },
       ],
     },
     {
@@ -64,8 +78,8 @@ export const ectopicPregnancy: Partial<Topic> = {
       title: 'Diagnosis: Ultrasound & hCG',
       icon: 'diagnosis',
       body: [
-        { heading: 'Ultrasound', text: 'Transvaginal ultrasound is preferred; use transabdominal scanning if the uterus is enlarged or the woman declines TVS. MRI is reserved for unusual sites.', refs: [{ guidelineId: N, locator: '1.4.1–1.4.3' }, { guidelineId: F, locator: 'Diagnosis' }] },
         {
+          heading: 'Ultrasound',
           text: 'Ultrasound findings for tubal ectopic (NICE):',
           refs: [{ guidelineId: N, locator: '1.4.17–1.4.21' }],
           table: {
@@ -78,6 +92,7 @@ export const ectopicPregnancy: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Transvaginal ultrasound is preferred; use transabdominal scanning if the uterus is enlarged or the woman declines TVS. MRI is reserved for unusual sites.', refs: [{ guidelineId: N, locator: '1.4.1–1.4.3' }, { guidelineId: F, locator: 'Diagnosis' }] },
         { heading: 'hCG', text: 'Do not use hCG to determine location. Take two serum hCG levels as close to 48 hours apart as possible and give more weight to symptoms than to hCG. Do not use progesterone to diagnose location.', refs: [{ guidelineId: N, locator: '1.4.24–1.4.27, 1.4.32' }, { guidelineId: F, locator: 'Diagnosis' }] },
         { text: 'FOGSI: hCG is typically 50–100 IU/L on the day of the missed period, and a healthy intrauterine pregnancy doubles every 1.4–2.1 days. A rise of under 50% in 48 hours suggests an abnormal pregnancy. Use paired hCG with TVS.', refs: [{ guidelineId: F, locator: 'Diagnosis' }] },
         { text: 'ACOG (via AAFP): a discriminatory level as high as 3500 mIU/mL may be used to avoid unnecessary intervention in a possibly viable pregnancy.', refs: [{ guidelineId: A }] },
@@ -154,6 +169,7 @@ export const ectopicPregnancy: Partial<Topic> = {
       id: 'expectant',
       title: 'Expectant Management',
       icon: 'monitoring',
+      lead: { title: 'Offer expectant management when', refs: [{ guidelineId: N, locator: '1.6.3–1.6.5' }], tiles: [{ value: '≤1000 IU/L', label: 'hCG (consider up to 1500)' }, { value: '<35 mm', label: 'Tubal ectopic, no heartbeat, stable and pain-free' }, { value: 'Days 2, 4, 7', label: 'Repeat hCG' }, { value: '≥15% fall', label: 'each time: then weekly until under 20 IU/L' }] },
       body: [
         { text: 'Offer if the woman is stable and pain-free, the tubal ectopic is under 35 mm with no heartbeat, hCG is 1000 IU/L or less, and she can return for follow-up. Consider it if hCG is 1000–1500 IU/L with the same criteria.', refs: [{ guidelineId: N, locator: '1.6.3–1.6.4' }] },
         { text: 'Check hCG on days 2, 4 and 7. If it falls by 15% or more each time, repeat weekly until under 20 IU/L. If not, seek senior review.', refs: [{ guidelineId: N, locator: '1.6.5' }] },
@@ -165,6 +181,12 @@ export const ectopicPregnancy: Partial<Topic> = {
       title: 'Medical Management: Methotrexate',
       icon: 'drug',
       body: [
+        {
+          heading: 'Success by starting hCG',
+          text: 'Success drops once the starting hCG is 5000 or more (ACOG via AAFP).',
+          refs: [{ guidelineId: A }],
+          table: { look: 'bars', caption: 'Single-dose success by starting hCG (mIU/mL)', columns: ['Initial hCG (mIU/mL)', 'Success'], rows: [['<1000', '98%'], ['1000–1999', '94%'], ['2000–4999', '96%'], ['5000–9999', '85%'], ['≥10,000', '81%']] },
+        },
         { heading: 'Eligibility', text: 'NICE: no significant pain; unruptured tubal ectopic under 35 mm with no heartbeat; hCG under 1500 IU/L; no intrauterine pregnancy; able to return. With hCG 1500–5000 IU/L, offer a choice of methotrexate or surgery (methotrexate more often needs further treatment).', refs: [{ guidelineId: N, locator: '1.6.8, 1.6.10' }] },
         { text: 'FOGSI: haemodynamically stable; hCG 5000 IU/L or less; mean sac diameter under 3.5 cm with no cardiac activity; follow-up feasible. The same criteria apply to selected scar and cervical ectopics.', refs: [{ guidelineId: F, locator: 'Medical management' }] },
         { heading: 'Contraindications', text: 'Haemodynamic instability; intrauterine pregnancy (including heterotopic with a viable IUP); signs of rupture; significant blood, kidney or liver abnormality; immunodeficiency; active lung disease (e.g. TB); peptic ulcer; hypersensitivity; breastfeeding. Check blood count, renal and liver function first.', refs: [{ guidelineId: F, locator: 'Contraindications' }, { guidelineId: A }] },
@@ -181,11 +203,6 @@ export const ectopicPregnancy: Partial<Topic> = {
             ],
           },
         },
-        {
-          text: 'Single-dose success by starting hCG (ACOG via AAFP):',
-          refs: [{ guidelineId: A }],
-          table: { columns: ['Initial hCG (mIU/mL)', 'Success'], rows: [['<1000', '98%'], ['1000–1999', '94%'], ['2000–4999', '96%'], ['5000–9999', '85%'], ['≥10,000', '81%']] },
-        },
         { heading: 'Follow-up', text: 'Measure hCG on days 4 and 7 (it often rises on day 4). If it falls by 15% or more between days 4 and 7, check weekly until negative. If it falls by less than 15%, give a second dose (or refer for surgery) and recheck. If there is no fall after two doses, consider surgery. A plateau or rise during weekly follow-up suggests persistent ectopic.', refs: [{ guidelineId: F, locator: 'Follow-up' }, { guidelineId: A }, { guidelineId: N, locator: '1.6.11' }] },
       ],
     },
@@ -193,6 +210,7 @@ export const ectopicPregnancy: Partial<Topic> = {
       id: 'surgery',
       title: 'Surgical Management',
       icon: 'surgery',
+      lead: { title: 'Surgery first line if any one of these', refs: [{ guidelineId: N, locator: '1.6.9' }, { guidelineId: F, locator: 'Surgical management' }], tiles: [{ value: 'Rupture', label: 'or haemoperitoneum, or significant pain' }, { value: 'Heartbeat', label: 'visible on scan' }, { value: '≥35 mm', label: 'Mass size' }, { value: '≥5000 IU/L', label: 'hCG' }, { value: 'No follow-up', label: 'She cannot return for hCG checks' }] },
       body: [
         { heading: 'Indications', text: 'Surgery is first line if the woman cannot return for follow-up, or has significant pain, a mass of 35 mm or more, a visible heartbeat, hCG 5000 IU/L or more, or signs of rupture or haemoperitoneum; and when medical treatment fails.', refs: [{ guidelineId: N, locator: '1.6.9' }, { guidelineId: F, locator: 'Surgical management' }] },
         { heading: 'Approach', text: 'Use laparoscopy whenever possible; laparotomy if laparoscopy is unavailable or for life-saving surgery. FOGSI advises taking consent for laparotomy before laparoscopy when adhesions are likely (PID, previous surgery), and looking for pelvic tuberculosis at surgery.', refs: [{ guidelineId: N, locator: '1.6.12–1.6.14' }, { guidelineId: F, locator: 'Surgical management' }] },
@@ -205,10 +223,10 @@ export const ectopicPregnancy: Partial<Topic> = {
       title: 'Non-tubal Ectopic Pregnancy',
       icon: 'complications',
       body: [
+        { heading: 'Scar pregnancy on scan', text: 'Transvaginal scan, long section of the uterus.', refs: [{ guidelineId: 'lit-csp-2023', locator: 'Classification' }], update: { date: '2026-12-25', guidelineId: 'lit-csp-2023' }, figure: { src: 'photo-scar-pregnancy-tvs.webp', alt: 'Transvaginal ultrasound with an arrow on a small sac in the front lower wall of the uterus, a red line along the outer surface and a green line along the cavity', caption: 'Arrow: sac in the niche of the old scar. Red line: outer (serosal) surface, which the sac crosses. Green line: the uterine cavity, not involved.', credit: { text: 'Rudaitis et al., Acta Med Litu 2022', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9428636/', licence: 'CC BY 4.0' } } },
         {
           text: 'FOGSI management by site (refer to a tertiary centre):',
-          update: { date: '2026-12-25', guidelineId: F },
-          figure: { src: 'photo-tubal-ectopic.webp', alt: 'Laparoscopic view of a swollen, congested right fallopian tube, marked by an arrow', caption: 'Unruptured tubal ectopic at laparoscopy: swollen, congested right tube (arrow).', credit: { text: 'Shrivastava et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13356928/', licence: 'CC BY 4.0' } },
+          heading: 'Management by site',
           refs: [{ guidelineId: F, locator: 'Special sites' }],
           table: {
             columns: ['Site', 'Diagnostic clue', 'Management'],
@@ -251,13 +269,13 @@ export const ectopicPregnancy: Partial<Topic> = {
             ],
           },
         },
-        { heading: 'Scar pregnancy on scan', text: 'Transvaginal scan, long section of the uterus.', refs: [{ guidelineId: 'lit-csp-2023', locator: 'Classification' }], update: { date: '2026-12-25', guidelineId: 'lit-csp-2023' }, figure: { src: 'photo-scar-pregnancy-tvs.webp', alt: 'Transvaginal ultrasound with an arrow on a small sac in the front lower wall of the uterus, a red line along the outer surface and a green line along the cavity', caption: 'Arrow: sac in the niche of the old scar. Red line: outer (serosal) surface, which the sac crosses. Green line: the uterine cavity, not involved.', credit: { text: 'Rudaitis et al., Acta Med Litu 2022', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9428636/', licence: 'CC BY 4.0' } } },
       ],
     },
     {
       id: 'anti-d-counselling',
       title: 'Anti-D, Counselling & Future Fertility',
       icon: 'followup',
+      lead: { title: 'Anti-D for RhD-negative women', refs: [{ guidelineId: N, locator: '1.18.1–1.18.5 [2026]' }, { guidelineId: F, locator: 'Rh prophylaxis' }], tiles: [{ value: 'None', label: 'up to 11+6 weeks (NICE 2026)' }, { value: '250 IU or more', label: 'at 12+0–12+6 weeks, medical or surgical (NICE 2026)' }, { value: 'Offer to all', label: 'treated medically or surgically (FOGSI)' }] },
       body: [
         { text: 'NICE (2026): no anti-D for ectopic pregnancy or miscarriage, including threatened miscarriage, up to and including 11+6 weeks, whether managed medically or surgically; if scan and LMP dates differ, go by the scan. At 12+0–12+6 weeks, offer at least 250 IU (50 µg) to RhD-negative women having medical or surgical management, and consider it for threatened miscarriage with heavy or recurrent bleeding. Explain that anti-D is a filtered plasma product with no blood cells. No Kleihauer test.', update: { date: '2026-12-17', guidelineId: N }, refs: [{ guidelineId: N, locator: '1.18.1–1.18.5 [2026]' }] },
         { text: 'FOGSI: offer anti-D to all Rh-negative women treated medically or surgically.', refs: [{ guidelineId: F, locator: 'Rh prophylaxis' }] },
