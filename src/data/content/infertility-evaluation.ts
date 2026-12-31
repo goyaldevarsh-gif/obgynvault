@@ -22,6 +22,7 @@ const F = 'fogsi-pcos-focus';
 
 export const infertilityEvaluation: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Infertility is failure to conceive after 12 months of regular unprotected intercourse, and it affects up to 15% of couples. Evaluate after 12 months if the woman is under 35, after 6 months if she is 35 or older, and straight away if she is over 40 or there is a known cause (irregular cycles, tubal or pelvic disease, endometriosis, previous surgery or chemotherapy, or a male problem). Always assess both partners together; male factor is the sole cause in about 20% and contributes in another 30%. The core work-up is a semen analysis, confirmation of ovulation (mid-luteal progesterone), tubal patency (HSG or HyCoSy) and a transvaginal scan with antral follicle count. Ovarian reserve tests predict response to IVF, not natural conception, and should not be used to deny treatment. First-line treatment is letrozole for anovulation (PCOS), with IUI or IVF chosen by cause, age and duration.',
@@ -41,7 +42,6 @@ export const infertilityEvaluation: Partial<Topic> = {
       title: 'Definition & When to Evaluate',
       icon: 'definition',
       body: [
-        { text: 'Infertility: no pregnancy after 12 months of regular unprotected intercourse (NICE also: after 6 cycles of artificial insemination). ASRM also counts the need for medical help, including donor gametes, as infertility.', refs: [{ guidelineId: N }, { guidelineId: AD }, { guidelineId: IF }] },
         {
           text: 'When to start the work-up:',
           refs: [{ guidelineId: AD }, { guidelineId: A }, { guidelineId: IF }, { guidelineId: IM }, { guidelineId: N, locator: '1.16.5–1.16.8' }],
@@ -55,6 +55,7 @@ export const infertilityEvaluation: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Infertility: no pregnancy after 12 months of regular unprotected intercourse (NICE also: after 6 cycles of artificial insemination). ASRM also counts the need for medical help, including donor gametes, as infertility.', refs: [{ guidelineId: N }, { guidelineId: AD }, { guidelineId: IF }] },
         { text: 'Early evaluation (ICMR): oligo- or amenorrhoea, known or suspected uterine, tubal or peritoneal disease, previous tubal or ovarian surgery, chemotherapy or radiotherapy, endometriosis, or suspected male factor.', refs: [{ guidelineId: IF }] },
       ],
     },
@@ -62,6 +63,16 @@ export const infertilityEvaluation: Partial<Topic> = {
       id: 'history',
       title: 'History & Examination',
       icon: 'diagnosis',
+      lead: {
+        title: 'Ask both partners',
+        refs: [{ guidelineId: IF }, { guidelineId: N, locator: '1.16.1' }, { guidelineId: IM }],
+        tiles: [
+          { value: 'Woman', label: 'Cycle, past pregnancies, TB, pelvic surgery, drugs' },
+          { value: 'Her examination', label: 'BMI, BP, hirsutism, thyroid, breasts, pelvis' },
+          { value: 'Man', label: 'STI, recent fever, torsion, hernia repair, steroids' },
+          { value: 'His examination', label: 'Testes, vas, epididymis, varicocele' },
+        ],
+      },
       body: [
         { heading: 'Woman', text: 'Duration of infertility, previous pregnancies and treatment, menstrual pattern, chronic illness including tuberculosis, drugs that raise prolactin, pelvic surgery, coital frequency and knowledge of the fertile window, dyspareunia, time apart from the partner, smoking, alcohol, exercise and eating habits.', refs: [{ guidelineId: IF }, { guidelineId: N, locator: '1.16.1' }] },
         { text: 'Examine height, weight, BMI, waist, BP, hirsutism, acne, acanthosis, thyroid and breasts, then a pelvic examination and cervical screening.', refs: [{ guidelineId: IF }] },
@@ -101,9 +112,6 @@ export const infertilityEvaluation: Partial<Topic> = {
       title: 'Ovulation',
       icon: 'monitoring',
       body: [
-        { text: 'Regular cycles usually mean ovulation, but NICE still offers a mid-luteal progesterone (day 21 of a 28-day cycle). With irregular cycles test later and repeat weekly until the next period.', refs: [{ guidelineId: N, locator: '1.18.7–1.18.8' }] },
-        { text: 'ASRM: draw it about 1 week before the expected period; above 3 ng/mL is presumptive evidence of ovulation. Testing is often unnecessary when the history is clearly normal or clearly abnormal.', refs: [{ guidelineId: A }] },
-        { text: 'Do not use basal body temperature charts.', refs: [{ guidelineId: N, locator: '1.18.9' }] },
         {
           heading: 'Which test, which day',
           text: 'The luteal phase stays near 13–14 days, so in a 35-day cycle check progesterone around day 28, not day 21.',
@@ -116,6 +124,9 @@ export const infertilityEvaluation: Partial<Topic> = {
             credit: { text: 'Drawn for ObGynVault. Facts from Speroff 9e, Ch 5 and Ch 25.' },
           },
         },
+        { heading: 'Key points', text: 'Regular cycles usually mean ovulation, but NICE still offers a mid-luteal progesterone (day 21 of a 28-day cycle). With irregular cycles test later and repeat weekly until the next period.', refs: [{ guidelineId: N, locator: '1.18.7–1.18.8' }] },
+        { text: 'ASRM: draw it about 1 week before the expected period; above 3 ng/mL is presumptive evidence of ovulation. Testing is often unnecessary when the history is clearly normal or clearly abnormal.', refs: [{ guidelineId: A }] },
+        { text: 'Do not use basal body temperature charts.', refs: [{ guidelineId: N, locator: '1.18.9' }] },
       ],
     },
     {
@@ -123,9 +134,6 @@ export const infertilityEvaluation: Partial<Topic> = {
       title: 'Ovarian Reserve',
       icon: 'lab',
       body: [
-        { text: 'Age is the best initial predictor. Do not use AMH to predict natural conception; use AMH or AFC to predict response to IVF stimulation. NICE says not to use FSH.', refs: [{ guidelineId: N, locator: '1.18.2–1.18.5' }, { guidelineId: W }] },
-        { text: 'ASRM: if FSH is used, measure it with oestradiol on cycle days 2–4. Inhibin B and the clomiphene challenge test are not recommended. Ovarian reserve tests must not be used to exclude women from treatment.', refs: [{ guidelineId: A }] },
-        { text: 'ICMR: AFC on day 2–5 is part of the essential scan; AMH and day 2/3 FSH/LH are optional. Poor reserve is taken as AFC below 5 or AMH below 1.2 ng/mL.', refs: [{ guidelineId: IF }] },
         {
           heading: 'POSEIDON groups',
           text: 'Groups women with a poor or expected poor response to IVF stimulation. Cut-offs: AFC 5, AMH 1.2 ng/mL.',
@@ -141,6 +149,9 @@ export const infertilityEvaluation: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Age is the best initial predictor. Do not use AMH to predict natural conception; use AMH or AFC to predict response to IVF stimulation. NICE says not to use FSH.', refs: [{ guidelineId: N, locator: '1.18.2–1.18.5' }, { guidelineId: W }] },
+        { text: 'ASRM: if FSH is used, measure it with oestradiol on cycle days 2–4. Inhibin B and the clomiphene challenge test are not recommended. Ovarian reserve tests must not be used to exclude women from treatment.', refs: [{ guidelineId: A }] },
+        { text: 'ICMR: AFC on day 2–5 is part of the essential scan; AMH and day 2/3 FSH/LH are optional. Poor reserve is taken as AFC below 5 or AMH below 1.2 ng/mL.', refs: [{ guidelineId: IF }] },
       ],
     },
     {
@@ -177,10 +188,6 @@ export const infertilityEvaluation: Partial<Topic> = {
       title: 'Lifestyle & Preconception',
       icon: 'lifestyle',
       body: [
-        { text: 'Intercourse every 2–3 days optimises the chance of pregnancy.', refs: [{ guidelineId: N, locator: '1.5.1' }] },
-        { text: 'Stop smoking (brief advice at every visit); avoid alcohol or keep to 1–2 units once or twice a week.', refs: [{ guidelineId: N, locator: '1.6–1.7' }, { guidelineId: W }] },
-        { text: 'NICE gives specific advice for women with a BMI of 30 or more, and for those below 18.5 with menstrual disturbance.', refs: [{ guidelineId: N, locator: '1.9–1.10' }] },
-        { text: 'Offer rubella vaccination if not immune and avoid pregnancy for 1 month afterwards. Give folic acid (see the Routine Antenatal Care topic).', refs: [{ guidelineId: N, locator: '1.15.1, 1.20.2' }] },
         {
           heading: 'How much does it matter?',
           text: 'Infertility also rises with her age: 8% at 20–29, 15% at 30–34, 22% at 35–39 and 29% at 40–44.',
@@ -198,6 +205,10 @@ export const infertilityEvaluation: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Intercourse every 2–3 days optimises the chance of pregnancy.', refs: [{ guidelineId: N, locator: '1.5.1' }] },
+        { text: 'Stop smoking (brief advice at every visit); avoid alcohol or keep to 1–2 units once or twice a week.', refs: [{ guidelineId: N, locator: '1.6–1.7' }, { guidelineId: W }] },
+        { text: 'NICE gives specific advice for women with a BMI of 30 or more, and for those below 18.5 with menstrual disturbance.', refs: [{ guidelineId: N, locator: '1.9–1.10' }] },
+        { text: 'Offer rubella vaccination if not immune and avoid pregnancy for 1 month afterwards. Give folic acid (see the Routine Antenatal Care topic).', refs: [{ guidelineId: N, locator: '1.15.1, 1.20.2' }] },
       ],
     },
     {
@@ -265,6 +276,16 @@ export const infertilityEvaluation: Partial<Topic> = {
       id: 'unexplained',
       title: 'Unexplained Infertility',
       icon: 'management',
+      lead: {
+        title: 'All tests normal',
+        refs: [{ guidelineId: E }, { guidelineId: N, locator: '1.38' }],
+        tiles: [
+          { value: '4 cycles', label: 'IUI with stimulation, at most (NICE)' },
+          { value: '2 years', label: 'of trying, then IVF (NICE)' },
+          { value: '6 months', label: 'Wait if prognosis is good (ESHRE)' },
+          { value: 'No', label: 'Ovarian stimulation on its own' },
+        ],
+      },
       body: [
         { text: 'A diagnosis of exclusion after normal semen analysis, ovulation, tubal patency and uterine assessment.', refs: [{ guidelineId: E }] },
         { text: 'NICE: do not offer ovarian stimulation on its own. Consider up to 4 cycles of IUI with gonadotrophin stimulation; offer IVF after 2 years of trying.', refs: [{ guidelineId: N, locator: '1.38' }] },

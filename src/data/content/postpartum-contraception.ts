@@ -23,6 +23,7 @@ const US = 'cdc-usmec-2024';
 
 export const postpartumContraception: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-11-28',
   overview:
     'Discuss contraception antenatally and offer it before discharge. In India the main options are PPIUCD (post-placental within 10 minutes, during caesarean, or within 48 hours; otherwise wait until 6 weeks), injectable MPA (Antara) from 6 weeks if breastfeeding, centchroman (Chhaya), progestogen-only pills, condoms, LAM for up to 6 months, and sterilisation within 7 days of delivery or after 6 weeks. Combined oestrogen methods are avoided in the first weeks because of VTE risk, and for 6 months (India, FOGSI) or 6 weeks (WHO, UK) when breastfeeding. Advise waiting at least 24 months after a birth and 6 months after an abortion before the next pregnancy. After an uncomplicated abortion, almost any method can start immediately.',
@@ -42,6 +43,16 @@ export const postpartumContraception: Partial<Topic> = {
       id: 'counselling',
       title: 'When to Counsel',
       icon: 'counselling',
+      lead: {
+        title: 'Timing',
+        refs: [{ guidelineId: A, locator: 'p.e32' }, { guidelineId: U }, { guidelineId: M, locator: 'Ch. 1' }],
+        tiles: [
+          { value: 'Before birth', label: 'Best time to counsel' },
+          { value: '21 days', label: 'Contraception not needed before this' },
+          { value: '10–11 days', label: 'Fertility returns after an abortion' },
+          { value: '48 hours', label: 'Start by then after an abortion (MoHFW)' },
+        ],
+      },
       body: [
         { text: 'Counsel during antenatal care so the woman can choose before delivery (ACOG: optimally prenatally). Contraception is not needed in the first 21 days after birth, but immediate methods prevent missed opportunities.', refs: [{ guidelineId: A, locator: 'p.e32' }, { guidelineId: U }] },
         { text: 'Fertility returns within 10–11 days after an abortion; start contraception within 48 hours (MoHFW).', refs: [{ guidelineId: M, locator: 'Ch. 1' }] },
@@ -80,6 +91,16 @@ export const postpartumContraception: Partial<Topic> = {
       id: 'mec',
       title: 'Eligibility (WHO MEC)',
       icon: 'risk',
+      lead: {
+        title: 'Breastfeeding: what is safe when',
+        refs: [{ guidelineId: W15, locator: 'Table 1, items 2–3' }, { guidelineId: W25, locator: 'Web annex p.6, p.10' }, { guidelineId: W15 }, { guidelineId: W25, locator: 'Web annex p.16–18' }, { guidelineId: W15, locator: 'item 6b' }],
+        tiles: [
+          { value: 'Under 6 weeks', label: 'Combined pill: category 4' },
+          { value: '6 weeks–6 months', label: 'Combined pill: category 3' },
+          { value: 'From 6 weeks', label: 'Progestogen-only: category 1' },
+          { value: 'Within 48 h', label: 'Copper IUD: category 1' },
+        ],
+      },
       body: [
         { heading: 'Combined hormonal', text: 'WHO 2015: breastfeeding under 6 weeks category 4, 6 weeks–6 months category 3, 6 months or more category 2. Not breastfeeding: under 21 days category 3 (4 with other VTE risks); 21–42 days category 2 (3 with VTE risks); over 42 days category 1.', refs: [{ guidelineId: W15, locator: 'Table 1, items 2–3' }] },
         { heading: 'Progestogen-only', text: 'WHO 2025: breastfeeding under 6 weeks, POPs, implants and progestogen-only injectables are category 2 (injectables changed from 3). From 6 weeks, all category 1.', refs: [{ guidelineId: W25, locator: 'Web annex p.6, p.10' }, { guidelineId: W15 }] },
@@ -91,6 +112,16 @@ export const postpartumContraception: Partial<Topic> = {
       id: 'post-abortion',
       title: 'After Abortion or Miscarriage',
       icon: 'management',
+      lead: {
+        title: 'What to start',
+        refs: [{ guidelineId: U }, { guidelineId: F, locator: 'Ch. 2, Table 3' }, { guidelineId: M, locator: 'Ch. 2' }, { guidelineId: MP, locator: '2.6.1' }, { guidelineId: F, locator: 'p.38, p.56' }, { guidelineId: F, locator: 'Table 3' }, { guidelineId: C, locator: '2.1' }],
+        tiles: [
+          { value: 'Any method', label: 'at once if uncomplicated (UK)' },
+          { value: '7 days', label: 'MPA or pills by then need no backup' },
+          { value: 'IUCD', label: 'Only once infection is excluded or treated' },
+          { value: 'Mini-lap only', label: 'for sterilisation after the second trimester' },
+        ],
+      },
       body: [
         { text: 'Any method can be started immediately after an uncomplicated abortion (UK). IUCD and sterilisation only once infection is excluded or treated.', refs: [{ guidelineId: U }, { guidelineId: F, locator: 'Ch. 2, Table 3' }, { guidelineId: M, locator: 'Ch. 2' }] },
         { text: 'MPA: immediately or within 7 days of a first- or second-trimester abortion with no backup; later starts need 7 days of backup. Pills within 7 days need no backup.', refs: [{ guidelineId: MP, locator: '2.6.1' }, { guidelineId: F, locator: 'p.38, p.56' }] },
@@ -102,6 +133,16 @@ export const postpartumContraception: Partial<Topic> = {
       id: 'spacing',
       title: 'Birth Spacing Advice',
       icon: 'counselling',
+      lead: {
+        title: 'How long to wait',
+        refs: [{ guidelineId: M, locator: 'Ch. 1, Ch. 3' }, { guidelineId: C, locator: '1.1' }, { guidelineId: F, locator: 'Ch. 2' }, { guidelineId: U }],
+        tiles: [
+          { value: '24 months', label: 'After a live birth' },
+          { value: '3 years', label: 'Ideal gap between births' },
+          { value: '6 months', label: 'After an abortion or miscarriage' },
+          { value: '12 months', label: 'UK local guidance' },
+        ],
+      },
       body: [
         { text: 'India: wait at least 24 months after a live birth (not more than 5 years) before the next pregnancy; ideal spacing between births 3 years (CHO booklet: at least 36 months between births). After abortion or miscarriage, at least 6 months.', refs: [{ guidelineId: M, locator: 'Ch. 1, Ch. 3' }, { guidelineId: C, locator: '1.1' }, { guidelineId: F, locator: 'Ch. 2' }] },
         { text: 'UK local guidance (citing FSRH) uses an interpregnancy interval of at least 12 months.', refs: [{ guidelineId: U }] },

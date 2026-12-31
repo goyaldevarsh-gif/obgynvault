@@ -25,6 +25,7 @@ const A = 'acog-pb-233';
 
 export const anaemiaInPregnancy: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Anaemia in pregnancy means haemoglobin below 11 g/dL in the first and third trimesters and below 10.5 g/dL in the second. Iron deficiency is by far the commonest cause in India, where the Anemia Mukt Bharat programme sets national screening and treatment. Every woman should be screened at booking and again later in pregnancy, take prophylactic iron and folic acid, and be dewormed after the first trimester. Mild and moderate anaemia are treated with oral iron, checking that Hb rises within 2–4 weeks. IV iron (iron sucrose or ferric carboxymaltose) is used from the second trimester when oral iron fails, is not tolerated, or time is short. Transfusion is reserved for severe anaemia, late gestation, heart failure or bleeding.',
@@ -43,7 +44,6 @@ export const anaemiaInPregnancy: Partial<Topic> = {
       title: 'Definition & Severity',
       icon: 'definition',
       body: [
-        { text: 'FOGSI: anaemia is Hb below 11 g/dL in the first and third trimesters and below 10.5 g/dL in the second. ACOG uses the same values (haematocrit below 33% and 32%).', refs: [{ guidelineId: F, locator: '1.1' }, { guidelineId: A }] },
         {
           text: 'Severity bands used by the national programme (g/dL):',
           refs: [{ guidelineId: M, locator: '4.1, p.34' }],
@@ -57,6 +57,7 @@ export const anaemiaInPregnancy: Partial<Topic> = {
             ],
           },
         },
+        { text: 'FOGSI: anaemia is Hb below 11 g/dL in the first and third trimesters and below 10.5 g/dL in the second. ACOG uses the same values (haematocrit below 33% and 32%).', refs: [{ guidelineId: F, locator: '1.1' }, { guidelineId: A }] },
         { text: 'The 2019 MoHFW training protocol also splits severe anaemia into 5.0–6.9 g/dL and below 5 g/dL, because management differs (IV iron versus admission and transfusion).', refs: [{ guidelineId: MT, locator: 'p.17, p.37' }] },
         { text: 'UK (BSH): Hb <110 g/L in the first trimester, <105 g/L in the second and third, and <100 g/L postpartum. Note the UK applies 10.5 to the third trimester as well.', refs: [{ guidelineId: B, locator: 'Diagnosis (2D)' }, { guidelineId: R, locator: '4.1.1' }] },
         { text: 'The 2025 FOGSI–FIGO Delphi panel kept severe anaemia as Hb <7 g/dL but did not reach agreement on trimester-specific cut-offs.', refs: [{ guidelineId: FD, locator: 'Stmt 3, 30' }] },
@@ -73,7 +74,6 @@ export const anaemiaInPregnancy: Partial<Topic> = {
       title: 'Screening Schedule',
       icon: 'monitoring',
       body: [
-        { text: 'FOGSI: universal screening with Hb at the first antenatal visit, preferably a complete blood count, and Hb repeated in each trimester.', refs: [{ guidelineId: F, locator: '1.2, 2.2' }] },
         {
           text: 'MoHFW: Hb at every ANC contact, at least four times (high-risk pregnancies eight times):',
           refs: [{ guidelineId: M, locator: 'Table 1, p.40' }],
@@ -88,6 +88,7 @@ export const anaemiaInPregnancy: Partial<Topic> = {
             ],
           },
         },
+        { text: 'FOGSI: universal screening with Hb at the first antenatal visit, preferably a complete blood count, and Hb repeated in each trimester.', refs: [{ guidelineId: F, locator: '1.2, 2.2' }] },
         { text: 'NICE and BSH: full blood count at booking and at 28 weeks. RCOG adds an FBC at 20–24 weeks in multiple pregnancy.', refs: [{ guidelineId: N, locator: '1.2.12, 1.2.16' }, { guidelineId: B, locator: 'Screening (1D)' }, { guidelineId: R, locator: '4.1.1' }] },
         { text: 'FOGSI–FIGO 2025: screen before conception as well as during pregnancy; a HemoCue point-of-care device is the preferred field test.', refs: [{ guidelineId: FD, locator: 'Stmt 1, 6' }] },
       ],
@@ -97,10 +98,10 @@ export const anaemiaInPregnancy: Partial<Topic> = {
       title: 'Investigations',
       icon: 'lab',
       body: [
-        { text: 'FOGSI: CBC with peripheral smear and red cell indices, reticulocyte count, malaria films in endemic areas and stool examination. If MCV is low, check serum ferritin with CRP.', refs: [{ guidelineId: F, locator: '1.5–1.6' }] },
         { heading: 'Blood film in iron deficiency', text: 'Peripheral smear is part of the FOGSI work-up.', refs: [{ guidelineId: F, locator: '1.5–1.6' }], update: { date: '2026-12-25', guidelineId: F }, figure: { src: 'photo-iron-deficiency-film.webp', alt: 'Blood film with many red cells that have a large pale centre and only a thin rim of colour', caption: 'Microcytic, hypochromic red cells: small, with a large pale centre. Cropped.', credit: { text: 'Bal et al., Cureus 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11565493/', licence: 'CC BY 4.0' } } },
         { text: 'Ferritin below 30 µg/L confirms iron deficiency in pregnancy; a higher value does not exclude it, because ferritin rises with inflammation. BSH does not recommend routine ferritin for all women.', refs: [{ guidelineId: B, locator: 'Ferritin (2C, 1D)' }, { guidelineId: FD, locator: 'Stmt 8, 31' }] },
         { text: 'In normocytic or microcytic anaemia with no other obvious cause, a trial of oral iron is itself diagnostic: start without delay and repeat the count in 2–3 weeks.', refs: [{ guidelineId: B, locator: 'Diagnosis (1D)' }, { guidelineId: R, locator: '4.1.1' }] },
+        { heading: 'Key points', text: 'FOGSI: CBC with peripheral smear and red cell indices, reticulocyte count, malaria films in endemic areas and stool examination. If MCV is low, check serum ferritin with CRP.', refs: [{ guidelineId: F, locator: '1.5–1.6' }] },
         { heading: 'Haemoglobinopathy', text: 'For microcytic anaemia FOGSI advises Hb electrophoresis where available. Where it is not, the Mentzer index (MCV ÷ RBC count) helps: above 13 suggests iron deficiency, below 13 suggests thalassaemia trait. MoHFW: do not keep giving iron to a non-responder until a haemoglobinopathy is excluded.', refs: [{ guidelineId: F, locator: '1.8–1.9' }, { guidelineId: M, locator: '6.1.3' }] },
         { text: 'NICE offers sickle cell and thalassaemia screening at booking. BSH advises measuring ferritin in women with a known haemoglobinopathy before giving iron.', refs: [{ guidelineId: N, locator: '1.2.13' }, { guidelineId: B, locator: 'Ferritin (1D)' }] },
       ],
@@ -249,6 +250,16 @@ export const anaemiaInPregnancy: Partial<Topic> = {
       id: 'delivery',
       title: 'Labour & Delivery Planning',
       icon: 'delivery',
+      lead: {
+        title: 'Planning the birth',
+        refs: [{ guidelineId: B, locator: 'Delivery (2D)' }, { guidelineId: B, locator: 'Delivery (1D)' }, { guidelineId: M, locator: '5.2' }, { guidelineId: R, locator: '11' }],
+        tiles: [
+          { value: 'Hb <10 g/dL', label: 'Birth in an obstetric-led unit, IV access, group and save' },
+          { value: '1–3 minutes', label: 'Delay cord clamping' },
+          { value: 'Hb <10.5 g/dL', label: 'Correct before birth if she declines blood' },
+          { value: 'No induction', label: 'for iron deficiency anaemia alone' },
+        ],
+      },
       body: [
         { text: 'Iron deficiency anaemia on its own does not change the timing or mode of birth, and is not a reason for induction.', refs: [{ guidelineId: B, locator: 'Delivery (2D)' }] },
         { text: 'Women with Hb <10 g/dL should give birth in an obstetric-led unit, with IV access and a group and save sample in labour, and active management of the third stage.', refs: [{ guidelineId: B, locator: 'Delivery (1D)' }] },
@@ -261,6 +272,16 @@ export const anaemiaInPregnancy: Partial<Topic> = {
       id: 'postpartum',
       title: 'Postpartum Anaemia',
       icon: 'followup',
+      lead: {
+        title: 'After birth',
+        refs: [{ guidelineId: B, locator: 'Postpartum (2A)' }, { guidelineId: M, locator: 'Table 2' }, { guidelineId: FD, locator: 'Postpartum' }, { guidelineId: F, locator: '2.11–2.12' }, { guidelineId: MT, locator: 'p.39' }, { guidelineId: M, locator: 's3' }, { guidelineId: F, locator: '2.5' }],
+        tiles: [
+          { value: '48 hours', label: 'Check Hb if loss was over 500 mL, she was anaemic, or has symptoms' },
+          { value: '3 months', label: 'Oral iron if stable with Hb <10 g/dL' },
+          { value: 'IV iron', label: 'Moderate to severe anaemia' },
+          { value: '6 months', label: 'Keep preventive IFA going' },
+        ],
+      },
       body: [
         { text: 'Check Hb within 48 hours of birth if blood loss exceeded 500 mL, antenatal anaemia was not corrected, or the woman has symptoms.', refs: [{ guidelineId: B, locator: 'Postpartum (2A)' }] },
         { text: 'Stable with Hb <10 g/dL and mild or no symptoms: oral iron for at least 3 months (BSH 40–80 mg daily; MoHFW 2 IFA tablets daily for 3 months). MoHFW retests at 1 month if severe, 2 months if moderate, 3 months if mild.', refs: [{ guidelineId: B, locator: 'Postpartum (2A)' }, { guidelineId: M, locator: 'Table 2' }] },

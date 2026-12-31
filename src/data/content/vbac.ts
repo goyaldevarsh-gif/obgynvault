@@ -20,6 +20,7 @@ const W = 'who-iol-2011';
 
 export const vbac: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Most women with one previous lower-segment caesarean, a singleton cephalic pregnancy at term and no contraindication can be offered a planned vaginal birth after caesarean (VBAC). Success is about 72–75%, rising to 85–90% after a previous vaginal birth; the main risk is uterine rupture, about 1 in 200 (0.5%). Labour must be in a unit with continuous electronic fetal monitoring, immediate caesarean capability and on-site blood. Spontaneous labour is safest; induction or augmentation raises rupture risk 2–3-fold, misoprostol must not be used, mechanical ripening is preferred, and oxytocin is used cautiously. An abnormal CTG, usually a prolonged deceleration, is the most consistent sign of rupture. If a repeat caesarean is chosen, plan it after 39+0 weeks.',
@@ -39,11 +40,6 @@ export const vbac: Partial<Topic> = {
       title: 'Who Can Have VBAC',
       icon: 'risk',
       body: [
-        { heading: 'Suitable', text: 'Singleton, cephalic, at term (37+0 weeks or more), one previous lower-segment caesarean, no contraindication to vaginal birth.', refs: [{ guidelineId: R, locator: '6.1' }, { guidelineId: F, locator: 'Grade B' }, { guidelineId: FG, locator: 'Rec 5' }] },
-        { heading: 'Contraindicated', text: 'Previous classical scar or uterine rupture (recurrent rupture risk 5% or more); complex scars (inverted-T/J); myomectomy entering the cavity; placenta praevia; repaired VVF; cephalopelvic disproportion. RCOG: caution with low vertical incisions or significant extension.', refs: [{ guidelineId: F, locator: 'Grade C' }, { guidelineId: R, locator: '6.2' }, { guidelineId: FG, locator: 'Rec 9' }, { guidelineId: AF }], update: { date: '2026-12-25', guidelineId: F } },
-        { heading: 'Inter-delivery interval', text: 'FOGSI and FIGO: an interval of at least 18 months is ideal; under 18 months triples rupture risk (FOGSI). RCOG: under 12 months is a risk factor to weigh but not a contraindication.', refs: [{ guidelineId: F, locator: 'Grade C' }, { guidelineId: FG, locator: 'Rec 11' }, { guidelineId: R, locator: '6.4' }] },
-        { heading: 'Big baby', text: 'FIGO: 4000 g or more lowers success; offer planned repeat caesarean when the estimated fetal weight is over 4500 g.', refs: [{ guidelineId: FG, locator: 'Rec 2–3' }] },
-        { text: 'Routine measurement of lower-segment scar thickness is not recommended.', refs: [{ guidelineId: FG, locator: 'Rec 13' }, { guidelineId: F }] },
         {
           heading: 'Rupture risk by previous scar',
           text: 'Read the old operation note: the incision matters more than the number.',
@@ -63,6 +59,11 @@ export const vbac: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Suitable', text: 'Singleton, cephalic, at term (37+0 weeks or more), one previous lower-segment caesarean, no contraindication to vaginal birth.', refs: [{ guidelineId: R, locator: '6.1' }, { guidelineId: F, locator: 'Grade B' }, { guidelineId: FG, locator: 'Rec 5' }] },
+        { heading: 'Contraindicated', text: 'Previous classical scar or uterine rupture (recurrent rupture risk 5% or more); complex scars (inverted-T/J); myomectomy entering the cavity; placenta praevia; repaired VVF; cephalopelvic disproportion. RCOG: caution with low vertical incisions or significant extension.', refs: [{ guidelineId: F, locator: 'Grade C' }, { guidelineId: R, locator: '6.2' }, { guidelineId: FG, locator: 'Rec 9' }, { guidelineId: AF }], update: { date: '2026-12-25', guidelineId: F } },
+        { heading: 'Inter-delivery interval', text: 'FOGSI and FIGO: an interval of at least 18 months is ideal; under 18 months triples rupture risk (FOGSI). RCOG: under 12 months is a risk factor to weigh but not a contraindication.', refs: [{ guidelineId: F, locator: 'Grade C' }, { guidelineId: FG, locator: 'Rec 11' }, { guidelineId: R, locator: '6.4' }] },
+        { heading: 'Big baby', text: 'FIGO: 4000 g or more lowers success; offer planned repeat caesarean when the estimated fetal weight is over 4500 g.', refs: [{ guidelineId: FG, locator: 'Rec 2–3' }] },
+        { text: 'Routine measurement of lower-segment scar thickness is not recommended.', refs: [{ guidelineId: FG, locator: 'Rec 13' }, { guidelineId: F }] },
       ],
     },
     {
@@ -144,6 +145,16 @@ export const vbac: Partial<Topic> = {
       id: 'induction',
       title: 'Induction & Augmentation',
       icon: 'drug',
+      lead: {
+        title: 'What it does to the scar',
+        refs: [{ guidelineId: R, locator: '8.2' }, { guidelineId: F, locator: 'Grade C' }, { guidelineId: FG, locator: 'Rec 21' }, { guidelineId: F, locator: 'Induction of labour' }, { guidelineId: FG, locator: 'Rec 23–24' }, { guidelineId: W, locator: 'Rec 10' }, { guidelineId: AF }, { guidelineId: FG, locator: 'Rec 25' }, { guidelineId: N121, locator: '1.19.5' }, { guidelineId: F }, { guidelineId: N, locator: '1.8.4' }],
+        tiles: [
+          { value: '2–3×', label: 'Rupture risk with induction' },
+          { value: '0.87% vs 0.29%', label: 'Rupture with and without prostaglandins' },
+          { value: 'No misoprostol', label: 'Foley or amniotomy is safer' },
+          { value: '20 mU/min', label: 'Do not exceed this oxytocin rate' },
+        ],
+      },
       body: [
         { text: 'Induction raises rupture risk 2–3-fold and caesarean about 1.5-fold compared with spontaneous labour; it also lowers VBAC success.', refs: [{ guidelineId: R, locator: '8.2' }, { guidelineId: F, locator: 'Grade C' }, { guidelineId: FG, locator: 'Rec 21' }] },
         { heading: 'Ripening', text: 'Mechanical methods (transcervical Foley, amniotomy) are safer and recommended. Misoprostol must not be used (WHO, FOGSI, FIGO, AAFP). Prostaglandins in general raise rupture risk (0.87% vs 0.29%); FOGSI says evidence on dinoprostone is unclear.', refs: [{ guidelineId: F, locator: 'Induction of labour' }, { guidelineId: FG, locator: 'Rec 23–24' }, { guidelineId: W, locator: 'Rec 10' }, { guidelineId: R, locator: '8.2' }, { guidelineId: AF }] },
@@ -154,6 +165,16 @@ export const vbac: Partial<Topic> = {
       id: 'rupture',
       title: 'Uterine Rupture: Recognise & Act',
       icon: 'emergency',
+      lead: {
+        title: 'Think rupture',
+        refs: [{ guidelineId: F }, { guidelineId: R, locator: '8.1' }, { guidelineId: FG, locator: 'Rec 29' }, { guidelineId: F, locator: 'GPP' }, { guidelineId: FG, locator: '§7.2' }, { guidelineId: 'nice-ng207', locator: '1.7.7' }],
+        tiles: [
+          { value: '75–80%', label: 'have an abnormal CTG, usually a prolonged deceleration' },
+          { value: 'Pain', label: 'Constant, or new scar tenderness' },
+          { value: 'Under 10%', label: 'show the classic triad' },
+          { value: 'Category 1', label: 'Immediate caesarean' },
+        ],
+      },
       body: [
         { text: 'An abnormal CTG, usually a prolonged deceleration, is the most consistent finding (75–80% of cases).', refs: [{ guidelineId: F }, { guidelineId: R, locator: '8.1' }, { guidelineId: FG, locator: 'Rec 29' }] },
         { text: 'Other signs: severe abdominal pain persisting between contractions, acute scar tenderness, maternal tachycardia, hypotension or shock, vaginal bleeding, haematuria, cessation of contractions, loss of station. The classic triad appears in under 10%; dehiscence may be silent in up to 48%.', refs: [{ guidelineId: F, locator: 'GPP' }, { guidelineId: R, locator: '8.1' }, { guidelineId: FG, locator: '§7.2' }] },
@@ -165,7 +186,6 @@ export const vbac: Partial<Topic> = {
       title: 'Planned Repeat Caesarean',
       icon: 'delivery',
       body: [
-        { text: 'Do not routinely plan caesarean before 39 weeks (neonatal respiratory morbidity). Waiting from 38 to 39 weeks lowers transient tachypnoea from about 6% to 1%.', refs: [{ guidelineId: N, locator: '1.4.1' }, { guidelineId: R, locator: '9.1' }] },
         {
           text: 'FOGSI timing by previous uterine surgery:',
           refs: [{ guidelineId: F, locator: 'ERCS (Level A)' }],
@@ -180,6 +200,7 @@ export const vbac: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Do not routinely plan caesarean before 39 weeks (neonatal respiratory morbidity). Waiting from 38 to 39 weeks lowers transient tachypnoea from about 6% to 1%.', refs: [{ guidelineId: N, locator: '1.4.1' }, { guidelineId: R, locator: '9.1' }] },
         { text: 'Indications for repeat caesarean (FOGSI): previous rupture, classical caesarean, inverted-T/J scar. FOGSI recommends repeat caesarean after two or more caesareans in low-resource settings; FIGO after three or more.', refs: [{ guidelineId: F, locator: 'ERCS' }, { guidelineId: FG, locator: 'Rec 7' }] },
       ],
     },

@@ -24,6 +24,7 @@ const FG = 'figo-miso-2023';
 
 export const inductionOfLabour: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-25',
   overview:
     'Induction of labour (IOL) should be done only for a clear indication, after accurate dating, in a facility that can do a caesarean section and monitor the fetus. Indian guidance (MoHFW 2015, WHO) recommends induction for uncomplicated pregnancies once 41 weeks is reached with certainty, and not routinely before that; FOGSI 2018 and ACOG accept elective induction from 39 weeks in low-risk women where the setting is safe. Assess the cervix with the Bishop score. With an unfavourable cervix, ripen with prostaglandins (dinoprostone, or low-dose misoprostol) or a balloon catheter; with a favourable cervix, use amniotomy followed by oxytocin. Misoprostol is not approved by DCGI for induction (used off label) and is not used in women with a previous caesarean, where a balloon catheter followed by amniotomy and oxytocin is preferred. Watch continuously for tachysystole and fetal heart rate changes, and stop the uterotonic if they occur.',
@@ -43,6 +44,16 @@ export const inductionOfLabour: Partial<Topic> = {
       id: 'indications',
       title: 'Indications & Timing',
       icon: 'definition',
+      lead: {
+        title: 'When to induce a low-risk pregnancy',
+        refs: [{ guidelineId: W22, locator: 'Rec 1–2, remarks' }, { guidelineId: F, locator: '§4.1; pp. 34–35' }, { guidelineId: N, locator: '1.2.1–1.2.7' }, { guidelineId: AR }, { guidelineId: AF, locator: 'SORT' }],
+        tiles: [
+          { value: '41 weeks', label: 'WHO, MoHFW: not before' },
+          { value: '39 weeks', label: 'ACOG: may be offered to nulliparous women; FOGSI: only after this' },
+          { value: '41+0 weeks', label: 'NICE: explain that risks rise from here' },
+          { value: '42 weeks', label: 'Extra fetal monitoring if she declines (NICE)' },
+        ],
+      },
       body: [
         { heading: 'Uncomplicated pregnancy', text: 'WHO 2022: induction is recommended for women known with certainty to have reached 41 weeks (≥41+0); routine induction before 41 weeks is not recommended. Dating by one ultrasound before 24 weeks is advised.', refs: [{ guidelineId: W22, locator: 'Rec 1–2, remarks' }] },
         { text: 'MoHFW (2015): induction can be performed only when 41 weeks is known with certainty; induction at term is not recommended in normal pregnancies.', refs: [{ guidelineId: M, locator: 'p. 6' }] },
@@ -59,6 +70,16 @@ export const inductionOfLabour: Partial<Topic> = {
       id: 'contraindications',
       title: 'Contraindications',
       icon: 'risk',
+      lead: {
+        title: 'Do not induce',
+        refs: [{ guidelineId: F, locator: '§4.3' }],
+        tiles: [
+          { value: 'Praevia', label: 'Placenta or vasa praevia' },
+          { value: 'Cord', label: 'Cord presentation' },
+          { value: 'Lie', label: 'Transverse lie or footling breech' },
+          { value: 'Scar', label: 'Classical or inverted-T' },
+        ],
+      },
       body: [
         { text: 'FOGSI: placenta or vasa praevia, cord presentation, transverse lie or footling breech, and a previous classical or inverted-T uterine incision.', refs: [{ guidelineId: F, locator: '§4.3' }] },
         { text: 'NICE: check scans for a low-lying placenta before a membrane sweep or induction.', refs: [{ guidelineId: N, locator: '1.7.6' }] },
@@ -69,9 +90,6 @@ export const inductionOfLabour: Partial<Topic> = {
       title: 'Before Induction',
       icon: 'diagnosis',
       body: [
-        { text: 'Assess the cervix by vaginal examination and record the Bishop score. NICE uses ≤6 vs >6 to choose the method; ACOG notes thresholds of 3 to 8 have been used.', refs: [{ guidelineId: N, locator: '1.3.4, 1.3.7–1.3.9' }, { guidelineId: A9 }] },
-        { text: 'FOGSI recommends a non-stress test before induction; NICE recommends CTG to confirm the absence of significant contractions, and CTG facilities wherever induction starts.', refs: [{ guidelineId: F, locator: '§7' }, { guidelineId: N, locator: '1.5.1–1.5.2' }] },
-        { text: 'Induce only in a facility with caesarean capability (FOGSI; MoHFW: First Referral Unit or District Hospital).', refs: [{ guidelineId: F, locator: '§2' }, { guidelineId: M, locator: 'p. 6, Annexure II' }] },
         {
           heading: 'Bishop score',
           text: 'Add the five items (maximum 13).',
@@ -88,6 +106,9 @@ export const inductionOfLabour: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Assess the cervix by vaginal examination and record the Bishop score. NICE uses ≤6 vs >6 to choose the method; ACOG notes thresholds of 3 to 8 have been used.', refs: [{ guidelineId: N, locator: '1.3.4, 1.3.7–1.3.9' }, { guidelineId: A9 }] },
+        { text: 'FOGSI recommends a non-stress test before induction; NICE recommends CTG to confirm the absence of significant contractions, and CTG facilities wherever induction starts.', refs: [{ guidelineId: F, locator: '§7' }, { guidelineId: N, locator: '1.5.1–1.5.2' }] },
+        { text: 'Induce only in a facility with caesarean capability (FOGSI; MoHFW: First Referral Unit or District Hospital).', refs: [{ guidelineId: F, locator: '§2' }, { guidelineId: M, locator: 'p. 6, Annexure II' }] },
       ],
     },
     {
@@ -152,6 +173,15 @@ export const inductionOfLabour: Partial<Topic> = {
       id: 'previous-cs',
       title: 'Previous Caesarean',
       icon: 'delivery',
+      lead: {
+        title: 'With a uterine scar',
+        refs: [{ guidelineId: W11, locator: 'Rec 10' }, { guidelineId: M, locator: 'p. 7' }, { guidelineId: A9 }, { guidelineId: F, locator: '§4.2.8' }, { guidelineId: N, locator: '1.2.17' }, { guidelineId: M, locator: 'p. 9' }, { guidelineId: N, locator: '1.2.17–1.2.18' }],
+        tiles: [
+          { value: 'No misoprostol', label: 'WHO, MoHFW, ACOG' },
+          { value: 'Favourable cervix', label: 'Amniotomy, then oxytocin' },
+          { value: 'Unfavourable cervix', label: 'Balloon catheter' },
+        ],
+      },
       body: [
         { text: 'Misoprostol is not recommended (WHO, MoHFW) and is contraindicated with a uterine scar (ACOG). FOGSI contraindicates prostaglandins with a scarred uterus; NICE notes the marketing authorisations of dinoprostone and misoprostol contraindicate them with a scar.', refs: [{ guidelineId: W11, locator: 'Rec 10' }, { guidelineId: M, locator: 'p. 7' }, { guidelineId: A9 }, { guidelineId: F, locator: '§4.2.8' }, { guidelineId: N, locator: '1.2.17' }] },
         { text: 'Favourable cervix: amniotomy then oxytocin. Unfavourable cervix: transcervical balloon catheter (FOGSI, MoHFW, ACOG). NICE: if birth must be expedited, offer a choice of induction or planned caesarean, discussing the infection risk of mechanical methods.', refs: [{ guidelineId: F, locator: '§4.2.8' }, { guidelineId: M, locator: 'p. 9' }, { guidelineId: A9 }, { guidelineId: N, locator: '1.2.17–1.2.18' }] },
@@ -162,6 +192,16 @@ export const inductionOfLabour: Partial<Topic> = {
       id: 'monitoring',
       title: 'Monitoring',
       icon: 'monitoring',
+      lead: {
+        title: 'While inducing',
+        refs: [{ guidelineId: M, locator: 'pp. 6–8' }, { guidelineId: F, locator: '§7' }, { guidelineId: N, locator: '1.5.3' }, { guidelineId: N, locator: '1.7.5' }],
+        tiles: [
+          { value: 'Never alone', label: 'Once she has had a uterotonic' },
+          { value: 'Stop', label: 'No more doses if FHR is abnormal or contractions are excessive' },
+          { value: 'Partogram', label: 'to track progress' },
+          { value: 'Continuous CTG', label: 'After rupture if the presenting part is unstable' },
+        ],
+      },
       body: [
         { text: 'Monitor contractions and the fetal heart rate continually during induction; women receiving uterotonics must never be left unattended (MoHFW). Track progress on a partogram (FOGSI).', refs: [{ guidelineId: M, locator: 'pp. 6–8' }, { guidelineId: F, locator: '§7' }] },
         { text: 'If the FHR is abnormal or contractions are excessive, give no further doses and remove any vaginal pessary or delivery system if possible.', refs: [{ guidelineId: N, locator: '1.5.3' }] },
@@ -172,6 +212,16 @@ export const inductionOfLabour: Partial<Topic> = {
       id: 'complications',
       title: 'Hyperstimulation & Failed Induction',
       icon: 'complications',
+      lead: {
+        title: 'Spot it, stop it',
+        refs: [{ guidelineId: F, locator: 'Appendix A' }, { guidelineId: A9 }, { guidelineId: N, locator: 'Terms used' }, { guidelineId: F, locator: '§9.1' }, { guidelineId: W11, locator: 'Rec 16' }, { guidelineId: M, locator: 'p. 8' }, { guidelineId: N, locator: '1.7.1' }, { guidelineId: N, locator: '1.7.7' }, { guidelineId: N, locator: '1.7.4' }, { guidelineId: AR }],
+        tiles: [
+          { value: 'Over 5 in 10 min', label: 'Tachysystole, averaged over 30 minutes' },
+          { value: '250 mcg', label: 'Terbutaline IV over 5 minutes (MoHFW)' },
+          { value: 'Category 1', label: 'Caesarean if rupture is suspected' },
+          { value: '12–18 hours', label: 'Oxytocin after rupture before calling it failed (ACOG)' },
+        ],
+      },
       body: [
         { heading: 'Tachysystole', text: 'More than 5 contractions in 10 minutes averaged over 30 minutes (FOGSI, ACOG). NICE (May 2026 PDF): 5 or more contractions per 10 minutes for at least 20 minutes; hypertonicity is a contraction lasting at least 2 minutes.', refs: [{ guidelineId: F, locator: 'Appendix A' }, { guidelineId: A9 }, { guidelineId: N, locator: 'Terms used' }] },
         { heading: 'Management', text: 'Stop oxytocin or remove the dinoprostone pessary; give a tocolytic (a betamimetic is preferred; WHO recommends betamimetics); expedite delivery if the FHR remains abnormal. MoHFW names terbutaline 250 mcg IV slowly over 5 minutes.', refs: [{ guidelineId: F, locator: '§9.1' }, { guidelineId: W11, locator: 'Rec 16' }, { guidelineId: M, locator: 'p. 8' }, { guidelineId: N, locator: '1.7.1' }] },
@@ -183,6 +233,15 @@ export const inductionOfLabour: Partial<Topic> = {
       id: 'outpatient',
       title: 'Outpatient Induction',
       icon: 'management',
+      lead: {
+        title: 'Can she go home?',
+        refs: [{ guidelineId: M, locator: 'p. 6' }, { guidelineId: F, locator: '§2, Appendix C' }, { guidelineId: WO }, { guidelineId: N, locator: '1.6.1–1.6.4' }, { guidelineId: A9 }],
+        tiles: [
+          { value: 'India: no', label: 'MoHFW: never; FOGSI: admit' },
+          { value: 'WHO: not routine', label: 'Only in a well-organised programme' },
+          { value: 'NICE, ACOG: consider', label: 'Low-risk women, with safety steps' },
+        ],
+      },
       body: [
         { text: 'India: MoHFW says outpatient induction should never be performed, and FOGSI requires admission to a facility with caesarean capability.', refs: [{ guidelineId: M, locator: 'p. 6' }, { guidelineId: F, locator: '§2, Appendix C' }] },
         { text: 'WHO 2022: routine outpatient induction is not recommended; it may be considered in a well-organised programme for women who live near the facility with good transport. NICE and ACOG consider outpatient ripening (dinoprostone or mechanical) for low-risk women with safety procedures in place.', refs: [{ guidelineId: WO }, { guidelineId: N, locator: '1.6.1–1.6.4' }, { guidelineId: A9 }] },

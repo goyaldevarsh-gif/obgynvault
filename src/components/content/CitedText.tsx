@@ -54,7 +54,7 @@ function Tiles({ items }: { items: Array<{ value: string; label: string }> }) {
     <ul className="grid grid-cols-2 gap-2">
       {items.map((t) => (
         <li key={t.value + t.label} className="rounded-xl bg-surface px-3 py-2.5 ring-1 ring-navy-100 last:odd:col-span-2">
-          <span className="block font-display text-[18px] font-extrabold leading-tight text-teal-700 dark:text-teal-200">{t.value}</span>
+          <span className="block break-words font-display text-[18px] font-extrabold leading-tight text-teal-700 dark:text-teal-200">{t.value}</span>
           <span className="prose-read-sm mt-0.5 block leading-snug text-navy-700">{t.label}</span>
         </li>
       ))}

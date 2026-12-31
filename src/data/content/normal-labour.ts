@@ -20,6 +20,7 @@ const U = 'mohfw-uterotonics-2015';
 
 export const normalLabour: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Care in normal labour is mostly about what to do well and what not to do. Give a companion of choice, oral fluids and food, freedom to move and pain relief on request. Monitor with intermittent auscultation, a vaginal examination every 4 hours, and the WHO Labour Care Guide (or the Dakshata partograph) to spot delay. WHO counts the active first stage from 5 cm and no longer uses the 1 cm/hour alert line; NICE and the Indian partograph start at 4 cm. Do not use routine amniotomy, oxytocin, fundal pressure or episiotomy. Manage the third stage actively with oxytocin 10 IU IM straight after birth, controlled cord traction, and cord clamping no earlier than 1 minute.',
@@ -94,8 +95,7 @@ export const normalLabour: Partial<Topic> = {
       title: 'Admission and Monitoring',
       icon: 'monitoring',
       body: [
-        { heading: 'On admission', text: 'Listen to the fetal heart with a Doppler or Pinard. Routine CTG, clinical pelvimetry, perineal shaving and enema are not recommended (WHO). Dakshata admission checklist: counsel on companion support, early breastfeeding and no pre-lacteal feeds; no oxytocin for unnecessary induction or augmentation; refer for bleeding, high fever, severe headache or blurred vision, or convulsions.', refs: [{ guidelineId: W, locator: 'Recs 11–15' }, { guidelineId: DJ, locator: 'Check-1' }] },
-        { text: 'Observations in the active first stage.', refs: [{ guidelineId: N, locator: '1.8.19–1.8.20' }, { guidelineId: N229, locator: '1.2.9–1.2.10' }, { guidelineId: DJ, locator: 'Partograph job aid' }, { guidelineId: L, locator: 'Sections 3–5' }],
+        { heading: 'Active first stage', text: 'Observations in the active first stage.', refs: [{ guidelineId: N, locator: '1.8.19–1.8.20' }, { guidelineId: N229, locator: '1.2.9–1.2.10' }, { guidelineId: DJ, locator: 'Partograph job aid' }, { guidelineId: L, locator: 'Sections 3–5' }],
           table: {
             columns: ['What', 'NICE', 'Dakshata partograph / WHO LCG'],
             rows: [
@@ -107,6 +107,7 @@ export const normalLabour: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'On admission', text: 'Listen to the fetal heart with a Doppler or Pinard. Routine CTG, clinical pelvimetry, perineal shaving and enema are not recommended (WHO). Dakshata admission checklist: counsel on companion support, early breastfeeding and no pre-lacteal feeds; no oxytocin for unnecessary induction or augmentation; refer for bleeding, high fever, severe headache or blurred vision, or convulsions.', refs: [{ guidelineId: W, locator: 'Recs 11–15' }, { guidelineId: DJ, locator: 'Check-1' }] },
         { text: 'Do a risk assessment every hour and move to obstetric-led care if new risks appear. Continuous CTG is for women with risk factors (see Intrapartum Fetal Monitoring).', refs: [{ guidelineId: N, locator: '1.8.20' }, { guidelineId: W, locator: 'Rec 17' }] },
       ],
     },
@@ -184,6 +185,17 @@ export const normalLabour: Partial<Topic> = {
       id: 'first-stage-care',
       title: 'First Stage: Care',
       icon: 'management',
+      lead: {
+        title: 'Do',
+        refs: [{ guidelineId: W, locator: 'Recs 3, 19–22, 24–25' }, { guidelineId: N, locator: '1.8.17–1.8.18' }, { guidelineId: W, locator: 'Recs 23, 27–32' }, { guidelineId: N, locator: '1.8.39–1.8.40' }],
+        tiles: [
+          { value: 'Companion', label: 'of her choice, throughout' },
+          { value: 'Eat and drink', label: 'Fluids and light food' },
+          { value: 'Move', label: 'Any upright position' },
+          { value: 'Pain relief', label: 'When she asks' },
+          { value: 'No routine', label: 'Amniotomy, antispasmodics or IV fluids to speed labour' },
+        ],
+      },
       body: [
         { heading: 'Do', text: 'Companion of choice throughout. Oral fluids and light food. Mobility and any upright position she likes (not flat on her back). Pain relief on request: epidural, parenteral opioids, relaxation, massage or warm packs.', refs: [{ guidelineId: W, locator: 'Recs 3, 19–22, 24–25' }, { guidelineId: N, locator: '1.8.17–1.8.18' }] },
         { heading: 'Do not', text: 'No routine amniotomy alone, early amniotomy with oxytocin, or the "active management of labour" package to prevent delay; no oxytocin to prevent delay with an epidural; no antispasmodics; no IV fluids to shorten labour; no pain relief given only to prevent delay.', refs: [{ guidelineId: W, locator: 'Recs 23, 27–32' }, { guidelineId: N, locator: '1.8.39–1.8.40' }] },
@@ -218,7 +230,6 @@ export const normalLabour: Partial<Topic> = {
       title: 'Second Stage',
       icon: 'delivery',
       body: [
-        { text: 'Passive second stage: fully dilated without pushing (with an epidural it may last up to 2 h). Active second stage: baby visible, or pushing with full dilatation. Offer a VE every hour in the active second stage.', refs: [{ guidelineId: N, locator: '1.9.1, 1.9.3' }] },
         { text: 'Timings from the start of active pushing (NICE).', refs: [{ guidelineId: N, locator: '1.9.25–1.9.28' }],
           table: {
             columns: ['', 'Reassess (VE, consider amniotomy)', 'Senior review if birth not imminent', 'Birth expected within'],
@@ -228,6 +239,7 @@ export const normalLabour: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Passive second stage: fully dilated without pushing (with an epidural it may last up to 2 h). Active second stage: baby visible, or pushing with full dilatation. Offer a VE every hour in the active second stage.', refs: [{ guidelineId: N, locator: '1.9.1, 1.9.3' }] },
         { text: 'Let her push with her own urge in any position; with an epidural, delaying pushing 1–2 h is reasonable where facilities allow. Use warm compresses and perineal techniques to reduce trauma. No routine or liberal episiotomy; no manual fundal pressure.', refs: [{ guidelineId: W, locator: 'Recs 34–40' }, { guidelineId: N, locator: '1.9.9–1.9.16' }] },
         { text: 'If an episiotomy is needed: mediolateral from the fourchette, usually to the right, at 45–60 degrees to the vertical, with effective analgesia first unless the baby is in acute compromise.', refs: [{ guidelineId: N, locator: '1.9.21–1.9.23' }] },
         { text: 'Oxytocin in a delayed second stage only after obstetric assessment of the baby and exclusion of obstruction; increase no more than every 30 min to 3–4 contractions in 10 min, with obstetric review every 15–30 min. If birth must be expedited, see Assisted Vaginal Birth.', refs: [{ guidelineId: N, locator: '1.9.31–1.9.34' }] },
@@ -237,6 +249,16 @@ export const normalLabour: Partial<Topic> = {
       id: 'third-stage',
       title: 'Third Stage (AMTSL)',
       icon: 'drug',
+      lead: {
+        title: 'Third stage',
+        refs: [{ guidelineId: W, locator: 'Recs 41–42' }, { guidelineId: U, locator: 'pp. 3, 5' }, { guidelineId: U, locator: 'pp. 2–3, 5, 12–13' }, { guidelineId: W, locator: 'Recs 44–46' }, { guidelineId: N, locator: '1.10.14–1.10.15' }, { guidelineId: DJ, locator: 'Normal delivery checklist' }, { guidelineId: N, locator: '1.10.20–1.10.28' }],
+        tiles: [
+          { value: '10 IU IM', label: 'Oxytocin right after birth' },
+          { value: '600 mcg oral', label: 'Misoprostol if no oxytocin' },
+          { value: '1 minute', label: 'Clamp the cord no earlier' },
+          { value: '30 min', label: 'Placenta not out with active management: prolonged' },
+        ],
+      },
       body: [
         { text: 'Give a uterotonic at every birth to prevent PPH (WHO). Oxytocin 10 IU IM immediately after birth, after ruling out another baby, is the uterotonic of choice; do not give it as an IV bolus (MoHFW).', refs: [{ guidelineId: W, locator: 'Recs 41–42' }, { guidelineId: U, locator: 'pp. 3, 5' }] },
         { text: 'No oxytocin or no cold chain (sub-centre, PHC): misoprostol 600 mcg orally. Methylergometrine IM only if neither is available, and never with pre-eclampsia, eclampsia or hypertension.', refs: [{ guidelineId: U, locator: 'pp. 2–3, 5, 12–13' }] },
@@ -250,6 +272,16 @@ export const normalLabour: Partial<Topic> = {
       id: 'newborn',
       title: 'Immediate Newborn Care',
       icon: 'followup',
+      lead: {
+        title: 'First hour',
+        refs: [{ guidelineId: W, locator: 'Recs 47–51' }, { guidelineId: DJ, locator: 'Normal delivery checklist' }],
+        tiles: [
+          { value: 'Dry and warm', label: 'Skin-to-skin in the first hour' },
+          { value: 'Breastfeed', label: 'As soon as stable' },
+          { value: '1 mg IM', label: 'Vitamin K' },
+          { value: '24 h', label: 'Delay the bath' },
+        ],
+      },
       body: [
         { text: 'Dry and keep warm, skin-to-skin on the mother in the first hour, breastfeeding as soon as stable, vitamin K 1 mg IM, bathing delayed at least 24 h (at least 6 h if culturally needed). Do not suction the mouth or nose of a baby born through clear fluid who is breathing.', refs: [{ guidelineId: W, locator: 'Recs 47–51' }, { guidelineId: DJ, locator: 'Normal delivery checklist' }] },
       ],

@@ -14,6 +14,7 @@ const CT = 'cdc-trich-2021';
 
 export const pidVaginalDischarge: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'In India, NACO manages reproductive tract infections syndromically with pre-packaged colour-coded kits: Kit 2 (green) for vaginitis and Kit 6 (yellow) for lower abdominal pain (PID). Treat PID presumptively when a sexually active woman has pelvic pain with cervical motion, uterine or adnexal tenderness and no other cause. Most women can be treated as outpatients; admit for pregnancy, tubo-ovarian abscess, severe illness, a possible surgical emergency or failure of oral treatment, and review at 72 hours. For discharge, separate bacterial vaginosis, candidiasis and trichomoniasis by examination and simple tests; avoid oral fluconazole, tinidazole and secnidazole in pregnancy (CDC). Treat partners for PID and trichomonas, not for BV or candida.',
@@ -62,7 +63,8 @@ export const pidVaginalDischarge: Partial<Topic> = {
       title: 'Vaginal Discharge: Which Infection?',
       icon: 'diagnosis',
       body: [
-        { text: 'NACO: white, curd-like discharge strongly suggests candidiasis; a strawberry cervix suggests trichomoniasis.', refs: [{ guidelineId: NG, locator: 'p.22, Box 2.3' }] },
+        { heading: 'Under the microscope', text: 'What to look for on the slide.', refs: [{ guidelineId: CB, locator: 'Diagnosis' }, { guidelineId: CV, locator: 'Diagnosis' }, { guidelineId: CT, locator: 'Diagnosis' }], update: { date: '2026-12-25', guidelineId: CB }, figure: { src: 'photo-discharge-microscopy.webp', alt: 'Three microscope photos: a vaginal cell covered with bacteria (clue cell), dark branching candida filaments, and a trichomonas with its nucleus and axostyle labelled', caption: 'Clue cell: a vaginal cell covered with bacteria (Gram stain). Candida: branching filaments (Gram stain). Trichomonas: wet mount. Cropped and put side by side; not to the same scale.', credit: [{ text: 'Shanmugam et al., Cureus 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9938849/', licence: 'CC BY 3.0' }, { text: 'Pawar et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13579120/', licence: 'CC BY 4.0' }, { text: 'Hussein et al., Iran J Parasitol 2015', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4662743/', licence: 'CC BY 3.0' }] } },
+        { heading: 'Key points', text: 'NACO: white, curd-like discharge strongly suggests candidiasis; a strawberry cervix suggests trichomoniasis.', refs: [{ guidelineId: NG, locator: 'p.22, Box 2.3' }] },
         {
           text: 'Distinguishing features (CDC).',
           refs: [{ guidelineId: CB, locator: 'Diagnosis' }, { guidelineId: CV, locator: 'Diagnosis' }, { guidelineId: CT, locator: 'Diagnosis' }],
@@ -75,7 +77,6 @@ export const pidVaginalDischarge: Partial<Topic> = {
             ],
           },
         },
-        { heading: 'Under the microscope', text: 'What to look for on the slide.', refs: [{ guidelineId: CB, locator: 'Diagnosis' }, { guidelineId: CV, locator: 'Diagnosis' }, { guidelineId: CT, locator: 'Diagnosis' }], update: { date: '2026-12-25', guidelineId: CB }, figure: { src: 'photo-discharge-microscopy.webp', alt: 'Three microscope photos: a vaginal cell covered with bacteria (clue cell), dark branching candida filaments, and a trichomonas with its nucleus and axostyle labelled', caption: 'Clue cell: a vaginal cell covered with bacteria (Gram stain). Candida: branching filaments (Gram stain). Trichomonas: wet mount. Cropped and put side by side; not to the same scale.', credit: [{ text: 'Shanmugam et al., Cureus 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9938849/', licence: 'CC BY 3.0' }, { text: 'Pawar et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13579120/', licence: 'CC BY 4.0' }, { text: 'Hussein et al., Iran J Parasitol 2015', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4662743/', licence: 'CC BY 3.0' }] } },
         { heading: 'Syndromic kit (NACO)', text: 'Kit 2 (green) for vaginitis: secnidazole 1 g (two tablets) and fluconazole 150 mg (one tablet). Kit 1 (grey) for cervicitis: azithromycin 1 g and cefixime 400 mg, one tablet each.', refs: [{ guidelineId: NK, locator: 'pp.2–4' }] },
         {
           heading: 'Nugent score',
@@ -136,6 +137,16 @@ export const pidVaginalDischarge: Partial<Topic> = {
       id: 'pregnancy',
       title: 'Pregnancy & Breastfeeding',
       icon: 'fetus',
+      lead: {
+        title: 'Safe in pregnancy?',
+        refs: [{ guidelineId: CB, locator: 'Pregnancy' }, { guidelineId: CV, locator: 'Pregnancy' }, { guidelineId: CT, locator: 'Pregnancy; Breastfeeding' }, { guidelineId: NK }],
+        tiles: [
+          { value: 'BV', label: 'Metronidazole or clindamycin' },
+          { value: 'Candida', label: 'Topical azole for 7 days, no oral fluconazole' },
+          { value: 'Trichomonas', label: 'Metronidazole, no tinidazole' },
+          { value: 'Kit 2', label: 'Do not give it' },
+        ],
+      },
       body: [
         { text: 'BV: treat if symptomatic with any recommended regimen, or oral clindamycin or clindamycin ovules; avoid tinidazole and secnidazole. No routine screening of asymptomatic women.', refs: [{ guidelineId: CB, locator: 'Pregnancy' }] },
         { text: 'Candidiasis: topical azole for 7 days only; do not use oral fluconazole.', refs: [{ guidelineId: CV, locator: 'Pregnancy' }] },

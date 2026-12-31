@@ -21,6 +21,7 @@ const N = 'nice-pcos-dev';
 
 export const pcos: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Polycystic ovary syndrome is the commonest endocrine disorder of reproductive-age women. It is diagnosed with the Rotterdam criteria (two of: ovulatory dysfunction, clinical or biochemical hyperandrogenism, polycystic ovarian morphology on ultrasound or raised AMH) after excluding other causes. Indian women develop more hirsutism, insulin resistance and metabolic syndrome than other groups, so FOGSI adds acanthosis nigricans as a supportive feature and screens every woman with an OGTT. Management is lifestyle first, then targeted treatment for the main complaint: COCs for cycles and hirsutism, metformin for metabolic risk, letrozole for ovulation induction, plus lifelong screening for diabetes, cardiovascular risk, endometrial hyperplasia and depression.',
@@ -40,17 +41,6 @@ export const pcos: Partial<Topic> = {
       title: 'Epidemiology & Phenotypes',
       icon: 'epidemiology',
       body: [
-        { text: 'In India, PCOS affects 3.7–22.5% of young women and 9.13–36% of adolescents. The pooled Indian prevalence by Rotterdam criteria is 11.34%. Indian women with PCOS have more hirsutism, infertility, acne and insulin resistance than other ethnic groups, and lower IVF live-birth rates.', refs: [{ guidelineId: F, locator: 'p.7, Table 1' }] },
-        { text: 'Worldwide prevalence by Rotterdam criteria is 10–13%.', refs: [{ guidelineId: I, locator: '1.6.1' }] },
-        { text: 'Between 38% and 88% of women with PCOS are overweight or obese, and 50–90% have insulin resistance (75% of lean and 95% of women with higher BMI on clamp studies).', refs: [{ guidelineId: FF, locator: 'Obesity p.3–5' }] },
-        {
-          text: 'Rotterdam phenotypes and their frequency in one Indian study:',
-          refs: [{ guidelineId: FF, locator: 'Obesity p.4' }],
-          table: {
-            columns: ['Phenotype', 'Features', 'Indian study'],
-            rows: [['A (complete)', 'Hyperandrogenism + ovulatory dysfunction + PCOM', '52.6%'], ['B', 'Hyperandrogenism + ovulatory dysfunction', '11.4%'], ['C', 'Hyperandrogenism + PCOM', '15.1%'], ['D', 'Ovulatory dysfunction + PCOM', '21%']],
-          },
-        },
         {
           heading: 'Why weight and insulin matter',
           text: 'High insulin raises ovarian androgen and lowers SHBG, and free androgen worsens insulin resistance.',
@@ -63,6 +53,17 @@ export const pcos: Partial<Topic> = {
             credit: { text: 'Drawn for ObGynVault. Facts from Speroff 9e, Ch 11.' },
           },
         },
+        { heading: 'Key points', text: 'In India, PCOS affects 3.7–22.5% of young women and 9.13–36% of adolescents. The pooled Indian prevalence by Rotterdam criteria is 11.34%. Indian women with PCOS have more hirsutism, infertility, acne and insulin resistance than other ethnic groups, and lower IVF live-birth rates.', refs: [{ guidelineId: F, locator: 'p.7, Table 1' }] },
+        { text: 'Worldwide prevalence by Rotterdam criteria is 10–13%.', refs: [{ guidelineId: I, locator: '1.6.1' }] },
+        { text: 'Between 38% and 88% of women with PCOS are overweight or obese, and 50–90% have insulin resistance (75% of lean and 95% of women with higher BMI on clamp studies).', refs: [{ guidelineId: FF, locator: 'Obesity p.3–5' }] },
+        {
+          text: 'Rotterdam phenotypes and their frequency in one Indian study:',
+          refs: [{ guidelineId: FF, locator: 'Obesity p.4' }],
+          table: {
+            columns: ['Phenotype', 'Features', 'Indian study'],
+            rows: [['A (complete)', 'Hyperandrogenism + ovulatory dysfunction + PCOM', '52.6%'], ['B', 'Hyperandrogenism + ovulatory dysfunction', '11.4%'], ['C', 'Hyperandrogenism + PCOM', '15.1%'], ['D', 'Ovulatory dysfunction + PCOM', '21%']],
+          },
+        },
       ],
     },
     {
@@ -70,6 +71,8 @@ export const pcos: Partial<Topic> = {
       title: 'Diagnostic Criteria',
       icon: 'diagnosis',
       body: [
+        { heading: 'Polycystic ovary on scan', text: 'Count follicles through the whole ovary, not in one frame.', refs: [{ guidelineId: F, locator: '3.5, 3.7' }, { guidelineId: I, locator: '1.4.4–1.5.6' }], update: { date: '2026-12-25', guidelineId: F }, figure: { src: 'photo-pcom-tvs.webp', alt: 'Three ultrasound frames through one ovary with many small dark follicles, which lie around the edge in the third frame', caption: 'One polycystic ovary, scanned from its end (A) to its centre (C). At the centre the follicles lie around the edge. Cropped to panels A to C.', credit: { text: 'Lujan et al., Reprod Biol Endocrinol 2008', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2503984/', licence: 'CC BY 2.0' } } },
+        { text: 'Do not use ultrasound within 8 years of menarche, and do not use AMH in adolescents.', refs: [{ guidelineId: F, locator: '3.5' }, { guidelineId: I, locator: '1.4.6, 1.5.4' }] },
         { heading: 'Rotterdam criteria (adults)', text: 'Two of three: (1) oligo- or anovulation, (2) clinical and/or biochemical hyperandrogenism, (3) polycystic ovarian morphology on ultrasound or, in adults, raised AMH. Exclude other causes first. Once two criteria are present, the third need not be tested.', refs: [{ guidelineId: F, locator: '3.1' }, { guidelineId: R, locator: '4.1' }, { guidelineId: I, locator: '1.4.9' }, { guidelineId: A }] },
         {
           heading: 'Irregular cycles',
@@ -98,8 +101,6 @@ export const pcos: Partial<Topic> = {
             ],
           },
         },
-        { heading: 'Polycystic ovary on scan', text: 'Count follicles through the whole ovary, not in one frame.', refs: [{ guidelineId: F, locator: '3.5, 3.7' }, { guidelineId: I, locator: '1.4.4–1.5.6' }], update: { date: '2026-12-25', guidelineId: F }, figure: { src: 'photo-pcom-tvs.webp', alt: 'Three ultrasound frames through one ovary with many small dark follicles, which lie around the edge in the third frame', caption: 'One polycystic ovary, scanned from its end (A) to its centre (C). At the centre the follicles lie around the edge. Cropped to panels A to C.', credit: { text: 'Lujan et al., Reprod Biol Endocrinol 2008', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2503984/', licence: 'CC BY 2.0' } } },
-        { text: 'Do not use ultrasound within 8 years of menarche, and do not use AMH in adolescents.', refs: [{ guidelineId: F, locator: '3.5' }, { guidelineId: I, locator: '1.4.6, 1.5.4' }] },
         { heading: 'Adolescents', text: 'Both irregular cycles and hyperandrogenism are needed. Girls with features who do not meet the criteria (for example, hirsutism or acne not responding to treatment, persistent menstrual problems, significant weight gain) are "at risk" and should be reassessed at or before 8 years after menarche.', refs: [{ guidelineId: F, locator: 'p.11' }, { guidelineId: A }] },
         {
           heading: 'Modified Ferriman–Gallwey score',
@@ -166,7 +167,6 @@ export const pcos: Partial<Topic> = {
       title: 'Lifestyle & Weight Management',
       icon: 'lifestyle',
       body: [
-        { text: 'Lifestyle change (healthy eating, physical activity and behavioural strategies) is recommended for every woman with PCOS. FOGSI advises 6 months of lifestyle change as the first step in all women. Benefits occur even without weight loss.', refs: [{ guidelineId: F, locator: '6.1, 8.1 (Grade A)' }, { guidelineId: I, locator: '3.1.1–3.1.5' }, { guidelineId: R, locator: '8.1.1' }] },
         {
           text: 'Targets:',
           refs: [{ guidelineId: F, locator: '6.1–6.4' }, { guidelineId: FF, locator: 'Lifestyle p.4–6' }],
@@ -181,6 +181,7 @@ export const pcos: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Lifestyle change (healthy eating, physical activity and behavioural strategies) is recommended for every woman with PCOS. FOGSI advises 6 months of lifestyle change as the first step in all women. Benefits occur even without weight loss.', refs: [{ guidelineId: F, locator: '6.1, 8.1 (Grade A)' }, { guidelineId: I, locator: '3.1.1–3.1.5' }, { guidelineId: R, locator: '8.1.1' }] },
         { text: 'Lean PCOS (BMI ≤25): maintain weight, focus on resistance exercise and nutrition. Metformin gives no metabolic advantage unless there is glucose intolerance.', refs: [{ guidelineId: FF, locator: 'Lifestyle p.8–9' }] },
         { text: 'Bariatric surgery can be considered for severe obesity when other measures fail (RCOG: BMI ≥40, or ≥35 with a high-risk condition). Avoid pregnancy for about 12 months afterwards.', refs: [{ guidelineId: R, locator: '8.4.1' }, { guidelineId: F, locator: '7.6, 9.4b' }, { guidelineId: FF, locator: 'Obesity p.9–11' }] },
       ],
@@ -222,8 +223,8 @@ export const pcos: Partial<Topic> = {
       title: 'Metformin, Inositol & Anti-obesity Drugs',
       icon: 'drug',
       body: [
-        { heading: 'Metformin', text: 'FOGSI: with lifestyle change for adults with BMI ≥25 (Grade A); in adolescents with BMI ≥25 if lifestyle change fails (Grade B); added to a COC in women with obesity or metabolic problems. AAFP: offer ≥1500 mg/day to women with metabolic abnormalities. RCOG: consider for impaired glucose tolerance not improving with lifestyle change; it is unlicensed for PCOS.', refs: [{ guidelineId: F, locator: '7.1c, 7.2' }, { guidelineId: A }, { guidelineId: R, locator: '8.2' }] },
         {
+          heading: 'Metformin',
           text: 'Metformin dosing as stated by FOGSI:',
           refs: [{ guidelineId: F, locator: 'p.13' }, { guidelineId: FF, locator: 'Obesity p.6–8' }],
           table: {
@@ -231,6 +232,7 @@ export const pcos: Partial<Topic> = {
             rows: [['Start', '500 mg once or twice daily (immediate release)'], ['Titrate', 'Increase by 500 mg each week'], ['Maximum', '2.5 g/day adults, 2 g/day adolescents'], ['Side effects', 'GI upset in up to 30%; monitor vitamin B12 on long-term use'], ['Contraindications', 'Severe renal dysfunction, metabolic acidosis, hypersensitivity']],
           },
         },
+        { text: 'FOGSI: with lifestyle change for adults with BMI ≥25 (Grade A); in adolescents with BMI ≥25 if lifestyle change fails (Grade B); added to a COC in women with obesity or metabolic problems. AAFP: offer ≥1500 mg/day to women with metabolic abnormalities. RCOG: consider for impaired glucose tolerance not improving with lifestyle change; it is unlicensed for PCOS.', refs: [{ guidelineId: F, locator: '7.1c, 7.2' }, { guidelineId: A }, { guidelineId: R, locator: '8.2' }] },
         { heading: 'Inositol', text: 'FOGSI: may improve metabolic markers, androgens and cycles; use when metformin causes severe GI upset. Metformin + myo-inositol beat either alone in Indian studies (e.g. metformin 500 mg + myo-inositol 600 mg; FOGSI documents differ on twice vs three times daily). International guideline: may be considered by preference, benefit limited.', refs: [{ guidelineId: F, locator: '7.5' }, { guidelineId: FF, locator: 'Obesity p.6–10, Lifestyle p.10' }, { guidelineId: I, locator: '4.7 (from summary)' }] },
         { heading: 'Metformin dosing', text: 'Start low and add 500 mg every 1–2 weeks to reduce stomach upset; maximum 2.5 g a day in adults and 2 g in adolescents (International PCOS guideline 2023). FOGSI (ovulation induction): 1500–2000 mg a day, starting at 500 mg a day.', refs: [{ guidelineId: 'eshre-pcos', locator: 'Rec 4.3.4' }, { guidelineId: 'fogsi-coh-pcos-2020', locator: 'p.3 §3C' }], update: { date: '2026-12-02', guidelineId: 'fogsi-coh-pcos-2020' } },
         { heading: 'Anti-obesity drugs', text: 'Liraglutide, semaglutide or orlistat may be considered in adults with higher weight, alongside lifestyle change and with an endocrinologist. FOGSI Focus strongly favours GLP-1 agonists when there is glucose intolerance, diabetes or cardiovascular risk. Use contraception during treatment; do not use them in adolescents.', refs: [{ guidelineId: F, locator: '7.4' }, { guidelineId: FF, locator: 'Obesity p.8–11' }] },
@@ -241,7 +243,6 @@ export const pcos: Partial<Topic> = {
       title: 'Infertility & Ovulation Induction',
       icon: 'fertility',
       body: [
-        { text: 'Before treatment: weight reduction, about 60 minutes of activity a day for up to 3 months, and stopping smoking and alcohol. Counsel on treatment options, success and cost. If LH is three times basal, FOGSI suggests a low-dose COC for at least 2 months first.', refs: [{ guidelineId: F, locator: '9.1–9.3a' }] },
         {
           text: 'Treatment ladder:',
           refs: [{ guidelineId: F, locator: '9.3–9.5' }, { guidelineId: FF, locator: 'Infertility p.3–8' }, { guidelineId: A }, { guidelineId: I, locator: '5.3–5.7 (from summary)' }],
@@ -256,6 +257,7 @@ export const pcos: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Before treatment: weight reduction, about 60 minutes of activity a day for up to 3 months, and stopping smoking and alcohol. Counsel on treatment options, success and cost. If LH is three times basal, FOGSI suggests a low-dose COC for at least 2 months first.', refs: [{ guidelineId: F, locator: '9.1–9.3a' }] },
         { text: 'Add metformin to fertility treatment in women with impaired glucose tolerance, obese women on clomiphene, clomiphene-resistant women and those at high risk of hyperstimulation.', refs: [{ guidelineId: F, locator: '9.3d (Grade A)' }] },
         { heading: 'Letrozole dose (FOGSI)', text: 'Letrozole 2.5–7.5 mg a day for 5 days from day 3; FOGSI also describes a single 20 mg dose on day 3. AAFP: clomiphene 50 mg a day for 5 days, up to 100 mg, for up to 6 cycles.', refs: [{ guidelineId: 'fogsi-coh-pcos-2020', locator: 'p.2' }, { guidelineId: 'acog-pcos-aafp' }], update: { date: '2026-12-02', guidelineId: 'fogsi-coh-pcos-2020' } },
         { text: 'AAFP dosing (from summary, verify): letrozole 2.5 mg/day for 5 days from about day 3, increased to 5 and up to 7.5 mg; clomiphene 50 mg/day for 5 days, maximum 100 mg/day, up to 6 cycles. FOGSI documents give no doses.', refs: [{ guidelineId: A }] },
@@ -266,6 +268,16 @@ export const pcos: Partial<Topic> = {
       id: 'pregnancy',
       title: 'Pregnancy in PCOS',
       icon: 'fetus',
+      lead: {
+        title: 'PCOS and pregnant',
+        refs: [{ guidelineId: F, locator: '8.6' }, { guidelineId: I, locator: '1.9.11, 4.10' }, { guidelineId: I, locator: '1.9.11' }, { guidelineId: R, locator: '6.1.1' }, { guidelineId: FF, locator: 'Infertility p.5' }, { guidelineId: I, locator: '4.11 (from summary)' }],
+        tiles: [
+          { value: 'OGTT', label: 'Before pregnancy or at the first visit' },
+          { value: '24–28 weeks', label: 'OGTT for all' },
+          { value: 'Higher risk', label: 'GDM, hypertension, miscarriage, SGA, preterm birth' },
+          { value: 'Metformin', label: 'Does not prevent GDM or preeclampsia' },
+        ],
+      },
       body: [
         { text: 'Pregnancies in women with PCOS carry higher risks of gestational diabetes, miscarriage, hypertensive disorders, growth restriction (SGA) and preterm birth. Optimise weight and check OGTT and BP before pregnancy.', refs: [{ guidelineId: F, locator: '8.6' }, { guidelineId: I, locator: '1.9.11, 4.10' }] },
         { text: 'Offer an OGTT before pregnancy or at the first antenatal visit, and to all women at 24–28 weeks.', refs: [{ guidelineId: I, locator: '1.9.11' }, { guidelineId: R, locator: '6.1.1' }] },

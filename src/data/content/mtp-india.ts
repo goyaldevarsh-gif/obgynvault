@@ -15,6 +15,7 @@ const WA = 'who-abortion-care';
 
 export const mtpIndia: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-11-28',
   overview:
     'Under the MTP (Amendment) Act and Rules 2021, pregnancy can be terminated up to 20 weeks on the opinion of one registered medical practitioner (RMP), from 20 to 24 weeks for special categories on the opinion of two RMPs, and beyond 24 weeks for substantial fetal abnormality only with Medical Board approval. Medical abortion (mifepristone + misoprostol) is approved up to 9 weeks; vacuum aspiration (MVA/EVA) is used up to 12 weeks. Give antibiotic prophylaxis, analgesia with a paracervical block for aspiration, anti-D 50 µg to Rh-negative women, and start contraception before discharge.',
@@ -85,6 +86,15 @@ export const mtpIndia: Partial<Topic> = {
       id: 'vacuum',
       title: 'Vacuum Aspiration (MVA/EVA, up to 12 Weeks)',
       icon: 'surgery',
+      lead: {
+        title: 'Cannula by gestation',
+        refs: [{ guidelineId: MC, locator: 'p.40' }],
+        tiles: [
+          { value: '4–6 mm', label: '4–6 weeks' },
+          { value: '6–10 mm', label: '7–9 weeks' },
+          { value: '8–12 mm', label: '9–12 weeks' },
+        ],
+      },
       body: [
         { heading: 'Cannula size', text: '4–6 mm at 4–6 weeks; 6–10 mm at 7–9 weeks; 8–12 mm at 9–12 weeks.', refs: [{ guidelineId: MC, locator: 'p.40' }] },
         { heading: 'Cervical priming', text: 'Not mandatory; may be used beyond 9 weeks, especially in nulliparous women and those under 18: misoprostol 400 µg sublingual 1–2 h before, or buccal/vaginal 2–3 h before; if misoprostol cannot be used, 15-methyl PGF2α 250 µg IM 45 min before.', refs: [{ guidelineId: MC, locator: 'p.41' }] },

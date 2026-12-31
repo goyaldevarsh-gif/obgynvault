@@ -18,6 +18,7 @@ const AT = 'acog-pb-197';
 
 export const vteInPregnancy: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Pregnancy and the first 6 weeks after birth carry an increased risk of venous thromboembolism, and VTE remains a leading direct cause of maternal death (9.3% of US maternal deaths). Every woman should have a documented risk assessment at booking, on any admission, and again after birth. Prophylaxis with low-molecular-weight heparin (LMWH) is dosed by weight and started antenatally or postnatally according to the risk score. When DVT or PE is suspected, start treatment-dose LMWH straight away and confirm with compression duplex ultrasound, or with chest X-ray and V/Q scan or CTPA for PE; D-dimer is not used. Treatment continues for the rest of pregnancy and at least 6 weeks after birth. Warfarin and DOACs are avoided in pregnancy.',
@@ -36,8 +37,6 @@ export const vteInPregnancy: Partial<Topic> = {
       title: 'Risk Assessment (RCOG Score)',
       icon: 'risk',
       body: [
-        { text: 'RCOG interim statement (September 2026): until the full revised GTG 37a (expected spring 2027), RCOG aligns with the NHS England Maternal Care Bundle: a revised risk assessment, updated weight-based LMWH doses, and LMWH offered throughout pregnancy and for 6 weeks after birth when BMI is 50 kg/m² or more. The bundle\'s early-pregnancy doses are enoxaparin 40 mg under 100 kg and 60 mg over 100 kg; offer LMWH within 72 hours to high-risk women (previous VTE, hyperemesis with dehydration or immobility, BMI over 50). The 2015 score below is unchanged until the full statement is read.', refs: [{ guidelineId: 'rcog-vte-interim-2026' }, { guidelineId: 'nhse-maternal-care-bundle', locator: 'Element 1' }], update: { date: '2026-12-04', guidelineId: 'rcog-vte-interim-2026' } },
-        { text: 'Score every woman at booking, at any admission, and again after birth, miscarriage or termination (NICE: within 6 hours) and whenever her condition changes.', refs: [{ guidelineId: R, locator: 'App. III' }, { guidelineId: N, locator: '1.1.10' }] },
         {
           text: 'Pre-existing risk factors:',
           refs: [{ guidelineId: R, locator: 'Appendix III' }],
@@ -58,6 +57,8 @@ export const vteInPregnancy: Partial<Topic> = {
             ],
           },
         },
+        { text: 'RCOG interim statement (September 2026): until the full revised GTG 37a (expected spring 2027), RCOG aligns with the NHS England Maternal Care Bundle: a revised risk assessment, updated weight-based LMWH doses, and LMWH offered throughout pregnancy and for 6 weeks after birth when BMI is 50 kg/m² or more. The bundle\'s early-pregnancy doses are enoxaparin 40 mg under 100 kg and 60 mg over 100 kg; offer LMWH within 72 hours to high-risk women (previous VTE, hyperemesis with dehydration or immobility, BMI over 50). The 2015 score below is unchanged until the full statement is read.', refs: [{ guidelineId: 'rcog-vte-interim-2026' }, { guidelineId: 'nhse-maternal-care-bundle', locator: 'Element 1' }], update: { date: '2026-12-04', guidelineId: 'rcog-vte-interim-2026' } },
+        { text: 'Score every woman at booking, at any admission, and again after birth, miscarriage or termination (NICE: within 6 hours) and whenever her condition changes.', refs: [{ guidelineId: R, locator: 'App. III' }, { guidelineId: N, locator: '1.1.10' }] },
         {
           text: 'Obstetric risk factors:',
           refs: [{ guidelineId: R, locator: 'Appendix III' }],
@@ -147,7 +148,6 @@ export const vteInPregnancy: Partial<Topic> = {
       title: 'Thrombophilia (ACOG)',
       icon: 'lab',
       body: [
-        { text: 'Low-risk thrombophilias: heterozygous factor V Leiden, heterozygous prothrombin G20210A, protein C or protein S deficiency. High-risk: homozygous factor V Leiden or prothrombin G20210A, compound heterozygous for both, or antithrombin deficiency.', refs: [{ guidelineId: AT, locator: 'Table 3 footnotes' }] },
         {
           text: 'ACOG anticoagulation by thrombophilia and history:',
           refs: [{ guidelineId: AT, locator: 'Table 3' }],
@@ -164,6 +164,7 @@ export const vteInPregnancy: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Low-risk thrombophilias: heterozygous factor V Leiden, heterozygous prothrombin G20210A, protein C or protein S deficiency. High-risk: homozygous factor V Leiden or prothrombin G20210A, compound heterozygous for both, or antithrombin deficiency.', refs: [{ guidelineId: AT, locator: 'Table 3 footnotes' }] },
         { text: 'Do not screen for thrombophilia before starting treatment for an acute VTE; test after anticoagulation stops, and only if the result would change management.', refs: [{ guidelineId: RB, locator: '5, 12' }] },
         {
           heading: 'Clot risk in pregnancy by thrombophilia',
@@ -262,10 +263,8 @@ export const vteInPregnancy: Partial<Topic> = {
       title: 'Diagnosing DVT & PE',
       icon: 'diagnosis',
       body: [
-        { text: 'Start treatment-dose LMWH as soon as VTE is suspected, unless strongly contraindicated, and continue until objective testing excludes it. Take FBC, coagulation screen, U&E and LFTs first.', refs: [{ guidelineId: RB, locator: '5, 6.1' }] },
-        { heading: 'Suspected DVT', text: 'Compression duplex ultrasound of the proximal veins. If negative but suspicion remains high, stop anticoagulation and repeat the scan on days 3 and 7. For suspected iliac vein thrombosis consider Doppler, MR venography or contrast venography.', refs: [{ guidelineId: RB, locator: '4.1' }, { guidelineId: A, locator: 'Level A' }] },
-        { heading: 'Suspected PE', text: 'ECG and chest X-ray first. If there are leg symptoms or signs, do compression duplex; a positive scan confirms VTE. If not, do a V/Q scan or CTPA, choosing CTPA if the chest X-ray is abnormal.', refs: [{ guidelineId: RB, locator: '4.2' }] },
         {
+          heading: 'CTPA or V/Q scan?',
           text: 'Radiation trade-off to discuss with the woman:',
           refs: [{ guidelineId: RB, locator: '4.2' }],
           table: {
@@ -276,7 +275,10 @@ export const vteInPregnancy: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Suspected PE', text: 'ECG and chest X-ray first. If there are leg symptoms or signs, do compression duplex; a positive scan confirms VTE. If not, do a V/Q scan or CTPA, choosing CTPA if the chest X-ray is abnormal.', refs: [{ guidelineId: RB, locator: '4.2' }] },
         { text: 'D-dimer should not be used to investigate acute VTE in pregnancy, and pretest probability scores are not validated in pregnancy.', refs: [{ guidelineId: RB, locator: '4.3–4.4' }] },
+        { heading: 'Key points', text: 'Start treatment-dose LMWH as soon as VTE is suspected, unless strongly contraindicated, and continue until objective testing excludes it. Take FBC, coagulation screen, U&E and LFTs first.', refs: [{ guidelineId: RB, locator: '5, 6.1' }] },
+        { heading: 'Suspected DVT', text: 'Compression duplex ultrasound of the proximal veins. If negative but suspicion remains high, stop anticoagulation and repeat the scan on days 3 and 7. For suspected iliac vein thrombosis consider Doppler, MR venography or contrast venography.', refs: [{ guidelineId: RB, locator: '4.1' }, { guidelineId: A, locator: 'Level A' }] },
       ],
     },
     {
@@ -337,6 +339,15 @@ export const vteInPregnancy: Partial<Topic> = {
       id: 'mechanical',
       title: 'Mechanical Prophylaxis',
       icon: 'prevention',
+      lead: {
+        title: 'Who gets what',
+        refs: [{ guidelineId: A, locator: 'Level C' }, { guidelineId: AT, locator: 'Intrapartum' }, { guidelineId: N, locator: '1.16.6' }, { guidelineId: R, locator: '9' }],
+        tiles: [
+          { value: 'Compression device', label: 'Before caesarean if not on anticoagulation (ACOG)' },
+          { value: 'Stockings', label: '14–15 mmHg at the calf if LMWH cannot be used (RCOG)' },
+          { value: 'Over 4 hours', label: 'Stockings for long travel (RCOG)' },
+        ],
+      },
       body: [
         { text: 'ACOG: pneumatic compression devices before caesarean for all women not already on anticoagulation, and for women with thrombophilia in labour until fully mobile.', refs: [{ guidelineId: A, locator: 'Level C' }, { guidelineId: AT, locator: 'Intrapartum' }] },
         { text: 'NICE: intermittent pneumatic compression first line when mechanical prophylaxis is used after caesarean; stockings if IPC is contraindicated. Continue until mobility is normal or discharge.', refs: [{ guidelineId: N, locator: '1.16.6' }] },
@@ -347,6 +358,16 @@ export const vteInPregnancy: Partial<Topic> = {
       id: 'postnatal',
       title: 'Postnatal Care & Breastfeeding',
       icon: 'followup',
+      lead: {
+        title: 'After a clot in pregnancy',
+        refs: [{ guidelineId: RB, locator: '10' }, { guidelineId: AT, locator: 'Warfarin' }, { guidelineId: A, locator: 'Level B' }, { guidelineId: R, locator: '8.8' }, { guidelineId: AT, locator: 'DOACs' }],
+        tiles: [
+          { value: 'Day 5', label: 'No warfarin before this' },
+          { value: 'INR above 2.0', label: 'for 24 hours, then stop heparin (RCOG)' },
+          { value: 'Safe to breastfeed', label: 'Heparin and warfarin' },
+          { value: 'Avoid', label: 'DOACs when breastfeeding' },
+        ],
+      },
       body: [
         { text: 'After treatment for VTE the woman may choose LMWH or warfarin postnatally. Do not start warfarin before day 5; check INR daily and continue heparin until INR is above 2.0 for 24 hours (RCOG). ACOG overlaps until INR is 2.0–3.0 on two consecutive days.', refs: [{ guidelineId: RB, locator: '10' }, { guidelineId: AT, locator: 'Warfarin' }] },
         { text: 'Heparins and warfarin do not accumulate in breast milk and do not anticoagulate the baby. DOACs: RCOG says not currently recommended in breastfeeding; ACOG says avoid in lactation.', refs: [{ guidelineId: A, locator: 'Level B' }, { guidelineId: R, locator: '8.8' }, { guidelineId: AT, locator: 'DOACs' }] },
@@ -357,6 +378,15 @@ export const vteInPregnancy: Partial<Topic> = {
       id: 'epidemiology',
       title: 'Background: Burden',
       icon: 'epidemiology',
+      lead: {
+        title: 'Why it matters',
+        refs: [{ guidelineId: A, locator: 'Summary' }, { guidelineId: R, locator: '7.4' }],
+        tiles: [
+          { value: '80%', label: 'of pregnancy clots are venous' },
+          { value: '9.3%', label: 'of US maternal deaths' },
+          { value: 'Twice the risk', label: 'Emergency compared with elective caesarean' },
+        ],
+      },
       body: [
         { text: 'About 80% of thromboembolic events in pregnancy are venous. VTE accounts for 9.3% of maternal deaths in the US.', refs: [{ guidelineId: A, locator: 'Summary' }] },
         { text: 'Emergency caesarean section carries roughly twice the VTE risk of elective caesarean.', refs: [{ guidelineId: R, locator: '7.4' }] },

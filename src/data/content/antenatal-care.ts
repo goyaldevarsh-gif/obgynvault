@@ -22,6 +22,7 @@ const IS = 'isuog-11-14-2023';
 
 export const antenatalCare: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Routine antenatal care aims to keep a low-risk pregnancy healthy and to pick out women who need specialist care. Indian national guidance asks for at least four visits (first within 12 weeks), plus a doctor checkup under PMSMA on the 9th of every month; WHO recommends at least eight contacts and NICE ten for a first pregnancy. At booking, check Hb, blood group and Rh, urine, HIV, syphilis and hepatitis B, and screen for GDM (DIPSI in India). Every woman should get folic acid early, iron-folic acid from the second trimester, calcium, and two doses of Td (or one booster). At each visit check weight, BP, urine protein, fundal height and fetal heart, and teach the danger signs. Indian, WHO, UK and US advice differs on number of visits, scans, supplement doses and fetal movement counting; these differences are shown side by side below.',
@@ -129,6 +130,15 @@ export const antenatalCare: Partial<Topic> = {
       id: 'gdm',
       title: 'GDM Screening',
       icon: 'screening',
+      lead: {
+        title: 'When to test',
+        refs: [{ guidelineId: I }, { guidelineId: P }, { guidelineId: N, locator: '1.2.21–1.2.22' }],
+        tiles: [
+          { value: 'First visit', label: 'India: DIPSI test' },
+          { value: 'After 24 weeks', label: 'India: repeat, at least 4 weeks after the first' },
+          { value: '24+0–28+0 weeks', label: 'NICE: OGTT only if at risk' },
+        ],
+      },
       body: [
         { text: 'India: ICMR uses the DIPSI test at the first visit and repeats it after 24 weeks (at least 4 weeks after the first test). PMSMA lists GDM screening with OGTT. See the GDM topic for the 75 g test and cut-offs.', refs: [{ guidelineId: I }, { guidelineId: P }] },
         { text: 'NICE: assess risk factors at booking and offer an OGTT at 24+0–28+0 weeks only to women at risk.', refs: [{ guidelineId: N, locator: '1.2.21–1.2.22' }] },
@@ -216,6 +226,16 @@ export const antenatalCare: Partial<Topic> = {
       id: 'vaccines',
       title: 'Vaccines',
       icon: 'injection',
+      lead: {
+        title: 'Vaccines at a glance',
+        refs: [{ guidelineId: I }, { guidelineId: M }, { guidelineId: MO }, { guidelineId: N, locator: '1.3.8' }, { guidelineId: US }],
+        tiles: [
+          { value: 'Td, two doses', label: 'First visit, then at least 4 weeks later (ICMR)' },
+          { value: 'Td, one booster', label: 'If vaccinated in a pregnancy in the last 3 years' },
+          { value: 'Influenza, pertussis, RSV', label: 'Discuss (NICE)' },
+          { value: 'From 27 weeks', label: 'Tdap in US practice' },
+        ],
+      },
       body: [
         { text: 'India (ICMR 2025): Td first dose at the first visit and a second at least 4 weeks later; a single booster if vaccinated in a pregnancy within the last 3 years. Older MoHFW documents use TT on the same schedule, ideally completing at least a month before the due date.', refs: [{ guidelineId: I }, { guidelineId: M }, { guidelineId: MO }] },
         { text: 'WHO: tetanus toxoid for all pregnant women who need it.', refs: [{ guidelineId: W, locator: 'C.5' }] },
@@ -228,11 +248,6 @@ export const antenatalCare: Partial<Topic> = {
       title: 'At Every Visit',
       icon: 'monitoring',
       body: [
-        { heading: 'Weight', text: 'MoHFW: total gain about 9–11 kg, roughly 2 kg a month after the first trimester. Less than 2 kg a month suggests poor intake; more than 3 kg in a month, think of pre-eclampsia, twins or diabetes. US targets vary by pre-pregnancy BMI (e.g. 11–16 kg if normal BMI).', refs: [{ guidelineId: M }, { guidelineId: US }] },
-        { heading: 'Blood pressure', text: 'Hypertension is ≥140 and/or ≥90 mmHg on two readings at least 4 hours apart (MoHFW; ICMR says 6 hours). Diastolic above 110 is a danger sign. NICE: refer the same day at 160/110 or higher.', refs: [{ guidelineId: M }, { guidelineId: I }, { guidelineId: N, locator: '1.2.27' }] },
-        { heading: 'Urine', text: 'Dipstick for protein at every visit.', refs: [{ guidelineId: N, locator: '1.2.28' }, { guidelineId: M }] },
-        { heading: 'Fundal height', text: 'After 24 weeks fundal height in cm roughly equals gestational weeks; refer for a gap of 3 cm or more or no growth (MoHFW), or more than 4 weeks (ICMR). NICE: measure at each visit after 24 weeks and plot on a chart; scan if large or small.', refs: [{ guidelineId: M }, { guidelineId: I }, { guidelineId: N, locator: '1.2.30–1.2.32' }] },
-        { heading: 'Fetus', text: 'Fetal heart rate 120–160 is normal. Check the lie from 32 weeks and refer any non-cephalic presentation to an FRU.', refs: [{ guidelineId: M }] },
         {
           heading: 'Weight gain by BMI',
           text: 'US targets for one baby, converted from pounds. Indian programmes use about 9–11 kg overall.',
@@ -249,12 +264,27 @@ export const antenatalCare: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Weight', text: 'MoHFW: total gain about 9–11 kg, roughly 2 kg a month after the first trimester. Less than 2 kg a month suggests poor intake; more than 3 kg in a month, think of pre-eclampsia, twins or diabetes. US targets vary by pre-pregnancy BMI (e.g. 11–16 kg if normal BMI).', refs: [{ guidelineId: M }, { guidelineId: US }] },
+        { heading: 'Blood pressure', text: 'Hypertension is ≥140 and/or ≥90 mmHg on two readings at least 4 hours apart (MoHFW; ICMR says 6 hours). Diastolic above 110 is a danger sign. NICE: refer the same day at 160/110 or higher.', refs: [{ guidelineId: M }, { guidelineId: I }, { guidelineId: N, locator: '1.2.27' }] },
+        { heading: 'Urine', text: 'Dipstick for protein at every visit.', refs: [{ guidelineId: N, locator: '1.2.28' }, { guidelineId: M }] },
+        { heading: 'Fundal height', text: 'After 24 weeks fundal height in cm roughly equals gestational weeks; refer for a gap of 3 cm or more or no growth (MoHFW), or more than 4 weeks (ICMR). NICE: measure at each visit after 24 weeks and plot on a chart; scan if large or small.', refs: [{ guidelineId: M }, { guidelineId: I }, { guidelineId: N, locator: '1.2.30–1.2.32' }] },
+        { heading: 'Fetus', text: 'Fetal heart rate 120–160 is normal. Check the lie from 32 weeks and refer any non-cephalic presentation to an FRU.', refs: [{ guidelineId: M }] },
       ],
     },
     {
       id: 'fetal-movements',
       title: 'Fetal Movements',
       icon: 'fetus',
+      lead: {
+        title: 'When to act',
+        refs: [{ guidelineId: M }, { guidelineId: I }, { guidelineId: N, locator: '1.2.34, 1.3.25–1.3.26' }],
+        tiles: [
+          { value: 'Under 10', label: 'movements in total: refer (MoHFW count, 1 hour three times a day)' },
+          { value: 'After 28 weeks', label: 'Report reduced or absent movements (ICMR)' },
+          { value: 'From 24 weeks', label: 'Ask at each contact, no formal counting (NICE)' },
+          { value: 'Not on her back', label: 'when going to sleep after 28 weeks (NICE)' },
+        ],
+      },
       body: [
         { text: 'MoHFW: movements start at about 18–22 weeks. Count lying on the left side for 1 hour, three times a day after meals; refer if the total is under 10.', refs: [{ guidelineId: M }] },
         { text: 'ICMR: report reduced or absent movements after 28 weeks.', refs: [{ guidelineId: I }] },
@@ -266,6 +296,14 @@ export const antenatalCare: Partial<Topic> = {
       id: 'prevention',
       title: 'Aspirin & Anti-D',
       icon: 'prevention',
+      lead: {
+        title: 'Two things not to miss',
+        refs: [{ guidelineId: N, locator: '1.2.23' }, { guidelineId: US }, { guidelineId: N, locator: '1.2.16' }],
+        tiles: [
+          { value: 'At booking', label: 'Assess pre-eclampsia risk; aspirin if at risk' },
+          { value: '28 weeks', label: 'Routine anti-D if RhD-negative (NICE)' },
+        ],
+      },
       body: [
         { text: 'Assess pre-eclampsia risk at booking and offer aspirin to women at risk (see the Pre-eclampsia topic for dose and risk factors). US practice uses 81 mg daily from 12–16 weeks.', refs: [{ guidelineId: N, locator: '1.2.23' }, { guidelineId: US }] },
         { text: 'Routine antenatal anti-D prophylaxis at 28 weeks for RhD-negative women (NICE; US 300 µg). The Indian documents reviewed test Rh status but do not state routine anti-D; see the Rh Isoimmunisation topic.', refs: [{ guidelineId: N, locator: '1.2.16' }, { guidelineId: US }] },
@@ -276,9 +314,6 @@ export const antenatalCare: Partial<Topic> = {
       title: 'Lifestyle & Common Symptoms',
       icon: 'lifestyle',
       body: [
-        { text: 'Alcohol: no known safe level; avoid. Ask about alcohol and tobacco (including second-hand smoke) at every visit and support quitting.', refs: [{ guidelineId: N, locator: '1.3.9–1.3.10' }, { guidelineId: W, locator: 'B.1.5–B.1.6' }] },
-        { text: 'Healthy diet and physical activity; about 30 minutes of moderate activity on 5 days a week (US).', refs: [{ guidelineId: W, locator: 'A.1.1' }, { guidelineId: N, locator: '1.3.9' }, { guidelineId: US }] },
-        { text: 'Air travel is generally safe up to 36 weeks; long flights raise VTE risk (US).', refs: [{ guidelineId: US }] },
         {
           text: 'Common symptoms (WHO):',
           refs: [{ guidelineId: W, locator: 'D.1–D.6' }],
@@ -294,12 +329,25 @@ export const antenatalCare: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Alcohol: no known safe level; avoid. Ask about alcohol and tobacco (including second-hand smoke) at every visit and support quitting.', refs: [{ guidelineId: N, locator: '1.3.9–1.3.10' }, { guidelineId: W, locator: 'B.1.5–B.1.6' }] },
+        { text: 'Healthy diet and physical activity; about 30 minutes of moderate activity on 5 days a week (US).', refs: [{ guidelineId: W, locator: 'A.1.1' }, { guidelineId: N, locator: '1.3.9' }, { guidelineId: US }] },
+        { text: 'Air travel is generally safe up to 36 weeks; long flights raise VTE risk (US).', refs: [{ guidelineId: US }] },
       ],
     },
     {
       id: 'birth-plan',
       title: 'Birth Preparedness & Danger Signs',
       icon: 'emergency',
+      lead: {
+        title: 'Plan with the family',
+        refs: [{ guidelineId: M }, { guidelineId: MO }, { guidelineId: N, locator: '1.3.15–1.3.17' }, { guidelineId: W }],
+        tiles: [
+          { value: 'Where and who', label: 'Place of delivery and skilled attendant' },
+          { value: 'Transport', label: 'and money ready' },
+          { value: '28 weeks', label: 'Discuss labour and birth preferences (NICE)' },
+          { value: '41 weeks', label: 'Return if not delivered (WHO)' },
+        ],
+      },
       body: [
         { text: 'Make a micro birth plan with the family: early registration, the place of delivery and the skilled person who will conduct it, transport and money.', refs: [{ guidelineId: M }, { guidelineId: MO }] },
         { text: 'NICE: from 28 weeks discuss labour and birth preferences; from 38 weeks discuss options for prolonged pregnancy. WHO: return at 41 weeks if not delivered.', refs: [{ guidelineId: N, locator: '1.3.15–1.3.17' }, { guidelineId: W }] },

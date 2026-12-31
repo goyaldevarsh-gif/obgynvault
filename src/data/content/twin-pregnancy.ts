@@ -16,6 +16,7 @@ const A = 'acog-pb234-aafp';
 
 export const twinPregnancy: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Management of a twin pregnancy hinges on chorionicity, which must be determined on the first-trimester scan (before 13+6 weeks) together with amnionicity; if unsure, manage as monochorionic. Date from the larger twin. Dichorionic twins are scanned about every 4 weeks from 20 weeks; monochorionic twins every 2 weeks from 16 weeks to detect twin-to-twin transfusion (TTTS), selective growth restriction and, per ISUOG, TAPS. Offer low-dose aspirin where risk factors exist, screen for anaemia, and avoid routine bed rest, cerclage, pessary, oral tocolytics or IM progesterone; NICE now offers vaginal progesterone if the cervix is 25 mm or less. Plan birth at 37 weeks for uncomplicated DCDA, 36 weeks for MCDA and 32–34 weeks by caesarean for MCMA. Vaginal birth is reasonable when the first twin is cephalic; offer caesarean if it is not. Labour needs continuous monitoring of both twins.',
@@ -36,11 +37,11 @@ export const twinPregnancy: Partial<Topic> = {
       title: 'First Trimester: Chorionicity & Dating',
       icon: 'diagnosis',
       body: [
-        { text: 'Determine chorionicity before 13+6 weeks from the number of placental masses, membrane thickness and the lambda or T sign, and amnionicity at the same scan. Keep an image in the records.', refs: [{ guidelineId: F, locator: 'p.4' }, { guidelineId: N, locator: '1.1.1, 1.1.3' }, { guidelineId: I, locator: 'Chorionicity (Grade D, GPP)' }] },
+        { heading: 'Lambda vs T sign', text: 'Thick membrane with a triangle of placenta at its base (lambda) means dichorionic; a thin membrane meeting the placenta at a right angle (T) means monochorionic diamniotic.', refs: [{ guidelineId: F, locator: 'p.4' }, { guidelineId: N, locator: '1.1.3' }], figure: { src: 'fig-twin-chorionicity.webp', alt: 'Ultrasound schematics: dichorionic twins with a lambda sign and monochorionic diamniotic twins with a T sign', caption: 'Assign chorionicity before 13+6 weeks and keep an image in the records.' } },
+        { heading: 'Key points', text: 'Determine chorionicity before 13+6 weeks from the number of placental masses, membrane thickness and the lambda or T sign, and amnionicity at the same scan. Keep an image in the records.', refs: [{ guidelineId: F, locator: 'p.4' }, { guidelineId: N, locator: '1.1.1, 1.1.3' }, { guidelineId: I, locator: 'Chorionicity (Grade D, GPP)' }] },
         { text: 'If chorionicity cannot be determined: transvaginal scan, then a tertiary second opinion; if still unclear, manage as monochorionic. Do not use 3D ultrasound to determine chorionicity.', refs: [{ guidelineId: N, locator: '1.1.7, 1.1.11–1.1.12' }, { guidelineId: I }] },
         { text: 'Date when CRL is 45–84 mm using the larger twin (to avoid dating from a twin with early growth pathology); after 14 weeks use the larger head circumference.', refs: [{ guidelineId: N, locator: '1.1.2' }, { guidelineId: F, locator: 'p.4' }, { guidelineId: I, locator: 'Dating (Grade C–D)' }] },
         { text: 'Label the twins with a reliable, consistent strategy. Refer MCMA twins to a tertiary centre.', refs: [{ guidelineId: I, locator: 'GPP' }] },
-        { heading: 'Lambda vs T sign', text: 'Thick membrane with a triangle of placenta at its base (lambda) means dichorionic; a thin membrane meeting the placenta at a right angle (T) means monochorionic diamniotic.', refs: [{ guidelineId: F, locator: 'p.4' }, { guidelineId: N, locator: '1.1.3' }], figure: { src: 'fig-twin-chorionicity.webp', alt: 'Ultrasound schematics: dichorionic twins with a lambda sign and monochorionic diamniotic twins with a T sign', caption: 'Assign chorionicity before 13+6 weeks and keep an image in the records.' } },
         {
           heading: 'Why chorionicity varies',
           text: 'The timing of the split decides how much identical twins share, and so the risk.',
@@ -102,6 +103,13 @@ export const twinPregnancy: Partial<Topic> = {
       title: 'Monochorionic Complications',
       icon: 'fetus',
       body: [
+        {
+          heading: 'Selective FGR types',
+          text: 'Growth-restricted twin (EFW below the 10th centile with discordance): type by umbilical artery flow in the smaller twin.',
+          refs: [{ guidelineId: 'isuog-twins-2025', locator: 'Figure 4' }],
+          update: { date: '2026-12-25', guidelineId: 'isuog-twins-2025' },
+          figure: { src: 'fig-sfgr-gratacos.svg', dark: 'fig-sfgr-gratacos.dark.svg', alt: 'Three umbilical artery waveforms: type I end-diastolic flow present, type II absent or reversed, type III intermittent', caption: 'Schematic waveforms.', credit: { text: 'ISUOG 2025; drawn for ObGynVault' } },
+        },
         { heading: 'TTTS', text: 'Scan every 2 weeks from 16 weeks until birth, measuring the deepest vertical pocket in each sac. Weekly if the difference is 4 cm or more. Refer if under 2 cm in one sac and over 8 cm (before 20+0 weeks) or over 10 cm (from 20+0 weeks) in the other.', refs: [{ guidelineId: N, locator: '1.4.25–1.4.29' }, { guidelineId: I, locator: 'TTTS' }] },
         { text: 'ISUOG: stage with Quintero; laser ablation for stages II–IV (Grade A).', refs: [{ guidelineId: I, locator: 'TTTS' }] },
         { heading: 'TAPS', text: 'ISUOG: record MCA-PSV from 20 weeks in all MC twins to screen for TAPS (donor ≥1.5 MoM and recipient ≤0.8 MoM, or delta ≥1.0 MoM). NICE does not recommend routine screening: weekly MCA-PSV from 16 weeks only after treated TTTS or with sFGR, and seek advice immediately if advanced TAPS is suspected. FOGSI: refer suspected TAPS to tertiary care.', refs: [{ guidelineId: I, locator: 'TAPS' }, { guidelineId: N, locator: '1.4.37–1.4.38' }, { guidelineId: F, locator: 'p.8' }] },
@@ -113,13 +121,6 @@ export const twinPregnancy: Partial<Topic> = {
           refs: [{ guidelineId: 'isuog-twins-2025', locator: 'Table 1' }],
           update: { date: '2026-12-25', guidelineId: 'isuog-twins-2025' },
           table: { columns: ['Stage', 'Finding'], rows: [['I', 'Donor pocket 2 cm or less, recipient pocket 8 cm or more'], ['II', 'Donor bladder not seen'], ['III', 'Critical Doppler in either twin: UA absent or reversed, DV reversed a-wave, or pulsatile umbilical vein'], ['IV', 'Hydrops in one or both'], ['V', 'Death of one or both']] },
-        },
-        {
-          heading: 'Selective FGR types',
-          text: 'Growth-restricted twin (EFW below the 10th centile with discordance): type by umbilical artery flow in the smaller twin.',
-          refs: [{ guidelineId: 'isuog-twins-2025', locator: 'Figure 4' }],
-          update: { date: '2026-12-25', guidelineId: 'isuog-twins-2025' },
-          figure: { src: 'fig-sfgr-gratacos.svg', dark: 'fig-sfgr-gratacos.dark.svg', alt: 'Three umbilical artery waveforms: type I end-diastolic flow present, type II absent or reversed, type III intermittent', caption: 'Schematic waveforms.', credit: { text: 'ISUOG 2025; drawn for ObGynVault' } },
         },
         {
           heading: 'TAPS stages',
@@ -143,6 +144,16 @@ export const twinPregnancy: Partial<Topic> = {
       id: 'preterm',
       title: 'Preterm Birth Prevention',
       icon: 'prevention',
+      lead: {
+        title: 'Preterm birth in twins',
+        refs: [{ guidelineId: N, locator: '1.9.1, 1.4.14–1.4.15' }, { guidelineId: N, locator: '1.5.5–1.5.6' }, { guidelineId: F, locator: 'p.8' }, { guidelineId: A }, { guidelineId: N, locator: '1.5.2–1.5.3' }, { guidelineId: I, locator: 'Cervical length' }],
+        tiles: [
+          { value: '60%', label: 'Born before 37 weeks' },
+          { value: '16–20 weeks', label: 'One cervical length scan (NICE)' },
+          { value: '25 mm or less', label: 'Vaginal progesterone 200 mg at night' },
+          { value: 'Do not offer', label: 'Bed rest, routine cerclage, pessary, IM progesterone' },
+        ],
+      },
       body: [
         { text: 'About 60% of twins are born spontaneously before 37 weeks. Do not use fetal fibronectin alone or home uterine activity monitoring to predict preterm birth.', refs: [{ guidelineId: N, locator: '1.9.1, 1.4.14–1.4.15' }] },
         { text: 'Do not routinely offer bed rest, cervical cerclage, Arabin pessary or oral tocolytics, alone or combined. Do not offer IM progesterone.', refs: [{ guidelineId: N, locator: '1.5.5–1.5.6' }, { guidelineId: F, locator: 'p.8' }, { guidelineId: A }] },
@@ -176,6 +187,16 @@ export const twinPregnancy: Partial<Topic> = {
       id: 'intrapartum',
       title: 'Intrapartum Management',
       icon: 'management',
+      lead: {
+        title: 'In labour',
+        refs: [{ guidelineId: N, locator: '1.11.3–1.11.14' }, { guidelineId: F, locator: 'p.11 (Grade A)' }, { guidelineId: N, locator: '1.12.2' }, { guidelineId: F, locator: 'p.11–12' }, { guidelineId: N, locator: '1.11.19–1.11.20' }, { guidelineId: F, locator: 'p.12' }],
+        tiles: [
+          { value: 'Continuous CTG', label: 'Both twins, over 26 weeks' },
+          { value: 'Epidural', label: 'Offer it' },
+          { value: '20 minutes', label: 'Twin 2 CTG abnormal and no birth by then: discuss caesarean' },
+          { value: 'Third stage', label: 'Active: higher PPH risk' },
+        ],
+      },
       body: [
         { text: 'Continuous CTG of both twins in established labour over 26 weeks; do not use intermittent auscultation. Portable ultrasound at the start of labour to confirm presentation. Fetal scalp electrode on twin 1 only after 34 weeks.', refs: [{ guidelineId: N, locator: '1.11.3–1.11.14' }, { guidelineId: F, locator: 'p.11 (Grade A)' }] },
         { text: 'Offer an epidural.', refs: [{ guidelineId: N, locator: '1.12.2' }] },

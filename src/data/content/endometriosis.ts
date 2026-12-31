@@ -16,6 +16,7 @@ const A = 'acog-endo-aafp';
 
 export const endometriosis: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Endometriosis affects about 10–15% of women of reproductive age and up to 70% of those with chronic pelvic pain, yet diagnosis is often delayed by 4–11 years. Current guidance has moved away from diagnostic laparoscopy as the first step: suspect it from symptoms, examine, scan every woman with transvaginal ultrasound, and start empirical treatment (analgesia plus combined hormonal contraception or a progestogen) without waiting for surgical proof. Laparoscopy is kept for negative imaging with failed treatment, or for treatment itself. Surgery for endometriomas and deep disease should be done once, well, by an experienced team, followed by long-term hormonal suppression unless the woman is trying to conceive.',
@@ -34,9 +35,6 @@ export const endometriosis: Partial<Topic> = {
       title: 'Epidemiology & Symptoms',
       icon: 'epidemiology',
       body: [
-        { text: 'About 10–15% of women of reproductive age are affected, up to 70% of women with chronic pelvic pain, and 20–50% of subfertile women. Diagnosis is delayed by 4–11 years, and by 6–8 years in adolescents. FOGSI gives no India-specific prevalence figure.', refs: [{ guidelineId: F, locator: 'p.3, p.6–7' }] },
-        { text: 'Symptoms: dysmenorrhoea, deep dyspareunia, dysuria, dyschezia, chronic pelvic pain, subfertility, abnormal bleeding, painful rectal bleeding or haematuria. Rarer: shoulder-tip pain, catamenial pneumothorax, cyclical cough or haemoptysis, cyclical swelling in a scar. Suggest a pain and symptom diary.', refs: [{ guidelineId: F, locator: 'p.4 (GPP)' }, { guidelineId: N, locator: '1.3.1–1.3.3' }] },
-        { text: 'Ask about endometriosis in first-degree relatives, which raises the likelihood. Remember that pain is expressed differently across cultures and in neurodiverse people.', refs: [{ guidelineId: N, locator: '1.3.2, 1.3.4' }] },
         {
           heading: 'Where to look',
           text: 'Check these sites on examination, scan and laparoscopy. Stage predicts symptoms poorly: stage I can hurt a lot, stage IV very little.',
@@ -44,6 +42,9 @@ export const endometriosis: Partial<Topic> = {
           update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
           table: { columns: ['Often', 'Less often'], rows: [['Ovary', 'Rectovaginal septum'], ['Pouch of Douglas', 'Fallopian tube'], ['Uterosacral ligaments', 'Outer surface of the uterus'], ['Front pouch, by the bladder', 'Ureter, bowel, appendix, umbilicus']], compact: true }, figure: { src: 'art-endometriosis-sites.webp', alt: 'Medical illustration of the uterus, tubes, ovaries, broad ligament and bowel with endometriosis deposits', caption: 'Areas often involved.', credit: { text: 'Alimi et al., Cureus 2018. Artist: David Fisher', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6257623/', licence: 'CC BY 3.0' } },
         },
+        { heading: 'Key points', text: 'About 10–15% of women of reproductive age are affected, up to 70% of women with chronic pelvic pain, and 20–50% of subfertile women. Diagnosis is delayed by 4–11 years, and by 6–8 years in adolescents. FOGSI gives no India-specific prevalence figure.', refs: [{ guidelineId: F, locator: 'p.3, p.6–7' }] },
+        { text: 'Symptoms: dysmenorrhoea, deep dyspareunia, dysuria, dyschezia, chronic pelvic pain, subfertility, abnormal bleeding, painful rectal bleeding or haematuria. Rarer: shoulder-tip pain, catamenial pneumothorax, cyclical cough or haemoptysis, cyclical swelling in a scar. Suggest a pain and symptom diary.', refs: [{ guidelineId: F, locator: 'p.4 (GPP)' }, { guidelineId: N, locator: '1.3.1–1.3.3' }] },
+        { text: 'Ask about endometriosis in first-degree relatives, which raises the likelihood. Remember that pain is expressed differently across cultures and in neurodiverse people.', refs: [{ guidelineId: N, locator: '1.3.2, 1.3.4' }] },
       ],
     },
     {
@@ -51,7 +52,9 @@ export const endometriosis: Partial<Topic> = {
       title: 'Examination & Imaging',
       icon: 'diagnosis',
       body: [
-        { text: 'Offer abdominal and pelvic examination to look for masses, reduced mobility or enlargement, tender nodularity in the posterior fornix and visible vaginal lesions. If pelvic examination is declined, examine the abdomen.', refs: [{ guidelineId: N, locator: '1.3.5–1.3.6' }] },
+        { heading: 'Endometrioma on scan', text: 'Transvaginal ultrasound, the first test for all.', refs: [{ guidelineId: N, locator: '1.5.2–1.5.12' }], update: { date: '2026-12-25', guidelineId: N }, figure: { src: 'photo-endometrioma-tvs.webp', alt: 'Transvaginal ultrasound of a large single cyst filled with even, low-level grey echoes', caption: 'Typical endometrioma: one cyst with even ground-glass contents. Cropped to panel A.', credit: { text: 'Pateman et al., BMC Womens Health 2014', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4287586/', licence: 'CC BY 4.0' } } },
+        { text: 'Do not exclude endometriosis because examination and ultrasound are normal; refer if symptoms persist.', refs: [{ guidelineId: N, locator: '1.5.4' }, { guidelineId: E }] },
+        { heading: 'Key points', text: 'Offer abdominal and pelvic examination to look for masses, reduced mobility or enlargement, tender nodularity in the posterior fornix and visible vaginal lesions. If pelvic examination is declined, examine the abdomen.', refs: [{ guidelineId: N, locator: '1.3.5–1.3.6' }] },
         {
           text: 'Imaging:',
           refs: [{ guidelineId: F, locator: 'p.4–5' }, { guidelineId: N, locator: '1.5.2–1.5.12' }, { guidelineId: E }, { guidelineId: A }],
@@ -65,8 +68,6 @@ export const endometriosis: Partial<Topic> = {
             ],
           },
         },
-        { heading: 'Endometrioma on scan', text: 'Transvaginal ultrasound, the first test for all.', refs: [{ guidelineId: N, locator: '1.5.2–1.5.12' }], update: { date: '2026-12-25', guidelineId: N }, figure: { src: 'photo-endometrioma-tvs.webp', alt: 'Transvaginal ultrasound of a large single cyst filled with even, low-level grey echoes', caption: 'Typical endometrioma: one cyst with even ground-glass contents. Cropped to panel A.', credit: { text: 'Pateman et al., BMC Womens Health 2014', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4287586/', licence: 'CC BY 4.0' } } },
-        { text: 'Do not exclude endometriosis because examination and ultrasound are normal; refer if symptoms persist.', refs: [{ guidelineId: N, locator: '1.5.4' }, { guidelineId: E }] },
         { heading: 'Laparoscopy', text: 'Consider diagnostic laparoscopy when imaging is negative and empirical treatment has failed or is unsuitable. Inspect the pelvis systematically, record findings with images, and take biopsies; negative histology does not fully exclude disease. If a thorough laparoscopy is normal, tell the woman endometriosis is unlikely.', refs: [{ guidelineId: N, locator: '1.5.11–1.5.15' }, { guidelineId: F, locator: 'p.5' }, { guidelineId: E }] },
         { heading: 'Classification', text: 'FOGSI uses rASRM staging and the Endometriosis Fertility Index (EFI, 0–10) after surgery to predict non-IVF pregnancy; an EFI of 0–3 may be offered early ART. NICE: treat by symptoms and priorities, not by stage.', refs: [{ guidelineId: F, locator: 'p.8 (LE 3, Grade C)' }, { guidelineId: N, locator: '1.6.1–1.6.2' }] },
         {
@@ -108,6 +109,16 @@ export const endometriosis: Partial<Topic> = {
       id: 'referral',
       title: 'Referral',
       icon: 'referral',
+      lead: {
+        title: 'Refer',
+        refs: [{ guidelineId: N, locator: '1.5.5' }, { guidelineId: N, locator: '1.5.6–1.5.7' }, { guidelineId: N, locator: '1.5.1' }],
+        tiles: [
+          { value: 'Gynaecology', label: 'Treatment fails, daily life affected, or pelvic signs' },
+          { value: 'Specialist centre', label: 'Endometrioma, deep disease or outside the pelvis' },
+          { value: '17 and under', label: 'Adolescent gynaecology or specialist centre' },
+          { value: 'Do not wait', label: 'Start treatment at the same time' },
+        ],
+      },
       body: [
         { text: 'Refer to gynaecology if initial treatment is ineffective, not tolerated or contraindicated, symptoms affect daily life or keep recurring, or there are pelvic signs.', refs: [{ guidelineId: N, locator: '1.5.5' }] },
         { text: 'Refer to a specialist endometriosis centre if an endometrioma, deep endometriosis (bowel, bladder, ureter) or disease outside the pelvis is suspected or confirmed. Refer girls 17 and under to paediatric and adolescent gynaecology or a specialist centre.', refs: [{ guidelineId: N, locator: '1.5.6–1.5.7' }] },
@@ -164,6 +175,16 @@ export const endometriosis: Partial<Topic> = {
       id: 'adolescents',
       title: 'Adolescents',
       icon: 'adolescent',
+      lead: {
+        title: 'In teenagers',
+        refs: [{ guidelineId: F, locator: 'p.6 (Grade A, GPP)' }, { guidelineId: E }, { guidelineId: F, locator: 'p.6–7 (Grade A)' }, { guidelineId: F, locator: 'p.7, p.10' }],
+        tiles: [
+          { value: 'Suspect it', label: 'Severe pain despite NSAIDs and the pill' },
+          { value: 'First line', label: 'Pill or progestogen' },
+          { value: 'No CA-125', label: 'TVS where appropriate' },
+          { value: 'Over 18', label: 'GnRH agonist only after this (FOGSI)' },
+        ],
+      },
       body: [
         { text: 'Suspect endometriosis when severe dysmenorrhoea interferes with daily life and persists despite NSAIDs and the pill. Risk factors include family history, obstructive genital anomalies, early menarche and short cycles. Early, progressive dysmenorrhoea should prompt a search for a Müllerian anomaly.', refs: [{ guidelineId: F, locator: 'p.6 (Grade A, GPP)' }] },
         { text: 'Use TVS where appropriate; do not use CA-125. First line: hormonal contraception (continuous pill) or progestogens, including the LNG-IUS in sexually active adolescents. NSAIDs can be used.', refs: [{ guidelineId: E }, { guidelineId: F, locator: 'p.6–7 (Grade A)' }] },
@@ -175,6 +196,16 @@ export const endometriosis: Partial<Topic> = {
       id: 'surgery',
       title: 'Surgery & Endometrioma',
       icon: 'surgery',
+      lead: {
+        title: 'Surgery in short',
+        refs: [{ guidelineId: F, locator: 'p.11 (LE 3)' }, { guidelineId: N, locator: '1.9.3' }, { guidelineId: F, locator: 'p.3, p.12' }, { guidelineId: E }, { guidelineId: F, locator: 'p.8, p.12, p.18 (Grade A)' }, { guidelineId: N, locator: '1.9.6, 1.10.2' }, { guidelineId: F, locator: 'p.12 (LE 4, Grade A)' }, { guidelineId: N, locator: '1.9.7' }],
+        tiles: [
+          { value: 'Once', label: 'By an expert; repeat surgery halves pregnancy rates' },
+          { value: 'Excise', label: 'rather than ablate' },
+          { value: 'Cystectomy', label: 'preferred for endometrioma' },
+          { value: '18–24 months', label: 'Hormones after surgery' },
+        ],
+      },
       body: [
         { text: 'Indications: failed, refused or poorly tolerated medical treatment; severe pain; endometriomas or deep disease distorting anatomy; emergencies (rupture, abscess, obstructed ureter or bowel); infertility. Operate laparoscopically and record findings with images.', refs: [{ guidelineId: F, locator: 'p.11 (LE 3)' }, { guidelineId: N, locator: '1.9.3' }] },
         { text: 'Surgery should be done once, by an expert, at an appropriate centre; repeat surgery halves pregnancy rates compared with first surgery. Excise rather than ablate where possible and treat all visible lesions.', refs: [{ guidelineId: F, locator: 'p.3, p.12' }, { guidelineId: E }] },
@@ -189,6 +220,16 @@ export const endometriosis: Partial<Topic> = {
       id: 'infertility',
       title: 'Endometriosis & Infertility',
       icon: 'fertility',
+      lead: {
+        title: 'If she wants a baby',
+        refs: [{ guidelineId: N, locator: '1.10.4' }, { guidelineId: E }, { guidelineId: F, locator: 'p.7 (Grade A)' }, { guidelineId: A }, { guidelineId: N, locator: '1.10.1' }, { guidelineId: F, locator: 'p.7, p.12' }, { guidelineId: F, locator: 'p.8' }, { guidelineId: F, locator: 'p.7–8 (Grade A)' }],
+        tiles: [
+          { value: 'No suppression', label: 'It does not raise pregnancy rates' },
+          { value: '6–12 months', label: 'Best window after laparoscopy' },
+          { value: 'IUI', label: 'Stage I/II' },
+          { value: 'IVF', label: 'Older age, low reserve, failed IUI' },
+        ],
+      },
       body: [
         { text: 'Do not give ovarian suppression to improve fertility, alone or after surgery; it does not raise pregnancy rates.', refs: [{ guidelineId: N, locator: '1.10.4' }, { guidelineId: E }, { guidelineId: F, locator: 'p.7 (Grade A)' }, { guidelineId: A }] },
         { text: 'Operative laparoscopy (excision or ablation with adhesiolysis) improves spontaneous pregnancy in minimal to mild (rASRM I/II) disease. Most benefit comes within 6–12 months, so plan fertility treatment promptly.', refs: [{ guidelineId: N, locator: '1.10.1' }, { guidelineId: E }, { guidelineId: F, locator: 'p.7, p.12' }] },
@@ -202,7 +243,6 @@ export const endometriosis: Partial<Topic> = {
       title: 'Scar Endometriosis, Cancer & Menopause',
       icon: 'complications',
       body: [
-        { heading: 'Scar endometriosis', text: 'Cyclical pain or swelling in a caesarean, episiotomy or laparoscopy scar suggests scar endometriosis (caesarean scar incidence 0.03–1.5%). Wide excision with clear margins is preferred; hormones give only partial relief. Prevent it by keeping decidua out of the closure and irrigating the wound.', refs: [{ guidelineId: F, locator: 'p.15–16' }] },
         {
           heading: 'Cancer risk',
           text: 'Overall risk is not significantly increased, but small absolute increases exist (lifetime risk):',
@@ -210,6 +250,7 @@ export const endometriosis: Partial<Topic> = {
           table: { columns: ['Cancer', 'All women', 'With endometriosis'], rows: [['Ovarian', '1.3%', '2.5%'], ['Breast', '12.8%', '13.3%'], ['Thyroid', '1.3%', '1.8%']] },
         },
         { text: 'Do not screen routinely beyond population programmes. Complete excision of visible disease may lower ovarian cancer risk. The combined pill reduces ovarian, endometrial and colorectal cancer risk.', refs: [{ guidelineId: E }, { guidelineId: F, locator: 'p.16' }] },
+        { heading: 'Scar endometriosis', text: 'Cyclical pain or swelling in a caesarean, episiotomy or laparoscopy scar suggests scar endometriosis (caesarean scar incidence 0.03–1.5%). Wide excision with clear margins is preferred; hormones give only partial relief. Prevent it by keeping decidua out of the closure and irrigating the wound.', refs: [{ guidelineId: F, locator: 'p.15–16' }] },
         { heading: 'Asymptomatic disease', text: 'Do not operate on or medically treat endometriosis found incidentally in a woman without symptoms.', refs: [{ guidelineId: E }] },
         { heading: 'Menopause', text: 'Use combined (not oestrogen-only) HRT, continued at least until the natural age of menopause after surgical menopause. Stop HRT first if pain returns. Aromatase inhibitors are an option when surgery is not feasible. Tibolone is not recommended (FOGSI).', refs: [{ guidelineId: E }, { guidelineId: F, locator: 'p.17' }] },
       ],

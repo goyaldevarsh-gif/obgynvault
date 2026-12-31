@@ -13,6 +13,7 @@ const L = 'nhs-lanark-icp-2023';
 
 export const cholestasisOfPregnancy: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Suspect intrahepatic cholestasis of pregnancy (ICP) in a woman with itching (classically palms and soles) and check non-fasting serum bile acids and transaminases, after excluding other causes such as pre-eclampsia and acute fatty liver. UK practice (following RCOG 2022) diagnoses ICP at bile acids of 19 µmol/L or more and grades it as mild (19–39), moderate (40–99) or severe (100 or more); stillbirth risk rises sharply only at 100 or more. Timing of birth follows the peak bile acid level: around 40 weeks if mild, 38–39 weeks if moderate, 35–36 weeks if severe (SMFM: 36 weeks at 100 or more, 36–39 weeks below). Ursodeoxycholic acid relieves itch but does not prevent stillbirth; SMFM still recommends it first line, UK guidance does not offer it routinely. Recheck LFTs and bile acids 4–6 weeks after birth.',
@@ -76,6 +77,16 @@ export const cholestasisOfPregnancy: Partial<Topic> = {
       id: 'drugs',
       title: 'Drug Treatment',
       icon: 'drug',
+      lead: {
+        title: 'Drugs at a glance',
+        refs: [{ guidelineId: S, locator: '#2, B4' }, { guidelineId: SC }, { guidelineId: B, locator: 'p.4' }, { guidelineId: L }],
+        tiles: [
+          { value: '10–15 mg/kg/day', label: 'UDCA for symptoms (SMFM)' },
+          { value: 'UK: not routine', label: 'UDCA does not reduce most perinatal risk' },
+          { value: '4 mg', label: 'Chlorphenamine three times daily for itch' },
+          { value: 'Vitamin K', label: '10 mg daily only with steatorrhoea or abnormal PT' },
+        ],
+      },
       body: [
         { heading: 'Ursodeoxycholic acid', text: 'SMFM: first line for maternal symptoms, start 10–15 mg/kg/day in 2–3 divided doses, titrate up to 21 mg/kg/day; perinatal benefit not shown (PITCHES). UK: do not routinely offer to reduce adverse perinatal outcomes; may reduce late preterm birth when bile acids are over 40 µmol/L. UK doses differ: 8–12 mg/kg in 2–3 doses (BNSSG); start 8–9 mg/kg, max 16 mg/kg (Lanarkshire). Stop after birth.', refs: [{ guidelineId: S, locator: '#2, B4' }, { guidelineId: SC }, { guidelineId: B, locator: 'p.4' }, { guidelineId: L }] },
         { heading: 'Itch relief', text: 'Chlorphenamine 4 mg three times daily or promethazine 25 mg at night; menthol 1% in aqueous cream (Lanarkshire).', refs: [{ guidelineId: L }] },
@@ -109,6 +120,16 @@ export const cholestasisOfPregnancy: Partial<Topic> = {
       id: 'after',
       title: 'After Birth, Recurrence & Contraception',
       icon: 'followup',
+      lead: {
+        title: 'After birth',
+        refs: [{ guidelineId: B, locator: 'p.4' }, { guidelineId: SC }, { guidelineId: S, locator: 'B7' }, { guidelineId: B, locator: 'p.5' }, { guidelineId: L }],
+        tiles: [
+          { value: 'Days', label: 'Itch usually settles' },
+          { value: '4 weeks', label: 'Recheck LFTs and bile acids' },
+          { value: '6 weeks', label: 'Still abnormal: look for another cause' },
+          { value: 'Up to 90%', label: 'Recurrence (SMFM)' },
+        ],
+      },
       body: [
         { text: 'Itch usually resolves within days. Recheck LFTs and bile acids at 4 weeks or more; if still abnormal beyond 6 weeks, consider other diagnoses or hepatology referral.', refs: [{ guidelineId: B, locator: 'p.4' }, { guidelineId: SC }] },
         { text: 'Recurrence: SMFM up to 90%; check baseline LFTs and bile acids at booking in the next pregnancy. Later hepatobiliary disease is more common (SMFM: hepatitis C and cirrhosis associations; some advise hepatitis C testing).', refs: [{ guidelineId: S, locator: 'B7' }, { guidelineId: B, locator: 'p.5' }] },

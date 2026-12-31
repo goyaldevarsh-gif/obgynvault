@@ -19,6 +19,7 @@ const FR = 'fogsi-kpp-rpl-2024';
 
 export const miscarriageRpl: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Confirm miscarriage on transvaginal scan with NICE criteria (CRL 7 mm or more with no heartbeat, or MSD 25 mm or more with no fetal pole, needs a second opinion or a rescan at least 7 days later). Then offer a choice: expectant management for 7–14 days first line (NICE), medical management (missed miscarriage: mifepristone 200 mg then misoprostol 800 µg; incomplete: misoprostol 600 µg), or vacuum aspiration (MVA under local anaesthetic, up to 12 weeks in Indian CAC guidelines). Confirm completion with a urine pregnancy test at 3 weeks. Anti-D policies differ. Women with bleeding and a previous miscarriage may be offered vaginal progesterone 400 mg twice daily to 16 weeks (NICE). Recurrent pregnancy loss (RCOG 3 or more; ESHRE and RANZCOG 2 or more) needs antiphospholipid antibodies, thyroid tests and uterine imaging; treat APS with aspirin plus heparin, and avoid unproven treatments.',
@@ -131,6 +132,16 @@ export const miscarriageRpl: Partial<Topic> = {
       id: 'surgical',
       title: 'Surgical Management (Vacuum Aspiration)',
       icon: 'surgery',
+      lead: {
+        title: 'Before the procedure',
+        refs: [{ guidelineId: MC, locator: 'Ch.6 §II–III, pp.37–38' }, { guidelineId: MC, locator: 'Ch.6 §VII, p.41' }, { guidelineId: MC, locator: 'pp.40–41' }, { guidelineId: MC, locator: 'Ch.6 §VI, p.40' }, { guidelineId: A, locator: 'Level C' }],
+        tiles: [
+          { value: '12 weeks', label: 'Upper limit for vacuum aspiration (MoHFW)' },
+          { value: '400 µg', label: 'Misoprostol to prime the cervix' },
+          { value: '20 mL', label: 'Never exceed: lignocaine 1%' },
+          { value: 'Antibiotic', label: 'Single dose before' },
+        ],
+      },
       body: [
         { text: 'MoHFW: vacuum aspiration for incomplete abortion up to 12 weeks gestation or uterine size, and for missed abortion.', refs: [{ guidelineId: MC, locator: 'Ch.6 §II–III, pp.37–38' }] },
         { heading: 'Cervical priming (MoHFW)', text: 'Misoprostol 400 µg sublingually 1–2 hours, or buccally/vaginally 2–3 hours, before the procedure; alternative 15-methyl PGF2α 250 µg IM 45 minutes before. Advised over 9 weeks, in nulliparous women and those under 18.', refs: [{ guidelineId: MC, locator: 'Ch.6 §VII, p.41' }] },
@@ -143,6 +154,16 @@ export const miscarriageRpl: Partial<Topic> = {
       id: 'anti-d',
       title: 'Anti-D After Miscarriage',
       icon: 'injection',
+      lead: {
+        title: 'Under 12 weeks',
+        refs: [{ guidelineId: N, locator: '1.18.1–1.18.5 [2026]' }, { guidelineId: 'acog-cpu-rh-2024' }, { guidelineId: 'bsh-antid-aide', locator: '<12 weeks' }, { guidelineId: N, locator: '1.18.1' }, { guidelineId: A }, { guidelineId: MC, locator: 'Ch.6 §VIII, p.47' }, { guidelineId: RZ, locator: 'GPS 29' }],
+        tiles: [
+          { value: 'None', label: 'up to 11+6 weeks (NICE 2026)' },
+          { value: 'Can skip', label: 'before 12+0 weeks (ACOG 2024)' },
+          { value: '50 µg', label: 'Rh-negative women (MoHFW)' },
+          { value: '250 IU', label: 'RANZCOG up to 12 weeks; NICE at least this from 12+0' },
+        ],
+      },
       body: [
         { text: 'NICE (2026): no anti-D for ectopic pregnancy or miscarriage, including threatened miscarriage, up to and including 11+6 weeks, whether managed medically or surgically; if scan and LMP dates differ, go by the scan. At 12+0–12+6 weeks, offer at least 250 IU (50 µg) to RhD-negative women having medical or surgical management, and consider it for threatened miscarriage with heavy or recurrent bleeding. Explain that anti-D is a filtered plasma product with no blood cells. No Kleihauer test.', update: { date: '2026-12-17', guidelineId: N }, refs: [{ guidelineId: N, locator: '1.18.1–1.18.5 [2026]' }] },
         { text: 'Newer ACOG advice: the 2024 Clinical Practice Update suggests forgoing routine Rh testing and anti-D for pregnancy loss before 12+0 weeks, medical or surgical (see Rh Isoimmunisation). BSH (UK, 2023 aide memoire) still gives at least 500 IU before 12 weeks after surgical evacuation, which now differs from NICE 2026 (none up to 11+6).', update: { date: '2026-12-17', guidelineId: N }, refs: [{ guidelineId: 'acog-cpu-rh-2024' }, { guidelineId: 'bsh-antid-aide', locator: '<12 weeks' }, { guidelineId: N, locator: '1.18.1' }] },
@@ -153,6 +174,16 @@ export const miscarriageRpl: Partial<Topic> = {
       id: 'threatened',
       title: 'Threatened Miscarriage & Progesterone',
       icon: 'drug',
+      lead: {
+        title: 'Progesterone (NICE)',
+        refs: [{ guidelineId: N, locator: '1.9.1' }, { guidelineId: N, locator: '1.9.2–1.9.3' }],
+        tiles: [
+          { value: 'All three', label: 'Bleeding, pregnancy in the uterus on scan, and a past miscarriage' },
+          { value: '400 mg', label: 'Vaginal, twice daily' },
+          { value: '16 weeks', label: 'Continue until, if there is a heartbeat' },
+          { value: '14 days', label: 'Return if still bleeding' },
+        ],
+      },
       body: [
         { text: 'If bleeding persists beyond 14 days, she should return for assessment.', refs: [{ guidelineId: N, locator: '1.9.1' }] },
         { heading: 'NICE', text: 'Offer vaginal micronised progesterone 400 mg twice daily to women with bleeding, an intrauterine pregnancy on scan and a previous miscarriage; continue to 16 completed weeks if a heartbeat is confirmed.', refs: [{ guidelineId: N, locator: '1.9.2–1.9.3' }] },
@@ -165,8 +196,8 @@ export const miscarriageRpl: Partial<Topic> = {
       title: 'Recurrent Pregnancy Loss: Work-up',
       icon: 'lab',
       body: [
-        { heading: 'Definition', text: 'RCOG: three or more first-trimester miscarriages (judgement to investigate after two); NASGP summary adds two or more second-trimester losses. ESHRE: two or more pregnancy losses. RANZCOG: two or more miscarriages up to 20 weeks.', refs: [{ guidelineId: R17, locator: 'Landing page' }, { guidelineId: E }, { guidelineId: RZ }] },
         {
+          heading: 'What to test',
           text: 'What to test (ESHRE 2022; RANZCOG 2025).',
           refs: [{ guidelineId: E, locator: 'Recs 11–16, 24–25, 34' }, { guidelineId: RZ, locator: 'Recs 8–9' }],
           table: {
@@ -182,6 +213,7 @@ export const miscarriageRpl: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Definition', text: 'RCOG: three or more first-trimester miscarriages (judgement to investigate after two); NASGP summary adds two or more second-trimester losses. ESHRE: two or more pregnancy losses. RANZCOG: two or more miscarriages up to 20 weeks.', refs: [{ guidelineId: R17, locator: 'Landing page' }, { guidelineId: E }, { guidelineId: RZ }] },
         {
           heading: 'Risk in the next pregnancy',
           text: 'Useful for counselling. Scottish data; the pattern is the same whether or not the losses were consecutive.',
@@ -204,6 +236,16 @@ export const miscarriageRpl: Partial<Topic> = {
       id: 'rpl-treatment',
       title: 'Recurrent Pregnancy Loss: Treatment',
       icon: 'management',
+      lead: {
+        title: 'What works, what does not',
+        refs: [{ guidelineId: E, locator: 'Rec 45' }, { guidelineId: RZ, locator: 'Rec 10 (strong)' }, { guidelineId: E, locator: 'Recs 47–48' }, { guidelineId: RZ, locator: 'Recs 14–16' }, { guidelineId: E, locator: 'Recs 44, 53–54, 70–71, 74' }, { guidelineId: RZ }],
+        tiles: [
+          { value: 'APS', label: 'Aspirin before conception, heparin from a positive test' },
+          { value: 'Thyroid', label: 'Treat overt hypothyroidism' },
+          { value: 'Do not give', label: 'Heparin, steroids, intralipid or G-CSF for unexplained loss' },
+          { value: 'Not for antibodies alone', label: 'Levothyroxine if euthyroid (ESHRE)' },
+        ],
+      },
       body: [
         { heading: 'Antiphospholipid syndrome', text: 'Low-dose aspirin from before conception (ESHRE 75–100 mg/day; RANZCOG 75–150 mg/day, preconception or from a positive test) plus prophylactic heparin from a positive pregnancy test; RANZCOG continues LMWH until at least 34 weeks.', refs: [{ guidelineId: E, locator: 'Rec 45' }, { guidelineId: RZ, locator: 'Rec 10 (strong)' }] },
         { heading: 'Thyroid', text: 'Treat overt hypothyroidism. Evidence for subclinical hypothyroidism is conflicting. Euthyroid women with thyroid antibodies should not be given levothyroxine (ESHRE); RANZCOG: do not offer if TSH 2.5 or less and TPO positive.', refs: [{ guidelineId: E, locator: 'Recs 47–48' }, { guidelineId: RZ, locator: 'Recs 14–16' }] },

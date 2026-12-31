@@ -12,6 +12,7 @@ const A = 'acog-co-605';
 
 export const amenorrhoeaPoi: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Amenorrhoea is a sign, not a diagnosis: rule out pregnancy first, then measure FSH, LH, prolactin and TSH (with oestradiol), add androgens only if there are signs of excess, and scan the pelvis. Low or normal FSH with low oestrogen points to a hypothalamic or pituitary cause; high FSH points to ovarian failure; a normal hormone picture with no bleed may mean an outflow tract problem. Functional hypothalamic amenorrhoea is managed by restoring energy balance, psychological support and bone protection, not by the pill alone. Premature ovarian insufficiency (POI) is diagnosed before 40 with at least 4 months of disordered cycles and one FSH over 25 IU/L (ESHRE 2024); do a karyotype and FMR1 premutation test, give oestrogen replacement (at least 2 mg oral or 100 µg transdermal oestradiol, with progestogen) until the usual age of menopause, check bone density, and discuss egg donation for fertility.',
@@ -108,6 +109,16 @@ export const amenorrhoeaPoi: Partial<Topic> = {
       id: 'fha',
       title: 'Functional Hypothalamic Amenorrhoea',
       icon: 'lifestyle',
+      lead: {
+        title: 'Treat the cause first',
+        refs: [{ guidelineId: EN, locator: 'Recs 1.1, 1.3, 3.1' }, { guidelineId: EN, locator: 'Recs 3.2–3.3' }, { guidelineId: EN, locator: 'Recs 2.7, 3.4–3.7' }, { guidelineId: EN, locator: 'Recs 3.9–3.10' }],
+        tiles: [
+          { value: 'Exclude', label: 'Anatomical and organic causes' },
+          { value: 'Energy', label: 'More calories, less exercise; CBT' },
+          { value: '6 months', label: 'DXA after this long without periods' },
+          { value: 'BMI 18.5', label: 'Needed before inducing ovulation' },
+        ],
+      },
       body: [
         { text: 'Diagnose only after excluding anatomical and organic causes. Screen for psychological stressors and disordered eating. Admit for severe bradycardia, hypotension, orthostasis or electrolyte imbalance.', refs: [{ guidelineId: EN, locator: 'Recs 1.1, 1.3, 3.1' }] },
         { text: 'Correct energy deficit by increasing calories and/or reducing exercise, usually with weight gain; offer cognitive behavioural therapy.', refs: [{ guidelineId: EN, locator: 'Recs 3.2–3.3' }] },
@@ -120,6 +131,16 @@ export const amenorrhoeaPoi: Partial<Topic> = {
       id: 'prolactin',
       title: 'Hyperprolactinaemia',
       icon: 'drug',
+      lead: {
+        title: 'High prolactin',
+        refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }],
+        tiles: [
+          { value: '5–25 ng/mL', label: 'Normal, morning sample' },
+          { value: 'Cabergoline', label: '0.25 mg once or twice weekly, better tolerated' },
+          { value: 'Bromocriptine', label: '1.25 mg at bedtime, then increase' },
+          { value: 'Surgery', label: 'For intolerance, resistance or compression' },
+        ],
+      },
       body: [
         { text: 'Normal prolactin about 5–25 ng/mL; take a morning sample. Dopamine agonists are first line: bromocriptine 1.25 mg at bedtime for a week then increased gradually, or cabergoline 0.25 mg once or twice weekly (more effective, better tolerated). Transsphenoidal surgery for intolerance, resistance or compressive non-secreting lesions.', refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }] },
       ],
@@ -150,8 +171,6 @@ export const amenorrhoeaPoi: Partial<Topic> = {
       title: 'Premature Ovarian Insufficiency',
       icon: 'classification',
       body: [
-        { heading: 'Diagnosis', text: 'Loss of ovarian activity before 40: oligo/amenorrhoea for at least 4 months and one FSH over 25 IU/L (ESHRE 2024; repeat after 4–6 weeks only if uncertain). AMH may help if FSH is inconclusive but is not the primary test. FOGSI 2021 still asks for two menopausal-range FSH levels at least a month apart.', refs: [{ guidelineId: E, locator: 'pp.512–513, 518' }, { guidelineId: F, locator: 'Ch3' }] },
-        { heading: 'Cause', text: 'Karyotype (abnormal in about one-third, FOGSI) and FMR1 premutation for all non-iatrogenic POI; 21-hydroxylase (adrenal) antibodies if no cause found. Do not use anti-ovarian antibodies; do not routinely test TPO antibodies. TSH at diagnosis, then every 5 years or with symptoms.', refs: [{ guidelineId: E, locator: 'p.514' }, { guidelineId: F, locator: 'Ch3' }] },
         {
           heading: 'Hormone therapy',
           text: 'Continue until the usual age of menopause.',
@@ -167,6 +186,8 @@ export const amenorrhoeaPoi: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Diagnosis', text: 'Loss of ovarian activity before 40: oligo/amenorrhoea for at least 4 months and one FSH over 25 IU/L (ESHRE 2024; repeat after 4–6 weeks only if uncertain). AMH may help if FSH is inconclusive but is not the primary test. FOGSI 2021 still asks for two menopausal-range FSH levels at least a month apart.', refs: [{ guidelineId: E, locator: 'pp.512–513, 518' }, { guidelineId: F, locator: 'Ch3' }] },
+        { heading: 'Cause', text: 'Karyotype (abnormal in about one-third, FOGSI) and FMR1 premutation for all non-iatrogenic POI; 21-hydroxylase (adrenal) antibodies if no cause found. Do not use anti-ovarian antibodies; do not routinely test TPO antibodies. TSH at diagnosis, then every 5 years or with symptoms.', refs: [{ guidelineId: E, locator: 'p.514' }, { guidelineId: F, locator: 'Ch3' }] },
         { heading: 'Bone and heart', text: 'DXA at diagnosis; if normal and on adequate HT, repeat within 5 years has low value; if low, repeat every 1–3 years. Untreated POI shortens life expectancy, mainly from cardiovascular disease: check BP, weight and smoking yearly; lipids and diabetes at diagnosis.', refs: [{ guidelineId: E, locator: 'pp.514–515' }] },
         { heading: 'Fertility', text: 'Spontaneous ovulation can still occur, so use contraception if pregnancy is not wanted. No treatment reliably restores ovarian activity; egg donation is an established option. Refer to reproductive medicine; review at least yearly with psychological support.', refs: [{ guidelineId: E, locator: 'p.514' }, { guidelineId: A }] },
       ],

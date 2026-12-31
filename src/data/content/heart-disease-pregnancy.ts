@@ -13,6 +13,7 @@ const A = 'acog-pb-212';
 
 export const heartDiseasePregnancy: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Assess every woman with heart disease before or early in pregnancy with a cardiologist and classify risk with the modified WHO (mWHO) classification; ESC 2025 now uses "mWHO 2.0" and mandates a Pregnancy Heart Team for class II–III and above. Pregnancy is contraindicated in mWHO IV (e.g. severe mitral stenosis, pulmonary hypertension). In India, rheumatic mitral stenosis is the common lesion: beta-blockers and balloon mitral valvotomy are safe in pregnancy, and intervention is recommended before pregnancy when the valve area is under 1.0 cm². Women with mechanical valves need a planned anticoagulation schedule (switching to heparin around delivery). Vaginal birth is preferred for most, with epidural analgesia, a shortened second stage, slow oxytocin infusion and no ergometrine; caesarean is mainly for obstetric reasons, aortic disease, severe heart failure or labour on warfarin. The early postpartum period is a common time for decompensation.',
@@ -95,6 +96,16 @@ export const heartDiseasePregnancy: Partial<Topic> = {
       id: 'esc-2025',
       title: 'ESC 2025: What Changed',
       icon: 'management',
+      lead: {
+        title: 'New in ESC 2025',
+        refs: [{ guidelineId: E25, locator: 'Table 4; Table 6' }, { guidelineId: E25, locator: 'Tables 4–5' }, { guidelineId: E25, locator: '§4.5.1, §4.5.3; Table 4' }, { guidelineId: E25, locator: 'Table 4' }],
+        tiles: [
+          { value: 'Heart Team', label: 'mWHO 2.0 class II–III or higher' },
+          { value: 'Vaginal birth', label: 'For most women' },
+          { value: 'Under 140/90', label: 'BP target' },
+          { value: 'Not in pregnancy', label: 'ACE inhibitors, ARBs, ARNI, MRA, ivabradine, SGLT2 inhibitors' },
+        ],
+      },
       body: [
         { heading: 'Pregnancy Heart Team', text: 'Women at mWHO 2.0 class II–III or higher should be managed by a Pregnancy Heart Team from before pregnancy to after birth (Class I, new). mWHO I–II: local hospital; II–III: shared care; III: care led by the team; IV: expert centre, with counselling that includes shared decision-making about termination.', refs: [{ guidelineId: E25, locator: 'Table 4; Table 6' }] },
         { heading: 'Anticoagulation with mechanical valves', text: 'A written anticoagulation plan is required (Class I), including whether to continue a VKA or switch to therapeutic LMWH in the first trimester. Continuing the VKA until 36 weeks can be considered at higher thrombosis risk (IIa); LMWH with anti-Xa monitoring may be considered if a high VKA dose is needed (IIb).', refs: [{ guidelineId: E25, locator: 'Tables 4–5' }] },
@@ -134,8 +145,8 @@ export const heartDiseasePregnancy: Partial<Topic> = {
       title: 'Mitral Stenosis & Mechanical Valves',
       icon: 'drug',
       body: [
-        { heading: 'Mitral stenosis', text: 'Intervention is recommended before pregnancy if valve area is under 1.0 cm² (ESC, IC). Beta-blockers and balloon mitral valvotomy are safe in pregnancy; treat pulmonary oedema with oxygen and diuretics. Empirical diuretics or beta-blockers without cardiology input are hazardous.', refs: [{ guidelineId: E, locator: 'Fig.1' }, { guidelineId: M, locator: 'p.35' }] },
         { heading: 'Mechanical valves: ESC 2018', text: 'Anticoagulation plan for mechanical valves:', table: { columns: ['Stage', 'Plan'], rows: [['2nd–3rd trimester to 36 weeks', 'VKA if a low dose suffices (warfarin under 5 mg/day, phenprocoumon under 3 mg/day, acenocoumarol under 2 mg/day)'], ['If on LMWH', 'Weight-based therapeutic dose; weekly anti-Xa (or aPTT); adjust dose within 36 hours'], ['Before birth, high risk', 'Change LMWH to UFH at least 36 hours before; stop UFH 4–6 hours before birth or regional anaesthesia (normal aPTT needed)'], ['Before birth, low risk', 'Induction or caesarean 24 hours after the last LMWH'], ['After birth', 'Restart UFH at 6 hours (high risk), or prophylactic LMWH at 6 hours then therapeutic 12 hours later']] }, refs: [{ guidelineId: E, locator: 'Fig.1, §3.8.4' }] },
+        { heading: 'Mitral stenosis', text: 'Intervention is recommended before pregnancy if valve area is under 1.0 cm² (ESC, IC). Beta-blockers and balloon mitral valvotomy are safe in pregnancy; treat pulmonary oedema with oxygen and diuretics. Empirical diuretics or beta-blockers without cardiology input are hazardous.', refs: [{ guidelineId: E, locator: 'Fig.1' }, { guidelineId: M, locator: 'p.35' }] },
         { heading: 'Mechanical valves: MoHFW', text: 'Replace warfarin with heparin at 6–12 weeks and again at 35–36 weeks; stop heparin 4–6 hours before delivery; restart IV heparin 6 hours after vaginal birth or 24 hours after caesarean; start warfarin the night after delivery if no bleeding, continuing heparin until INR is 2 or more. Caesarean if warfarin was taken within 2 weeks of delivery. Reverse warfarin with vitamin K or FFP and heparin with protamine.', refs: [{ guidelineId: M, locator: 'pp.35–36' }] },
         { text: 'ACOG adds daily low-dose (81 mg) aspirin in pregnancy for women with mechanical valves.', refs: [{ guidelineId: A, locator: 'e333' }] },
       ],
@@ -144,6 +155,16 @@ export const heartDiseasePregnancy: Partial<Topic> = {
       id: 'labour',
       title: 'Timing, Mode & Labour Care',
       icon: 'delivery',
+      lead: {
+        title: 'In labour',
+        refs: [{ guidelineId: E, locator: '§3.8.1' }, { guidelineId: A, locator: 'e339' }, { guidelineId: M }, { guidelineId: E, locator: '§3.8.3' }, { guidelineId: E25 }, { guidelineId: E, locator: '§3.8.7–3.8.8' }, { guidelineId: M, locator: 'p.33' }, { guidelineId: E, locator: '§3.8.10' }, { guidelineId: A, locator: 'Table 7' }, { guidelineId: M, locator: 'p.36' }],
+        tiles: [
+          { value: 'Vaginal birth', label: 'unless there is a clear reason for caesarean' },
+          { value: 'Epidural', label: 'Titrate slowly: hypotension in 10%' },
+          { value: '2 U in 10 min', label: 'Oxytocin, then 12 mU/min for 4 hours (ESC)' },
+          { value: 'No ergometrine', label: 'or prostaglandin F' },
+        ],
+      },
       body: [
         { text: 'Timing: ESC 2018 considers induction at 40 weeks in all women with heart disease; ACOG plans vaginal birth at 39 weeks for stable disease; MoHFW prefers awaiting spontaneous labour.', refs: [{ guidelineId: E, locator: '§3.8.1' }, { guidelineId: A, locator: 'e339' }, { guidelineId: M }] },
         { text: 'Caesarean: obstetric indications, labour on oral anticoagulants, aggressive aortic disease (MoHFW: aortic root over 4 cm), acute intractable heart failure, severe pulmonary hypertension including Eisenmenger, severe symptomatic aortic stenosis, recent MI.', refs: [{ guidelineId: E, locator: '§3.8.3' }, { guidelineId: M }, { guidelineId: E25 }] },
@@ -157,6 +178,16 @@ export const heartDiseasePregnancy: Partial<Topic> = {
       id: 'ppcm',
       title: 'Peripartum Cardiomyopathy',
       icon: 'emergency',
+      lead: {
+        title: 'Peripartum cardiomyopathy',
+        refs: [{ guidelineId: M, locator: 'pp.36–37' }, { guidelineId: E25, locator: 'PPCM (via Tognola, Diagnostics 2025)' }],
+        tiles: [
+          { value: 'EF under 45%', label: 'MoHFW criterion' },
+          { value: 'Last month to 5 months after', label: 'When it appears' },
+          { value: '2.5 mg twice daily', label: 'Bromocriptine for 2 weeks if severe (ESC 2025)' },
+          { value: 'LMWH', label: 'Always with bromocriptine' },
+        ],
+      },
       body: [
         { text: 'MoHFW criteria: heart failure in the last month of pregnancy or within 5 months after delivery, EF under 45% (LVEDD over 2.7 cm/m²). Treatment: diuretics, beta-blockers, vasodilators and digoxin with cardiology.', refs: [{ guidelineId: M, locator: 'pp.36–37' }] },
         { text: 'Bromocriptine: ESC 2018 says it may be considered to stop lactation and help LV recovery (IIb); ACOG calls it investigational and does not discourage breastfeeding.', refs: [{ guidelineId: E }, { guidelineId: A, locator: 'e335' }] },
@@ -167,6 +198,16 @@ export const heartDiseasePregnancy: Partial<Topic> = {
       id: 'postpartum',
       title: 'Postpartum & Contraception',
       icon: 'followup',
+      lead: {
+        title: 'After birth',
+        refs: [{ guidelineId: E }, { guidelineId: A, locator: 'e340–e341' }, { guidelineId: E, locator: '§3.10.1' }, { guidelineId: A, locator: 'e341' }],
+        tiles: [
+          { value: '24–48 hours', label: 'Monitor haemodynamics' },
+          { value: '7–14 days', label: 'Review' },
+          { value: '3 months', label: 'Full review if high risk' },
+          { value: 'No combined pill', label: 'or other ethinylestradiol method where clot risk is high' },
+        ],
+      },
       body: [
         { text: 'Monitor haemodynamics for at least 24–48 hours in at-risk women. Review within 7–14 days and do a full cardiovascular review at 3 months for high-risk women.', refs: [{ guidelineId: E }, { guidelineId: A, locator: 'e340–e341' }] },
         { text: 'Contraception: avoid ethinylestradiol methods where thrombosis risk is high; progestogen-only methods and the levonorgestrel IUS are among the safest; IUDs are the recommended non-permanent option for high-risk conditions; copper IUD is the most effective emergency method.', refs: [{ guidelineId: E, locator: '§3.10.1' }, { guidelineId: A, locator: 'e341' }] },

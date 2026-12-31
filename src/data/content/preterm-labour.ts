@@ -17,6 +17,7 @@ const H = 'hse-acs-2024';
 
 export const pretermLabour: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Preterm birth is birth before 37 completed weeks. India carries more than a fifth of the world burden, about 3 million preterm births a year, and prematurity is a leading cause of neonatal death. Prevention targets women with a previous spontaneous preterm birth or a short cervix, using vaginal progesterone or cerclage. When a woman presents in preterm labour, the steps that improve outcome for the baby are antenatal corticosteroids, magnesium sulphate for neuroprotection at early gestations, and birth in a unit with neonatal intensive care. Tocolysis only buys time (about 48 hours) to give these and to transfer in utero.',
@@ -35,7 +36,6 @@ export const pretermLabour: Partial<Topic> = {
       title: 'Definitions & Burden',
       icon: 'definition',
       body: [
-        { text: 'Preterm birth is a live birth before 37 completed weeks (259 days from the first day of the last period). A pregnancy of 36+6 weeks is 36 completed weeks.', refs: [{ guidelineId: F, locator: 'p.3' }, { guidelineId: FF, locator: 'Ch. 1' }] },
         {
           text: 'FOGSI categories and clinical stages:',
           refs: [{ guidelineId: F, locator: 'p.3' }],
@@ -54,6 +54,7 @@ export const pretermLabour: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Preterm birth is a live birth before 37 completed weeks (259 days from the first day of the last period). A pregnancy of 36+6 weeks is 36 completed weeks.', refs: [{ guidelineId: F, locator: 'p.3' }, { guidelineId: FF, locator: 'Ch. 1' }] },
         { text: 'Burden: about 15 million preterm births a year worldwide (11% of births). India had an estimated 3.02 million in 2020, over 20% of the global total. Preterm birth contributes about 40–75% of neonatal deaths.', refs: [{ guidelineId: F, locator: 'p.2' }] },
         { text: 'Roughly 40–50% of preterm births are idiopathic (spontaneous labour), about 30% follow PPROM and 15–20% are medically indicated. Births before 33 weeks carry most of the morbidity.', refs: [{ guidelineId: FF, locator: 'Ch. 1' }] },
         { text: 'Recurrence risk is about 15% after one previous preterm birth and 41% after two.', refs: [{ guidelineId: F, locator: 'Preface' }] },
@@ -63,6 +64,16 @@ export const pretermLabour: Partial<Topic> = {
       id: 'risk-factors',
       title: 'Risk Factors',
       icon: 'risk',
+      lead: {
+        title: 'Biggest risks',
+        refs: [{ guidelineId: F, locator: 'Table 1' }, { guidelineId: FF, locator: 'Ch. 2.3, 3.1' }, { guidelineId: F, locator: 'p.6' }, { guidelineId: FF, locator: 'Ch. 2.7' }, { guidelineId: FF, locator: 'Ch. 3.3; twin chapter' }],
+        tiles: [
+          { value: 'Past preterm birth', label: 'One of the strongest factors' },
+          { value: 'Overdistension', label: 'Twins, polyhydramnios' },
+          { value: 'Cervix', label: 'Surgery or injury; LLETZ deeper than 10 mm needs length scans' },
+          { value: 'Infection', label: 'UTI, asymptomatic bacteriuria, genital tract infection' },
+        ],
+      },
       body: [
         { heading: 'Modifiable', text: 'Smoking and illicit drugs; anaemia; asymptomatic bacteriuria and UTI; gingival disease; strenuous work; lower genital tract infection (bacterial vaginosis, gonorrhoea, chlamydia, GBS, Ureaplasma, Trichomonas).', refs: [{ guidelineId: F, locator: 'Table 1' }] },
         { heading: 'Non-modifiable', text: 'Previous preterm birth (one of the strongest factors); age under 18 or over 40; low pre-pregnancy weight and poor nutrition; low socioeconomic status; cervical surgery or injury; uterine anomaly; overdistension (twins, polyhydramnios); vaginal bleeding; ART pregnancy.', refs: [{ guidelineId: F, locator: 'Table 1' }, { guidelineId: FF, locator: 'Ch. 2.3, 3.1' }] },
@@ -75,6 +86,16 @@ export const pretermLabour: Partial<Topic> = {
       id: 'screening',
       title: 'Prediction: Cervical Length & Fibronectin',
       icon: 'diagnosis',
+      lead: {
+        title: 'Numbers to remember',
+        refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: FF, locator: 'Ch. 3.2' }, { guidelineId: A, locator: 'Cervical length' }, { guidelineId: N, locator: 'Prophylactic progesterone and cerclage' }, { guidelineId: FF, locator: 'Ch. 2.7, 3.3' }, { guidelineId: N, locator: 'Diagnosing preterm labour' }],
+        tiles: [
+          { value: '25 mm', label: 'Usual cut-off for a short cervix' },
+          { value: '16–24 weeks', label: 'When to scan singletons at risk' },
+          { value: '50 ng/mL', label: 'Fibronectin above this is positive' },
+          { value: '99%', label: 'Negative fibronectin: no birth within 7 days' },
+        ],
+      },
       body: [
         { text: 'Measure cervical length transvaginally. Transabdominal scanning should not be used; transperineal is an option only if transvaginal is unacceptable or unavailable.', refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: FF, locator: 'Ch. 3.2' }, { guidelineId: A, locator: 'Cervical length' }] },
         { text: 'Refer singletons for scanning between 16 and 24 weeks if they had a mid-trimester loss or preterm birth from 16 to 34 weeks, previous PPROM, or a LLETZ deeper than 10 mm. The usual cut-off for a short cervix is 25 mm.', refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: N, locator: 'Prophylactic progesterone and cerclage' }] },
@@ -120,8 +141,6 @@ export const pretermLabour: Partial<Topic> = {
       title: 'Diagnosing Preterm Labour',
       icon: 'lab',
       body: [
-        { text: 'Assess with speculum and digital examination, and screen for asymptomatic bacteriuria (midstream culture over 100,000 CFU/mL), sexually transmitted infection and bacterial vaginosis.', refs: [{ guidelineId: F, locator: 'Table 2' }] },
-        { text: 'NICE: at 29+6 weeks or less with suspected preterm labour and intact membranes, treat as diagnosed preterm labour without further tests.', refs: [{ guidelineId: N, locator: 'Diagnosing preterm labour' }] },
         {
           text: 'NICE: at 30+0 weeks or more, use one test to decide (do not combine them):',
           refs: [{ guidelineId: N, locator: 'Diagnosing preterm labour' }],
@@ -135,6 +154,8 @@ export const pretermLabour: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Assess with speculum and digital examination, and screen for asymptomatic bacteriuria (midstream culture over 100,000 CFU/mL), sexually transmitted infection and bacterial vaginosis.', refs: [{ guidelineId: F, locator: 'Table 2' }] },
+        { text: 'NICE: at 29+6 weeks or less with suspected preterm labour and intact membranes, treat as diagnosed preterm labour without further tests.', refs: [{ guidelineId: N, locator: 'Diagnosing preterm labour' }] },
         { text: 'A transvaginal cervical length of at least 30 mm, measured correctly, makes delivery within 14 days unlikely.', refs: [{ guidelineId: A, locator: 'Diagnosis' }] },
         { text: 'NICE advises against using nitrazine to diagnose PPROM. The FOGSI 2025 algorithms still list a litmus or nitrazine test.', refs: [{ guidelineId: N, locator: 'Diagnosing P-PROM' }, { guidelineId: F, locator: 'p.7' }] },
       ],
@@ -228,6 +249,16 @@ export const pretermLabour: Partial<Topic> = {
       id: 'magnesium',
       title: 'Magnesium Sulphate for Neuroprotection',
       icon: 'injection',
+      lead: {
+        title: 'Dose for the baby\'s brain',
+        refs: [{ guidelineId: A, locator: 'Magnesium sulfate' }, { guidelineId: N, locator: 'Magnesium sulfate for neuroprotection' }, { guidelineId: F, locator: 'p.11' }],
+        tiles: [
+          { value: '4 g IV', label: 'Loading, over 15 minutes (NICE)' },
+          { value: '1 g/hour', label: 'Until birth or 24 hours (NICE)' },
+          { value: '24+0–29+6 weeks', label: 'Offer (NICE); FOGSI to 31+6' },
+          { value: '4-hourly', label: 'Check for magnesium toxicity' },
+        ],
+      },
       body: [
         { text: 'Magnesium sulphate before early preterm birth reduces cerebral palsy (Cochrane risk ratio 0.69).', refs: [{ guidelineId: A, locator: 'Magnesium sulfate' }] },
         { text: 'NICE: discuss at 23+0 to 23+6; offer at 24+0 to 29+6 weeks; consider at 30+0 to 33+6. FOGSI 2025: offer at 24+0 to 31+6 weeks to women in established preterm labour or with planned preterm birth within 24 hours.', refs: [{ guidelineId: N, locator: 'Magnesium sulfate for neuroprotection' }, { guidelineId: F, locator: 'p.11' }] },
@@ -240,6 +271,16 @@ export const pretermLabour: Partial<Topic> = {
       id: 'pprom',
       title: 'Preterm Prelabour Rupture of Membranes',
       icon: 'complications',
+      lead: {
+        title: 'Do and do not',
+        refs: [{ guidelineId: N, locator: 'Antenatal prophylactic antibiotics' }, { guidelineId: F, locator: 'Table 4 (1+, A)' }, { guidelineId: F, locator: 'Table 5' }, { guidelineId: F, locator: 'p.12' }, { guidelineId: A, locator: 'Table 4' }],
+        tiles: [
+          { value: 'Erythromycin', label: '250 mg orally four times a day, up to 10 days' },
+          { value: 'No co-amoxiclav', label: 'Oral penicillin if erythromycin is not tolerated' },
+          { value: 'Wait', label: 'Expectant if no contraindication' },
+          { value: 'Steroids', label: 'and magnesium at early gestations' },
+        ],
+      },
       body: [
         { text: 'Antibiotics: erythromycin 250 mg orally four times a day for up to 10 days, or until established labour if sooner. If erythromycin is not tolerated, use an oral penicillin. Do not use co-amoxiclav.', refs: [{ guidelineId: N, locator: 'Antenatal prophylactic antibiotics' }, { guidelineId: F, locator: 'Table 4 (1+, A)' }] },
         { text: 'Offer expectant management to women with PPROM and no contraindication. Early birth may be preferable beyond 34+0 weeks in women known to carry GBS.', refs: [{ guidelineId: F, locator: 'Table 5' }] },
@@ -251,6 +292,16 @@ export const pretermLabour: Partial<Topic> = {
       id: 'delivery',
       title: 'Birth: Mode, Monitoring & Cord Clamping',
       icon: 'delivery',
+      lead: {
+        title: 'At the birth',
+        refs: [{ guidelineId: N, locator: 'Mode of birth' }, { guidelineId: F, locator: 'p.13' }, { guidelineId: FF, locator: 'Ch. 2.7' }, { guidelineId: N, locator: 'Fetal monitoring' }, { guidelineId: N, locator: 'Timing of cord clamping' }],
+        tiles: [
+          { value: '60 seconds', label: 'Wait at least this long to clamp the cord if both are stable' },
+          { value: 'Below 34+0 weeks', label: 'No scalp electrode or blood sampling' },
+          { value: 'No ventouse', label: 'Forceps if needed' },
+          { value: '26+0–36+6 weeks', label: 'Consider caesarean for breech' },
+        ],
+      },
       body: [
         { text: 'Discuss benefits and risks of caesarean and vaginal birth. Consider caesarean for breech presentation at 26+0 to 36+6 weeks. For cephalic presentation there is no good evidence that caesarean protects the preterm baby.', refs: [{ guidelineId: N, locator: 'Mode of birth' }, { guidelineId: F, locator: 'p.13' }, { guidelineId: FF, locator: 'Ch. 2.7' }] },
         { text: 'Do not use a fetal scalp electrode or fetal blood sampling below 34+0 weeks.', refs: [{ guidelineId: N, locator: 'Fetal monitoring' }] },

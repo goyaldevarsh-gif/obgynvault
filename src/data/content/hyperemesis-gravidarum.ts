@@ -13,6 +13,7 @@ const B = 'nhs-borders-nvp-2026';
 
 export const hyperemesisGravidarum: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Hyperemesis gravidarum (HG) is severe nausea and vomiting starting before 16 weeks that stops a woman eating and drinking normally and limits daily life. Grade severity with the PUQE score, exclude other causes, and treat in steps: diet and first-line antiemetics (antihistamines, phenothiazines or doxylamine–pyridoxine), then combinations, then second-line metoclopramide or ondansetron, with day-care IV rehydration when oral treatment fails. Admit if she cannot keep antiemetics down, is clinically dehydrated or has lost over 5% of body weight, or has a comorbidity. Rehydrate with 0.9% saline plus potassium (not dextrose), give thiamine, and offer LMWH while admitted. Steroids are reserved for refractory cases. FOGSI and RCOG differ on ketonuria and on ondansetron in the first trimester.',
@@ -58,7 +59,6 @@ export const hyperemesisGravidarum: Partial<Topic> = {
       title: 'Definition & Assessment',
       icon: 'diagnosis',
       body: [
-        { text: 'HG (Windsor definition): nausea and vomiting, at least one severe, starting before 16 weeks, with inability to eat and drink normally and strong limitation of daily activities; signs of dehydration support the diagnosis.', refs: [{ guidelineId: R, locator: 'Definition' }] },
         {
           text: 'Grade severity with PUQE (or HELP). Score the last 24 hours: add the three items (total 3–15). NHS Borders bands: mild 6 or less, moderate 7–12, severe 13–15. FOGSI bands: mild 4–6, moderate 7–12, severe 12 or more (the document also says over 13 elsewhere).',
           refs: [{ guidelineId: R, locator: 'Grade C' }, { guidelineId: B, locator: 'PUQE-24' }, { guidelineId: F, locator: 'Annexure 2, p.7' }],
@@ -72,6 +72,7 @@ export const hyperemesisGravidarum: Partial<Topic> = {
             ],
           },
         },
+        { text: 'HG (Windsor definition): nausea and vomiting, at least one severe, starting before 16 weeks, with inability to eat and drink normally and strong limitation of daily activities; signs of dehydration support the diagnosis.', refs: [{ guidelineId: R, locator: 'Definition' }] },
         { text: 'Exclude other causes, including diabetic or starvation ketoacidosis and pancreatitis (FOGSI workup, Fig. 1). Check U&E to guide IV fluids.', refs: [{ guidelineId: F, locator: 'p.4–5' }, { guidelineId: R, locator: 'Table 1' }] },
         { heading: 'Ketones', text: 'RCOG 2024 (Grade A): ketonuria is not an indicator of dehydration and should not be used to judge severity or guide treatment. FOGSI still uses moderate ketonuria (3–4+) as an admission criterion and re-checks ketones after 2 L of fluid.', refs: [{ guidelineId: R, locator: 'Table 1 (Grade A)' }, { guidelineId: F, locator: 'p.7–8' }] },
       ],
@@ -127,6 +128,16 @@ export const hyperemesisGravidarum: Partial<Topic> = {
       id: 'inpatient',
       title: 'Admission & Inpatient Care',
       icon: 'management',
+      lead: {
+        title: 'First hours',
+        refs: [{ guidelineId: R, locator: '5.1' }, { guidelineId: F, locator: 'p.7' }, { guidelineId: R, locator: '6.1 (Grade C–D)' }, { guidelineId: F, locator: 'p.7, Annexure 7' }, { guidelineId: R, locator: 'Grade D' }, { guidelineId: F, locator: 'p.7, p.9' }, { guidelineId: R, locator: '5.2.3 (Grade C)' }, { guidelineId: F, locator: 'p.9 (Grade C)' }],
+        tiles: [
+          { value: 'Admit', label: 'Cannot keep antiemetics down, or over 5% weight loss' },
+          { value: '1 L saline', label: 'with 20 mmol KCl over 2 hours (FOGSI)' },
+          { value: 'Thiamine 100 mg', label: 'IV first, to prevent Wernicke (FOGSI)' },
+          { value: 'LMWH', label: 'while admitted' },
+        ],
+      },
       body: [
         { heading: 'Who to admit', text: 'Continued vomiting with inability to keep down oral antiemetics; dehydration or more than 5% weight loss despite oral antiemetics; confirmed or suspected comorbidity (e.g. UTI unable to take oral antibiotics; epilepsy, diabetes, HIV, hypoadrenalism, psychiatric illness). FOGSI adds electrolyte disturbance and nutritional deficiency.', refs: [{ guidelineId: R, locator: '5.1' }, { guidelineId: F, locator: 'p.7' }] },
         { heading: 'IV fluids', text: '0.9% sodium chloride with potassium chloride in each bag, guided by daily electrolytes (RCOG). FOGSI: 1 L 0.9% saline with 20 mmol KCl over 2 hours, then at least 1 L over 4–6 hours in the first 24 hours; if K+ is under 3.2 mmol/L, 1 L saline with 40 mmol K+. Do not use dextrose for rehydration (RCOG; FOGSI only once sodium is normal).', refs: [{ guidelineId: R, locator: '6.1 (Grade C–D)' }, { guidelineId: F, locator: 'p.7, Annexure 7' }] },
@@ -142,6 +153,14 @@ export const hyperemesisGravidarum: Partial<Topic> = {
       id: 'future',
       title: 'Next Pregnancy',
       icon: 'followup',
+      lead: {
+        title: 'Next time',
+        refs: [{ guidelineId: R, locator: '8.1, 8.3 (Grade B)' }],
+        tiles: [
+          { value: '15–81%', label: 'Recurrence risk' },
+          { value: 'Start early', label: 'Diet, lifestyle and antiemetics' },
+        ],
+      },
       body: [
         { text: 'Recurrence risk is 15–81%; advise early lifestyle and dietary measures and early antiemetics in the next pregnancy.', refs: [{ guidelineId: R, locator: '8.1, 8.3 (Grade B)' }] },
       ],

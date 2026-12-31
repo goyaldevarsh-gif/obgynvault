@@ -18,6 +18,7 @@ const N = 'nice-ng235';
 
 export const shoulderDystocia: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Shoulder dystocia is a delivery that needs additional obstetric manoeuvres after the head has delivered and gentle traction has failed. It complicates roughly 0.6–0.7% of vaginal births and is largely unpredictable: risk factors such as macrosomia and diabetes have poor predictive value, and about half of affected babies weigh under 4 kg. Management is a team drill. Recognise it, call for help and say "shoulder dystocia" out loud, and start timing. McRoberts position with suprapubic pressure is first line. If that fails, deliver the posterior arm or use internal rotation; all-fours is an alternative. Third-line measures are rarely needed. Never use fundal pressure, and avoid downward, lateral or jerky traction. Document every step and have the baby examined by a neonatal clinician.',
@@ -36,6 +37,16 @@ export const shoulderDystocia: Partial<Topic> = {
       id: 'definition',
       title: 'Definition & Incidence',
       icon: 'definition',
+      lead: {
+        title: 'At a glance',
+        refs: [{ guidelineId: R3, locator: 'Introduction' }, { guidelineId: R, locator: '1' }, { guidelineId: A }, { guidelineId: AP, locator: 'Abstract' }],
+        tiles: [
+          { value: '60 seconds', label: 'Head-to-body time over this: proposed definition' },
+          { value: '0.58–0.70%', label: 'of vaginal births (RCOG)' },
+          { value: 'Anterior', label: 'The shoulder usually stuck, on the symphysis' },
+          { value: 'Unpredictable', label: 'and unpreventable (ACOG)' },
+        ],
+      },
       body: [
         { text: 'A vaginal cephalic birth that needs additional manoeuvres to release the impacted shoulder after the head is born, when routine traction has failed. Usually the anterior shoulder impacts on the symphysis; much less often the posterior shoulder on the sacral promontory. A head-to-body interval over 60 seconds has been proposed as an objective definition, but these data are not routinely collected.', refs: [{ guidelineId: R3, locator: 'Introduction' }, { guidelineId: R, locator: '1' }, { guidelineId: A }], update: { date: '2026-12-04', guidelineId: R3 } },
         { text: 'RCOG published the third edition of GTG 42 in September 2026, replacing the 2012 edition. It covers skills training but does not describe the manoeuvres in detail, because they need practical training. Its full recommendations are not yet read here, so the steps below still follow the 2012 edition.', refs: [{ guidelineId: R3, locator: 'Introduction, scope' }], update: { date: '2026-12-04', guidelineId: R3 } },
@@ -49,9 +60,6 @@ export const shoulderDystocia: Partial<Topic> = {
       title: 'Risk Factors & Prediction',
       icon: 'risk',
       body: [
-        { text: 'Strongest associations: fetal macrosomia (OR 16.1), previous shoulder dystocia (OR 8.25) and maternal diabetes (OR 1.8). Babies of diabetic mothers have a 2–4-fold higher risk at the same weight.', refs: [{ guidelineId: A }, { guidelineId: R, locator: '4.1' }] },
-        { text: 'Prediction is poor. Conventional risk factors predicted only 16% of cases with infant morbidity, 48% of cases occur in babies under 4000 g, and most babies of 4500 g or more do not get shoulder dystocia. Ultrasound weight estimates at term have an error of at least 10%.', refs: [{ guidelineId: R, locator: '4.1, Table 1' }, { guidelineId: A }] },
-        { text: 'RCOG does not recommend prediction models.', refs: [{ guidelineId: R, locator: '4.1' }] },
         {
           heading: 'Risk by birthweight',
           text: 'One large US hospital, 1998–2012; percent of births. The risk rises steeply from 4500 g, but the caesarean rate in these groups was also higher.',
@@ -68,12 +76,25 @@ export const shoulderDystocia: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Strongest associations: fetal macrosomia (OR 16.1), previous shoulder dystocia (OR 8.25) and maternal diabetes (OR 1.8). Babies of diabetic mothers have a 2–4-fold higher risk at the same weight.', refs: [{ guidelineId: A }, { guidelineId: R, locator: '4.1' }] },
+        { text: 'Prediction is poor. Conventional risk factors predicted only 16% of cases with infant morbidity, 48% of cases occur in babies under 4000 g, and most babies of 4500 g or more do not get shoulder dystocia. Ultrasound weight estimates at term have an error of at least 10%.', refs: [{ guidelineId: R, locator: '4.1, Table 1' }, { guidelineId: A }] },
+        { text: 'RCOG does not recommend prediction models.', refs: [{ guidelineId: R, locator: '4.1' }] },
       ],
     },
     {
       id: 'prevention',
       title: 'Prevention & Previous Shoulder Dystocia',
       icon: 'prevention',
+      lead: {
+        title: 'Consider caesarean above',
+        refs: [{ guidelineId: R, locator: '5.1.1' }, { guidelineId: A }, { guidelineId: R, locator: '5.1.2' }, { guidelineId: R, locator: '5.2' }, { guidelineId: N, locator: 'Table 7, 1.3.9' }],
+        tiles: [
+          { value: '4.5 kg', label: 'with diabetes (RCOG)' },
+          { value: '5000 g', label: 'without diabetes (ACOG)' },
+          { value: 'Induction', label: 'Does not prevent it without diabetes' },
+          { value: '1–25%', label: 'Recurrence' },
+        ],
+      },
       body: [
         { heading: 'Induction', text: 'Induction of labour does not prevent shoulder dystocia in non-diabetic women with a suspected big baby (RCOG); ACOG does not recommend induction for this purpose. It may reduce rates in gestational diabetes.', refs: [{ guidelineId: R, locator: '5.1.1' }, { guidelineId: A }] },
         { heading: 'Elective caesarean', text: 'RCOG: consider for diabetic women with an estimated fetal weight over 4.5 kg. ACOG (as cited by AAFP): consider at an estimated weight of 5000 g without diabetes or 4500 g with diabetes.', refs: [{ guidelineId: R, locator: '5.1.2' }, { guidelineId: A }] },
@@ -85,6 +106,16 @@ export const shoulderDystocia: Partial<Topic> = {
       id: 'recognition',
       title: 'Recognition',
       icon: 'diagnosis',
+      lead: {
+        title: 'Signs',
+        refs: [{ guidelineId: R, locator: '6.2' }],
+        tiles: [
+          { value: 'Turtle sign', label: 'Head pulls back on the perineum' },
+          { value: 'Face and chin', label: 'Hard to deliver' },
+          { value: 'No restitution', label: 'Shoulders fail to descend' },
+          { value: 'Axial traction only', label: 'In line with the spine' },
+        ],
+      },
       body: [
         { text: 'Signs: difficulty delivering the face and chin, the head retracting against the perineum ("turtle sign"), failure of restitution and failure of the shoulders to descend.', refs: [{ guidelineId: R, locator: '6.2' }] },
         { text: 'Use only routine axial traction (in line with the fetal spine) to judge whether the shoulders will deliver. Prophylactic McRoberts before the head delivers is not recommended.', refs: [{ guidelineId: R, locator: '6.2' }] },
@@ -125,6 +156,15 @@ export const shoulderDystocia: Partial<Topic> = {
       id: 'avoid',
       title: 'What Not to Do',
       icon: 'complications',
+      lead: {
+        title: 'Never',
+        refs: [{ guidelineId: R, locator: '6.3' }, { guidelineId: A }, { guidelineId: R, locator: '6.2' }],
+        tiles: [
+          { value: 'Fundal pressure', label: 'Uterine rupture, baby injury' },
+          { value: 'Pulling down', label: 'Avulses nerve roots' },
+          { value: 'Scissors', label: 'to break the clavicle' },
+        ],
+      },
       body: [
         { text: 'No fundal pressure: it is linked to neonatal injury and uterine rupture.', refs: [{ guidelineId: R, locator: '6.3' }, { guidelineId: A }] },
         { text: 'No downward, lateral or rapid traction on the fetal head; these are more likely to avulse nerve roots. RCOG advises avoiding downward traction in all births.', refs: [{ guidelineId: R, locator: '6.2' }, { guidelineId: A }] },
@@ -136,9 +176,6 @@ export const shoulderDystocia: Partial<Topic> = {
       title: 'Complications & Aftercare',
       icon: 'complications',
       body: [
-        { heading: 'Baby', text: 'Brachial plexus injury in 2.3–16% of shoulder dystocia deliveries (RCOG; up to 20% transient, AAFP); under 10% are permanent. Some brachial plexus injuries occur without shoulder dystocia, even after caesarean. Also humeral and clavicle fractures and hypoxic injury.', refs: [{ guidelineId: R, locator: '1' }, { guidelineId: A }] },
-        { text: 'The baby should be examined for injury by a neonatal clinician.', refs: [{ guidelineId: R, locator: '6.4' }] },
-        { heading: 'Mother', text: 'Postpartum haemorrhage in about 11% and third- or fourth-degree tears in 3.8%; these rates do not change with the number or type of manoeuvres used. Examine the perineum and vagina carefully.', refs: [{ guidelineId: R3, locator: 'Introduction' }, { guidelineId: R, locator: '1' }], update: { date: '2026-12-04', guidelineId: R3 } },
         {
           heading: 'Which palsy is it?',
           text: 'Look at the arm and the grip at the newborn examination. Most recover; a torn-out root does not. If the hand is limp, look for Horner syndrome too: it points to a severe injury of all the roots.',
@@ -146,6 +183,9 @@ export const shoulderDystocia: Partial<Topic> = {
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: { columns: ['Palsy', 'Roots', 'Arm'], rows: [['Erb (about 90%)', 'C5–C6', 'Straight and turned in, wrist flexed; grip usually kept'], ['Klumpke', 'C8–T1', 'Hand limp, no grip; upper arm moves']] }, figure: { src: 'photo-brachial-plexus.webp', alt: 'Illustration of the normal brachial plexus, with MRI images of two babies showing nerve roots torn from the cord', caption: '(a) Normal brachial plexus. (b–f) MRI of two babies with torn lower roots (C7–T1): arrows mark fluid leaks where the root pulled out.', credit: { text: 'Chaturvedi et al., Insights Imaging 2018', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5825313/', licence: 'CC BY 4.0' } },
         },
+        { heading: 'Baby', text: 'Brachial plexus injury in 2.3–16% of shoulder dystocia deliveries (RCOG; up to 20% transient, AAFP); under 10% are permanent. Some brachial plexus injuries occur without shoulder dystocia, even after caesarean. Also humeral and clavicle fractures and hypoxic injury.', refs: [{ guidelineId: R, locator: '1' }, { guidelineId: A }] },
+        { text: 'The baby should be examined for injury by a neonatal clinician.', refs: [{ guidelineId: R, locator: '6.4' }] },
+        { heading: 'Mother', text: 'Postpartum haemorrhage in about 11% and third- or fourth-degree tears in 3.8%; these rates do not change with the number or type of manoeuvres used. Examine the perineum and vagina carefully.', refs: [{ guidelineId: R3, locator: 'Introduction' }, { guidelineId: R, locator: '1' }], update: { date: '2026-12-04', guidelineId: R3 } },
       ],
     },
     {

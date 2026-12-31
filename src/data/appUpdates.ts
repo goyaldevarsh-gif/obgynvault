@@ -34,13 +34,16 @@ export const APP_UPDATES: AppUpdate[] = [
   {
     id: 'app-picture-first-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'improved',
     title: 'Picture first, then the text',
-    body: 'Every part now opens with an image, flowchart, chart or key figures, with the text below. Started with two topics. Not yet verified.',
-    where: 'In the topics below',
+    body: 'In every topic, each part now opens with an image, flowchart, table or key figures, with the text below. The summaries are not yet verified.',
+    where: 'Any topic › Full topic',
     places: [
       at('postpartum-haemorrhage', 'risk-factors', 'Chart: causes of PPH'),
       at('postpartum-haemorrhage', 'recognition', 'Shock index scale'),
       at('ectopic-pregnancy', 'presentation', 'Flowchart: where should she go?'),
       at('ectopic-pregnancy', 'methotrexate', 'Chart: methotrexate success by hCG'),
+      at('preterm-labour', 'magnesium', 'Key figures: magnesium dose'),
+      at('breech-ecv', 'mode', 'Key figures: risk by mode of birth'),
+      at('menopause', 'diagnosis', 'STRAW+10 stages'),
     ],
   },
   {
