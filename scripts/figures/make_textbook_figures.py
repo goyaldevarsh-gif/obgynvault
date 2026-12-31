@@ -696,6 +696,48 @@ def fig_forceps(c):
     s.footer(690, ['Not symmetrical, or will not lock? Take the blades off and re-examine', 'the head. Never force them. A blade over the brow and one over the', 'occiput will slip.'])
     return s
 
+# ------------------------------------------------ Brachial plexus (Obs Ch 33)
+def fig_plexus(c):
+    s = Svg(W, 700, c)
+    s.title('Brachial plexus injury: read the arm', 'Which nerve roots are stretched decides what the baby cannot do.')
+    data = [('Erb palsy', 'C5–C6', 'amber', ['About 90% of cases.', 'Arm hangs straight, turned in;', 'elbow extended; wrist and', 'fingers flexed. Grip usually kept.']),
+            ('Klumpke palsy', 'C8–T1', 'red', ['Hand is limp: no grip.', 'Upper arm still moves.', 'All roots hit: whole arm limp,', 'sometimes with Horner.'])]
+    for i, (n, roots, tone, t) in enumerate(data):
+        x = 20 + i * 344
+        card(s, x, 100, 336, 506)
+        s.text(x + 20, 136, n, size=20, weight=800, fill=f'{tone}_ink')
+        for j, r in enumerate(('C5', 'C6', 'C7', 'C8', 'T1')):
+            hit = j < 2 if i == 0 else j > 2
+            yy = 172 + j * 29
+            s.rect(x + 22, yy - 17, 38, 24, fill=f'{tone}_soft' if hit else 'panel', stroke=tone if hit else 'line', sw=2 if hit else 1.2, rx=6)
+            s.text(x + 41, yy + 1, r, size=15, weight=800, fill=f'{tone}_ink' if hit else 'muted', anchor='middle')
+            s.path(f'M{x+62},{yy-5} C{x+84},{yy-5} {x+88},{230} {x+112},{236}', stroke=tone if hit else 'line', sw=5 if hit else 3)
+        X = x + 206
+        # baby: normal arm on the left, affected arm on the right
+        s.path(f'M{X-46},{252} C{X-30},{240} {X+30},{240} {X+46},{252} C{X+58},{320} {X+54},{390} {X+36},{416} L{X-36},{416} C{X-54},{390} {X-58},{320} {X-46},{252} Z', fill='decidua', stroke='ink', sw=2.5)
+
+        def limb(d, w, col):
+            s.path(d, stroke='ink', sw=w)
+            s.path(d, stroke=col, sw=w - 5)
+
+        limb(f'M{X-50},{268} C{X-70},{300} {X-72},{326} {X-62},{342} L{X-24},{304}', 25, 'decidua')
+        s.circle(X - 20, 299, 13, fill='decidua', stroke='ink', sw=2.5)
+        if i == 0:
+            limb(f'M{X+50},{268} C{X+66},{300} {X+72},{345} {X+74},{392}', 25, tone)
+            limb(f'M{X+74},{398} C{X+76},{416} {X+92},{418} {X+98},{402}', 19, tone)
+        else:
+            limb(f'M{X+50},{268} C{X+66},{300} {X+74},{326} {X+66},{342} L{X+28},{310}', 25, tone)
+            for q in (-9, 0, 9):
+                s.path(f'M{X+24+q*.6},{312} L{X+20+q},{352}', stroke=tone, sw=7)
+        s.circle(X, 200, 46, fill='decidua', stroke='ink', sw=2.5)
+        for q in (-16, 16):
+            s.path(f'M{X+q-6},{200} q6,5 12,0', stroke='ink', sw=2)
+        s.path(f'M{X-8},{220} q8,5 16,0', stroke='ink', sw=2)
+        s.text(x + 20, 456, f'Roots {roots}', size=18, weight=800)
+        s.lines(x + 20, 486, t, size=16.5, lh=27, weight=500)
+    s.footer(622, ['Most recover, because the nerve is stretched. A torn-out (avulsed)', 'root does not.'])
+    return s
+
 
 FIGS = {
     'fig-labour-station': fig_station, 'fig-head-diameters': fig_diameters, 'fig-spiral-arteries': fig_spiral,
@@ -705,6 +747,7 @@ FIGS = {
     'fig-vaginal-support': fig_support, 'fig-endometriosis-sites': fig_endo, 'fig-cervical-cancer-stages': fig_cx,
     'fig-heart-pregnancy': fig_haemo,
     'fig-newborn-scalp': fig_scalp, 'fig-forceps-check': fig_forceps,
+    'fig-brachial-plexus': fig_plexus,
 }
 
 if __name__ == '__main__':
