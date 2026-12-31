@@ -47,6 +47,8 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'Perineal tear degrees', hint: '1st to 4th, 3a to 3c', topic: 'perineal-tears-oasis', section: 'stepwise', heading: 'Classification', group: 'Labour & birth', terms: 'oasis sultan sphincter' },
   { name: 'Shock grades in PPH', hint: 'By blood loss and signs', topic: 'postpartum-haemorrhage', section: 'recognition', heading: 'Shock classification', group: 'Labour & birth', terms: 'hemorrhage' },
   { name: 'omqSOFA', hint: 'Quick sepsis screen', topic: 'intrapartum-fever-sepsis', section: 'recognition', heading: 'omqSOFA (SOMANZ)', group: 'Labour & birth', terms: 'sepsis somanz' },
+  { name: 'DIC score (ISTH)', hint: 'Overt DIC at 5 or more', topic: 'postpartum-haemorrhage', section: 'blood-products', heading: 'DIC score (ISTH)', group: 'Labour & birth', terms: 'coagulopathy clotting' },
+  { name: 'Surgical wound infection', hint: 'Superficial, deep, organ', topic: 'caesarean-section', section: 'infection', heading: 'How deep is the infection?', group: 'Labour & birth', terms: 'ssi wound' },
   // Fetus & twins
   { name: 'FGR definition (early and late)', hint: 'Delphi consensus criteria', topic: 'fetal-growth-restriction', section: 'definition', group: 'Fetus & twins', terms: 'iugr sga' },
   { name: 'FGR by Doppler', hint: 'Surveillance for each category', topic: 'fetal-growth-restriction', section: 'surveillance', group: 'Fetus & twins', terms: 'iugr umbilical aedf redf' },
@@ -67,6 +69,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'O-RADS ultrasound', hint: 'Cancer risk 0 to 5', topic: 'ovarian-cyst-adnexal-mass', section: 'risk-assessment', heading: 'O-RADS ultrasound (v2022)', group: 'Gynaecology', terms: 'acr adnexal' },
   { name: 'MEC categories 1–4', hint: 'Is this contraceptive safe', topic: 'contraception-ec', section: 'mec', heading: 'What categories 1–4 mean', group: 'Gynaecology', terms: 'medical eligibility criteria who cdc' },
   { name: 'Von Willebrand disease types', hint: 'Types 1, 2 and 3', topic: 'abnormal-uterine-bleeding', section: 'assessment', heading: 'Von Willebrand types', group: 'Gynaecology', terms: 'vwd bleeding disorder' },
+  { name: 'Candida: simple or complicated', hint: 'Guides how to treat', topic: 'pid-vaginal-discharge', section: 'discharge', heading: 'Candida: simple or complicated?', group: 'Gynaecology', terms: 'thrush candidiasis' },
   // Cancer & pre-cancer
   { name: 'Bethesda system', hint: 'Cervical cytology report', topic: 'cervical-screening', section: 'tests', heading: 'Bethesda system', group: 'Cancer & pre-cancer', terms: 'pap smear lsil hsil ascus' },
   { name: 'Transformation zone types', hint: 'Types 1, 2 and 3', topic: 'cervical-screening', section: 'treatment', heading: 'Transformation zone types', group: 'Cancer & pre-cancer', terms: 'colposcopy tz' },
@@ -78,6 +81,9 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'Endometrial hyperplasia', hint: 'Without atypia or atypical', topic: 'endometrial-hyperplasia', section: 'diagnosis', group: 'Cancer & pre-cancer', terms: 'who 2014 ein' },
   { name: 'GTN stage and score', hint: 'FIGO / WHO', topic: 'gestational-trophoblastic-disease', section: 'gtn', group: 'Cancer & pre-cancer', terms: 'choriocarcinoma' },
   { name: 'Endometrial cancer type I and II', hint: 'Oestrogen-driven or not', topic: 'endometrial-ovarian-cancer', section: 'ec-staging', heading: 'Type I and type II', group: 'Cancer & pre-cancer', terms: 'bokhman uterine' },
+  { name: 'CIN grades 1–3', hint: 'By depth of abnormal cells', topic: 'cervical-screening', section: 'positive', heading: 'CIN grades', group: 'Cancer & pre-cancer', terms: 'cin dysplasia' },
+  { name: 'Ovarian tumour markers', hint: 'Germ cell and sex cord types', topic: 'ovarian-cyst-adnexal-mass', section: 'risk-assessment', heading: 'Tumour types and markers', group: 'Cancer & pre-cancer', terms: 'afp hcg inhibin dysgerminoma' },
+  { name: 'Uterine sarcoma types', hint: 'Smooth muscle and stromal', topic: 'endometrial-ovarian-cancer', section: 'ec-staging', heading: 'Uterine mesenchymal tumours', group: 'Cancer & pre-cancer', terms: 'leiomyosarcoma stump' },
   // Fertility & hormones
   { name: 'PCOS phenotypes A–D', hint: 'Which features are present', topic: 'pcos', section: 'epidemiology', group: 'Fertility & hormones', terms: 'rotterdam' },
   { name: 'Ferriman–Gallwey score', hint: 'Hirsutism, nine areas', topic: 'pcos', section: 'diagnosis', heading: 'Modified Ferriman–Gallwey score', group: 'Fertility & hormones', terms: 'mfg hair' },
@@ -86,6 +92,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'POSEIDON groups', hint: 'Low response to IVF', topic: 'infertility-evaluation', section: 'reserve', heading: 'POSEIDON groups', group: 'Fertility & hormones', terms: 'poor responder amh afc' },
   { name: 'DXA T-score', hint: 'Normal, osteopenia, osteoporosis', topic: 'menopause', section: 'bone', heading: 'Reading the DXA', group: 'Fertility & hormones', terms: 'bone density osteoporosis' },
   { name: 'STRAW+10 stages', hint: 'Menopause transition', topic: 'menopause', section: 'diagnosis', heading: 'STRAW+10 stages', group: 'Fertility & hormones', terms: 'perimenopause' },
+  { name: 'OHSS grades 1–5', hint: 'Ovarian hyperstimulation', topic: 'infertility-evaluation', section: 'treatment', heading: 'Ovarian hyperstimulation (OHSS)', group: 'Fertility & hormones', terms: 'ohss hyperstimulation ivf' },
 ];
 
 export type ClassGroup = ClassificationInfo['group'];
