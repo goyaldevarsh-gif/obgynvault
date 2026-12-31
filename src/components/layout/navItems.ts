@@ -1,5 +1,5 @@
 import {
-  Activity, BookOpen, Calculator, CircleHelp, GitCompareArrows, History, Layers, Home, Newspaper, NotebookPen, Pill, Settings, ShieldCheck, Siren, Sparkles, Bookmark,
+  Activity, BookOpen, Calculator, CircleHelp, GitCompareArrows, History, Home, Layers, Newspaper, NotebookPen, Pill, Settings, ShieldCheck, Siren, Sparkles, Bookmark,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -25,12 +25,14 @@ export const NAV_GROUPS: Array<{ label?: string; items: NavItem[] }> = [
     ],
   },
   {
+    items: [{ to: '/classifications', label: 'Classifications', icon: Layers, hint: 'Staging · Grading · Scores' }],
+  },
+  {
     label: 'Bedside',
     items: [
       { to: '/tools/emergency', label: 'Emergency protocols', icon: Siren, tone: 'alert' },
       { to: '/tools/labour-room', label: 'Labour room', icon: Activity, hint: 'CTG · Partograph · MEWS · Checklists' },
       { to: '/tools/calculators', label: 'Calculators', icon: Calculator },
-      { to: '/tools/classifications', label: 'Classifications', icon: Layers, hint: 'Staging and grading systems' },
       { to: '/tools/drug-vault', label: 'Drug Vault', icon: Pill },
     ],
   },

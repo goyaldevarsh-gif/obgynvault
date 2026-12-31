@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter, createHashRouter, RouterProvider } from 'react-router-dom';
+import { Navigate, createBrowserRouter, createHashRouter, RouterProvider } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import HomePage from '@/pages/HomePage';
 import NotFoundPage from '@/pages/NotFoundPage';
@@ -80,7 +80,9 @@ const router = createRouter(
         { path: 'tools/labour-room', element: s(<LabourRoomPage />) },
         { path: 'tools/drug-vault', element: s(<DrugVaultPage />) },
         { path: 'tools/drug-vault/:slug', element: s(<DrugVaultPage />) },
-        { path: 'tools/classifications', element: s(<ClassificationsPage />) },
+        { path: 'classifications', element: s(<ClassificationsPage />) },
+        // Old address: kept for saved links and older What's new items.
+        { path: 'tools/classifications', element: <Navigate to="/classifications" replace /> },
         { path: 'tools/:module', element: s(<ComingSoonPage />) },
         { path: '*', element: <NotFoundPage /> },
       ],

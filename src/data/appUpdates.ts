@@ -38,6 +38,12 @@ export const APP_UPDATES: AppUpdate[] = [
     where: "Bell on Home, or Menu › What's new",
   },
   {
+    id: 'app-classifications-menu-2026-12-31', date: '2026-12-31', kind: 'app', tag: 'improved',
+    title: 'Classifications now in the Menu',
+    body: 'Sorted into obstetrics and gynaecology, with search and the source shown for each.',
+    where: 'Menu › Classifications', to: '/classifications',
+  },
+  {
     id: 'app-textbook-sd-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
     title: 'Shoulder dystocia: nerve injury figure and birthweight table',
     body: 'Tell Erb from Klumpke palsy at a glance, and see how risk rises with birthweight. Not yet verified.',
@@ -107,7 +113,7 @@ export const APP_UPDATES: AppUpdate[] = [
     id: 'app-classifications-2026-12-25', date: '2026-12-25', kind: 'app', tag: 'feature',
     title: 'Classifications in one place',
     body: 'A searchable list of staging and grading systems, each with its source. Topics also have a Classifications button. New items are not yet verified.',
-    where: 'Menu › Classifications', to: '/tools/classifications',
+    where: 'Menu › Classifications', to: '/classifications',
   },
   {
     id: 'app-calcs-2026-12-25', date: '2026-12-25', kind: 'app', tag: 'feature',
