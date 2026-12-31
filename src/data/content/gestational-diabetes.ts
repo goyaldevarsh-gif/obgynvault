@@ -17,7 +17,7 @@ const A = 'acog-gdm-aafp';
 
 export const gestationalDiabetes: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'Gestational diabetes is hyperglycaemia first recognised in pregnancy. Indian guidance (MoHFW 2018 and FOGSI 2024) uses universal screening with a single-step 75 g OGTT taken in the fasting or non-fasting state, with a 2-hour value of ≥140 mg/dL (the DIPSI "One Nation, One Test" approach). NICE tests women with risk factors using a fasting 75 g OGTT. ACOG prefers the two-step 50 g then 100 g method. All four agree on starting with nutrition and exercise, using insulin when targets are not met (metformin as an alternative), avoiding delivery before 39 weeks in well-controlled GDM, and testing for diabetes after birth.',
   keyPoints: [
@@ -134,6 +134,18 @@ export const gestationalDiabetes: Partial<Topic> = {
           },
         },
         { heading: 'When to refer (MoHFW)', text: 'Fasting glucose >200 mg/dL; fasting >150 or post-meal >250 mg/dL despite treatment; post-meal >200 mg/dL at any time; insulin need above 20 U/day; or more than one hypoglycaemic episode a day.', refs: [{ guidelineId: M, locator: 'p.15' }] },
+        {
+          heading: 'How long each insulin works',
+          text: 'High fasting glucose points to the bedtime basal dose; high post-meal glucose points to the mealtime dose.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 57-8, p.1134' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-insulin-action.svg',
+            dark: 'fig-insulin-action.dark.svg',
+            alt: 'Action curves of rapid-acting, regular, NPH and long-acting insulins over 24 hours',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Table 57-8, p.1134.' },
+          },
+        },
       ],
     },
     {

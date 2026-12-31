@@ -16,7 +16,7 @@ const A = 'acog-pb234-aafp';
 
 export const twinPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Management of a twin pregnancy hinges on chorionicity, which must be determined on the first-trimester scan (before 13+6 weeks) together with amnionicity; if unsure, manage as monochorionic. Date from the larger twin. Dichorionic twins are scanned about every 4 weeks from 20 weeks; monochorionic twins every 2 weeks from 16 weeks to detect twin-to-twin transfusion (TTTS), selective growth restriction and, per ISUOG, TAPS. Offer low-dose aspirin where risk factors exist, screen for anaemia, and avoid routine bed rest, cerclage, pessary, oral tocolytics or IM progesterone; NICE now offers vaginal progesterone if the cervix is 25 mm or less. Plan birth at 37 weeks for uncomplicated DCDA, 36 weeks for MCDA and 32–34 weeks by caesarean for MCMA. Vaginal birth is reasonable when the first twin is cephalic; offer caesarean if it is not. Labour needs continuous monitoring of both twins.',
   keyPoints: [
@@ -41,6 +41,18 @@ export const twinPregnancy: Partial<Topic> = {
         { text: 'Date when CRL is 45–84 mm using the larger twin (to avoid dating from a twin with early growth pathology); after 14 weeks use the larger head circumference.', refs: [{ guidelineId: N, locator: '1.1.2' }, { guidelineId: F, locator: 'p.4' }, { guidelineId: I, locator: 'Dating (Grade C–D)' }] },
         { text: 'Label the twins with a reliable, consistent strategy. Refer MCMA twins to a tertiary centre.', refs: [{ guidelineId: I, locator: 'GPP' }] },
         { heading: 'Lambda vs T sign', text: 'Thick membrane with a triangle of placenta at its base (lambda) means dichorionic; a thin membrane meeting the placenta at a right angle (T) means monochorionic diamniotic.', refs: [{ guidelineId: F, locator: 'p.4' }, { guidelineId: N, locator: '1.1.3' }], figure: { src: 'fig-twin-chorionicity.webp', alt: 'Ultrasound schematics: dichorionic twins with a lambda sign and monochorionic diamniotic twins with a T sign', caption: 'Assign chorionicity before 13+6 weeks and keep an image in the records.' } },
+        {
+          heading: 'Why chorionicity varies',
+          text: 'The timing of the split decides how much identical twins share, and so the risk.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 45, p.893' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-twin-split.svg',
+            dark: 'fig-twin-split.dark.svg',
+            alt: 'Timeline of splitting: day 0 to 4 gives DCDA, day 4 to 8 MCDA, day 8 to 12 MCMA, after day 13 conjoined twins',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 45, p.893.' },
+          },
+        },
       ],
     },
     {

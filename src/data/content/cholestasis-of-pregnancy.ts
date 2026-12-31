@@ -13,7 +13,7 @@ const L = 'nhs-lanark-icp-2023';
 
 export const cholestasisOfPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Suspect intrahepatic cholestasis of pregnancy (ICP) in a woman with itching (classically palms and soles) and check non-fasting serum bile acids and transaminases, after excluding other causes such as pre-eclampsia and acute fatty liver. UK practice (following RCOG 2022) diagnoses ICP at bile acids of 19 µmol/L or more and grades it as mild (19–39), moderate (40–99) or severe (100 or more); stillbirth risk rises sharply only at 100 or more. Timing of birth follows the peak bile acid level: around 40 weeks if mild, 38–39 weeks if moderate, 35–36 weeks if severe (SMFM: 36 weeks at 100 or more, 36–39 weeks below). Ursodeoxycholic acid relieves itch but does not prevent stillbirth; SMFM still recommends it first line, UK guidance does not offer it routinely. Recheck LFTs and bile acids 4–6 weeks after birth.',
   keyPoints: [
@@ -26,6 +26,28 @@ export const cholestasisOfPregnancy: Partial<Topic> = {
     { text: 'After birth: recheck LFTs and bile acids at 4–6 weeks; if still abnormal, consider other diagnoses or hepatology referral. Recurrence is common (SMFM: up to 90%).', refs: [{ guidelineId: B, locator: 'p.4' }, { guidelineId: S, locator: 'B5, B7' }] },
   ],
   sections: [
+    {
+      id: 'other-itch',
+      title: 'Itch: Is It Cholestasis?',
+      icon: 'diagnosis',
+      body: [
+        {
+          text: 'Look at the skin first. In cholestasis there is itch without a rash, only scratch marks.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 62-1, p.1215' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Condition', 'What you see', 'Risk to the baby'],
+            rows: [
+              ['Obstetric cholestasis', 'No rash; scratch marks. Raised bile acids', 'Yes: see timing of birth'],
+              ['PUPPP (polymorphic eruption)', 'Itchy papules and plaques in stretch marks; umbilicus spared', 'None'],
+              ['Atopic eruption', 'Eczema on flexures, neck and face, or small papules on the limbs', 'None'],
+              ['Pemphigoid gestationis', 'Rare. Plaques then blisters, often starting around the umbilicus', 'Preterm birth, growth restriction, brief newborn rash. Refer to dermatology'],
+              ['Pruritic folliculitis', 'Rare. Small sterile pustules on the trunk', 'None'],
+            ],
+          },
+        },
+      ],
+    },
     {
       id: 'stepwise',
       title: 'Step-by-step Management',

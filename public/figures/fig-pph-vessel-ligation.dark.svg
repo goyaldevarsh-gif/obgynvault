@@ -1,0 +1,41 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 800' width='720' height='800' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='800' fill='#16212D'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#E7EEF6' text-anchor='start'>Tying the vessels: where the sutures go</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#A7B6C6' text-anchor='start'>Front view after birth. Two different levels.</text>
+<path d='M240.0,192.0 Q240.0,128.0 360.0,128.0 Q480.0,128.0 480.0,192.0 L470.4,352.0 Q460.0,400.0 408.0,409.6 L401.6,480.0 L318.4,480.0 L312.0,409.6 Q260.0,400.0 249.6,352.0 Z' fill='#8E5257' stroke='#E7EEF6' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M292.0,184.0 L428.0,184.0 L366.4,368.0 L353.6,368.0 Z' fill='#6E5143' stroke='#C2577A' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M360.0,368.0 L360.0,480.0' fill='none' stroke='#C2577A' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M82,140 C80,250 92,330 98,372 C104,420 98,470 104,510' fill='none' stroke='#F07070' stroke-width='13' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M90,322 C130,360 138,400 146,440' fill='none' stroke='#F07070' stroke-width='9' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M142,424 C180,452 240,446 278,402 C248,372 256,350 240,330 C252,310 232,290 240,268 C246,250 226,230 234,212' fill='none' stroke='#F07070' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M134,180 C122,300 192,400 220,520' fill='none' stroke='#E9AD5C' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M160,437 C180,448 210,450 240,438' fill='none' stroke='#F07070' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M300,376 C284,360 232,362 232,380 C234,396 284,398 300,376 Z' fill='none' stroke='#2BB8AB' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M152,374 L114,394' fill='none' stroke='#2BB8AB' stroke-width='7' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M638,140 C640,250 628,330 622,372 C616,420 622,470 616,510' fill='none' stroke='#F07070' stroke-width='13' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M630,322 C590,360 582,400 574,440' fill='none' stroke='#F07070' stroke-width='9' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M578,424 C540,452 480,446 442,402 C472,372 464,350 480,330 C468,310 488,290 480,268 C474,250 494,230 486,212' fill='none' stroke='#F07070' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M586,180 C598,300 528,400 500,520' fill='none' stroke='#E9AD5C' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M560,437 C540,448 510,450 480,438' fill='none' stroke='#F07070' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M420,376 C436,360 488,362 488,380 C486,396 436,398 420,376 Z' fill='none' stroke='#2BB8AB' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M568,374 L606,394' fill='none' stroke='#2BB8AB' stroke-width='7' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='288.0' y1='366.4' x2='432.0' y2='366.4' stroke='#E7EEF6' stroke-width='2' stroke-linecap='round' stroke-dasharray='6 5' />
+<line x1='488.0' y1='380.0' x2='560.0' y2='470.0' stroke='#7D8FA2' stroke-width='1.5' stroke-linecap='round' />
+<circle cx='560.0' cy='470.0' r='17' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='560.0' y='476.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>1</text>
+<line x1='586.0' y1='384.0' x2='664.0' y2='300.0' stroke='#7D8FA2' stroke-width='1.5' stroke-linecap='round' />
+<circle cx='664.0' cy='300.0' r='17' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='664.0' y='306.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>2</text>
+<text x='56.0' y='548.0' font-size='15.5' font-weight='800' fill='#F3C98D' text-anchor='start'>Ureter</text>
+<line x1='108.0' y1='542.0' x2='214.0' y2='500.0' stroke='#7D8FA2' stroke-width='1.4' stroke-linecap='round' />
+<text x='360.0' y='358.4' font-size='14.5' font-weight='700' fill='#E7EEF6' text-anchor='middle'>Lower segment</text>
+<circle cx='46.0' cy='590.0' r='17' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='46.0' y='596.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>1</text>
+<text x='74.0' y='586.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Uterine artery</text>
+<text x='74.0' y='609.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>Through the side of the uterus, front to back and out again, so the</text>
+<text x='74.0' y='630.1' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>stitch takes some muscle. Best for a torn angle, less so for atony.</text>
+<circle cx='46.0' cy='668.0' r='17' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='46.0' y='674.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>2</text>
+<text x='74.0' y='664.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Internal iliac artery</text>
+<text x='74.0' y='687.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>5 cm beyond the common iliac fork, to spare the posterior branches.</text>
+<text x='74.0' y='708.1' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>Works in about half. Check the leg pulses before and after.</text>
+<rect x='24.0' y='738.0' width='672.0' height='45.0' rx='14' fill='#2A2213' stroke='#E9AD5C' stroke-width='1.5' />
+<text x='42.0' y='769.0' font-size='17' font-weight='600' fill='#E7EEF6' text-anchor='start'>The ureter passes under the uterine artery about 2 cm from the cervix.</text></svg>

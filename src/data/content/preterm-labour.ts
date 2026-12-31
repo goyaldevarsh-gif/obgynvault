@@ -17,7 +17,7 @@ const H = 'hse-acs-2024';
 
 export const pretermLabour: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'Preterm birth is birth before 37 completed weeks. India carries more than a fifth of the world burden, about 3 million preterm births a year, and prematurity is a leading cause of neonatal death. Prevention targets women with a previous spontaneous preterm birth or a short cervix, using vaginal progesterone or cerclage. When a woman presents in preterm labour, the steps that improve outcome for the baby are antenatal corticosteroids, magnesium sulphate for neuroprotection at early gestations, and birth in a unit with neonatal intensive care. Tocolysis only buys time (about 48 hours) to give these and to transfer in utero.',
   keyPoints: [
@@ -108,6 +108,18 @@ export const pretermLabour: Partial<Topic> = {
         { heading: 'Rescue (emergency) cerclage', text: 'NICE: consider it from 16+0 to 27+6 weeks. The FOGSI documents disagree: the 2025 algorithms say there is no evidence for emergency cerclage, while FOGSI FOCUS says it should be considered.', refs: [{ guidelineId: N, locator: '"Rescue" cervical cerclage' }, { guidelineId: F, locator: 'p.5' }, { guidelineId: FF, locator: 'Ch. 3.2' }] },
         { text: 'No trial compares cerclage with progesterone directly, and there is no evidence that using both is better than either.', refs: [{ guidelineId: A, locator: 'Cerclage' }] },
         { heading: 'Other measures', text: 'No proven benefit: bed rest, pelvic rest, screening and treating asymptomatic genital infection, empirical antibiotics. May help: stopping smoking, treating symptomatic infection, preventing multiple pregnancy in ART. Low-dose aspirin lowers preterm birth only in women at high risk of pre-eclampsia.', refs: [{ guidelineId: F, locator: 'Table 3' }, { guidelineId: FF, locator: 'Ch. 4.1' }] },
+        {
+          heading: 'McDonald or Shirodkar',
+          text: 'McDonald is simpler and used most. Shirodkar places the tape higher but needs dissection. Who needs one: see the NICE rules above.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 18, pp.361–362' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-cerclage.svg',
+            dark: 'fig-cerclage.dark.svg',
+            alt: 'Side view of the cervix with a McDonald purse-string stitch and a Shirodkar tape placed higher after pushing up the bladder',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 18, pp.361–362.' },
+          },
+        },
       ],
     },
     {

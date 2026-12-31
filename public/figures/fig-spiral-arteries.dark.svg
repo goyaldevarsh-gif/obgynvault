@@ -1,0 +1,67 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 640' width='720' height='640' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='640' fill='#16212D'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#E7EEF6' text-anchor='start'>Why preeclampsia starts in the placenta</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#A7B6C6' text-anchor='start'>Spiral arteries at the placental bed.</text>
+<rect x='24.0' y='96.0' width='330.0' height='100.0' rx='0' fill='#1B2C3B' />
+<rect x='24.0' y='196.0' width='330.0' height='110.0' rx='0' fill='#6E5143' />
+<rect x='24.0' y='306.0' width='330.0' height='130.0' rx='0' fill='#8E5257' />
+<rect x='24.0' y='96.0' width='330.0' height='340.0' rx='4' fill='none' stroke='#3D4D5E' stroke-width='1.5' />
+<path d='M164,196 C178,266 190,326 212,386 L215,436 L233,436 L236,386 C258,326 270,266 284,196 Z' fill='#F07070' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='168.0' cy='208.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='280.0' cy='208.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='172.6' cy='227.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='275.4' cy='227.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='177.2' cy='246.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='270.8' cy='246.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='181.8' cy='265.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='266.2' cy='265.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='186.4' cy='284.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='261.6' cy='284.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='191.0' cy='303.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='257.0' cy='303.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='195.6' cy='322.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='252.4' cy='322.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='200.2' cy='341.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='247.8' cy='341.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='204.8' cy='360.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='243.2' cy='360.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<line x1='194.0' y1='188.0' x2='185.0' y2='138.0' stroke='#F07070' stroke-width='5' stroke-linecap='round' />
+<path d='M192.6,148.5 L185.0,138.0 L181.5,150.5' fill='none' stroke='#F07070' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='224.0' y1='188.0' x2='224.0' y2='138.0' stroke='#F07070' stroke-width='5' stroke-linecap='round' />
+<path d='M229.7,149.7 L224.0,138.0 L218.3,149.7' fill='none' stroke='#F07070' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='254.0' y1='188.0' x2='263.0' y2='138.0' stroke='#F07070' stroke-width='5' stroke-linecap='round' />
+<path d='M266.5,150.5 L263.0,138.0 L255.4,148.5' fill='none' stroke='#F07070' stroke-width='5' stroke-linejoin='round' stroke-linecap='round' />
+<text x='36.0' y='124.0' font-size='15.5' font-weight='800' fill='#E7EEF6' text-anchor='start'>Intervillous</text>
+<text x='36.0' y='224.0' font-size='15.5' font-weight='800' fill='#E7EEF6' text-anchor='start'>Decidua</text>
+<text x='36.0' y='334.0' font-size='15.5' font-weight='800' fill='#E7EEF6' text-anchor='start'>Myometrium</text>
+<text x='36.0' y='143.0' font-size='15.5' font-weight='800' fill='#E7EEF6' text-anchor='start'>space</text>
+<rect x='30.0' y='449.0' width='175.3' height='30.0' rx='15.0' fill='#132E2C' stroke='#2BB8AB' stroke-width='1.5' />
+<text x='117.6' y='472.0' font-size='18' font-weight='800' fill='#6FD6CB' text-anchor='middle'>Normal pregnancy</text>
+<text x='30.0' y='504.0' font-size='16.5' font-weight='600' fill='#A7B6C6' text-anchor='start'>Trophoblast lines the artery deep into</text>
+<text x='30.0' y='525.8' font-size='16.5' font-weight='600' fill='#A7B6C6' text-anchor='start'>the muscle: wide, low-resistance flow.</text>
+<rect x='366.0' y='96.0' width='330.0' height='100.0' rx='0' fill='#1B2C3B' />
+<rect x='366.0' y='196.0' width='330.0' height='110.0' rx='0' fill='#6E5143' />
+<rect x='366.0' y='306.0' width='330.0' height='130.0' rx='0' fill='#8E5257' />
+<rect x='366.0' y='96.0' width='330.0' height='340.0' rx='4' fill='none' stroke='#3D4D5E' stroke-width='1.5' />
+<path d='M566,196 C612,218 520,232 566,254 C612,276 520,290 566,312 C608,332 524,346 566,368 L566,435' fill='none' stroke='#E7EEF6' stroke-width='20' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M566,196 C612,218 520,232 566,254 C612,276 520,290 566,312 C608,332 524,346 566,368 L566,435' fill='none' stroke='#B0656A' stroke-width='16' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M566,196 C612,218 520,232 566,254 C612,276 520,290 566,312 C608,332 524,346 566,368 L566,435' fill='none' stroke='#F07070' stroke-width='7' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='542.0' cy='204.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='590.0' cy='204.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='542.0' cy='218.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='590.0' cy='218.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='542.0' cy='232.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<circle cx='590.0' cy='232.0' r='6' fill='#2BB8AB' stroke='#16212D' stroke-width='1.5' />
+<line x1='566.0' y1='188.0' x2='566.0' y2='158.0' stroke='#F07070' stroke-width='2.5' stroke-linecap='round' />
+<path d='M569.9,166.1 L566.0,158.0 L562.1,166.1' fill='none' stroke='#F07070' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<text x='378.0' y='124.0' font-size='15.5' font-weight='800' fill='#E7EEF6' text-anchor='start'>Intervillous</text>
+<text x='378.0' y='224.0' font-size='15.5' font-weight='800' fill='#E7EEF6' text-anchor='start'>Decidua</text>
+<text x='378.0' y='334.0' font-size='15.5' font-weight='800' fill='#E7EEF6' text-anchor='start'>Myometrium</text>
+<text x='378.0' y='143.0' font-size='15.5' font-weight='800' fill='#E7EEF6' text-anchor='start'>space</text>
+<rect x='372.0' y='449.0' width='135.0' height='30.0' rx='15.0' fill='#3A1919' stroke='#F07070' stroke-width='1.5' />
+<text x='439.5' y='472.0' font-size='18' font-weight='800' fill='#F8A0A0' text-anchor='middle'>Preeclampsia</text>
+<text x='372.0' y='504.0' font-size='16.5' font-weight='600' fill='#A7B6C6' text-anchor='start'>Trophoblast stays shallow: the artery</text>
+<text x='372.0' y='525.8' font-size='16.5' font-weight='600' fill='#A7B6C6' text-anchor='start'>stays narrow, with high resistance.</text>
+<circle cx='42.0' cy='566.0' r='7' fill='#2BB8AB' />
+<text x='58.0' y='572.0' font-size='16' font-weight='700' fill='#E7EEF6' text-anchor='start'>Trophoblast</text>
+<rect x='170.0' y='558.0' width='24.0' height='14.0' rx='3' fill='#F07070' />
+<text x='202.0' y='572.0' font-size='16' font-weight='700' fill='#E7EEF6' text-anchor='start'>Maternal blood</text>
+<text x='28.0' y='612.0' font-size='17' font-weight='700' fill='#E7EEF6' text-anchor='start'>Poor flow through the placenta then drives the maternal disease.</text></svg>

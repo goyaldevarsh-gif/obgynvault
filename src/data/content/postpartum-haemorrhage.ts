@@ -19,7 +19,7 @@ const V = 'scv-secondary-pph-2018';
 
 export const postpartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'Postpartum haemorrhage is the leading cause of maternal death worldwide. Most women who bleed have no identifiable risk factor, so every birth needs active management of the third stage and close monitoring. Current guidance replaces visual estimates with measured blood loss, and replaces slow step-by-step escalation with an immediate first-response bundle. The 2025 FOGSI–FIGO protocol puts this into one pathway for Indian labour rooms: measured blood loss with trigger lines at 300 and 500 mL, the obstetric shock index, colour-coded escalation zones, uterotonics with tranexamic acid, tamponade, then surgery.',
   keyPoints: [
@@ -221,6 +221,18 @@ export const postpartumHaemorrhage: Partial<Topic> = {
           },
         },
         { heading: 'Bimanual compression and balloon', text: 'Bimanual compression is a bridging measure while definitive care is arranged; uterine tamponade uses a balloon catheter.', refs: [{ guidelineId: F, locator: 'Mechanical & surgical' }], figure: { src: 'fig-pph-compression.webp', alt: 'Bimanual uterine compression with a fist in the anterior fornix and the abdominal hand behind the fundus; uterine balloon tamponade filled with saline draining to a bag', caption: 'Illustration of the technique: fist in the anterior fornix, abdominal hand behind the fundus; balloon filled with saline.' } },
+        {
+          heading: 'Vessel ligation',
+          text: 'Uterine artery ligation helps most with a torn hysterotomy angle and less in atony. Internal iliac ligation needs an experienced surgeon and controls bleeding in about half.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 41, pp.818–820; Ch 2, p.28' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-pph-vessel-ligation.svg',
+            dark: 'fig-pph-vessel-ligation.dark.svg',
+            alt: 'Front view of the uterus with the uterine arteries, internal iliac arteries and ureters, showing suture 1 through the side of the lower uterus and suture 2 on the internal iliac artery',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 41, pp.818–820.' },
+          },
+        },
       ],
     },
     {
@@ -236,6 +248,23 @@ export const postpartumHaemorrhage: Partial<Topic> = {
           table: { columns: ['Parameter', 'Target'], rows: [['Platelets', '>50 × 10⁹/L'], ['Fibrinogen', '>1 g/L'], ['Mean arterial pressure', '≥50 mmHg'], ['pH', '>7.2'], ['Haemoglobin', '>85 g/L (8.5 g/dL)']] },
         },
         { text: 'Repeat coagulation tests every 1–2 hours and after each haemostatic intervention. FOGSI gives no fixed RBC:FFP:platelet ratio and no fixed cryoprecipitate dose.', refs: [{ guidelineId: F, locator: 'Coagulopathy & blood products' }] },
+        {
+          heading: 'What one unit gives you',
+          text: 'Approximate, in an adult who is no longer bleeding.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 41-8, p.816' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Product', 'Volume', 'Effect'],
+            rows: [
+              ['Whole blood', 'About 500 mL', 'Haematocrit up 3–4 points; also gives 600–700 mg fibrinogen'],
+              ['Packed red cells', '250–300 mL', 'Haematocrit up 3–4 points'],
+              ['Fresh frozen plasma', 'About 250 mL', '600–700 mg fibrinogen plus the other factors; takes about 30 min to thaw'],
+              ['Cryoprecipitate', 'About 15 mL', 'About 200 mg fibrinogen; 15–20 units raise fibrinogen by about 150 mg/dL'],
+              ['Platelets, single unit', 'About 50 mL', 'Count up about 5,000/µL'],
+              ['Platelets, apheresis bag', 'One bag', 'Count up about 30,000/µL'],
+            ],
+          },
+        },
       ],
     },
     {

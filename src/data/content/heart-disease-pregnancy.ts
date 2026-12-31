@@ -13,7 +13,7 @@ const A = 'acog-pb-212';
 
 export const heartDiseasePregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Assess every woman with heart disease before or early in pregnancy with a cardiologist and classify risk with the modified WHO (mWHO) classification; ESC 2025 now uses "mWHO 2.0" and mandates a Pregnancy Heart Team for class II–III and above. Pregnancy is contraindicated in mWHO IV (e.g. severe mitral stenosis, pulmonary hypertension). In India, rheumatic mitral stenosis is the common lesion: beta-blockers and balloon mitral valvotomy are safe in pregnancy, and intervention is recommended before pregnancy when the valve area is under 1.0 cm². Women with mechanical valves need a planned anticoagulation schedule (switching to heparin around delivery). Vaginal birth is preferred for most, with epidural analgesia, a shortened second stage, slow oxytocin infusion and no ergometrine; caesarean is mainly for obstetric reasons, aortic disease, severe heart failure or labour on warfarin. The early postpartum period is a common time for decompensation.',
   keyPoints: [
@@ -59,6 +59,33 @@ export const heartDiseasePregnancy: Partial<Topic> = {
               ['3 each', 'Previous cardiac event or arrhythmia; NYHA III–IV or cyanosis; mechanical valve'],
               ['2 each', 'Ventricular dysfunction; high-risk left-sided valve disease or LVOT obstruction; pulmonary hypertension; coronary artery disease; high-risk aortopathy'],
               ['1 each', 'No previous cardiac intervention; late first pregnancy assessment'],
+            ],
+          },
+        },
+        {
+          heading: 'What pregnancy does to the circulation',
+          text: 'Small study (10 women), but the direction is well established.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 49-1, p.974' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-heart-pregnancy.svg',
+            dark: 'fig-heart-pregnancy.dark.svg',
+            alt: 'Bar chart of change at term: cardiac output up 43%, heart rate up 17%, mean arterial pressure up 4%, colloid osmotic pressure down 14%, systemic vascular resistance down 21%, pulmonary vascular resistance down 34%',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Table 49-1, p.974.' },
+          },
+        },
+        {
+          heading: 'Normal or suspicious?',
+          text: 'Any item on the right needs an ECG, echo and senior review.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 49-2, p.975' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Look at', 'Common in normal pregnancy', 'Suspect heart disease'],
+            rows: [
+              ['Breathing', 'Mild breathlessness, tiredness', 'Getting worse, orthopnoea, cough at night, haemoptysis'],
+              ['Symptoms', 'Ankle swelling', 'Fainting, chest pain'],
+              ['Murmur', 'Soft systolic flow murmur', 'Systolic grade 3/6 or louder, or any diastolic murmur'],
+              ['Other signs', 'Heart displaced up and to the left', 'Cyanosis, clubbing, neck veins that stay full, persistent arrhythmia, persistently split second sound, cardiomegaly'],
             ],
           },
         },

@@ -1,0 +1,63 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 634' width='720' height='634' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='634' fill='#FFFFFF'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#102A43' text-anchor='start'>How a mole forms</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#486581' text-anchor='start'>Complete mole: father's genes only. Partial mole: one maternal set, two paternal.</text>
+<rect x='24.0' y='98.0' width='672.0' height='138.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<rect x='24.0' y='108.0' width='6.0' height='118.0' rx='3' fill='#C53030' />
+<text x='48.0' y='130.0' font-size='19' font-weight='800' fill='#B42318' text-anchor='start'>Complete</text>
+<text x='146.0' y='130.0' font-size='16.5' font-weight='600' fill='#486581' text-anchor='start'>one sperm, copied</text>
+<path d='M110,184 c-14,-10 -20,10 -34,0 c-10,-7 -16,6 -24,2' fill='none' stroke='#2563EB' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='118' cy='184' rx='12' ry='8' fill='#2563EB'/>
+<line x1='142.0' y1='184.0' x2='178.0' y2='184.0' stroke='#829AB1' stroke-width='2.5' stroke-linecap='round' />
+<path d='M169.0,188.3 L178.0,184.0 L169.0,179.7' fill='none' stroke='#829AB1' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='222.0' cy='184.0' r='34' fill='#F7D7C4' stroke='#102A43' stroke-width='2' stroke-dasharray='6 5'/>
+<text x='222.0' y='189.0' font-size='14.5' font-weight='700' fill='#486581' text-anchor='middle'>empty</text>
+<line x1='268.0' y1='184.0' x2='306.0' y2='184.0' stroke='#829AB1' stroke-width='2.5' stroke-linecap='round' />
+<path d='M297.0,188.3 L306.0,184.0 L297.0,179.7' fill='none' stroke='#829AB1' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='356.0' cy='184.0' r='38' fill='#EAF4FB' stroke='#102A43' stroke-width='2' />
+<circle cx='343.0' cy='176.0' r='11' fill='#2563EB' />
+<circle cx='369.0' cy='176.0' r='11' fill='#2563EB' />
+<text x='412.0' y='180.0' font-size='20' font-weight='800' fill='#102A43' text-anchor='start'>46,XX</text>
+<text x='412.0' y='205.0' font-size='16' font-weight='600' fill='#486581' text-anchor='start'>All paternal</text>
+<rect x='24.0' y='248.0' width='672.0' height='138.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<rect x='24.0' y='258.0' width='6.0' height='118.0' rx='3' fill='#C53030' />
+<text x='48.0' y='280.0' font-size='19' font-weight='800' fill='#B42318' text-anchor='start'>Complete</text>
+<text x='146.0' y='280.0' font-size='16.5' font-weight='600' fill='#486581' text-anchor='start'>two sperm</text>
+<path d='M110,317 c-14,-10 -20,10 -34,0 c-10,-7 -16,6 -24,2' fill='none' stroke='#2563EB' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='118' cy='317' rx='12' ry='8' fill='#2563EB'/>
+<path d='M110,351 c-14,-10 -20,10 -34,0 c-10,-7 -16,6 -24,2' fill='none' stroke='#2563EB' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='118' cy='351' rx='12' ry='8' fill='#2563EB'/>
+<line x1='142.0' y1='334.0' x2='178.0' y2='334.0' stroke='#829AB1' stroke-width='2.5' stroke-linecap='round' />
+<path d='M169.0,338.3 L178.0,334.0 L169.0,329.7' fill='none' stroke='#829AB1' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='222.0' cy='334.0' r='34' fill='#F7D7C4' stroke='#102A43' stroke-width='2' stroke-dasharray='6 5'/>
+<text x='222.0' y='339.0' font-size='14.5' font-weight='700' fill='#486581' text-anchor='middle'>empty</text>
+<line x1='268.0' y1='334.0' x2='306.0' y2='334.0' stroke='#829AB1' stroke-width='2.5' stroke-linecap='round' />
+<path d='M297.0,338.3 L306.0,334.0 L297.0,329.7' fill='none' stroke='#829AB1' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='356.0' cy='334.0' r='38' fill='#EAF4FB' stroke='#102A43' stroke-width='2' />
+<circle cx='343.0' cy='326.0' r='11' fill='#2563EB' />
+<circle cx='369.0' cy='326.0' r='11' fill='#2563EB' />
+<text x='412.0' y='330.0' font-size='20' font-weight='800' fill='#102A43' text-anchor='start'>46,XX or 46,XY</text>
+<text x='412.0' y='355.0' font-size='16' font-weight='600' fill='#486581' text-anchor='start'>All paternal</text>
+<rect x='24.0' y='398.0' width='672.0' height='138.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<rect x='24.0' y='408.0' width='6.0' height='118.0' rx='3' fill='#E5A34C' />
+<text x='48.0' y='430.0' font-size='19' font-weight='800' fill='#9A5B0B' text-anchor='start'>Partial</text>
+<text x='122.0' y='430.0' font-size='16.5' font-weight='600' fill='#486581' text-anchor='start'>two sperm, normal egg</text>
+<path d='M110,467 c-14,-10 -20,10 -34,0 c-10,-7 -16,6 -24,2' fill='none' stroke='#2563EB' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='118' cy='467' rx='12' ry='8' fill='#2563EB'/>
+<path d='M110,501 c-14,-10 -20,10 -34,0 c-10,-7 -16,6 -24,2' fill='none' stroke='#2563EB' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<ellipse cx='118' cy='501' rx='12' ry='8' fill='#2563EB'/>
+<line x1='142.0' y1='484.0' x2='178.0' y2='484.0' stroke='#829AB1' stroke-width='2.5' stroke-linecap='round' />
+<path d='M169.0,488.3 L178.0,484.0 L169.0,479.7' fill='none' stroke='#829AB1' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='222.0' cy='484.0' r='34' fill='#F7D7C4' stroke='#102A43' stroke-width='2' />
+<circle cx='222.0' cy='484.0' r='11' fill='#9E3A52' />
+<line x1='268.0' y1='484.0' x2='306.0' y2='484.0' stroke='#829AB1' stroke-width='2.5' stroke-linecap='round' />
+<path d='M297.0,488.3 L306.0,484.0 L297.0,479.7' fill='none' stroke='#829AB1' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='356.0' cy='484.0' r='38' fill='#EAF4FB' stroke='#102A43' stroke-width='2' />
+<circle cx='343.0' cy='476.0' r='11' fill='#2563EB' />
+<circle cx='369.0' cy='476.0' r='11' fill='#2563EB' />
+<circle cx='356.0' cy='499.0' r='11' fill='#9E3A52' />
+<text x='412.0' y='480.0' font-size='20' font-weight='800' fill='#102A43' text-anchor='start'>69,XXX or 69,XXY</text>
+<text x='412.0' y='505.0' font-size='16' font-weight='600' fill='#486581' text-anchor='start'>1 maternal + 2 paternal</text>
+<circle cx='42.0' cy='576.0' r='9' fill='#2563EB' />
+<text x='58.0' y='582.0' font-size='16' font-weight='700' fill='#102A43' text-anchor='start'>Paternal set (23 chromosomes)</text>
+<circle cx='350.0' cy='576.0' r='9' fill='#9E3A52' />
+<text x='366.0' y='582.0' font-size='16' font-weight='700' fill='#102A43' text-anchor='start'>Maternal set (23 chromosomes)</text>
+<text x='28.0' y='610.0' font-size='15.5' font-weight='600' fill='#486581' text-anchor='start'>p57 staining is negative in a complete mole and positive in a partial mole.</text></svg>

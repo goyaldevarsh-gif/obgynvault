@@ -22,7 +22,7 @@ const IS = 'isuog-11-14-2023';
 
 export const antenatalCare: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-18',
+  updatedAt: '2026-12-31',
   overview:
     'Routine antenatal care aims to keep a low-risk pregnancy healthy and to pick out women who need specialist care. Indian national guidance asks for at least four visits (first within 12 weeks), plus a doctor checkup under PMSMA on the 9th of every month; WHO recommends at least eight contacts and NICE ten for a first pregnancy. At booking, check Hb, blood group and Rh, urine, HIV, syphilis and hepatitis B, and screen for GDM (DIPSI in India). Every woman should get folic acid early, iron-folic acid from the second trimester, calcium, and two doses of Td (or one booster). At each visit check weight, BP, urine protein, fundal height and fetal heart, and teach the danger signs. Indian, WHO, UK and US advice differs on number of visits, scans, supplement doses and fetal movement counting; these differences are shown side by side below.',
   keyPoints: [
@@ -82,6 +82,27 @@ export const antenatalCare: Partial<Topic> = {
         { text: 'WHO: test for asymptomatic bacteriuria with midstream urine culture (or Gram stain) and treat with a 7-day antibiotic course. Ask about intimate partner violence. Screen for TB where prevalence is high.', refs: [{ guidelineId: W, locator: 'B.1.2, B.1.3, B.1.8, C.1' }] },
         { text: 'US practice also includes rubella immunity, chlamydia, gonorrhoea and hepatitis C screening, group B streptococcus swab at 36–37 weeks, and depression screening in the first and third trimesters.', refs: [{ guidelineId: US }] },
         { text: 'No source reviewed recommends universal TSH testing: ICMR limits it to high-risk women, and US practice to those with a thyroid history or symptoms.', refs: [{ guidelineId: I }, { guidelineId: US }] },
+        {
+          heading: 'Results that change in pregnancy',
+          text: 'A “normal” report can be abnormal in pregnancy. Use your own laboratory’s pregnancy range if it has one.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Appendix; Table 4-5, p.64' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Test', 'Not pregnant', 'Third trimester', 'Remember'],
+            rows: [
+              ['Creatinine (mg/dL)', '0.5–0.9', '0.4–0.9', 'Over 0.8 needs a second look'],
+              ['Urea nitrogen (mg/dL)', '7–20', '3–11', 'Falls'],
+              ['Uric acid (mg/dL)', '2.5–5.6', '3.1–6.3', 'Falls early, rises near term'],
+              ['ALT / AST (U/L)', '7–41 / 12–38', '2–25 / 4–32', 'Never rises in normal pregnancy'],
+              ['Alkaline phosphatase (U/L)', '33–96', '38–229', 'Rises: made by the placenta'],
+              ['Albumin (g/dL)', '4.1–5.3', '2.3–4.2', 'Falls'],
+              ['Fibrinogen (mg/dL)', '233–496', '301–696', '200 is low near term: act on it in a bleeding woman'],
+              ['D-dimer (µg/mL)', '0.22–0.74', '0.13–1.7', 'Rises, so a raised value does not mean a clot'],
+              ['Protein S, free (%)', '70–140', '20–65', 'Falls: do not diagnose deficiency'],
+              ['Bicarbonate (mmol/L)', '22–30', '20–24', 'PCO2 of 40 mmHg means CO2 retention'],
+            ],
+          },
+        },
       ],
     },
     {

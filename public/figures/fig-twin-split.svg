@@ -1,0 +1,68 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 640' width='720' height='640' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='640' fill='#FFFFFF'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#102A43' text-anchor='start'>One egg, two babies: when did it split?</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#486581' text-anchor='start'>Identical twins only. The later the split, the more the twins share.</text>
+<line x1='40.0' y1='121.0' x2='690.0' y2='121.0' stroke='#829AB1' stroke-width='3' stroke-linecap='round' />
+<path d='M679.2,126.2 L690.0,121.0 L679.2,115.8' fill='none' stroke='#829AB1' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='105.0' cy='121.0' r='9' fill='#20A69A' stroke='#FFFFFF' stroke-width='3' />
+<text x='105.0' y='105.0' font-size='17' font-weight='800' fill='#102A43' text-anchor='middle'>Day 0–4</text>
+<rect x='24.0' y='138.0' width='162.0' height='300.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<ellipse cx='67' cy='270' rx='35' ry='62' fill='#EAF4FB' stroke='#9E3A52' stroke-width='5'/>
+<ellipse cx='67' cy='270' rx='28' ry='54' fill='none' stroke='#20A69A' stroke-width='2.5'/>
+<ellipse cx='67' cy='208' rx='26' ry='11' fill='#9E3A52'/>
+<circle cx='67.0' cy='257.0' r='10' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8' />
+<ellipse cx='67' cy='282' rx='9' ry='16' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8'/>
+<ellipse cx='143' cy='270' rx='35' ry='62' fill='#EAF4FB' stroke='#9E3A52' stroke-width='5'/>
+<ellipse cx='143' cy='270' rx='28' ry='54' fill='none' stroke='#20A69A' stroke-width='2.5'/>
+<ellipse cx='143' cy='208' rx='26' ry='11' fill='#9E3A52'/>
+<circle cx='143.0' cy='257.0' r='10' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8' />
+<ellipse cx='143' cy='282' rx='9' ry='16' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8'/>
+<text x='105.0' y='370.0' font-size='20' font-weight='800' fill='#0E7C72' text-anchor='middle'>DCDA</text>
+<text x='105.0' y='394.0' font-size='16' font-weight='600' fill='#486581' text-anchor='middle'>2 placentas,</text>
+<text x='105.0' y='414.0' font-size='16' font-weight='600' fill='#486581' text-anchor='middle'>2 sacs</text>
+<circle cx='275.0' cy='121.0' r='9' fill='#E5A34C' stroke='#FFFFFF' stroke-width='3' />
+<text x='275.0' y='105.0' font-size='17' font-weight='800' fill='#102A43' text-anchor='middle'>Day 4–8</text>
+<rect x='194.0' y='138.0' width='162.0' height='300.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<ellipse cx='275' cy='270' rx='71' ry='62' fill='#EAF4FB' stroke='#9E3A52' stroke-width='5'/>
+<ellipse cx='275' cy='208' rx='46' ry='11' fill='#9E3A52'/>
+<ellipse cx='243' cy='272' rx='30' ry='50' fill='none' stroke='#20A69A' stroke-width='2.5'/>
+<circle cx='243.0' cy='257.0' r='10' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8' />
+<ellipse cx='243' cy='282' rx='9' ry='16' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8'/>
+<ellipse cx='307' cy='272' rx='30' ry='50' fill='none' stroke='#20A69A' stroke-width='2.5'/>
+<circle cx='307.0' cy='257.0' r='10' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8' />
+<ellipse cx='307' cy='282' rx='9' ry='16' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8'/>
+<text x='275.0' y='370.0' font-size='20' font-weight='800' fill='#9A5B0B' text-anchor='middle'>MCDA</text>
+<text x='275.0' y='394.0' font-size='16' font-weight='600' fill='#486581' text-anchor='middle'>1 placenta,</text>
+<text x='275.0' y='414.0' font-size='16' font-weight='600' fill='#486581' text-anchor='middle'>2 sacs</text>
+<circle cx='445.0' cy='121.0' r='9' fill='#C53030' stroke='#FFFFFF' stroke-width='3' />
+<text x='445.0' y='105.0' font-size='17' font-weight='800' fill='#102A43' text-anchor='middle'>Day 8–12</text>
+<rect x='364.0' y='138.0' width='162.0' height='300.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<ellipse cx='445' cy='270' rx='71' ry='62' fill='#EAF4FB' stroke='#9E3A52' stroke-width='5'/>
+<ellipse cx='445' cy='208' rx='46' ry='11' fill='#9E3A52'/>
+<ellipse cx='445' cy='271' rx='62' ry='52' fill='none' stroke='#20A69A' stroke-width='2.5'/>
+<circle cx='419.0' cy='257.0' r='10' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8' />
+<ellipse cx='419' cy='282' rx='9' ry='16' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8'/>
+<circle cx='471.0' cy='257.0' r='10' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8' />
+<ellipse cx='471' cy='282' rx='9' ry='16' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8'/>
+<text x='445.0' y='370.0' font-size='20' font-weight='800' fill='#B42318' text-anchor='middle'>MCMA</text>
+<text x='445.0' y='394.0' font-size='16' font-weight='600' fill='#486581' text-anchor='middle'>1 placenta,</text>
+<text x='445.0' y='414.0' font-size='16' font-weight='600' fill='#486581' text-anchor='middle'>1 sac</text>
+<circle cx='615.0' cy='121.0' r='9' fill='#C53030' stroke='#FFFFFF' stroke-width='3' />
+<text x='615.0' y='105.0' font-size='17' font-weight='800' fill='#102A43' text-anchor='middle'>After day 13</text>
+<rect x='534.0' y='138.0' width='162.0' height='300.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<ellipse cx='615' cy='270' rx='71' ry='62' fill='#EAF4FB' stroke='#9E3A52' stroke-width='5'/>
+<ellipse cx='615' cy='208' rx='46' ry='11' fill='#9E3A52'/>
+<ellipse cx='615' cy='271' rx='62' ry='52' fill='none' stroke='#20A69A' stroke-width='2.5'/>
+<circle cx='606.0' cy='257.0' r='10' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8' />
+<ellipse cx='606' cy='282' rx='9' ry='16' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8'/>
+<circle cx='624.0' cy='257.0' r='10' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8' />
+<ellipse cx='624' cy='282' rx='9' ry='16' fill='#F7D7C4' stroke='#102A43' stroke-width='1.8'/>
+<text x='615.0' y='370.0' font-size='20' font-weight='800' fill='#B42318' text-anchor='middle'>Conjoined</text>
+<text x='615.0' y='394.0' font-size='16' font-weight='600' fill='#486581' text-anchor='middle'>1 placenta,</text>
+<text x='615.0' y='414.0' font-size='16' font-weight='600' fill='#486581' text-anchor='middle'>1 sac, joined</text>
+<line x1='40.0' y1='466.0' x2='70.0' y2='466.0' stroke='#9E3A52' stroke-width='6' stroke-linecap='round' />
+<text x='80.0' y='472.0' font-size='16' font-weight='700' fill='#102A43' text-anchor='start'>Chorion (outer) and placenta</text>
+<line x1='350.0' y1='466.0' x2='380.0' y2='466.0' stroke='#20A69A' stroke-width='4' stroke-linecap='round' />
+<text x='390.0' y='472.0' font-size='16' font-weight='700' fill='#102A43' text-anchor='start'>Amnion (inner sac)</text>
+<rect x='24.0' y='496.0' width='672.0' height='67.9' rx='14' fill='#E6F6F4' stroke='#20A69A' stroke-width='1.5' />
+<text x='42.0' y='527.0' font-size='17' font-weight='600' fill='#102A43' text-anchor='start'>Twins from two eggs are always DCDA. So DCDA twins may be identical</text>
+<text x='42.0' y='549.4' font-size='17' font-weight='600' fill='#102A43' text-anchor='start'>or not, but one shared placenta (monochorionic) means identical.</text>
+<text x='28.0' y='602.0' font-size='15.5' font-weight='600' fill='#486581' text-anchor='start'>DC = dichorionic, MC = monochorionic, DA = diamniotic, MA = monoamniotic.</text></svg>
