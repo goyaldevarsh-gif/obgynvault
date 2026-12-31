@@ -36,7 +36,7 @@ export const hyperemesisGravidarum: Partial<Topic> = {
       body: [
         {
           heading: 'Do not miss',
-          text: 'Rare, but each can kill or leave permanent damage.',
+          text: 'Rare, but each can kill or leave permanent damage.', figure: { src: 'photo-wernicke-mri.webp', alt: 'Two axial brain MRI views with arrows on bright areas in the thalami and around the aqueduct', caption: 'Wernicke’s in hyperemesis on MRI: bright signal in the thalami (left) and around the aqueduct (right).', credit: { text: 'Punal et al., Cureus 2022', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9089282/', licence: 'CC BY 3.0' } },
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 54-2, p.1071' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {

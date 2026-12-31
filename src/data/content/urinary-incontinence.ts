@@ -31,7 +31,7 @@ export const urinaryIncontinence: Partial<Topic> = {
       icon: 'diagnosis',
       body: [
         {
-          text: 'Sort it out from the history, then confirm with a bladder diary and cough test. Both together means mixed: treat the more bothersome first.',
+          text: 'Sort it out from the history, then confirm with a bladder diary and cough test. Both together means mixed: treat the more bothersome first.', figure: { src: 'photo-bladder-neck-valsalva.webp', alt: 'Two transperineal ultrasound views with a star on the bladder neck, which sits lower in the second', caption: 'Transperineal scan at rest and on straining: the bladder neck (star) drops and funnels.', credit: { text: 'Zwierzchowska et al., J Clin Med 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11051119/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 23-3, p.617' }],
           update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
           table: {

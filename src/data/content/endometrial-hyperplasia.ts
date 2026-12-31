@@ -131,7 +131,7 @@ export const endometrialHyperplasia: Partial<Topic> = {
       icon: 'diagnosis',
       body: [
         {
-          text: 'WHO 2014 classification: hyperplasia without atypia and atypical hyperplasia. The two are managed very differently:',
+          text: 'WHO 2014 classification: hyperplasia without atypia and atypical hyperplasia. The two are managed very differently:', figure: { src: 'photo-endometrial-hyperplasia.webp', alt: 'Five microscope views of endometrial glands, labelled A to E', caption: 'A: normal proliferative. B: hyperplasia without atypia, large dilated glands. C and D: EIN, irregular glands with atypia (arrows). E: normal gland for comparison. H&E.', credit: { text: 'Sanderson et al., Hum Reprod Update 2017', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5850217/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: R, locator: '§5, §7.1–7.4, §8.1–8.3' }],
           table: {
             columns: ['Step', 'Without atypia', 'Atypical'],

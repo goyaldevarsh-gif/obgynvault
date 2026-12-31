@@ -68,19 +68,9 @@ export const preeclampsia: Partial<Topic> = {
       id: 'screening',
       title: 'Screening & Prevention',
       icon: 'prevention',
-      lead: {
-        title: 'Who needs aspirin, and how much',
-        refs: [{ guidelineId: N, locator: '1.1.2' }, { guidelineId: N, locator: '1.1.3' }, { guidelineId: F, locator: '§5.1.1–5.1.4, p.14' }, { guidelineId: N, locator: '1.1.2–1.1.3' }, { guidelineId: A }],
-        tiles: [
-          { value: '1 high-risk factor', label: 'Previous hypertensive pregnancy, CKD, SLE or APS, diabetes, chronic hypertension' },
-          { value: 'More than 1 moderate', label: 'First pregnancy, age 40+, interval over 10 years, BMI 35+, family history, multiple pregnancy' },
-          { value: '75–150 mg', label: 'Daily, at bedtime' },
-          { value: '12–16 weeks', label: 'Best time to start' },
-        ],
-      },
       body: [
+        { text: 'Where available, multimodal screening at 11–14 weeks combines maternal characteristics, mean arterial pressure, uterine artery Doppler pulsatility index and serum PlGF. FOGSI notes that combined markers improve prediction but are not cost-effective at present.', figure: { src: 'photo-uterine-artery-notch.webp', alt: 'Uterine artery Doppler tracing with an arrow on the dip in early diastole', caption: 'Early diastolic notch (arrow) and raised PI in the uterine artery, in a woman with preeclampsia.', credit: { text: 'Kale et al., Cureus 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10265127/', licence: 'CC BY 3.0' } }, refs: [{ guidelineId: F, locator: '§4.2, p.13; Annexure 3' }] },
         { heading: 'Screening', text: 'FOGSI recommends universal screening for preeclampsia using the HDP Gestosis score; a total of 3 or more means "at risk". Repeat it at the first visit and at every antenatal visit until 32 weeks, or at least once per trimester or whenever a new risk factor appears.', refs: [{ guidelineId: F, locator: '§4.1, p.12' }] },
-        { text: 'Where available, multimodal screening at 11–14 weeks combines maternal characteristics, mean arterial pressure, uterine artery Doppler pulsatility index and serum PlGF. FOGSI notes that combined markers improve prediction but are not cost-effective at present.', refs: [{ guidelineId: F, locator: '§4.2, p.13; Annexure 3' }] },
         { heading: 'Who needs aspirin (NICE)', text: 'One high-risk factor: hypertensive disease in a previous pregnancy, chronic kidney disease, autoimmune disease such as SLE or antiphospholipid syndrome, type 1 or type 2 diabetes, or chronic hypertension.', refs: [{ guidelineId: N, locator: '1.1.2' }] },
         { text: 'More than one moderate-risk factor: first pregnancy, age 40 or over, pregnancy interval over 10 years, BMI 35 or more at first visit, family history of preeclampsia, multi-fetal pregnancy.', refs: [{ guidelineId: N, locator: '1.1.3' }] },
         { heading: 'Aspirin regimen', text: 'FOGSI: 75 mg/day for women positive on the Gestosis score; 150 mg/day may be offered after a positive multimodal screen. Start as soon as possible, optimally before 16 weeks (up to 20 weeks), take at bedtime, aim for over 90% adherence, and continue to at least 36 completed weeks.', refs: [{ guidelineId: F, locator: '§5.1.1–5.1.4, p.14' }] },
@@ -253,6 +243,7 @@ export const preeclampsia: Partial<Topic> = {
       title: 'HELLP Syndrome',
       icon: 'complications',
       body: [
+        { heading: 'Key points', text: 'HELLP is diagnosed with LDH ≥600 U/L, AST ≥70 U/L and platelets <100 × 10⁹/L. Manage it as severe preeclampsia and anticipate coagulopathy and liver complications.', figure: { src: 'photo-hellp-liver-ct.webp', alt: 'Contrast CT, axial and coronal, with arrows on dark collections around the liver', caption: 'Subcapsular liver haematoma in HELLP on CT: right lobe (dotted arrow) and left lobe (solid arrow).', credit: { text: 'Gómez Vega et al., Cureus 2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12674092/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: F, locator: 'Annexure 2C, p.41' }] },
         {
           heading: 'HELLP classes',
           text: 'Mississippi classes grade HELLP by the lowest platelet count. All need LDH 600 IU/L or more. Tennessee (complete HELLP): platelets 100 or less, AST 70 or more, LDH 600 or more.',
@@ -270,7 +261,6 @@ export const preeclampsia: Partial<Topic> = {
         { text: 'HELLP is an indication for immediate delivery after stabilisation.', refs: [{ guidelineId: F, locator: '§9.1.3, p.24' }] },
         { text: 'Do not give corticosteroids to speed up resolution of HELLP; give them only for fetal lung maturity where indicated.', refs: [{ guidelineId: F, locator: '§8.6, p.22' }] },
         { text: 'Regional anaesthesia needs platelets above 70–80 × 10⁹/L and normal coagulation; general anaesthesia is recommended in HELLP with severe thrombocytopenia.', refs: [{ guidelineId: F, locator: '§9.3, p.24' }] },
-        { heading: 'Key points', text: 'HELLP is diagnosed with LDH ≥600 U/L, AST ≥70 U/L and platelets <100 × 10⁹/L. Manage it as severe preeclampsia and anticipate coagulopathy and liver complications.', refs: [{ guidelineId: F, locator: 'Annexure 2C, p.41' }] },
         {
           heading: 'HELLP or something else?',
           text: 'Typical patterns. They overlap, so repeat the tests over hours and involve a physician early. ↑ mild, ↑↑ moderate, ↑↑↑ marked.',

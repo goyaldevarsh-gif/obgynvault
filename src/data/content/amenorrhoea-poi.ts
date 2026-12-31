@@ -131,18 +131,8 @@ export const amenorrhoeaPoi: Partial<Topic> = {
       id: 'prolactin',
       title: 'Hyperprolactinaemia',
       icon: 'drug',
-      lead: {
-        title: 'High prolactin',
-        refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }],
-        tiles: [
-          { value: '5–25 ng/mL', label: 'Normal, morning sample' },
-          { value: 'Cabergoline', label: '0.25 mg once or twice weekly, better tolerated' },
-          { value: 'Bromocriptine', label: '1.25 mg at bedtime, then increase' },
-          { value: 'Surgery', label: 'For intolerance, resistance or compression' },
-        ],
-      },
       body: [
-        { text: 'Normal prolactin about 5–25 ng/mL; take a morning sample. Dopamine agonists are first line: bromocriptine 1.25 mg at bedtime for a week then increased gradually, or cabergoline 0.25 mg once or twice weekly (more effective, better tolerated). Transsphenoidal surgery for intolerance, resistance or compressive non-secreting lesions.', refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }] },
+        { text: 'Normal prolactin about 5–25 ng/mL; take a morning sample. Dopamine agonists are first line: bromocriptine 1.25 mg at bedtime for a week then increased gradually, or cabergoline 0.25 mg once or twice weekly (more effective, better tolerated). Transsphenoidal surgery for intolerance, resistance or compressive non-secreting lesions.', figure: { src: 'photo-prolactinoma-mri.webp', alt: 'Coronal and sagittal pituitary MRI, with an arrow on a round mass above the sella', caption: 'Large prolactinoma (32 mm) on contrast MRI, coronal and sagittal (arrow). Cropped.', credit: { text: 'Case Rep Endocrinol 2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11824852/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }] },
       ],
     },
     {

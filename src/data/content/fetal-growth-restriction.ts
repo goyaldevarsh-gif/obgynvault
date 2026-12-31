@@ -121,7 +121,7 @@ export const fetalGrowthRestriction: Partial<Topic> = {
       icon: 'monitoring',
       body: [
         {
-          text: 'SMFM surveillance schedule:',
+          text: 'SMFM surveillance schedule:', figure: { src: 'photo-ua-reversed-flow.webp', alt: 'Umbilical artery Doppler tracing dipping below the baseline in diastole, marked by an arrow', caption: 'Reversed end-diastolic flow in the umbilical artery (arrow).', credit: { text: 'Kale et al., Cureus 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10265127/', licence: 'CC BY 3.0' } },
           refs: [{ guidelineId: S, locator: 'Recs 9–14, Fig. 1' }],
           table: {
             columns: ['Category', 'Umbilical artery Doppler', 'CTG / NST', 'Growth scan'],

@@ -86,18 +86,8 @@ export const pretermLabour: Partial<Topic> = {
       id: 'screening',
       title: 'Prediction: Cervical Length & Fibronectin',
       icon: 'diagnosis',
-      lead: {
-        title: 'Numbers to remember',
-        refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: FF, locator: 'Ch. 3.2' }, { guidelineId: A, locator: 'Cervical length' }, { guidelineId: N, locator: 'Prophylactic progesterone and cerclage' }, { guidelineId: FF, locator: 'Ch. 2.7, 3.3' }, { guidelineId: N, locator: 'Diagnosing preterm labour' }],
-        tiles: [
-          { value: '25 mm', label: 'Usual cut-off for a short cervix' },
-          { value: '16–24 weeks', label: 'When to scan singletons at risk' },
-          { value: '50 ng/mL', label: 'Fibronectin above this is positive' },
-          { value: '99%', label: 'Negative fibronectin: no birth within 7 days' },
-        ],
-      },
       body: [
-        { text: 'Measure cervical length transvaginally. Transabdominal scanning should not be used; transperineal is an option only if transvaginal is unacceptable or unavailable.', refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: FF, locator: 'Ch. 3.2' }, { guidelineId: A, locator: 'Cervical length' }] },
+        { text: 'Measure cervical length transvaginally. Transabdominal scanning should not be used; transperineal is an option only if transvaginal is unacceptable or unavailable.', figure: { src: 'photo-cervix-funnelling.webp', alt: 'Transvaginal scan of the cervix with labels on the internal os, both lips and the funnelling membranes', caption: 'Short cervix with funnelling of the membranes at the internal os, on transvaginal scan.', credit: { text: 'Salvi et al., Cureus 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10904929/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: FF, locator: 'Ch. 3.2' }, { guidelineId: A, locator: 'Cervical length' }] },
         { text: 'Refer singletons for scanning between 16 and 24 weeks if they had a mid-trimester loss or preterm birth from 16 to 34 weeks, previous PPROM, or a LLETZ deeper than 10 mm. The usual cut-off for a short cervix is 25 mm.', refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: N, locator: 'Prophylactic progesterone and cerclage' }] },
         { text: 'Universal screening of low-risk women is unsettled. The FOGSI 2025 algorithms suggest it; the FOGSI FOCUS book says routine transvaginal cervical length is not recommended at low risk; AAFP calls it controversial.', refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: FF, locator: 'Ch. 3.2' }, { guidelineId: A, locator: 'Cervical length' }] },
         { text: 'Serial scans in high-risk women: the FOGSI flow chart says every 2 weeks from 16 to 24 weeks; the algorithm page says every 14 days from 12 to 24 weeks, and weekly if under 30 mm. Follow one schedule locally.', refs: [{ guidelineId: F, locator: 'p.5, p.14' }] },

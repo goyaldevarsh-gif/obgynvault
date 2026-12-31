@@ -59,7 +59,7 @@ export const postmenopausalBleeding: Partial<Topic> = {
       icon: 'imaging',
       body: [
         {
-          text: 'Cut-offs for biopsy by situation.',
+          text: 'Cut-offs for biopsy by situation.', figure: { src: 'photo-thick-endometrium.webp', alt: 'Transvaginal ultrasound of the uterus, long and cross section, with a red dotted line across a thick endometrium', caption: 'Endometrium 15 mm (red line) in a 52-year-old with postmenopausal bleeding. Biopsy showed high-grade cancer.', credit: { text: 'Menendez-Santos et al., Cancers 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11119523/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: H, locator: 'Rec 14, Rec 23' }, { guidelineId: G }, { guidelineId: B, locator: 'p.22' }, { guidelineId: A }],
           table: {
             columns: ['Situation', 'Reassuring', 'Investigate'],

@@ -125,7 +125,7 @@ export const stillbirthIufd: Partial<Topic> = {
       body: [
         {
           heading: 'What a full work-up finds',
-          text: '512 stillbirths in a US network study. A probable or possible cause was found in 76%; some had more than one.',
+          text: '512 stillbirths in a US network study. A probable or possible cause was found in 76%; some had more than one.', figure: { src: 'photo-cord-knot.webp', alt: 'Placenta with a long coiled cord that has a tight knot', caption: 'True knot in the cord, fetal death at 39 weeks: the vessels are congested on one side of the knot.', credit: { text: 'Mittal et al., Forensic Sci Med Pathol 2019', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8585837/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 35-1, p.663' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {
@@ -146,7 +146,7 @@ export const stillbirthIufd: Partial<Topic> = {
         { heading: 'Key points', text: 'FOGSI core tests: CBC, renal and liver function, thyroid function, bile acids, HbA1c, blood group and antibody screen, coagulation, lupus anticoagulant, anticardiolipin and anti-β2GP1, plus external examination, photographs, post-mortem, placental histology and chromosomal microarray. Routine infection screening and inherited thrombophilia testing are not recommended; repeat a positive APS test after 12 weeks.', refs: [{ guidelineId: F, locator: 'Table 4, pp.8–9' }] },
         { text: 'RCOG lists a broader panel, including CRP, Kleihauer, bacteriology, serology, anti-Ro/La, parental karyotype and toxicology where indicated. A possible or probable cause can be found in up to three-quarters (FOGSI: no cause in about 45–50%).', refs: [{ guidelineId: R, locator: 'Table 2, §7.1' }, { guidelineId: F, locator: 'p.7' }] },
         { heading: 'Genetic samples', text: 'FOGSI: 1 cm thigh skin biopsy and 1 cm placental biopsy near the cord insertion, in saline with gentamicin (no formalin), processed within 48 hours. RCOG: placental biopsy about 1 cm, cord about 0.5 cm, with written consent.', refs: [{ guidelineId: F, locator: 'p.8' }, { guidelineId: R, locator: '§7.5' }] },
-        { heading: 'Post-mortem', text: 'Full autopsy is the gold standard; if declined, offer limited autopsy (external examination, X-ray, photographs) or MRI. Always recommend placental pathology. Allow at least an hour for the consent discussion, by trained staff.', refs: [{ guidelineId: F, locator: 'pp.7–9' }, { guidelineId: R, locator: '§7.6' }, { guidelineId: NW, locator: '§5.10' }] },
+        { heading: 'Post-mortem', text: 'Full autopsy is the gold standard; if declined, offer limited autopsy (external examination, X-ray, photographs) or MRI. Always recommend placental pathology. Allow at least an hour for the consent discussion, by trained staff.', figure: { src: 'photo-placental-infarcts.webp', alt: 'Slices of a placenta with arrows on pale patches', caption: 'Why the placenta matters: several old infarcts (arrows) in a stillbirth at 35 weeks. The mother had thrombophilia.', credit: { text: 'Mittal et al., Forensic Sci Med Pathol 2019', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8585837/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: F, locator: 'pp.7–9' }, { guidelineId: R, locator: '§7.6' }, { guidelineId: NW, locator: '§5.10' }] },
         {
           heading: 'ReCoDe classification',
           text: 'Record the most relevant condition present at death, starting from group A.',

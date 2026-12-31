@@ -61,7 +61,7 @@ export const endometrialOvarianCancer: Partial<Topic> = {
       icon: 'classification',
       body: [
         {
-          text: 'FIGO 2023 stages. Non-aggressive = low-grade (grade 1–2) endometrioid. Aggressive = grade 3 endometrioid, serous, clear cell, undifferentiated, mixed, mesonephric-like, gastrointestinal mucinous, carcinosarcoma. Substantial LVSI = 5 or more vessels.',
+          text: 'FIGO 2023 stages. Non-aggressive = low-grade (grade 1–2) endometrioid. Aggressive = grade 3 endometrioid, serous, clear cell, undifferentiated, mixed, mesonephric-like, gastrointestinal mucinous, carcinosarcoma. Substantial LVSI = 5 or more vessels.', figure: { src: 'photo-endometrial-cancer-mri.webp', alt: 'Six MRI views of the uterus with arrows on a mass in the cavity and an arrowhead on the muscle wall', caption: 'Stage IB on MRI: low-grade endometrioid cancer (arrows) through more than half of the myometrium (arrowhead).', credit: { text: 'Menendez-Santos et al., Cancers 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11119523/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: FE, locator: 'Table 1 and footnotes' }],
           table: {
             columns: ['Stage', 'FIGO 2023 definition'],
@@ -175,7 +175,7 @@ export const endometrialOvarianCancer: Partial<Topic> = {
       icon: 'classification',
       body: [
         {
-          text: 'Surgical staging, same table for ovary, tube and peritoneum. In use since 2014.',
+          text: 'Surgical staging, same table for ovary, tube and peritoneum. In use since 2014.', figure: { src: 'photo-ovarian-cancer.webp', alt: 'Ultrasound and three MRI views of a large mixed solid and cystic ovarian mass', caption: 'Ovarian cancer on ultrasound and MRI: large, mostly solid mass with cystic areas, blood flow and restricted diffusion, with ascites.', credit: { text: 'Forstner et al., Curr Radiol Rep 2016', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4826654/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: 'figo-ovary-2021', locator: 'Table 1' }],
           update: { date: '2026-12-25', guidelineId: 'figo-ovary-2021' },
           table: {

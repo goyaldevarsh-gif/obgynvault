@@ -33,7 +33,7 @@ export const cholestasisOfPregnancy: Partial<Topic> = {
       icon: 'diagnosis',
       body: [
         {
-          text: 'Look at the skin first. In cholestasis there is itch without a rash, only scratch marks.',
+          text: 'Look at the skin first. In cholestasis there is itch without a rash, only scratch marks.', figure: { src: 'photo-pregnancy-dermatoses.webp', alt: 'Left, a back with scattered scratch marks. Right, a pregnant abdomen with a red raised rash', caption: 'Left: cholestasis, scratch marks only. Right: polymorphic eruption, an itchy urticarial rash. Cropped.', credit: { text: 'Sävervall et al., Dermatol Res Pract 2015', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4644842/', licence: 'CC BY 3.0' } },
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 62-1, p.1215' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {

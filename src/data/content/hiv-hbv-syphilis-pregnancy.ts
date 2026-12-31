@@ -78,7 +78,7 @@ export const hivHbvSyphilisPregnancy: Partial<Topic> = {
       icon: 'injection',
       body: [
         {
-          text: 'Treatment in pregnancy (MoHFW 2014).',
+          text: 'Treatment in pregnancy (MoHFW 2014).', figure: { src: 'photo-syphilis-palms.webp', alt: 'Two palms with dark flat spots, some with a ring of scale', caption: 'Secondary syphilis: dark macules with a collar of scale on the palms.', credit: { text: 'Muna & Shanmugam, Cureus 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10640652/', licence: 'CC BY 3.0' } },
           refs: [{ guidelineId: SY, locator: 'pp.9–10' }],
           table: {
             columns: ['Stage', 'Benzathine penicillin', 'Severe penicillin allergy only'],

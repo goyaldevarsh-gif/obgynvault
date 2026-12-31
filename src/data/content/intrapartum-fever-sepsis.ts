@@ -177,6 +177,7 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
       title: 'Chorioamnionitis in Labour',
       icon: 'drug',
       body: [
+        { text: 'Offer intrapartum antibiotics with a clinical diagnosis of chorioamnionitis; give the first dose as soon as possible and continue until the baby is born.', figure: { src: 'photo-chorioamnionitis-histology.webp', alt: 'Four microscope views of the fetal membranes, labelled A to D, with more dark inflammatory cells in each', caption: 'Membranes under the microscope. A: normal. B to D: stage 1 to 3 chorioamnionitis as neutrophils move towards the amnion.', credit: { text: 'Zaidi et al., Heliyon 2020', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7750559/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: N195, locator: '1.6.1, 1.6.4' }, { guidelineId: A }] },
         {
           text: 'Regimens as stated:',
           refs: [{ guidelineId: N195, locator: 'Table 1, 1.6.3' }, { guidelineId: A, locator: 'Table 1' }, { guidelineId: W15 }, { guidelineId: NT16, locator: 'Section G' }],
@@ -190,7 +191,6 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
             ],
           },
         },
-        { text: 'Offer intrapartum antibiotics with a clinical diagnosis of chorioamnionitis; give the first dose as soon as possible and continue until the baby is born.', refs: [{ guidelineId: N195, locator: '1.6.1, 1.6.4' }, { guidelineId: A }] },
         { text: 'ACOG: consider antibiotics even for isolated maternal fever unless another source is found and documented. Give antipyretics as well.', refs: [{ guidelineId: A }] },
         { heading: 'Birth', text: 'Intra-amniotic infection alone is rarely, if ever, an indication for caesarean; continue labour with continuous CTG. Fetal blood sample results may be falsely reassuring in sepsis.', refs: [{ guidelineId: A }, { guidelineId: N121, locator: '1.13.17–1.13.19' }] },
         { heading: 'After birth', text: 'ACOG: after caesarean, one additional dose; after vaginal birth, no further doses needed. Do not continue antibiotics automatically postpartum.', refs: [{ guidelineId: A, locator: 'Table 1' }] },
