@@ -1,9 +1,12 @@
+import { APP_UPDATES, type UpdatePlace, type UpdateTag } from './appUpdates';
+
 /**
  * Guideline Watch. Updated on the 2nd and 16th of every month by the scheduled "Guideline Watch" job (see docs/GUIDELINE-WATCH.md).
  * - lastChecked: date the cited guidelines were last checked against their official pages.
  * - pending: topics updated from a new or changed guideline whose new text is NOT yet verified by a clinician.
  *   The topic shows a banner, and each changed CitedPoint carries `update` so readers see "not yet verified".
- * - FEED: what the What's new page shows, newest first.
+ * - WATCH_FEED: guideline news for What's new, newest first (plus app news up to 5 Dec 2026). App news now goes in appUpdates.ts.
+ * - FEED: both lists together, newest first.
  * Policy (Devarsh, 28 Nov 2026): the twice-monthly job applies guideline changes straight to the topic text on main,
  * flags every changed line, and lists what needs verifying. Nothing waits for approval.
  */
@@ -24,6 +27,10 @@ export interface FeedItem {
   title: string;
   body: string;
   to?: string;
+  /** App updates only: see appUpdates.ts. */
+  tag?: UpdateTag;
+  where?: string;
+  places?: UpdatePlace[];
 }
 
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
@@ -456,14 +463,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
   },
 };
 
-export const FEED: FeedItem[] = [
-  { id: 'app-textbook-gyn-2026-12-31', date: '2026-12-31', kind: 'topic', title: 'Textbook figures and tables: gynaecology', body: 'New drawings and tables in 11 topics: cervical cancer stages, prolapse support levels, endometriosis sites, PCOS loop, cycle and tests, tumour markers and more. From Williams and Speroff, redrawn for ObGynVault. Not yet verified.', to: '/topics/cervical-vulval-cancer' },
-  { id: 'app-textbook-obs-2026-12-31', date: '2026-12-31', kind: 'topic', title: 'Textbook figures and tables: obstetrics', body: 'New drawings and tables in 17 topics: station, head diameters, cerclage, vessel ligation, cord gases, normal blood results and more. From Williams, redrawn for ObGynVault. Not yet verified.', to: '/topics/normal-labour' },
-  { id: 'app-photos-2026-12-25', date: '2026-12-25', kind: 'topic', title: 'Real photos and scans added', body: 'Slides, scans and drawings in 11 topics, each with its source and licence: clue cells, complete mole, vasa praevia, breech types and more. Not yet verified.', to: '/topics/pid-vaginal-discharge' },
-  { id: 'app-classifications-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Classifications in one place', body: 'Tools has a new Classifications list, with new tables, labelled figures and 7 new calculators, each with its source. New items are not yet verified.', to: '/tools/classifications' },
-  { id: 'app-parts-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Read topics part by part', body: 'Full topic now shows one part at a time: Next part at the end, and a dropdown at the top to jump to any part. Tap Show all on one page for the long view.', to: '/topics/postpartum-haemorrhage' },
-  { id: 'app-progress-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Mark topics complete', body: 'Tap Mark complete at the end of any topic. The ring in front of each topic shows how much you have read, and Profile shows your totals.', to: '/vault' },
-  { id: 'report-anc-isuog-2026-12-18', date: '2026-12-18', kind: 'topic', title: 'Antenatal care: ISUOG 11–14-week scan added', body: 'From a reader report: scan window 11+0–14+0 weeks (CRL 45–84 mm), NT technique and nasal bone per ISUOG 2023. Not yet verified.', to: '/topics/antenatal-care' },
+export const WATCH_FEED: FeedItem[] = [
   { id: 'guideline-rcog-gtg27a-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'RCOG Placenta Praevia & PAS (GTG 27a) 2026 update', body: 'PAS birth now 36+1–37+0 weeks, praevia no later than 37+6, steroids 24+0–34+6, cell salvage Grade B, wider PAS risk factors. Not yet verified.', to: '/topics/placenta-accreta-spectrum' },
   { id: 'guideline-rcog-gtg27a-aph-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'Praevia timing and steroids updated (RCOG 2026)', body: 'Antepartum haemorrhage topic: praevia birth no later than 37+6 weeks and steroids 24+0–34+6 weeks per the new GTG 27a. Not yet verified.', to: '/topics/antepartum-haemorrhage' },
   { id: 'guideline-nice-ng126-antid-ectopic-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'NICE anti-D: none before 12 weeks (ectopic)', body: 'NICE NG126 June 2026: no anti-D up to 11+6 weeks; at least 250 IU at 12+0–12+6 weeks. Not yet verified.', to: '/topics/ectopic-pregnancy' },
@@ -511,3 +511,6 @@ export const FEED: FeedItem[] = [
   { id: '2026-11-27-hpv', date: '2026-11-27', kind: 'guideline', title: 'National HPV vaccination launched', body: 'Single-dose Gardasil-4 for girls aged 14, from 28 February 2026.', to: '/topics/cervical-screening' },
   { id: '2026-11-27-topics', date: '2026-11-27', kind: 'topic', title: '8 new topic reviews', body: 'PAS, shoulder dystocia, antenatal care, cervical screening, infertility, menopause and more.', to: '/library' },
 ];
+
+/** Everything in What's new, newest first. Same-day items keep the order they are written in. */
+export const FEED: FeedItem[] = [...APP_UPDATES, ...WATCH_FEED].sort((a, b) => b.date.localeCompare(a.date));

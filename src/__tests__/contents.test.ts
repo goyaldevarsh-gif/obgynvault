@@ -25,7 +25,7 @@ describe('Contents hierarchy', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
   it('menu links point at real screens', () => {
-    const routes = ['/', '/library', '/tools/ai-assistant', '/tools/emergency', '/tools/labour-room', '/tools/calculators', '/tools/drug-vault', '/guidelines', '/tools/compare', '/updates', '/vault', '/about', '/tools/admin'];
+    const routes = ['/', '/library', '/tools/ai-assistant', '/tools/emergency', '/tools/labour-room', '/tools/calculators', '/tools/classifications', '/tools/drug-vault', '/guidelines', '/tools/compare', '/updates', '/vault', '/about', '/tools/admin'];
     NAV_GROUPS.flatMap((g) => g.items).forEach((i) => expect(routes).toContain(i.to.split('?')[0]));
   });
 });

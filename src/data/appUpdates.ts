@@ -1,0 +1,208 @@
+/**
+ * What we added to or fixed in the app itself: the "App updates" tab of What's new (guideline changes live in watch.ts).
+ *
+ * TO ADD ONE: put a new object at the top of APP_UPDATES in the same pull request as the change. See docs/WHATS-NEW.md.
+ * - Write for a doctor using the app, in one or two short lines. No file names, PR numbers or internal/admin changes.
+ * - `where` says how to get there; `to` opens it.
+ * - `places` lists exact spots when a change touches several topics (topic slug, section id, what is there).
+ * The page groups entries by `date`, and tests check that every topic and section exists.
+ */
+export interface UpdatePlace {
+  topic: string; // topic slug
+  section: string; // section id in that topic
+  what: string;
+}
+
+/** feature = something new to use; content = new figures, tables or text; improved = works better; fixed = a problem solved. */
+export type UpdateTag = 'feature' | 'content' | 'improved' | 'fixed';
+
+export interface AppUpdate {
+  id: string; // never change or reuse: it remembers what each reader has seen
+  date: string; // ISO date it went live (India time)
+  kind: 'app' | 'topic'; // app = a tool or screen, topic = topic content
+  tag: UpdateTag;
+  title: string;
+  body: string;
+  where: string;
+  to?: string;
+  places?: UpdatePlace[];
+}
+
+const at = (topic: string, section: string, what: string): UpdatePlace => ({ topic, section, what });
+
+export const APP_UPDATES: AppUpdate[] = [
+  {
+    id: 'app-whats-new-tabs-2026-12-31', date: '2026-12-31', kind: 'app', tag: 'feature',
+    title: "What's new now covers the app too",
+    body: 'See day by day what was added and where to find it. Guideline changes have their own tab.',
+    where: "Bell on Home, or Menu › What's new",
+  },
+  {
+    id: 'app-textbook-sd-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
+    title: 'Shoulder dystocia: nerve injury figure and birthweight table',
+    body: 'Tell Erb from Klumpke palsy at a glance, and see how risk rises with birthweight. Not yet verified.',
+    where: 'Shoulder dystocia topic', to: '/topics/shoulder-dystocia',
+    places: [
+      at('shoulder-dystocia', 'complications', 'Figure: Erb and Klumpke palsy'),
+      at('shoulder-dystocia', 'risk', 'Table: risk by birthweight'),
+    ],
+  },
+  {
+    id: 'app-textbook-avb-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
+    title: 'Assisted vaginal birth: two new figures',
+    body: 'Check that forceps are applied correctly, and recognise newborn scalp swellings by layer. Not yet verified.',
+    where: 'Assisted vaginal birth topic', to: '/topics/assisted-vaginal-birth',
+    places: [
+      at('assisted-vaginal-birth', 'procedure', 'Figure: is the forceps application correct?'),
+      at('assisted-vaginal-birth', 'aftercare', 'Figure: scalp swelling after birth'),
+    ],
+  },
+  {
+    id: 'app-textbook-obs-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
+    title: 'Textbook figures and tables: obstetrics',
+    body: 'New drawings, tables and notes in 17 topics, from Williams, redrawn for ObGynVault. Not yet verified.',
+    where: '17 obstetric topics',
+    places: [
+      at('normal-labour', 'progress', 'Figures: station and head diameters. Table: how the head moves'),
+      at('postpartum-haemorrhage', 'mechanical-surgical', 'Figure: uterine and internal iliac artery ligation'),
+      at('postpartum-haemorrhage', 'blood-products', 'Table: what one unit of each blood product gives'),
+      at('preeclampsia', 'definition', 'Figure: why it happens (spiral arteries)'),
+      at('preeclampsia', 'hellp', 'Table: HELLP or something else?'),
+      at('antepartum-haemorrhage', 'abruption', 'Figure: revealed or concealed abruption'),
+      at('preterm-labour', 'prevention', 'Figure: McDonald and Shirodkar cerclage'),
+      at('perineal-tears-oasis', 'prevention', 'Figure and table: midline or mediolateral episiotomy'),
+      at('fetal-monitoring-labour', 'adjuncts', 'Table: reading a cord blood gas'),
+      at('antenatal-care', 'investigations', 'Table: normal blood results in pregnancy'),
+      at('gestational-diabetes', 'pharmacotherapy', 'Figure: how long each insulin works'),
+      at('heart-disease-pregnancy', 'risk', 'Figure: how pregnancy loads the heart. Table: normal or suspicious symptoms'),
+      at('thyroid-in-pregnancy', 'normal-changes', 'Table: normal thyroid changes and TSH by trimester'),
+      at('twin-pregnancy', 'first-trimester', 'Figure: when the egg splits and chorionicity'),
+      at('cholestasis-of-pregnancy', 'other-itch', 'Table: other causes of itching'),
+      at('stillbirth-iufd', 'investigations', 'Table: what a full work-up finds'),
+      at('anaemia-in-pregnancy', 'definition', 'Note: why iron runs out'),
+      at('ectopic-pregnancy', 'pul', 'Table: is hCG falling fast enough?'),
+      at('gestational-trophoblastic-disease', 'types', 'Figure: how a mole forms'),
+    ],
+  },
+  {
+    id: 'app-textbook-gyn-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
+    title: 'Textbook figures and tables: gynaecology',
+    body: 'New drawings, tables and notes in 11 topics, from Williams and Speroff, redrawn for ObGynVault. Not yet verified.',
+    where: '11 gynaecology topics',
+    places: [
+      at('cervical-vulval-cancer', 'cx-staging', 'Figure: cervical cancer stages. Table: types of hysterectomy'),
+      at('pelvic-organ-prolapse', 'assessment', 'Figure: DeLancey levels of support'),
+      at('endometriosis', 'epidemiology', 'Figure: where endometriosis is found'),
+      at('pcos', 'epidemiology', 'Figure: insulin and androgen loop'),
+      at('infertility-evaluation', 'ovulation', 'Figure: which test on which day'),
+      at('ovarian-cyst-adnexal-mass', 'risk-assessment', 'Table: tumour markers in young women'),
+      at('amenorrhoea-poi', 'anatomical', 'Flowchart: absent or blocked vagina. Table: Müllerian agenesis or androgen insensitivity'),
+      at('contraception-ec', 'methods', 'Table: how well each method works'),
+      at('urinary-incontinence', 'stress-or-urgency', 'Table: stress or urgency?'),
+      at('menopause', 'bone', 'Table: reading the DXA T-score'),
+      at('uterine-fibroids', 'epidemiology', 'Note: fibroid degeneration'),
+    ],
+  },
+  {
+    id: 'app-classifications-2026-12-25', date: '2026-12-25', kind: 'app', tag: 'feature',
+    title: 'Classifications in one place',
+    body: 'A searchable list of staging and grading systems, each with its source. Topics also have a Classifications button. New items are not yet verified.',
+    where: 'Menu › Classifications', to: '/tools/classifications',
+  },
+  {
+    id: 'app-calcs-2026-12-25', date: '2026-12-25', kind: 'app', tag: 'feature',
+    title: '7 new calculators',
+    body: 'omqSOFA, Flamm (VBAC), CARPREG II, PUQE-24, Ferriman–Gallwey, IOTA simple rules and POP-Q stage. Not yet verified.',
+    where: 'Menu › Calculators', to: '/tools/calculators',
+  },
+  {
+    id: 'app-parts-2026-12-25', date: '2026-12-25', kind: 'app', tag: 'feature',
+    title: 'Read topics part by part',
+    body: 'One part on screen at a time, with Next part at the end and a dropdown to jump. Tap "Show all on one page" for the long view.',
+    where: 'Any topic › Full topic', to: '/topics/postpartum-haemorrhage',
+  },
+  {
+    id: 'app-progress-2026-12-25', date: '2026-12-25', kind: 'app', tag: 'feature',
+    title: 'Mark topics complete',
+    body: 'Tap Mark complete at the end of a topic. The ring in front of each topic shows how much you have read.',
+    where: 'End of any topic; totals in Profile', to: '/vault',
+  },
+  {
+    id: 'app-photos-2026-12-25', date: '2026-12-25', kind: 'topic', tag: 'content',
+    title: 'Real photos and scans',
+    body: 'Slides, scans and clinical pictures in 11 topics, each with its source and licence. Not yet verified.',
+    where: '11 topics',
+    places: [
+      at('pid-vaginal-discharge', 'discharge', 'Slides: clue cell, candida, trichomonas'),
+      at('gestational-trophoblastic-disease', 'types', 'Complete mole: scan and specimen'),
+      at('antepartum-haemorrhage', 'vasa', 'Vasa praevia on scan'),
+      at('placenta-accreta-spectrum', 'diagnosis', 'Placental lacunae on scan'),
+      at('ectopic-pregnancy', 'special-sites', 'Caesarean scar pregnancy on scan'),
+      at('breech-ecv', 'types', 'Types of breech'),
+      at('breech-ecv', 'labour', 'Delivering the head'),
+      at('anaemia-in-pregnancy', 'investigations', 'Blood film in iron deficiency'),
+      at('endometriosis', 'diagnosis', 'Endometrioma on scan'),
+      at('ovarian-cyst-adnexal-mass', 'risk-assessment', 'Endometrioma and dermoid'),
+      at('pcos', 'diagnosis', 'Polycystic ovary on scan'),
+      at('infertility-evaluation', 'tubes-uterus', 'Uterine shapes on 3D scan'),
+    ],
+  },
+  {
+    id: 'app-figures-2026-12-25', date: '2026-12-25', kind: 'topic', tag: 'content',
+    title: 'New labelled figures',
+    body: 'Clear drawings for the things that are hard to describe in words, in light and dark. Not yet verified.',
+    where: '12 topics',
+    places: [
+      at('fetal-monitoring-labour', 'reading-ctg', 'CTG deceleration shapes'),
+      at('postpartum-haemorrhage', 'mechanical-surgical', 'B-Lynch suture'),
+      at('assisted-vaginal-birth', 'procedure', 'Where to place the ventouse cup'),
+      at('vbac', 'selection', 'Uterine scars and VBAC'),
+      at('fetal-growth-restriction', 'surveillance', 'Umbilical artery waveforms'),
+      at('twin-pregnancy', 'mc-complications', 'Quintero stages and selective FGR types'),
+      at('antepartum-haemorrhage', 'praevia', 'Placental edge distance'),
+      at('antepartum-haemorrhage', 'vasa', 'Vasa praevia types'),
+      at('placenta-accreta-spectrum', 'definition', 'Depth of placental invasion'),
+      at('ectopic-pregnancy', 'special-sites', 'Ectopic sites'),
+      at('infertility-evaluation', 'tubes-uterus', 'Uterine anomalies'),
+      at('ovarian-cyst-adnexal-mass', 'risk-assessment', 'IOTA simple rules'),
+      at('menopause', 'diagnosis', 'STRAW+10 stages'),
+    ],
+  },
+  {
+    id: 'app-compare-2026-12-21', date: '2026-12-21', kind: 'app', tag: 'improved',
+    title: 'Compare guidelines: see what differs',
+    body: 'Numbers that match or differ between two guidelines are now marked, with recommendation strength where the guideline states it.',
+    where: 'Menu › Compare guidelines', to: '/tools/compare?view=vs',
+  },
+  {
+    id: 'app-source-links-2026-12-21', date: '2026-12-21', kind: 'app', tag: 'improved',
+    title: 'Open the source from any citation',
+    body: 'Tap a source tag to see the section it came from and a link to the official guideline.',
+    where: 'Source tags in every topic', to: '/topics/preeclampsia',
+  },
+  {
+    id: 'app-bell-2026-12-18', date: '2026-12-18', kind: 'app', tag: 'feature',
+    title: "What's new bell on Home",
+    body: 'The number on the bell shows how many updates you have not seen yet.',
+    where: 'Home, top left', to: '/',
+  },
+  {
+    id: 'app-reports-2026-12-18', date: '2026-12-18', kind: 'app', tag: 'improved',
+    title: 'Problem reports are followed up daily',
+    body: 'Found a mistake? Report it and it is checked against the source, then corrected in the topic.',
+    where: 'End of any topic › Found a problem',
+  },
+  {
+    id: 'report-anc-isuog-2026-12-18', date: '2026-12-18', kind: 'topic', tag: 'fixed',
+    title: 'Antenatal care: 11–14-week scan added',
+    body: 'From a reader report: scan window 11+0–14+0 weeks (CRL 45–84 mm), NT technique and nasal bone per ISUOG 2023. Not yet verified.',
+    where: 'Antenatal care topic', to: '/topics/antenatal-care',
+    places: [at('antenatal-care', 'ultrasound', '11–14-week scan: NT and nasal bone')],
+  },
+  {
+    id: 'app-guideline-summary-2026-12-10', date: '2026-12-10', kind: 'app', tag: 'feature',
+    title: 'Guideline summary in every topic',
+    body: 'One button shows what each guideline says on the topic. Compare two side by side, or share the summary.',
+    where: 'Any topic › Guideline summary', to: '/topics/preeclampsia',
+  },
+];
