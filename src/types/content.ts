@@ -59,7 +59,8 @@ export interface CitedPoint {
   text: string;
   refs?: Citation[];
   /** Optional table shown under the text (e.g. shock classification, monitoring schedule). */
-  table?: { caption?: string; columns: string[]; rows: string[][] };
+  /** `compact` keeps a real table on phones; only for short cells (numbers, yes/no). Others stack as cards there. */
+  table?: { caption?: string; columns: string[]; rows: string[][]; compact?: boolean };
   /**
    * Optional flowchart (stepwise algorithm) shown under the text. Use only where a
    * guideline sets out an ordered pathway; every step must come from the cited source.

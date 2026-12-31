@@ -76,6 +76,7 @@ export const perinealTearsOasis: Partial<Topic> = {
             credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 2, pp.21–23.' },
           },
           table: {
+            compact: true,
             columns: ['Feature', 'Midline', 'Mediolateral'],
             rows: [
               ['Extends into the sphincter', 'Common', 'Uncommon'],

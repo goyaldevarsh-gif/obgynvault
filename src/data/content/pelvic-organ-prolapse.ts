@@ -138,14 +138,6 @@ export const pelvicOrganProlapse: Partial<Topic> = {
           text: 'Find which level has failed; it guides the repair.',
           refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 24, p.640' }],
           update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
-          table: {
-            columns: ['Level', 'Support', 'If it fails'],
-            rows: [
-              ['I: top', 'Cardinal and uterosacral ligaments', 'Uterine or vault prolapse, enterocele'],
-              ['II: middle', 'Side attachment to the arcus tendineus', 'Front wall prolapse (cystocele)'],
-              ['III: bottom', 'Perineal body, perineal membrane and muscles', 'Low front or back wall bulge, gaping opening'],
-            ],
-          },
           figure: {
             src: 'fig-vaginal-support.svg',
             dark: 'fig-vaginal-support.dark.svg',

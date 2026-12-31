@@ -46,18 +46,18 @@ export const amenorrhoeaPoi: Partial<Topic> = {
         },
         {
           heading: 'Müllerian agenesis or androgen insensitivity',
-          text: 'Both have breasts, no uterus and a short vagina.',
+          text: 'Both have breasts, no uterus and a short vagina. In Müllerian agenesis also check the kidneys and spine. In androgen insensitivity the testes carry a tumour risk, so plan their removal with a specialist.',
           refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 16-5, p.443' }],
           update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
           table: {
-            columns: ['Feature', 'Müllerian agenesis (MRKH)', 'Androgen insensitivity (complete)'],
+            compact: true,
+            columns: ['Feature', 'Müllerian agenesis', 'Androgen insensitivity'],
             rows: [
               ['Karyotype', '46,XX', '46,XY'],
               ['Pubic and axillary hair', 'Normal', 'Scant or absent'],
               ['Gonads', 'Ovaries', 'Testes'],
               ['Testosterone', 'Female range', 'Male range'],
               ['Inheritance', 'Usually sporadic', 'X-linked recessive'],
-              ['Also check', 'Kidneys and spine', 'Tumour risk in the gonads: specialist timing of removal'],
             ],
           },
         },

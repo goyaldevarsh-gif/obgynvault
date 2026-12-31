@@ -131,6 +131,7 @@ export const stillbirthIufd: Partial<Topic> = {
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 35-1, p.663' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {
+            compact: true,
             columns: ['Cause', 'Share'],
             rows: [
               ['Obstetric (abruption, preterm labour, multiple pregnancy)', '29%'],

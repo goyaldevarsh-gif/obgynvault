@@ -109,7 +109,8 @@ export const ectopicPregnancy: Partial<Topic> = {
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 19-1, p.381' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {
-            columns: ['First hCG (IU/L)', 'By day 2', 'By day 4', 'By day 7'],
+            compact: true,
+            columns: ['First hCG (IU/L)', 'Day 2', 'Day 4', 'Day 7'],
             rows: [
               ['50', '12%', '26%', '34%'],
               ['100', '16%', '35%', '47%'],

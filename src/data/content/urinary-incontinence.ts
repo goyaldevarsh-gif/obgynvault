@@ -34,6 +34,7 @@ export const urinaryIncontinence: Partial<Topic> = {
           refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 23-3, p.617' }],
           update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
           table: {
+            compact: true,
             columns: ['Ask about', 'Urgency', 'Stress'],
             rows: [
               ['Sudden strong urge', 'Yes', 'No'],

@@ -84,6 +84,7 @@ export const contraceptionEc: Partial<Topic> = {
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 38-2, p.696' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {
+            compact: true,
             columns: ['Method', 'Perfect use', 'Typical use'],
             rows: [
               ['Implant', '0.05', '0.05'],

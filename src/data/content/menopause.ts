@@ -256,6 +256,7 @@ export const menopause: Partial<Topic> = {
           refs: [{ guidelineId: 'speroff-9', locator: 'Ch 17, Table 17.15' }],
           update: { date: '2026-12-31', guidelineId: 'speroff-9' },
           table: {
+            compact: true,
             columns: ['T-score', 'Meaning'],
             rows: [
               ['−1.0 or higher', 'Normal'],

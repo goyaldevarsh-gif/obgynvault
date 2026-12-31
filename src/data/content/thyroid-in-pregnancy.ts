@@ -39,6 +39,7 @@ export const thyroidInPregnancy: Partial<Topic> = {
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 58; Appendix' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {
+            compact: true,
             columns: ['Stage', 'TSH (mU/L)'],
             rows: [
               ['Not pregnant', '0.34–4.25'],

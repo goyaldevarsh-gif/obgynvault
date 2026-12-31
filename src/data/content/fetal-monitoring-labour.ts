@@ -115,15 +115,16 @@ export const fetalMonitoringLabour: Partial<Topic> = {
         { text: 'Fetal scalp electrode (ACOG): use when external monitoring is inadequate. Do not use with unknown presenting part, HIV with viral load over 1,000 copies/mL, active genital herpes, placenta or vasa praevia, or a suspected fetal bleeding disorder.', refs: [{ guidelineId: A }] },
         {
           heading: 'Reading the cord gas',
-          text: 'Sample both vessels: the artery shows the baby, the vein shows the placenta. Risk of harm rises when arterial pH is about 7.0 or less with a metabolic picture.',
+          text: 'Sample both vessels: the artery shows the baby, the vein shows the placenta. Respiratory acidosis is short-lived cord compression and usually recovers fast. Metabolic acidosis (base deficit 12 mmol/L or more) means prolonged lack of oxygen; risk of harm rises when pH is about 7.0 or less.',
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 32, pp.630–631' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {
-            columns: ['Pattern (artery)', 'pH', 'PCO2 (mmHg)', 'Bicarbonate / base'],
+            compact: true,
+            columns: ['Pattern (artery)', 'pH', 'PCO2 mmHg', 'HCO3 mmol/L'],
             rows: [
-              ['Average at term', 'About 7.27', 'About 50', 'About 22–23; base excess about −3'],
-              ['Respiratory acidosis', 'Low', 'High', 'Normal. Short cord compression; usually recovers fast'],
-              ['Metabolic acidosis', 'Low', 'Normal', 'Low; base deficit 12 mmol/L or more. Prolonged lack of oxygen'],
+              ['Average at term', '7.27', '50', '22–23'],
+              ['Respiratory', 'Low', 'High', 'Normal'],
+              ['Metabolic', 'Low', 'Normal', 'Low'],
               ['Mixed', 'Low', 'High', 'Low'],
             ],
           },
