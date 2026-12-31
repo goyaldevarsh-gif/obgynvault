@@ -78,8 +78,9 @@ export const ectopicPregnancy: Partial<Topic> = {
       title: 'Diagnosis: Ultrasound & hCG',
       icon: 'diagnosis',
       body: [
+        { heading: 'Ultrasound', text: 'Transvaginal ultrasound is preferred; use transabdominal scanning if the uterus is enlarged or the woman declines TVS. MRI is reserved for unusual sites.', figure: { src: 'photo-tubal-ectopic-tvs.webp', alt: 'Transvaginal ultrasound with an arrow on a round, thick-walled adnexal sac with a yolk sac and fetal pole inside', caption: 'Tubal ectopic on transvaginal scan: sac in the left adnexa with a yolk sac and fetal pole (arrow). 7 weeks; confirmed at surgery. Cropped.', credit: { text: 'Bhatia et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13890391/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: N, locator: '1.4.1–1.4.3' }, { guidelineId: F, locator: 'Diagnosis' }] },
         {
-          heading: 'Ultrasound',
+          heading: 'What the scan shows',
           text: 'Ultrasound findings for tubal ectopic (NICE):',
           refs: [{ guidelineId: N, locator: '1.4.17–1.4.21' }],
           table: {
@@ -92,7 +93,6 @@ export const ectopicPregnancy: Partial<Topic> = {
             ],
           },
         },
-        { text: 'Transvaginal ultrasound is preferred; use transabdominal scanning if the uterus is enlarged or the woman declines TVS. MRI is reserved for unusual sites.', refs: [{ guidelineId: N, locator: '1.4.1–1.4.3' }, { guidelineId: F, locator: 'Diagnosis' }] },
         { heading: 'hCG', text: 'Do not use hCG to determine location. Take two serum hCG levels as close to 48 hours apart as possible and give more weight to symptoms than to hCG. Do not use progesterone to diagnose location.', refs: [{ guidelineId: N, locator: '1.4.24–1.4.27, 1.4.32' }, { guidelineId: F, locator: 'Diagnosis' }] },
         { text: 'FOGSI: hCG is typically 50–100 IU/L on the day of the missed period, and a healthy intrauterine pregnancy doubles every 1.4–2.1 days. A rise of under 50% in 48 hours suggests an abnormal pregnancy. Use paired hCG with TVS.', refs: [{ guidelineId: F, locator: 'Diagnosis' }] },
         { text: 'ACOG (via AAFP): a discriminatory level as high as 3500 mIU/mL may be used to avoid unnecessary intervention in a possibly viable pregnancy.', refs: [{ guidelineId: A }] },

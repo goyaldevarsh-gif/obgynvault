@@ -59,6 +59,7 @@ export const APP_UPDATES: AppUpdate[] = [
       at('antepartum-haemorrhage', 'abruption', 'Clot behind the placenta'),
       at('antepartum-haemorrhage', 'praevia', 'Low-lying placenta on TVS'),
       at('ectopic-pregnancy', 'epidemiology', 'Tubal ectopic at laparoscopy'),
+      at('ectopic-pregnancy', 'diagnosis', 'Tubal ectopic on TVS'),
       at('endometriosis', 'epidemiology', 'Where endometriosis is found'),
       at('perineal-tears-oasis', 'prevention', 'Episiotomy angle'),
       at('perineal-tears-oasis', 'stepwise', 'Sphincter tear grades'),
