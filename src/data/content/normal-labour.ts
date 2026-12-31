@@ -20,7 +20,7 @@ const U = 'mohfw-uterotonics-2015';
 
 export const normalLabour: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-05',
+  updatedAt: '2026-12-31',
   overview:
     'Care in normal labour is mostly about what to do well and what not to do. Give a companion of choice, oral fluids and food, freedom to move and pain relief on request. Monitor with intermittent auscultation, a vaginal examination every 4 hours, and the WHO Labour Care Guide (or the Dakshata partograph) to spot delay. WHO counts the active first stage from 5 cm and no longer uses the 1 cm/hour alert line; NICE and the Indian partograph start at 4 cm. Do not use routine amniotomy, oxytocin, fundal pressure or episiotomy. Manage the third stage actively with oxytocin 10 IU IM straight after birth, controlled cord traction, and cord clamping no earlier than 1 minute.',
   keyPoints: [
@@ -88,6 +88,48 @@ export const normalLabour: Partial<Topic> = {
         },
         { text: 'Indian public facilities (Dakshata): plot from 4 cm in the active phase, first record on the alert line; normal is on or left of it; refer to an FRU when it moves to the right; the action line is 4 h to the right and birth should happen before it is crossed.', refs: [{ guidelineId: D, locator: 'Session 1.11' }] },
         { text: 'Do not accelerate labour with oxytocin or caesarean before 5 cm if mother and baby are well (WHO). Both charts are built into the Labour Room tool.', refs: [{ guidelineId: W, locator: 'Rec 9' }] },
+        {
+          heading: 'Station',
+          text: '0 means the lowest bony part of the head is level with the ischial spines; each step is 1 cm. +5 is the head visible at the vaginal opening. Caput and moulding can make the head feel lower than it is.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 22, p.449' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-labour-station.svg',
+            dark: 'fig-labour-station.dark.svg',
+            alt: 'Front view of the fetal head in the pelvis with station marked from minus 5 at the inlet, through 0 at the ischial spines, to plus 5 at the vaginal opening',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 22, p.449.' },
+          },
+        },
+        {
+          heading: 'Head diameters',
+          text: 'A well-flexed head presents its smallest diameter (9.5 cm). If it extends to a brow, the diameter becomes 12.5 cm and usually will not pass at term.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 22, p.441' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-head-diameters.svg',
+            dark: 'fig-head-diameters.dark.svg',
+            alt: 'Side view of the fetal head with three diameters: suboccipitobregmatic 9.5 cm, occipitofrontal 11.5 cm, occipitomental 12.5 cm',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 7, p.140; Ch 22, p.441.' },
+          },
+        },
+        {
+          heading: 'How the head moves (occiput anterior)',
+          text: 'Use this to work out which step is failing when descent stops.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 22, pp.439–443' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Movement', 'What happens'],
+            rows: [
+              ['1. Engagement', 'Widest part of the head (BPD, 9.5 cm) passes the pelvic inlet'],
+              ['2. Descent', 'Continues throughout; needs contractions and, later, pushing'],
+              ['3. Flexion', 'Chin goes to chest, so the smallest diameter leads'],
+              ['4. Internal rotation', 'Occiput turns towards the symphysis, usually by the time the head reaches the pelvic floor'],
+              ['5. Extension', 'Base of the occiput pivots under the symphysis and the head is born'],
+              ['6. External rotation', 'Head turns back to line up with the shoulders'],
+              ['7. Expulsion', 'Anterior shoulder, then posterior shoulder, then the body'],
+            ],
+          },
+        },
       ],
     },
     {

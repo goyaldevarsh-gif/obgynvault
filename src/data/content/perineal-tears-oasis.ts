@@ -15,7 +15,7 @@ const B = 'oasi-care-bundle-2020';
 
 export const perinealTearsOasis: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Every vaginal birth carries a risk of perineal injury, so examine the perineum systematically, including a rectal examination, after all vaginal births. Prevent severe tears with warm compresses and manual perineal protection in the second stage, and avoid routine episiotomy; when episiotomy is needed (operative birth, fetal compromise, high risk of severe tear) cut mediolaterally at about 60° at crowning. Repair first- and second-degree tears promptly with continuous non-locked absorbable synthetic sutures. Third- and fourth-degree tears (OASIS) should be repaired in theatre under regional or general anaesthesia by a trained clinician: mucosa with 3-0 polyglactin, internal sphincter separately without overlap, external sphincter end-to-end or overlapping. Afterwards give broad-spectrum antibiotics and laxatives, refer to physiotherapy, and review at 6–12 weeks; counsel about the next birth according to symptoms and anal sphincter tests.',
   keyPoints: [
@@ -64,6 +64,30 @@ export const perinealTearsOasis: Partial<Topic> = {
         { heading: 'Technique', text: 'Mediolateral from the fourchette, usually to the right: 60° from the midline when the perineum is distended (RCOG, OASI bundle); NICE 45–60° to the vertical. Give effective analgesia first except in an emergency.', refs: [{ guidelineId: R, locator: '§5.2' }, { guidelineId: N, locator: '1.9.21, 1.9.23' }, { guidelineId: B, locator: 'p.3' }] },
         { heading: 'OASI Care Bundle', text: 'Antenatal information at 32–36 weeks; manual perineal protection at all singleton vaginal births unless declined; mediolateral episiotomy at 60° when indicated; systematic examination including PR after every vaginal birth. In a UK multicentre study OASI fell from 3.3% to 3.0% (aOR 0.80) with no change in caesarean rate.', refs: [{ guidelineId: B, locator: 'pp.1–4' }] },
         { heading: 'Episiotomy angle', text: 'Mediolateral from the fourchette, usually to the right, 60° from the midline at crowning (NICE 45–60°).', refs: [{ guidelineId: R, locator: '§5.2' }, { guidelineId: N, locator: '1.9.21, 1.9.23' }, { guidelineId: B, locator: 'p.3' }], figure: { src: 'fig-episiotomy-angle.svg', alt: 'Schematic of a mediolateral episiotomy cut from the fourchette to the woman\'s right at 60 degrees from the midline', caption: 'Schematic, not to scale.' } },
+        {
+          heading: 'Midline or mediolateral',
+          text: 'RCOG, NICE and FOGSI use mediolateral, because a midline cut runs straight towards the anal sphincter.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 2, pp.21–23; Table 27-2, p.551' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-perineal-muscles.svg',
+            dark: 'fig-perineal-muscles.dark.svg',
+            alt: 'Perineal muscles from below, with a midline cut pointing at the anal sphincter and a mediolateral cut angled away from it',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 2, pp.21–23.' },
+          },
+          table: {
+            compact: true,
+            columns: ['Feature', 'Midline', 'Mediolateral'],
+            rows: [
+              ['Extends into the sphincter', 'Common', 'Uncommon'],
+              ['Repair', 'Easy', 'Harder'],
+              ['Healing problems', 'Rare', 'More common'],
+              ['Pain afterwards', 'Little', 'Common'],
+              ['Blood loss', 'Less', 'More'],
+              ['Painful sex later', 'Rare', 'Occasional'],
+            ],
+          },
+        },
       ],
     },
     {

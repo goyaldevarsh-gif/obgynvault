@@ -11,7 +11,7 @@ const IU = 'iuga-ics-pop-2016';
 
 export const pelvicOrganProlapse: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Examine and record prolapse by compartment with POP-Q, assess the pelvic floor, exclude a pelvic mass, and ask about bladder, bowel and sexual symptoms. Offer a choice that includes no treatment. First options are lifestyle advice, supervised pelvic floor muscle training for at least 16 weeks (stage 1–2) and a vaginal pessary, which suits most women at any stage. Offer surgery when conservative treatment fails or is declined: native-tissue anterior or posterior repair without mesh; for uterine prolapse hysterectomy or uterus-preserving surgery (sacrospinous hysteropexy, Manchester repair, sacrohysteropexy); for vault prolapse sacrospinous fixation or sacrocolpopexy; colpocleisis for frail women not wanting vaginal intercourse. Transvaginal mesh for anterior or posterior repair is research-only in the UK.',
   keyPoints: [
@@ -132,6 +132,18 @@ export const pelvicOrganProlapse: Partial<Topic> = {
           text: 'Hymen is the reference (0): above it is negative, below it positive, in cm. Aa: anterior midline 3 cm proximal to the external urethral meatus (range −3 to +3). Ap: posterior midline 3 cm proximal to the hymen (range −3 to +3). Ba and Bp: most dependent point of the upper anterior and posterior walls; −3 when there is no prolapse. C: cervix or vault. D: posterior fornix, omitted when there is no cervix. gh: mid urethral meatus to posterior hymen. pb: posterior hymen to mid anal opening. tvl: posterior fornix to hymen with C or D reduced. Record on a 3 × 3 grid.',
           refs: [{ guidelineId: IU, locator: 'pp.661–662' }],
           figure: { src: 'fig-popq-grid.svg', alt: 'POP-Q 3 × 3 grid: Aa Ba C; gh pb tvl; Ap Bp D', caption: 'Grid order as commonly taught (IUGA/ICS 2016 Fig. 8 not read cell by cell).' },
+        },
+        {
+          heading: 'DeLancey levels',
+          text: 'Find which level has failed; it guides the repair.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 24, p.640' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          figure: {
+            src: 'fig-vaginal-support.svg',
+            dark: 'fig-vaginal-support.dark.svg',
+            alt: 'Front view of the vagina with three levels of support: ligaments at the top, side attachments in the middle, perineal body at the bottom',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Gynecology 2e, Ch 24, p.640.' },
+          },
         },
       ],
     },

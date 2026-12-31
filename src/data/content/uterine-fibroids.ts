@@ -17,7 +17,7 @@ const N = 'nice-ng88';
 
 export const uterineFibroids: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'Uterine fibroids (leiomyomas) are benign smooth-muscle tumours present in about 70% of women by menopause, of whom about a quarter need treatment. Most are found on ultrasound and need no treatment. Treatment is chosen by symptoms (heavy bleeding, pressure, infertility), fibroid size, number and FIGO type, and the woman\'s wish to keep her uterus or fertility. Options range from expectant management and medical therapy (LNG-IUS, tranexamic acid, hormonal treatment, GnRH analogues, ulipristal with liver monitoring) to hysteroscopic, laparoscopic or open myomectomy, uterine artery embolisation and hysterectomy.',
   keyPoints: [
@@ -39,6 +39,12 @@ export const uterineFibroids: Partial<Topic> = {
         { text: 'Up to 70% of women have fibroids by menopause, and about 25% are significant enough to need treatment. Prevalence is 2–3 times higher in Black women than White women.', refs: [{ guidelineId: A, locator: 'Background' }] },
         { text: 'Most fibroids cause no symptoms. Symptoms include heavy or irregular bleeding, pressure and urinary symptoms, heaviness or a mass, pain or dysmenorrhoea, infertility and pregnancy complications. In an Indian survey of women with abnormal bleeding, 74.9% had spotting or intermenstrual bleeding and 73.4% heavy menstrual bleeding.', refs: [{ guidelineId: F, locator: 'Symptoms' }, { guidelineId: I }] },
         { heading: 'Red flags (ICMR)', text: 'Severe anaemia, severe pain (degeneration or torsion), bleeding not responding to medical treatment, and acute urinary retention.', refs: [{ guidelineId: I }] },
+        {
+          heading: 'Degeneration',
+          text: 'A fibroid that outgrows its blood supply can cause sudden localised pain, mild fever and raised white cells. Red (carneous) degeneration is typical in pregnancy. Treat with analgesia and observe; it usually settles in 24–48 hours. Exclude torsion and appendicitis.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 9, pp.247–251' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+        },
       ],
     },
     {

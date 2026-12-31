@@ -57,6 +57,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'FIGO fibroid types 0–8', hint: 'By site in the wall', topic: 'uterine-fibroids', section: 'classification', group: 'Gynaecology', terms: 'leiomyoma myoma' },
   { name: 'rASRM endometriosis stages', hint: 'I to IV, by points', topic: 'endometriosis', section: 'diagnosis', heading: 'rASRM stages', group: 'Gynaecology', terms: 'afs asrm' },
   { name: '#Enzian', hint: 'Maps deep endometriosis', topic: 'endometriosis', section: 'diagnosis', heading: '#Enzian: map the disease', group: 'Gynaecology', terms: 'deep infiltrating' },
+  { name: 'DeLancey levels', hint: 'Vaginal support I to III', topic: 'pelvic-organ-prolapse', section: 'assessment', heading: 'DeLancey levels', group: 'Gynaecology', terms: 'prolapse support cystocele vault' },
   { name: 'POP-Q stages', hint: 'Prolapse 0 to IV', topic: 'pelvic-organ-prolapse', section: 'assessment', group: 'Gynaecology', terms: 'popq prolapse' },
   { name: 'Uterine anomalies (ASRM 2021)', hint: 'Septate, bicornuate and more', topic: 'infertility-evaluation', section: 'tubes-uterus', heading: 'Uterine anomalies', group: 'Gynaecology', terms: 'mullerian müllerian didelphys unicornuate arcuate afs' },
   { name: 'Nugent score', hint: 'Bacterial vaginosis on Gram stain', topic: 'pid-vaginal-discharge', section: 'discharge', heading: 'Nugent score', group: 'Gynaecology', terms: 'bv' },
@@ -67,6 +68,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'Bethesda system', hint: 'Cervical cytology report', topic: 'cervical-screening', section: 'tests', heading: 'Bethesda system', group: 'Cancer & pre-cancer', terms: 'pap smear lsil hsil ascus' },
   { name: 'Transformation zone types', hint: 'Types 1, 2 and 3', topic: 'cervical-screening', section: 'treatment', heading: 'Transformation zone types', group: 'Cancer & pre-cancer', terms: 'colposcopy tz' },
   { name: 'Cervical cancer (FIGO 2018)', hint: 'Stages I to IV', topic: 'cervical-vulval-cancer', section: 'cx-staging', group: 'Cancer & pre-cancer', terms: 'cervix staging' },
+  { name: 'Hysterectomy types I–III', hint: 'How radical', topic: 'cervical-vulval-cancer', section: 'cx-staging', heading: 'Types of hysterectomy', group: 'Cancer & pre-cancer', terms: 'radical piver wertheim' },
   { name: 'Vulval cancer (FIGO)', hint: 'Stages I to IV', topic: 'cervical-vulval-cancer', section: 'vulva', group: 'Cancer & pre-cancer', terms: 'staging' },
   { name: 'Endometrial cancer (FIGO 2023)', hint: 'Stages with molecular type', topic: 'endometrial-ovarian-cancer', section: 'ec-staging', group: 'Cancer & pre-cancer', terms: 'uterus staging pole p53' },
   { name: 'Ovarian cancer (FIGO)', hint: 'Ovary, tube, peritoneum', topic: 'endometrial-ovarian-cancer', section: 'ov-staging', group: 'Cancer & pre-cancer', terms: 'staging' },
@@ -78,6 +80,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'WHO amenorrhoea groups', hint: 'By FSH and oestrogen', topic: 'amenorrhoea-poi', section: 'stepwise', group: 'Fertility & hormones', terms: 'amenorrhea anovulation' },
   { name: 'FIGO ovulatory disorders', hint: 'HyPO-P, types I to IV', topic: 'amenorrhoea-poi', section: 'ovulatory', group: 'Fertility & hormones', terms: 'anovulation hypo-p' },
   { name: 'POSEIDON groups', hint: 'Low response to IVF', topic: 'infertility-evaluation', section: 'reserve', heading: 'POSEIDON groups', group: 'Fertility & hormones', terms: 'poor responder amh afc' },
+  { name: 'DXA T-score', hint: 'Normal, osteopenia, osteoporosis', topic: 'menopause', section: 'bone', heading: 'Reading the DXA', group: 'Fertility & hormones', terms: 'bone density osteoporosis' },
   { name: 'STRAW+10 stages', hint: 'Menopause transition', topic: 'menopause', section: 'diagnosis', heading: 'STRAW+10 stages', group: 'Fertility & hormones', terms: 'perimenopause' },
 ];
 

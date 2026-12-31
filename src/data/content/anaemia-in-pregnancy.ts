@@ -25,7 +25,7 @@ const A = 'acog-pb-233';
 
 export const anaemiaInPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'Anaemia in pregnancy means haemoglobin below 11 g/dL in the first and third trimesters and below 10.5 g/dL in the second. Iron deficiency is by far the commonest cause in India, where the Anemia Mukt Bharat programme sets national screening and treatment. Every woman should be screened at booking and again later in pregnancy, take prophylactic iron and folic acid, and be dewormed after the first trimester. Mild and moderate anaemia are treated with oral iron, checking that Hb rises within 2–4 weeks. IV iron (iron sucrose or ferric carboxymaltose) is used from the second trimester when oral iron fails, is not tolerated, or time is short. Transfusion is reserved for severe anaemia, late gestation, heart failure or bleeding.',
   keyPoints: [
@@ -60,6 +60,12 @@ export const anaemiaInPregnancy: Partial<Topic> = {
         { text: 'The 2019 MoHFW training protocol also splits severe anaemia into 5.0–6.9 g/dL and below 5 g/dL, because management differs (IV iron versus admission and transfusion).', refs: [{ guidelineId: MT, locator: 'p.17, p.37' }] },
         { text: 'UK (BSH): Hb <110 g/L in the first trimester, <105 g/L in the second and third, and <100 g/L postpartum. Note the UK applies 10.5 to the third trimester as well.', refs: [{ guidelineId: B, locator: 'Diagnosis (2D)' }, { guidelineId: R, locator: '4.1.1' }] },
         { text: 'The 2025 FOGSI–FIGO Delphi panel kept severe anaemia as Hb <7 g/dL but did not reach agreement on trimester-specific cut-offs.', refs: [{ guidelineId: FD, locator: 'Stmt 3, 30' }] },
+        {
+          heading: 'Why iron runs out',
+          text: 'A pregnancy needs about 1000 mg of iron: 300 mg for the fetus and placenta, 500 mg for the mother’s extra red cells and 200 mg for normal losses. That is more than most women have in store, which is why every woman needs supplements.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 56, p.1102' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+        },
       ],
     },
     {

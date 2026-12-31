@@ -32,6 +32,7 @@ export const SOURCES: GuidelineSource[] = [
   { id: 'EAU', shortName: 'EAU', fullName: 'European Association of Urology', region: 'Europe', priority: 29, color: '#0369A1' },
   { id: 'ESGO', shortName: 'ESGO', fullName: 'European Society of Gynaecological Oncology', region: 'Europe', priority: 30, color: '#7E22CE' },
   { id: 'IUGA', shortName: 'IUGA/ICS', fullName: 'International Urogynecological Association / International Continence Society', region: 'Global', priority: 31, color: '#0D9488' },
+  { id: 'BOOK', shortName: 'Textbook', fullName: 'Standard textbook (anatomy, physiology and comparison tables; never used over a guideline for treatment)', region: 'Reference', priority: 38, color: '#57534E' },
   { id: 'LIT', shortName: 'Study', fullName: 'Peer-reviewed study or review (used only where no society guideline covers the point)', region: 'Various', priority: 39, color: '#64748B' },
   { id: 'LOCAL', shortName: 'Local protocol', fullName: 'State or hospital clinical protocols (not national society guidelines); used only where no society text could be read', region: 'Various', priority: 40, color: '#64748B' },
   { id: 'IMSI', shortName: 'Intl Menopause Soc', fullName: 'International Menopause Society and partner societies', region: 'Global', priority: 20, color: '#86198F' },

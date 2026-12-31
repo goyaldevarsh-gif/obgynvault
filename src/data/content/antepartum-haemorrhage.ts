@@ -17,7 +17,7 @@ const AF = 'aafp-lpb-2025';
 
 export const antepartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'APH is bleeding from the genital tract from 24+0 weeks until birth. Resuscitate the mother first, quantify loss (spotting, minor under 50 mL, major 50–1000 mL, massive over 1000 mL or shock), and never do a digital vaginal examination until placenta praevia is excluded on scan. Take FBC and group and save (crossmatch for major or massive bleeds), Kleihauer and anti-D for Rh-negative women, CTG from 26 weeks, steroids if preterm birth is likely and MgSO4 for neuroprotection when delivery is imminent at early gestations. Deliver immediately if the mother or fetus is compromised. Plan delivery of uncomplicated praevia at 36+0–37+0 weeks (RCOG; FOGSI 2010: at 37 completed weeks), earlier (34+0–36+6) after bleeding; vasa praevia by caesarean at 34–36 weeks.',
   keyPoints: [
@@ -125,6 +125,18 @@ export const antepartumHaemorrhage: Partial<Topic> = {
         { text: 'Suspected abruption with a live fetus: emergency caesarean with senior staff. With fetal death, consider vaginal birth if the mother is stable. (Frimley flowchart; reading of the chart, to verify.)', refs: [{ guidelineId: FR }] },
         { text: 'Consider DIC: coagulation screen, fibrinogen and early haematology input. Kleihauer for Rh-negative women.', refs: [{ guidelineId: GG }, { guidelineId: FF }] },
         { text: 'After abruption or unexplained APH: consultant-led care with serial growth scans.', refs: [{ guidelineId: GG }] },
+        {
+          heading: 'Revealed or concealed',
+          text: 'Visible bleeding can be far less than the real loss. Judge by pulse, BP, uterine tone and the fetal heart.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 41, p.793' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-abruption-types.svg',
+            dark: 'fig-abruption-types.dark.svg',
+            alt: 'Two uteri. Revealed: blood tracks from behind the placenta down to the cervix and out. Concealed: blood is trapped behind the placenta and the cervix is closed',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 41, p.793.' },
+          },
+        },
       ],
     },
     {

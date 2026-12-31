@@ -12,7 +12,7 @@ const FG = 'figo-miso-2023';
 
 export const stillbirthIufd: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Confirm intrauterine fetal death with real-time ultrasound (not CTG or auscultation) and offer a second opinion. Deliver promptly if she has pre-eclampsia, sepsis, abruption, ruptured membranes or DIC; otherwise a short delay of up to 48 hours is unlikely to harm, and coagulation should be checked if birth is delayed beyond that. Vaginal birth is recommended for most women: mifepristone 200 mg followed by misoprostol in a gestation-based dose. With a previous caesarean, FOGSI advises against prostaglandins and uses Foley and oxytocin, while RCOG allows misoprostol up to 26 weeks. Investigate for the cause (including post-mortem, placental histology and genetics), give anti-D after a Kleihauer test if Rh negative, offer cabergoline for lactation suppression, and plan bereavement care and a 6-week follow-up visit.',
   keyPoints: [
@@ -122,6 +122,26 @@ export const stillbirthIufd: Partial<Topic> = {
               ['G. Intrapartum', 'Asphyxia, birth trauma'],
               ['H. Trauma', 'External, iatrogenic'],
               ['I. Unclassified', 'No condition found, or no information'],
+            ],
+          },
+        },
+        {
+          heading: 'What a full work-up finds',
+          text: '512 stillbirths in a US network study. A probable or possible cause was found in 76%; some had more than one.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 35-1, p.663' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Cause', 'Share'],
+            rows: [
+              ['Obstetric (abruption, preterm labour, multiple pregnancy)', '29%'],
+              ['Placental disease', '24%'],
+              ['Fetal malformation or genetic', '14%'],
+              ['Infection', '13%'],
+              ['Cord problem', '10%'],
+              ['Hypertensive disorder', '9%'],
+              ['Other maternal illness', '8%'],
+              ['No cause found', '24%'],
             ],
           },
         },

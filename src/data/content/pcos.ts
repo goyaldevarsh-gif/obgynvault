@@ -21,7 +21,7 @@ const N = 'nice-pcos-dev';
 
 export const pcos: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Polycystic ovary syndrome is the commonest endocrine disorder of reproductive-age women. It is diagnosed with the Rotterdam criteria (two of: ovulatory dysfunction, clinical or biochemical hyperandrogenism, polycystic ovarian morphology on ultrasound or raised AMH) after excluding other causes. Indian women develop more hirsutism, insulin resistance and metabolic syndrome than other groups, so FOGSI adds acanthosis nigricans as a supportive feature and screens every woman with an OGTT. Management is lifestyle first, then targeted treatment for the main complaint: COCs for cycles and hirsutism, metformin for metabolic risk, letrozole for ovulation induction, plus lifelong screening for diabetes, cardiovascular risk, endometrial hyperplasia and depression.',
   keyPoints: [
@@ -49,6 +49,18 @@ export const pcos: Partial<Topic> = {
           table: {
             columns: ['Phenotype', 'Features', 'Indian study'],
             rows: [['A (complete)', 'Hyperandrogenism + ovulatory dysfunction + PCOM', '52.6%'], ['B', 'Hyperandrogenism + ovulatory dysfunction', '11.4%'], ['C', 'Hyperandrogenism + PCOM', '15.1%'], ['D', 'Ovulatory dysfunction + PCOM', '21%']],
+          },
+        },
+        {
+          heading: 'Why weight and insulin matter',
+          text: 'High insulin raises ovarian androgen and lowers SHBG, and free androgen worsens insulin resistance.',
+          refs: [{ guidelineId: 'speroff-9', locator: 'Ch 11, Fig 11.8' }],
+          update: { date: '2026-12-31', guidelineId: 'speroff-9' },
+          figure: {
+            src: 'fig-pcos-loop.svg',
+            dark: 'fig-pcos-loop.dark.svg',
+            alt: 'Loop: high insulin makes the ovary produce more androgen and the liver less SHBG, giving high free androgen, which worsens insulin resistance',
+            credit: { text: 'Drawn for ObGynVault. Facts from Speroff 9e, Ch 11.' },
           },
         },
       ],

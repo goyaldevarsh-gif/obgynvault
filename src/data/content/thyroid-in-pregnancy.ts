@@ -15,7 +15,7 @@ const AC = 'acog-pb-223';
 
 export const thyroidInPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'FOGSI advises FT4, TSH and anti-TPO at the first antenatal visit and uses TSH upper limits of 2.5 mIU/L in the first trimester and 3.0 in the second and third. The ATA (2026) prefers laboratory, trimester-specific ranges (or 0.1–4.0 mU/L in the first two trimesters) and recommends risk-based rather than universal testing. Treat overt hypothyroidism with levothyroxine; for subclinical hypothyroidism FOGSI decides on TSH plus TPO status, while ATA 2026 decides on TSH alone and no longer treats TPO-positive euthyroid women. Women already on levothyroxine should increase the dose by about 25–30% as soon as pregnancy is confirmed and aim for TSH 0.5–2.5. For hyperthyroidism, PTU is preferred in the first trimester; titrate on FT4. Return to the pre-pregnancy dose after birth and recheck at 6 weeks.',
   keyPoints: [
@@ -28,6 +28,35 @@ export const thyroidInPregnancy: Partial<Topic> = {
     { text: 'After birth: return to the pre-pregnancy levothyroxine dose and recheck TSH at 6 weeks. Postpartum thyroiditis affects up to 10%; test at 3 and 6 months if TPO positive, type 1 diabetes or postpartum depression.', refs: [{ guidelineId: A, locator: 'Sect F' }, { guidelineId: FP }] },
   ],
   sections: [
+    {
+      id: 'normal-changes',
+      title: 'What Is Normal in Pregnancy',
+      icon: 'epidemiology',
+      body: [
+        {
+          heading: 'TSH falls in early pregnancy',
+          text: 'hCG stimulates the TSH receptor, so TSH is lowest in the first trimester. Ranges printed in the book; for treatment use the cut-offs in the step-by-step section.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 58; Appendix' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Stage', 'TSH (mU/L)'],
+            rows: [
+              ['Not pregnant', '0.34–4.25'],
+              ['First trimester', '0.60–3.40'],
+              ['Second trimester', '0.37–3.60'],
+              ['Third trimester', '0.38–4.04'],
+            ],
+          },
+        },
+        {
+          heading: 'Hyperemesis and thyroid tests',
+          text: 'High hCG can raise T4 and suppress TSH. This settles by mid-pregnancy and does not need antithyroid drugs.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 58, p.1151' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+        },
+      ],
+    },
     {
       id: 'stepwise',
       title: 'Step-by-step: Raised TSH in Pregnancy',

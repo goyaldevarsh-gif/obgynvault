@@ -16,7 +16,7 @@ const H = 'hse-ectopic-2024';
 
 export const ectopicPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Ectopic pregnancy is implantation outside the endometrial cavity, most often in the fallopian tube. It accounts for about 1–2% of pregnancies in Indian studies, and genital tuberculosis is an important local risk factor. Diagnosis rests on transvaginal ultrasound interpreted with serial serum hCG, not on a single hCG value. Stable women with small, unruptured tubal ectopics and low hCG can be managed expectantly or with single-dose methotrexate. Surgery (laparoscopic salpingectomy in most cases) is needed for higher hCG, cardiac activity, pain or rupture.',
   keyPoints: [
@@ -103,6 +103,27 @@ export const ectopicPregnancy: Partial<Topic> = {
         },
         { text: 'Give every woman written advice and a 24-hour contact number, whatever the hCG result.', refs: [{ guidelineId: N, locator: '1.4.28' }] },
         { text: 'ACOG (via AAFP) suggests uterine aspiration in selected women with pregnancy of unknown location.', refs: [{ guidelineId: A }] },
+        {
+          heading: 'Is hCG falling fast enough?',
+          text: 'Slowest fall expected when a pregnancy of unknown location is failing by itself. A slower fall suggests retained tissue or an ectopic. The NICE 48-hour rule above decides the next step.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 19-1, p.381' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['First hCG (IU/L)', 'Day 2', 'Day 4', 'Day 7'],
+            rows: [
+              ['50', '12%', '26%', '34%'],
+              ['100', '16%', '35%', '47%'],
+              ['300', '22%', '45%', '62%'],
+              ['500', '24%', '50%', '68%'],
+              ['1000', '28%', '55%', '74%'],
+              ['2000', '31%', '60%', '79%'],
+              ['3000', '33%', '63%', '81%'],
+              ['4000', '34%', '64%', '83%'],
+              ['5000', '35%', '66%', '84%'],
+            ],
+          },
+        },
       ],
     },
     {

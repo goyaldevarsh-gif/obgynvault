@@ -186,7 +186,7 @@ export default function TopicDetailPage() {
     const counts = guidelineCounts(topic);
     return guidelines.filter((g) => counts.get(g.id)).map((g) => ({ g, n: counts.get(g.id)! }));
   }, [topic, guidelines]);
-  const sourceIds = useMemo(() => Array.from(new Set(guidelines.map((g) => g.sourceId))), [guidelines]);
+  const sourceIds = useMemo(() => Array.from(new Set(guidelines.filter((g) => g.sourceId !== 'BOOK').map((g) => g.sourceId))), [guidelines]);
 
   // The topic's main algorithm: first flowchart in a management section (else any section).
   const glance = useMemo(() => {

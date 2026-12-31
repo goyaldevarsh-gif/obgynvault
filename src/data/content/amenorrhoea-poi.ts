@@ -12,7 +12,7 @@ const A = 'acog-co-605';
 
 export const amenorrhoeaPoi: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Amenorrhoea is a sign, not a diagnosis: rule out pregnancy first, then measure FSH, LH, prolactin and TSH (with oestradiol), add androgens only if there are signs of excess, and scan the pelvis. Low or normal FSH with low oestrogen points to a hypothalamic or pituitary cause; high FSH points to ovarian failure; a normal hormone picture with no bleed may mean an outflow tract problem. Functional hypothalamic amenorrhoea is managed by restoring energy balance, psychological support and bone protection, not by the pill alone. Premature ovarian insufficiency (POI) is diagnosed before 40 with at least 4 months of disordered cycles and one FSH over 25 IU/L (ESHRE 2024); do a karyotype and FMR1 premutation test, give oestrogen replacement (at least 2 mg oral or 100 µg transdermal oestradiol, with progestogen) until the usual age of menopause, check bone density, and discuss egg donation for fertility.',
   keyPoints: [
@@ -25,6 +25,44 @@ export const amenorrhoeaPoi: Partial<Topic> = {
     { text: 'Hyperprolactinaemia: dopamine agonist first; cabergoline (0.25 mg once or twice weekly) is more effective and better tolerated than bromocriptine (1.25 mg at bedtime, increased gradually).', refs: [{ guidelineId: F, locator: 'Ch2, Ch4' }, { guidelineId: F }] },
   ],
   sections: [
+    {
+      id: 'anatomical',
+      title: 'Primary Amenorrhoea: Absent or Blocked Vagina',
+      icon: 'diagnosis',
+      body: [
+        {
+          text: 'When examination shows no patent vagina.',
+          refs: [{ guidelineId: 'speroff-9', locator: 'Ch 10' }],
+          update: { date: '2026-12-31', guidelineId: 'speroff-9' },
+          flow: {
+            caption: 'No patent vagina',
+            steps: [
+              { title: 'Primary amenorrhoea, vagina absent or blocked', text: 'Look at breasts, pubic hair and the introitus; do a pelvic ultrasound.', tone: 'start' },
+              { title: 'Cyclic pain or a mass?', tone: 'decision', branches: [{ when: 'Yes, bulging membrane', then: 'Imperforate hymen' }, { when: 'Yes, no bulge', then: 'Transverse vaginal septum: MRI before surgery' }, { when: 'No', then: 'Go to the next step' }] },
+              { title: 'Pubic hair?', tone: 'decision', branches: [{ when: 'Normal', then: 'Müllerian agenesis likely' }, { when: 'Scant or absent', then: 'Androgen insensitivity likely' }] },
+              { title: 'Confirm', text: 'Serum testosterone and karyotype.' },
+            ],
+          },
+        },
+        {
+          heading: 'Müllerian agenesis or androgen insensitivity',
+          text: 'Both have breasts, no uterus and a short vagina. In Müllerian agenesis also check the kidneys and spine. In androgen insensitivity the testes carry a tumour risk, so plan their removal with a specialist.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 16-5, p.443' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Feature', 'Müllerian agenesis', 'Androgen insensitivity'],
+            rows: [
+              ['Karyotype', '46,XX', '46,XY'],
+              ['Pubic and axillary hair', 'Normal', 'Scant or absent'],
+              ['Gonads', 'Ovaries', 'Testes'],
+              ['Testosterone', 'Female range', 'Male range'],
+              ['Inheritance', 'Usually sporadic', 'X-linked recessive'],
+            ],
+          },
+        },
+      ],
+    },
     {
       id: 'stepwise',
       title: 'Step-by-step Work-up',

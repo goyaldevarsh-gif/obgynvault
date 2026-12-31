@@ -102,10 +102,13 @@ export function guidelineDigest(gid: string, slug?: string): DigestItem[] {
     .map((x) => x.it);
 }
 
+/** Textbooks back up anatomy and normal values; they are references, not guidelines, so summaries and comparisons leave them out. */
+export const isTextbook = (gid: string) => getGuideline(gid)?.sourceId === 'BOOK';
+
 /** Per topic: how many statements each of its guidelines supports. */
 export function guidelineCounts(t: Topic): Map<string, number> {
   const m = new Map<string, number>();
-  const add = (ids: string[]) => new Set(ids).forEach((id) => m.set(id, (m.get(id) ?? 0) + 1));
+  const add = (ids: string[]) => new Set(ids).forEach((id) => !isTextbook(id) && m.set(id, (m.get(id) ?? 0) + 1));
   t.keyPoints.forEach((p) => add((p.refs ?? []).map((r) => r.guidelineId)));
   t.positions?.forEach((pos) => pos.entries.forEach((e) => add([e.guidelineId])));
   t.sections.forEach((s) => s.body.forEach((p) => add((p.refs ?? []).map((r) => r.guidelineId))));

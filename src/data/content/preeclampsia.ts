@@ -15,7 +15,7 @@ const A = 'acog-pb-202';
 
 export const preeclampsia: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Preeclampsia is new-onset hypertension after 20 weeks of pregnancy with proteinuria or other maternal organ or uteroplacental dysfunction. FOGSI, NICE and ACOG agree on the core definition, urgent treatment of severe-range blood pressure, magnesium sulphate for severe disease, and delivery at 37 weeks for disease without severe features. They differ on aspirin dose and duration, the treatment target after severe hypertension, and how severity is named. This review brings their recommendations together, with the FOGSI 2026 recommendations given first for Indian practice.',
   keyPoints: [
@@ -56,6 +56,18 @@ export const preeclampsia: Partial<Topic> = {
         { text: 'FOGSI, with severe features: BP ≥160/110 with or without symptoms or abnormal labs; or BP ≥140/90 with premonitory symptoms (headache, blurred vision, vomiting, right upper quadrant pain, sudden excessive weight gain, severe oedema) and/or abnormal labs (thrombocytopenia, raised liver enzymes, raised creatinine, abnormal coagulation).', refs: [{ guidelineId: F, locator: '§3.8.2, p.11' }] },
         { text: 'NICE, severe preeclampsia: preeclampsia with severe hypertension that does not respond to treatment, or with ongoing headache, visual scotomata, nausea or vomiting, epigastric pain, oliguria, worsening laboratory tests, or failing fetal growth or abnormal Doppler.', refs: [{ guidelineId: N, locator: 'Terms used' }] },
         { heading: 'Early vs late onset', text: 'Early-onset preeclampsia (before 34 completed weeks) causes more severe maternal disease, with fetal growth restriction and iatrogenic prematurity common. Late-onset disease (after 34 weeks) is often linked to maternal metabolic factors and is usually milder.', refs: [{ guidelineId: F, locator: '§3.9, p.11' }] },
+        {
+          heading: 'Why it happens',
+          text: 'Shallow trophoblast invasion leaves the spiral arteries narrow, so the placenta is poorly perfused. This is most typical of early-onset disease.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 40, p.732' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-spiral-arteries.svg',
+            dark: 'fig-spiral-arteries.dark.svg',
+            alt: 'Two panels. Normal pregnancy: wide funnel-shaped spiral artery lined by trophoblast into the myometrium. Preeclampsia: narrow coiled artery with trophoblast only near the surface',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 40, p.732.' },
+          },
+        },
       ],
     },
     {
@@ -255,6 +267,22 @@ export const preeclampsia: Partial<Topic> = {
         { text: 'HELLP is an indication for immediate delivery after stabilisation.', refs: [{ guidelineId: F, locator: '§9.1.3, p.24' }] },
         { text: 'Do not give corticosteroids to speed up resolution of HELLP; give them only for fetal lung maturity where indicated.', refs: [{ guidelineId: F, locator: '§8.6, p.22' }] },
         { text: 'Regional anaesthesia needs platelets above 70–80 × 10⁹/L and normal coagulation; general anaesthesia is recommended in HELLP with severe thrombocytopenia.', refs: [{ guidelineId: F, locator: '§9.3, p.24' }] },
+        {
+          heading: 'HELLP or something else?',
+          text: 'Typical patterns. They overlap, so repeat the tests over hours and involve a physician early. ↑ mild, ↑↑ moderate, ↑↑↑ marked.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Tables 55-1 and 56-6' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Condition', 'When and how', 'Blood tests'],
+            rows: [
+              ['Preeclampsia / HELLP', 'Mid to late pregnancy; headache, high BP', 'AST normal to 300; bilirubin 1–4; platelets ↓↓; fibrinogen normal; haemolysis ↑ to ↑↑'],
+              ['Acute fatty liver', 'Late pregnancy; vomiting, with or without high BP; liver failure', 'AST 200–800; bilirubin 4–10; creatinine ↑↑↑; platelets ↓↓; fibrinogen ↓↓↓; PT ↑↑; haemolysis ↑↑↑'],
+              ['TTP / HUS', 'Any time; ADAMTS13 severely low in TTP. Treat with plasma exchange', 'Platelets ↓↓ to ↓↓↓; haemolysis ↑↑↑; liver enzymes normal or mildly raised'],
+              ['Viral hepatitis', 'Any time; jaundice', 'AST 2000 or more; bilirubin 5–20; platelets ↓; PT ↑; no haemolysis'],
+              ['Obstetric cholestasis', 'Late pregnancy; itch, sometimes jaundice', 'AST normal to 200; bilirubin 1–5; the rest normal'],
+            ],
+          },
+        },
       ],
     },
     {

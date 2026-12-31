@@ -12,7 +12,7 @@ const VS = 'figo-vulva-staging-2021';
 
 export const cervicalVulvalCancer: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Any suspicious cervical lesion needs a biopsy (cone for suspected microinvasion). Stage cervical cancer with FIGO 2018, which now allows imaging and pathology and adds node stage IIIC; ICMR (2016) still uses FIGO 2009. Early disease (IA–IB2, IIA1) is treated by cone or simple hysterectomy for IA1 and radical hysterectomy with pelvic node dissection, or radiotherapy, for larger tumours, preferably by open surgery after the LACC trial. Locally advanced disease (IB3–IVA) is treated with concurrent chemoradiation: weekly cisplatin 40 mg/m² with pelvic radiotherapy and brachytherapy, completed within 8 weeks. Vulval cancer needs a punch or incision biopsy (not excision), care in a specialised centre, wide excision with clear margins, and groin node assessment (sentinel node for unifocal tumours under 4 cm with clinically negative groins).',
   keyPoints: [
@@ -75,6 +75,32 @@ export const cervicalVulvalCancer: Partial<Topic> = {
           },
         },
         { text: 'If in doubt, assign the lower stage; do not re-stage at recurrence. Bullous oedema alone is not stage IV.', refs: [{ guidelineId: F, locator: 'Staging' }] },
+        {
+          heading: 'Stages in pictures',
+          text: 'Same stages as the table above.',
+          refs: [{ guidelineId: 'figo-cervix-2021', locator: 'Table 1' }],
+          update: { date: '2026-12-31', guidelineId: 'figo-cervix-2021' },
+          figure: {
+            src: 'fig-cervical-cancer-stages.svg',
+            dark: 'fig-cervical-cancer-stages.dark.svg',
+            alt: 'Six panels: IB in the cervix, IIA upper vagina, IIB parametrium, IIIA lower vagina, IIIB pelvic side wall, IVA bladder',
+            credit: { text: 'Drawn for ObGynVault. Stages from FIGO 2018 (2021 cancer report).' },
+          },
+        },
+        {
+          heading: 'Types of hysterectomy',
+          text: 'What is removed. Which stage needs which: see Treatment by Stage.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 30, p.782' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            columns: ['Type', 'What is removed'],
+            rows: [
+              ['I: simple (extrafascial)', 'Uterus and cervix; no parametrium'],
+              ['II: modified radical', 'Also the inner parametrium and paracervical tissue, and the upper vagina'],
+              ['III: radical', 'Uterine artery tied at its origin; parametrium removed to the pelvic side wall; more of the vagina'],
+            ],
+          },
+        },
       ],
     },
     {

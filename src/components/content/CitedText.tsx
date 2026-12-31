@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { getGuideline, getSource } from '@/data';
 import { ArrowDown, ExternalLink, RefreshCcw } from 'lucide-react';
 import { sourceHref } from '@/lib/sourceLink';
-import { formatDate } from '@/lib/format';
+import { cx, formatDate } from '@/lib/format';
 import { SOURCE_TINT, tintStyle } from '@/lib/sourceColor';
 import type { Citation, CitedPoint, FlowChart } from '@/types/content';
 import { useReviews } from '@/store/ReviewContext';
@@ -53,7 +53,7 @@ function PointTable({ table }: { table: NonNullable<CitedPoint['table']> }) {
   return (
     <>
       {/* Phone: each row becomes a small card, so nothing needs sideways scrolling. */}
-      <div className="space-y-2 md:hidden">
+      <div className={cx('space-y-2 md:hidden', table.compact && 'hidden')}>
         {table.caption && <p className="text-xs font-bold uppercase tracking-wide text-navy-400">{table.caption}</p>}
         {table.rows.map((r, i) => (
           <div key={i} className="rounded-xl bg-canvas px-3.5 py-3 ring-1 ring-navy-100/80">
@@ -72,13 +72,13 @@ function PointTable({ table }: { table: NonNullable<CitedPoint['table']> }) {
         ))}
       </div>
       {/* Tablet and desktop: a clean table. */}
-      <div className="hidden overflow-x-auto rounded-xl ring-1 ring-navy-100 md:block">
+      <div className={cx('overflow-x-auto rounded-xl ring-1 ring-navy-100', !table.compact && 'hidden md:block')}>
         <table className="prose-read-sm w-full border-collapse text-left">
           {table.caption && <caption className="bg-canvas px-3 py-2 text-left text-[11px] font-bold uppercase tracking-wide text-navy-500">{table.caption}</caption>}
           <thead className="bg-teal-50">
             <tr>
               {table.columns.map((c) => (
-                <th key={c} scope="col" className="px-3.5 py-2.5 text-[12px] font-bold uppercase tracking-wide text-teal-700">{c}</th>
+                <th key={c} scope="col" className={cx('text-[12px] font-bold text-teal-700', table.compact ? 'px-2.5 py-2 align-bottom md:px-3.5' : 'px-3.5 py-2.5 uppercase tracking-wide')}>{c}</th>
               ))}
             </tr>
           </thead>
@@ -86,7 +86,7 @@ function PointTable({ table }: { table: NonNullable<CitedPoint['table']> }) {
             {table.rows.map((r, i) => (
               <tr key={i} className="border-t border-navy-100 bg-surface">
                 {r.map((cell, j) => (
-                  <td key={j} className={`px-3.5 py-2.5 align-top leading-relaxed ${j === 0 ? 'font-semibold text-navy' : 'text-navy-700'}`}>{cell}</td>
+                  <td key={j} className={`align-top leading-relaxed ${table.compact ? 'px-2.5 py-2 md:px-3.5' : 'px-3.5 py-2.5'} ${j === 0 ? 'font-semibold text-navy' : 'text-navy-700'}`}>{cell}</td>
                 ))}
               </tr>
             ))}

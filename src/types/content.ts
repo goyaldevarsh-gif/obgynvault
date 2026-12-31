@@ -6,7 +6,7 @@
 export type Specialty = 'obstetrics' | 'gynaecology';
 
 /** Guideline-issuing bodies. Priority order for display: FOGSI, ACOG, RCOG, NICE, then the rest. */
-export type SourceId = 'FOGSI' | 'ACOG' | 'RCOG' | 'NICE' | 'WHO' | 'FIGO' | 'MOHFW' | 'ESHRE' | 'ASRM' | 'BSH' | 'SMFM' | 'ISUOG' | 'ICMR' | 'AAFP' | 'NHS' | 'USPSTF' | 'ASCCP' | 'IMS' | 'NAMS' | 'IMSI' | 'CDC' | 'RANZCOG' | 'ATA' | 'EOTTD' | 'ESC' | 'BMS' | 'HSE' | 'ENDO' | 'EAU' | 'ESGO' | 'IUGA' | 'LIT' | 'LOCAL';
+export type SourceId = 'FOGSI' | 'ACOG' | 'RCOG' | 'NICE' | 'WHO' | 'FIGO' | 'MOHFW' | 'ESHRE' | 'ASRM' | 'BSH' | 'SMFM' | 'ISUOG' | 'ICMR' | 'AAFP' | 'NHS' | 'USPSTF' | 'ASCCP' | 'IMS' | 'NAMS' | 'IMSI' | 'CDC' | 'RANZCOG' | 'ATA' | 'EOTTD' | 'ESC' | 'BMS' | 'HSE' | 'ENDO' | 'EAU' | 'ESGO' | 'IUGA' | 'LIT' | 'LOCAL' | 'BOOK';
 
 export interface GuidelineSource {
   id: SourceId;
@@ -59,7 +59,8 @@ export interface CitedPoint {
   text: string;
   refs?: Citation[];
   /** Optional table shown under the text (e.g. shock classification, monitoring schedule). */
-  table?: { caption?: string; columns: string[]; rows: string[][] };
+  /** `compact` keeps a real table on phones; only for short cells (numbers, yes/no). Others stack as cards there. */
+  table?: { caption?: string; columns: string[]; rows: string[][]; compact?: boolean };
   /**
    * Optional flowchart (stepwise algorithm) shown under the text. Use only where a
    * guideline sets out an ordered pathway; every step must come from the cited source.

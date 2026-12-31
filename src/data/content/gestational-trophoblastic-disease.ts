@@ -14,7 +14,7 @@ const CX = 'charing-cross-mole-guide';
 
 export const gestationalTrophoblasticDisease: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Suspect molar pregnancy on ultrasound but confirm it on histology of all products of conception. Evacuate by suction curettage (avoid medical evacuation for complete mole), give anti-D to Rh-negative women, and do not repeat evacuation routinely. Follow serum hCG every 1–2 weeks until normal, then as per mole type: partial mole stops after a confirmatory normal value; complete mole continues monthly for about 6 months (RCOG: 6 months from evacuation if normal within 56 days). Use reliable contraception during follow-up; combined pills are acceptable. Diagnose post-molar GTN on an hCG plateau or rise (FIGO 2000), stage with FIGO anatomy and the WHO/FIGO prognostic score: 6 or less is low risk (single-agent methotrexate or actinomycin D), 7 or more is high risk (EMA-CO) and needs referral to a specialist centre.',
   keyPoints: [
@@ -49,6 +49,18 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
           },
         },
         { heading: 'What a complete mole looks like', text: 'On scan and to the naked eye. Histology is still needed to confirm.', refs: [{ guidelineId: 'lit-joyce-gtd-2022' }], update: { date: '2026-12-25', guidelineId: 'lit-joyce-gtd-2022' }, figure: { src: 'photo-complete-mole.webp', alt: 'Left, ultrasound of a uterus filled with many small echo-free spaces. Right, a mass of yellow grape-like vesicles above a normal placenta and cord', caption: 'Left: snowstorm pattern. Right: vesicles like a bunch of grapes; the normal placenta and cord below belong to a co-twin. Cropped and put side by side.', credit: [{ text: 'Mujkanovic-Dzino et al., Cureus 2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12685411/', licence: 'CC BY 4.0' }, { text: 'Abou Chakra et al., Case Rep Obstet Gynecol 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13125939/', licence: 'CC BY 4.0' }] } },
+        {
+          heading: 'How a mole forms',
+          text: 'Both are fertilisation errors. This is why p57, a gene read only from the maternal copy, is absent in a complete mole.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 37, p.900' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          figure: {
+            src: 'fig-mole-genetics.svg',
+            dark: 'fig-mole-genetics.dark.svg',
+            alt: 'Complete mole: an egg without maternal genes and one duplicated or two sperm, all paternal. Partial mole: a normal egg and two sperm, giving 69 chromosomes',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Gynecology 2e, Ch 37, pp.899–900.' },
+          },
+        },
       ],
     },
     {

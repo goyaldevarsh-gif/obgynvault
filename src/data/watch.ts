@@ -29,22 +29,119 @@ export interface FeedItem {
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
   lastChecked: '2026-12-17',
   pending: {
+    'uterine-fibroids': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: fibroid degeneration.',
+      detected: '2026-12-31',
+      changes: [
+        'Fibroid degeneration',
+      ],
+    },
+    'urinary-incontinence': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: stress or urgency incontinence.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: stress or urgency incontinence',
+      ],
+    },
+    'cervical-vulval-cancer': {
+      guidelineId: 'figo-cervix-2021',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: cervical cancer stages; table: types of hysterectomy.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: cervical cancer stages',
+        'Table: types of hysterectomy',
+      ],
+    },
+    'pelvic-organ-prolapse': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: DeLancey levels of support.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: DeLancey levels of support',
+      ],
+    },
+    'cholestasis-of-pregnancy': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: other causes of itching in pregnancy.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: other causes of itching in pregnancy',
+      ],
+    },
+    'perineal-tears-oasis': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: perineal muscles cut by an episiotomy; table: midline or mediolateral episiotomy.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: perineal muscles cut by an episiotomy',
+        'Table: midline or mediolateral episiotomy',
+      ],
+    },
+    'preterm-labour': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: McDonald and Shirodkar cerclage.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: McDonald and Shirodkar cerclage',
+      ],
+    },
+    'gestational-diabetes': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: how long each insulin works.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: how long each insulin works',
+      ],
+    },
+    'thyroid-in-pregnancy': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: normal thyroid changes and TSH range by trimester.',
+      detected: '2026-12-31',
+      changes: [
+        'Normal thyroid changes and TSH range by trimester',
+      ],
+    },
+    'normal-labour': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: figure: station; figure: fetal head diameters; table: how the head moves through the pelvis.',
+      detected: '2026-12-31',
+      changes: [
+        'Figure: station',
+        'Figure: fetal head diameters',
+        'Table: how the head moves through the pelvis',
+      ],
+    },
     'anaemia-in-pregnancy': {
       guidelineId: 'fogsi-ida-gcpr',
       kind: 'addition',
-      note: 'Added: photo of a blood film in iron deficiency.',
-      detected: '2026-12-25',
+      note: 'Added: photo of a blood film in iron deficiency. Also added 31 Dec from a standard textbook: iron need in pregnancy.',
+      detected: '2026-12-31',
       changes: [
         'Photo: blood film in iron deficiency',
+        'Iron need in pregnancy',
       ],
     },
     'amenorrhoea-poi': {
       guidelineId: 'figo-ovulatory-2022',
       kind: 'addition',
-      note: 'Added: FIGO Ovulatory Disorders (HyPO-P).',
-      detected: '2026-12-25',
+      note: 'Added: FIGO Ovulatory Disorders (HyPO-P). Also added 31 Dec from a standard textbook: flowchart: absent or blocked vagina; table: Müllerian agenesis or androgen insensitivity.',
+      detected: '2026-12-31',
       changes: [
         'FIGO Ovulatory Disorders (HyPO-P)',
+        'Flowchart: absent or blocked vagina',
+        'Table: Müllerian agenesis or androgen insensitivity',
       ],
     },
     'assisted-vaginal-birth': {
@@ -78,10 +175,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'contraception-ec': {
       guidelineId: 'cdc-usmec-2024',
       kind: 'addition',
-      note: 'Added: MEC categories 1–4.',
-      detected: '2026-12-25',
+      note: 'Added: MEC categories 1–4. Also added 31 Dec from a standard textbook: table: failure rates, perfect and typical use.',
+      detected: '2026-12-31',
       changes: [
         'MEC categories 1–4',
+        'Table: failure rates, perfect and typical use',
       ],
     },
     'endometrial-ovarian-cancer': {
@@ -96,12 +194,13 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'endometriosis': {
       guidelineId: 'lit-equsum-2020',
       kind: 'addition',
-      note: 'Added: rASRM stages, #Enzian: map the disease, photo: endometrioma on scan.',
-      detected: '2026-12-25',
+      note: 'Added: rASRM stages, #Enzian: map the disease, photo: endometrioma on scan. Also added 31 Dec from a standard textbook: figure: where endometriosis is found.',
+      detected: '2026-12-31',
       changes: [
         'rASRM stages',
         '#Enzian: map the disease',
         'Photo: endometrioma on scan',
+        'Figure: where endometriosis is found',
       ],
     },
     'fetal-growth-restriction': {
@@ -116,29 +215,33 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'fetal-monitoring-labour': {
       guidelineId: 'figo-ctg-2015',
       kind: 'addition',
-      note: 'Added: figure of CTG decelerations.',
-      detected: '2026-12-25',
+      note: 'Added: figure of CTG decelerations. Also added 31 Dec from a standard textbook: table: reading a cord blood gas.',
+      detected: '2026-12-31',
       changes: [
         'Figure: CTG decelerations',
+        'Table: reading a cord blood gas',
       ],
     },
     'gestational-trophoblastic-disease': {
       guidelineId: 'lit-joyce-gtd-2022',
       kind: 'addition',
-      note: 'Added: Complete vs Partial Mole, photos: complete mole.',
-      detected: '2026-12-25',
+      note: 'Added: Complete vs Partial Mole, photos: complete mole. Also added 31 Dec from a standard textbook: figure: how a mole forms.',
+      detected: '2026-12-31',
       changes: [
         'Complete vs Partial Mole',
         'Photos: complete mole',
+        'Figure: how a mole forms',
       ],
     },
     'heart-disease-pregnancy': {
       guidelineId: 'lit-carpreg2',
       kind: 'addition',
-      note: 'Added: CARPREG II score.',
-      detected: '2026-12-25',
+      note: 'Added: CARPREG II score. Also added 31 Dec from a standard textbook: figure: how pregnancy loads the heart; table: normal or suspicious symptoms.',
+      detected: '2026-12-31',
       changes: [
         'CARPREG II score',
+        'Figure: how pregnancy loads the heart',
+        'Table: normal or suspicious symptoms',
       ],
     },
     'induction-of-labour': {
@@ -153,12 +256,13 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'infertility-evaluation': {
       guidelineId: 'lit-poseidon-2019',
       kind: 'addition',
-      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan.',
-      detected: '2026-12-25',
+      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan. Also added 31 Dec from a standard textbook: figure: which test on which day.',
+      detected: '2026-12-31',
       changes: [
         'POSEIDON groups',
         'Uterine anomalies',
         'Photos: uterine shapes on 3D scan',
+        'Figure: which test on which day',
       ],
     },
     'intrapartum-fever-sepsis': {
@@ -173,22 +277,24 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'ovarian-cyst-adnexal-mass': {
       guidelineId: 'rcog-gtg-62',
       kind: 'addition',
-      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid.',
-      detected: '2026-12-25',
+      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid. Also added 31 Dec from a standard textbook: table: tumour markers in young women.',
+      detected: '2026-12-31',
       changes: [
         'Figure: IOTA simple rules',
         'O-RADS ultrasound (v2022)',
         'Photos: endometrioma and dermoid',
+        'Table: tumour markers in young women',
       ],
     },
     'pcos': {
       guidelineId: 'lit-mfg-india-2020',
       kind: 'addition',
-      note: 'Added: Modified Ferriman–Gallwey score, photo: polycystic ovary on scan.',
-      detected: '2026-12-25',
+      note: 'Added: Modified Ferriman–Gallwey score, photo: polycystic ovary on scan. Also added 31 Dec from a standard textbook: figure: insulin and androgen loop.',
+      detected: '2026-12-31',
       changes: [
         'Modified Ferriman–Gallwey score',
         'Photo: polycystic ovary on scan',
+        'Figure: insulin and androgen loop',
       ],
     },
     'pid-vaginal-discharge': {
@@ -204,39 +310,45 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'postpartum-haemorrhage': {
       guidelineId: 'blynch-shah-pph-ch51',
       kind: 'addition',
-      note: 'Added: figure of B-Lynch suture.',
-      detected: '2026-12-25',
+      note: 'Added: figure of B-Lynch suture. Also added 31 Dec from a standard textbook: figure: uterine and internal iliac artery ligation; table: what one unit of each blood product does.',
+      detected: '2026-12-31',
       changes: [
         'Figure: B-Lynch suture',
+        'Figure: uterine and internal iliac artery ligation',
+        'Table: what one unit of each blood product does',
       ],
     },
     'preeclampsia': {
       guidelineId: 'lit-haram-hellp-2009',
       kind: 'addition',
-      note: 'Added: HELLP classes.',
-      detected: '2026-12-25',
+      note: 'Added: HELLP classes. Also added 31 Dec from a standard textbook: figure: spiral arteries in preeclampsia; table: HELLP or something else.',
+      detected: '2026-12-31',
       changes: [
         'HELLP classes',
+        'Figure: spiral arteries in preeclampsia',
+        'Table: HELLP or something else',
       ],
     },
     'stillbirth-iufd': {
       guidelineId: 'lit-recode-2005',
       kind: 'addition',
-      note: 'Added: ReCoDe classification.',
-      detected: '2026-12-25',
+      note: 'Added: ReCoDe classification. Also added 31 Dec from a standard textbook: table: what a full work-up finds.',
+      detected: '2026-12-31',
       changes: [
         'ReCoDe classification',
+        'Table: what a full work-up finds',
       ],
     },
     'twin-pregnancy': {
       guidelineId: 'isuog-twins-2025',
       kind: 'addition',
-      note: 'Added: Quintero stages (TTTS), Selective FGR types, TAPS stages.',
-      detected: '2026-12-25',
+      note: 'Added: Quintero stages (TTTS), Selective FGR types, TAPS stages. Also added 31 Dec from a standard textbook: figure: when the egg splits and the chorionicity.',
+      detected: '2026-12-31',
       changes: [
         'Quintero stages (TTTS)',
         'Selective FGR types',
         'TAPS stages',
+        'Figure: when the egg splits and the chorionicity',
       ],
     },
     'vbac': {
@@ -250,10 +362,13 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
       ],
     },
     'antenatal-care': {
-      guidelineId: 'isuog-11-14-2023',
-      note: 'Reader report: ISUOG 2023 11–14-week scan (NT, nasal bone) added to Ultrasound.',
-      detected: '2026-12-18',
-      changes: ['ISUOG 11–14-week scan at 11+0–14+0 weeks, CRL 45–84 mm; NT technique; nasal bone as additional marker'],
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: normal blood results in pregnancy.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: normal blood results in pregnancy',
+      ],
     },
     'placenta-accreta-spectrum': {
       guidelineId: 'rcog-gtg-27a-2026',
@@ -274,8 +389,8 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'antepartum-haemorrhage': {
       guidelineId: 'rcog-gtg-27a-2026',
-      note: 'RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated. Also added 25 Dec: figure of placental edge distance, Abruption grades, Vasa praevia types, photo: vasa praevia on scan.',
-      detected: '2026-12-25',
+      note: 'RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated. Also added 25 Dec: figure of placental edge distance, Abruption grades, Vasa praevia types, photo: vasa praevia on scan. Also added 31 Dec from a standard textbook: figure: revealed and concealed abruption.',
+      detected: '2026-12-31',
       changes: [
         'Praevia or low-lying placenta: planned birth no later than 37+6 weeks (was 36+0–37+0)',
         'Steroids 24+0–34+6 weeks, MgSO4 to 30+0; cervical length 30 mm or less linked to bleeding',
@@ -285,18 +400,20 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
         'Abruption grades',
         'Vasa praevia types',
         'Photo: vasa praevia on scan',
+        'Figure: revealed and concealed abruption',
       ],
     },
     'ectopic-pregnancy': {
       guidelineId: 'nice-ng126',
-      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: figure of ectopic sites, Caesarean scar pregnancy types, photo: scar pregnancy on scan.',
-      detected: '2026-12-25',
+      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: figure of ectopic sites, Caesarean scar pregnancy types, photo: scar pregnancy on scan. Also added 31 Dec from a standard textbook: table: slowest expected hCG fall in a failing pregnancy.',
+      detected: '2026-12-31',
       changes: [
         'No anti-D up to and including 11+6 weeks, medical or surgical',
         'At 12+0–12+6 weeks: at least 250 IU for medical or surgical management',
         'Figure: ectopic sites',
         'Caesarean scar pregnancy types',
         'Photo: scar pregnancy on scan',
+        'Table: slowest expected hCG fall in a failing pregnancy',
       ],
     },
     'miscarriage-rpl': {
@@ -312,13 +429,14 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'menopause': {
       guidelineId: 'acog-cpg-13',
-      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled. Also added 25 Dec: STRAW+10 stages.',
-      detected: '2026-12-25',
+      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled. Also added 25 Dec: STRAW+10 stages. Also added 31 Dec from a standard textbook: table: reading the DXA T-score.',
+      detected: '2026-12-31',
       changes: [
         'MHT before 60 or within 10 years of menopause (ACOG strong)',
         'SSRIs/SNRIs and fezolinetant or elinzanetant strongly recommended if no MHT',
         'Gabapentin, CBT, mindfulness, exercise, hypnosis, acupuncture suggested; clonidine and herbals not supported',
         'STRAW+10 stages',
+        'Table: reading the DXA T-score',
       ],
     },
     'shoulder-dystocia': {
@@ -335,6 +453,8 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'app-textbook-gyn-2026-12-31', date: '2026-12-31', kind: 'topic', title: 'Textbook figures and tables: gynaecology', body: 'New drawings and tables in 11 topics: cervical cancer stages, prolapse support levels, endometriosis sites, PCOS loop, cycle and tests, tumour markers and more. From Williams and Speroff, redrawn for ObGynVault. Not yet verified.', to: '/topics/cervical-vulval-cancer' },
+  { id: 'app-textbook-obs-2026-12-31', date: '2026-12-31', kind: 'topic', title: 'Textbook figures and tables: obstetrics', body: 'New drawings and tables in 17 topics: station, head diameters, cerclage, vessel ligation, cord gases, normal blood results and more. From Williams, redrawn for ObGynVault. Not yet verified.', to: '/topics/normal-labour' },
   { id: 'app-photos-2026-12-25', date: '2026-12-25', kind: 'topic', title: 'Real photos and scans added', body: 'Slides, scans and drawings in 11 topics, each with its source and licence: clue cells, complete mole, vasa praevia, breech types and more. Not yet verified.', to: '/topics/pid-vaginal-discharge' },
   { id: 'app-classifications-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Classifications in one place', body: 'Tools has a new Classifications list, with new tables, labelled figures and 7 new calculators, each with its source. New items are not yet verified.', to: '/tools/classifications' },
   { id: 'app-parts-2026-12-25', date: '2026-12-25', kind: 'app', title: 'Read topics part by part', body: 'Full topic now shows one part at a time: Next part at the end, and a dropdown at the top to jump to any part. Tap Show all on one page for the long view.', to: '/topics/postpartum-haemorrhage' },

@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronRight, Copy, ListChecks, Share2, Table2, Workflow } from 'lucide-react';
 import { Fragment, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { digestText, guidelineDigest, PART_LABEL, type DigestItem } from '@/lib/guidelineDigest';
+import { digestText, guidelineDigest, isTextbook, PART_LABEL, type DigestItem } from '@/lib/guidelineDigest';
 import { getGuideline, getTopic } from '@/data';
 import { useReviews } from '@/store/ReviewContext';
 import { useToast } from '@/store/ToastContext';
@@ -81,7 +81,7 @@ export function GuidelineSummary({
     return (
       <section className="rounded-2xl bg-surface p-4 text-sm text-navy-500 ring-1 ring-navy-100/70">
         <h3 className="mb-1 flex items-center gap-2 text-[15px] font-extrabold text-navy">
-          <ListChecks className="size-5 text-teal-700 dark:text-teal" aria-hidden /> Summary of recommendations
+          <ListChecks className="size-5 text-teal-700 dark:text-teal" aria-hidden /> {isTextbook(guidelineId) ? 'Used in ObGynVault' : 'Summary of recommendations'}
         </h3>
         No ObGynVault topic quotes this document yet, so there is nothing to summarise. Use the official link for its content.
       </section>
@@ -171,7 +171,7 @@ export function GuidelineSummary({
     <section className="overflow-hidden rounded-2xl bg-surface shadow-card ring-1 ring-navy-100/60">
       <div className="border-b border-navy-100 px-4 py-3">
         <h3 className="flex items-center gap-2 text-[16px] font-extrabold text-navy">
-          <ListChecks className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden /> Summary of recommendations
+          <ListChecks className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden /> {isTextbook(guidelineId) ? 'Used in ObGynVault' : 'Summary of recommendations'}
         </h3>
         <p className="mt-0.5 text-[12.5px] leading-snug text-navy-500">
           {items.length} {items.length === 1 ? 'statement' : 'statements'} from {topics} ObGynVault {topics === 1 ? 'topic' : 'topics'} that cite this document, management first.
