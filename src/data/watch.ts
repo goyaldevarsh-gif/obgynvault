@@ -36,6 +36,15 @@ export interface FeedItem {
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
   lastChecked: '2026-12-17',
   pending: {
+    'caesarean-section': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: types of wound infection.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: types of wound infection',
+      ],
+    },
     'endometrial-hyperplasia': {
       guidelineId: 'williams-gyn-2',
       kind: 'addition',
@@ -105,10 +114,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'uterine-fibroids': {
       guidelineId: 'williams-gyn-2',
       kind: 'addition',
-      note: 'Added from a standard textbook: fibroid degeneration.',
+      note: 'Added from a standard textbook: fibroid degeneration. Also added 31 Dec from a standard textbook: table: when not to do UAE.',
       detected: '2026-12-31',
       changes: [
         'Fibroid degeneration',
+        'Table: when not to do UAE',
       ],
     },
     'urinary-incontinence': {
@@ -245,11 +255,12 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'cervical-screening': {
       guidelineId: 'msd-bethesda',
       kind: 'addition',
-      note: 'Added: Bethesda system. Also added 31 Dec from a standard textbook: table: what happens to untreated CIN.',
+      note: 'Added: Bethesda system. Also added 31 Dec from a standard textbook: table: what happens to untreated CIN. Also added 31 Dec from a standard textbook: table: CIN grades.',
       detected: '2026-12-31',
       changes: [
         'Bethesda system',
         'Table: what happens to untreated CIN',
+        'Table: CIN grades',
       ],
     },
     'contraception-ec': {
@@ -265,12 +276,13 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'endometrial-ovarian-cancer': {
       guidelineId: 'figo-ovary-2021',
       kind: 'addition',
-      note: 'Added: FIGO Ovarian, Tube and Peritoneal Staging. Also added 31 Dec from a standard textbook: table: type I and type II endometrial cancer; table: node risk by grade and depth.',
+      note: 'Added: FIGO Ovarian, Tube and Peritoneal Staging. Also added 31 Dec from a standard textbook: table: type I and type II endometrial cancer; table: node risk by grade and depth. Also added 31 Dec from a standard textbook: table: uterine sarcoma types.',
       detected: '2026-12-31',
       changes: [
         'FIGO Ovarian, Tube and Peritoneal Staging',
         'Table: type I and type II endometrial cancer',
         'Table: node risk by grade and depth',
+        'Table: uterine sarcoma types',
       ],
     },
     'endometriosis': {
@@ -339,7 +351,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'infertility-evaluation': {
       guidelineId: 'lit-poseidon-2019',
       kind: 'addition',
-      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan. Also added 31 Dec from a standard textbook: figure: which test on which day. Also added 31 Dec from a standard textbook: table: how lifestyle affects fertility.',
+      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan. Also added 31 Dec from a standard textbook: figure: which test on which day. Also added 31 Dec from a standard textbook: table: how lifestyle affects fertility. Also added 31 Dec from a standard textbook: table: ovarian hyperstimulation grades.',
       detected: '2026-12-31',
       changes: [
         'POSEIDON groups',
@@ -347,6 +359,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
         'Photos: uterine shapes on 3D scan',
         'Figure: which test on which day',
         'Table: how lifestyle affects fertility',
+        'Table: ovarian hyperstimulation grades',
       ],
     },
     'intrapartum-fever-sepsis': {
@@ -361,13 +374,14 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'ovarian-cyst-adnexal-mass': {
       guidelineId: 'rcog-gtg-62',
       kind: 'addition',
-      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid. Also added 31 Dec from a standard textbook: table: tumour markers in young women.',
+      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid. Also added 31 Dec from a standard textbook: table: tumour markers in young women. Also added 31 Dec from a standard textbook: table: ovarian tumour types and markers.',
       detected: '2026-12-31',
       changes: [
         'Figure: IOTA simple rules',
         'O-RADS ultrasound (v2022)',
         'Photos: endometrioma and dermoid',
         'Table: tumour markers in young women',
+        'Table: ovarian tumour types and markers',
       ],
     },
     'pcos': {
@@ -384,22 +398,24 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'pid-vaginal-discharge': {
       guidelineId: 'lit-nugent-table',
       kind: 'addition',
-      note: 'Added: Nugent score, photos: clue cell, candida, trichomonas.',
-      detected: '2026-12-25',
+      note: 'Added: Nugent score, photos: clue cell, candida, trichomonas. Also added 31 Dec from a standard textbook: table: simple or complicated candida.',
+      detected: '2026-12-31',
       changes: [
         'Nugent score',
         'Photos: clue cell, candida, trichomonas',
+        'Table: simple or complicated candida',
       ],
     },
     'postpartum-haemorrhage': {
       guidelineId: 'blynch-shah-pph-ch51',
       kind: 'addition',
-      note: 'Added: figure of B-Lynch suture. Also added 31 Dec from a standard textbook: figure: uterine and internal iliac artery ligation; table: what one unit of each blood product does.',
+      note: 'Added: figure of B-Lynch suture. Also added 31 Dec from a standard textbook: figure: uterine and internal iliac artery ligation; table: what one unit of each blood product does. Also added 31 Dec from a standard textbook: table: DIC score.',
       detected: '2026-12-31',
       changes: [
         'Figure: B-Lynch suture',
         'Figure: uterine and internal iliac artery ligation',
         'Table: what one unit of each blood product does',
+        'Table: DIC score',
       ],
     },
     'preeclampsia': {
@@ -505,7 +521,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'miscarriage-rpl': {
       guidelineId: 'nice-ng126',
-      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: Types of Miscarriage. Also added 31 Dec from a standard textbook: table: risk of another miscarriage.',
+      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: Types of Miscarriage. Also added 31 Dec from a standard textbook: table: risk of another miscarriage. Also added 31 Dec from a standard textbook: table: expected fall in hCG.',
       detected: '2026-12-31',
       changes: [
         'No anti-D up to and including 11+6 weeks, including threatened miscarriage',
@@ -513,6 +529,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
         'BSH line now notes the difference from NICE 2026',
         'Types of Miscarriage',
         'Table: risk of another miscarriage',
+        'Table: expected fall in hCG',
       ],
     },
     'menopause': {

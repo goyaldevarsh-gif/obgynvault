@@ -260,6 +260,23 @@ export const postpartumHaemorrhage: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'DIC score (ISTH)',
+          text: 'Add the points: 5 or more fits overt DIC. Pregnancy raises fibrinogen and D-dimer, so a falling fibrinogen matters early. Do not wait for the score to treat.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 41-6, p.810' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Test', 'Points'],
+            rows: [
+              ['Known cause of DIC', 'Yes = 2'],
+              ['Platelets', 'Under 100,000 = 1; under 50,000 = 2'],
+              ['D-dimer', 'Moderate rise = 2; strong rise = 3'],
+              ['PT prolonged', '3–6 s = 1; over 6 s = 2'],
+              ['Fibrinogen', 'Under 100 mg/dL = 1'],
+            ],
+          },
+        },
       ],
     },
     {

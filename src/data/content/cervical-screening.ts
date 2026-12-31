@@ -145,6 +145,22 @@ export const cervicalScreening: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'CIN grades',
+          text: 'Graded by how much of the epithelium, from the base up, is abnormal.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 29, p.730' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Grade', 'Abnormal cells reach'],
+            rows: [
+              ['CIN 1', 'Lower third'],
+              ['CIN 2', 'Middle third'],
+              ['CIN 3', 'Upper third'],
+              ['CIS', 'Full thickness'],
+            ],
+          },
+        },
       ],
     },
     {

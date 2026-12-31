@@ -15,7 +15,7 @@ const WI = 'who-peripartum-infection-2015';
 
 export const caesareanSection: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Classify every caesarean by urgency (categories 1–4) and audit rates with the Robson ten-group classification, which WHO proposes as the global standard and India has circulated to all States and LaQshya facilities. Category 1 birth should usually happen within 30 minutes of the decision and category 2 within 75 minutes. Do not routinely plan caesarean before 39 weeks. Before surgery give antacids, prophylactic antibiotics before skin incision (not co-amoxiclav) and thromboprophylaxis by risk; prefer regional anaesthesia. Technique: low transverse incision, blunt uterine extension, controlled cord traction for the placenta, single or double layer uterine closure as appropriate, no peritoneal closure, oxytocin 5 IU slow IV, and sutures rather than staples for skin. Afterwards: early eating, catheter out once mobile (at least 12 hours after the last regional top-up), regular paracetamol and an NSAID, and discharge after 24 hours if well.',
   keyPoints: [
@@ -90,6 +90,20 @@ export const caesareanSection: Partial<Topic> = {
         { text: 'Vaginal cleansing with povidone-iodine before caesarean reduced endometritis (RR 0.45), especially with ruptured membranes (RR 0.24), in the WHO evidence review.', refs: [{ guidelineId: WI, locator: 'Tables 14a–14c' }] },
         { text: 'Offer thromboprophylaxis, choosing the method by thromboembolic risk (see VTE in pregnancy).', refs: [{ guidelineId: N, locator: '1.4.46' }] },
         { heading: 'Wound', text: 'Consider negative pressure wound therapy if BMI 35 or more. Remove dressings 6–24 hours after birth; advise loose clothing and gentle daily cleaning. LaQshya target: surgical site infection 5% or less in maternity OT, or a 30% fall from baseline.', refs: [{ guidelineId: N, locator: '1.7.2–1.7.4' }, { guidelineId: LQ, locator: 'Annexure C, indicator 10' }] },
+        {
+          heading: 'How deep is the infection?',
+          text: 'All start within 30 days of surgery.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 3-30, p.101' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            columns: ['Type', 'Where', 'Clue'],
+            rows: [
+              ['Superficial', 'Skin and tissue under it', 'Pus, redness, heat, tenderness'],
+              ['Deep', 'Fascia and muscle', 'Pus from deep in the wound, or wound opens with fever of 38°C or pain'],
+              ['Organ or space', 'Inside the pelvis or abdomen', 'Abscess on scan or at surgery, or pus from a drain'],
+            ],
+          },
+        },
       ],
     },
     {

@@ -56,6 +56,23 @@ export const miscarriageRpl: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'Is hCG falling fast enough?',
+          text: 'Smallest expected fall when a pregnancy has failed. A slower fall suggests retained tissue or an ectopic. A normal fall does not rule out an ectopic.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 19-1, p.381' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['First hCG', 'Day 2', 'Day 4', 'Day 7'],
+            rows: [
+              ['50', '12%', '26%', '34%'],
+              ['300', '22%', '45%', '62%'],
+              ['1000', '28%', '55%', '74%'],
+              ['3000', '33%', '63%', '81%'],
+              ['5000', '35%', '66%', '84%'],
+            ],
+          },
+        },
       ],
     },
     {

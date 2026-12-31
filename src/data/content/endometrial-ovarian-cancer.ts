@@ -134,6 +134,19 @@ export const endometrialOvarianCancer: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'Uterine mesenchymal tumours',
+          text: 'Not all are cancer.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 34-1, p.841' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            columns: ['Group', 'Tumours'],
+            rows: [
+              ['Smooth muscle', 'Leiomyoma (benign), uncertain potential (STUMP), leiomyosarcoma'],
+              ['Endometrial stroma', 'Stromal nodule (benign), low-grade stromal sarcoma, undifferentiated sarcoma'],
+            ],
+          },
+        },
       ],
     },
     {
