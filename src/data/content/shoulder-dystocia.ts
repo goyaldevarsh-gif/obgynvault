@@ -141,15 +141,10 @@ export const shoulderDystocia: Partial<Topic> = {
         { heading: 'Mother', text: 'Postpartum haemorrhage in about 11% and third- or fourth-degree tears in 3.8%; these rates do not change with the number or type of manoeuvres used. Examine the perineum and vagina carefully.', refs: [{ guidelineId: R3, locator: 'Introduction' }, { guidelineId: R, locator: '1' }], update: { date: '2026-12-04', guidelineId: R3 } },
         {
           heading: 'Which palsy is it?',
-          text: 'Look at the arm and the grip at the newborn examination. If the hand is limp, look for Horner syndrome too: it points to a severe injury of all the roots.',
+          text: 'Look at the arm and the grip at the newborn examination. Most recover; a torn-out root does not. If the hand is limp, look for Horner syndrome too: it points to a severe injury of all the roots.',
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 33, p.648' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
-          figure: {
-            src: 'fig-brachial-plexus.svg',
-            dark: 'fig-brachial-plexus.dark.svg',
-            alt: 'Two babies. Erb palsy, roots C5 and C6: arm hangs straight and turned in with a flexed wrist, grip usually kept. Klumpke palsy, roots C8 and T1: the elbow bends but the hand is limp',
-            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 33, p.648.' },
-          },
+          table: { columns: ['Palsy', 'Roots', 'Arm'], rows: [['Erb (about 90%)', 'C5–C6', 'Straight and turned in, wrist flexed; grip usually kept'], ['Klumpke', 'C8–T1', 'Hand limp, no grip; upper arm moves']] }, figure: { src: 'photo-brachial-plexus.webp', alt: 'Illustration of the normal brachial plexus, with MRI images of two babies showing nerve roots torn from the cord', caption: '(a) Normal brachial plexus. (b–f) MRI of two babies with torn lower roots (C7–T1): arrows mark fluid leaks where the root pulled out.', credit: { text: 'Chaturvedi et al., Insights Imaging 2018', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5825313/', licence: 'CC BY 4.0' } },
         },
       ],
     },

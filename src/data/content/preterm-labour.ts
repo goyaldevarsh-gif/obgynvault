@@ -112,14 +112,7 @@ export const pretermLabour: Partial<Topic> = {
           heading: 'McDonald or Shirodkar',
           text: 'McDonald is simpler and used most. Shirodkar places the tape higher but needs dissection. Who needs one: see the NICE rules above.',
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 18, pp.361–362' }],
-          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
-          figure: {
-            src: 'fig-cerclage.svg',
-            dark: 'fig-cerclage.dark.svg',
-            alt: 'Side view of the cervix with a McDonald purse-string stitch and a Shirodkar tape placed higher after pushing up the bladder',
-            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 18, pp.361–362.' },
-          },
-        },
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' } },
       ],
     },
     {

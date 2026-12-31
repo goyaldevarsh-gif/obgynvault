@@ -205,7 +205,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
         { heading: 'Tamponade', text: 'Uterine tamponade with a balloon catheter or suction cannula.', refs: [{ guidelineId: F, locator: 'Mechanical & surgical' }] },
         { heading: 'Bridging measures', text: 'Non-pneumatic anti-shock garment (NASG), external aortic compression, or bimanual uterine compression while definitive care is arranged.', refs: [{ guidelineId: F, locator: 'Mechanical & surgical' }] },
         { heading: 'If bleeding continues', text: 'If the woman is stable and bleeding continues despite tamponade, consider uterine artery embolisation. Otherwise, at laparotomy: compression sutures, stepwise uterine artery ligation, internal iliac artery ligation, and emergency hysterectomy if bleeding still persists.', refs: [{ guidelineId: F, locator: 'Mechanical & surgical' }] },
-        { heading: 'B-Lynch suture', text: 'Test with bimanual compression first: if bleeding stops, a compression suture is likely to work. Then place the suture as shown and tie it while an assistant compresses the uterus.', refs: [{ guidelineId: 'blynch-shah-pph-ch51', locator: 'B-Lynch technique' }, { guidelineId: F, locator: 'Mechanical & surgical' }], update: { date: '2026-12-25', guidelineId: 'blynch-shah-pph-ch51' }, figure: { src: 'fig-b-lynch.svg', dark: 'fig-b-lynch.dark.svg', alt: 'Front and back views of the uterus showing the B-Lynch suture path: entry below and exit above the lower-segment incision on each side, over the fundus, and one horizontal bite on the posterior wall, with the steps listed below', caption: 'Technique as described by B-Lynch. Schematic, not to scale.', credit: { text: 'B-Lynch and Shah; drawn for ObGynVault' } } },
+        { heading: 'B-Lynch suture', text: 'Test with bimanual compression first: if bleeding stops, a compression suture is likely to work. Then place the suture in these steps.', refs: [{ guidelineId: 'blynch-shah-pph-ch51', locator: 'B-Lynch technique' }, { guidelineId: F, locator: 'Mechanical & surgical' }], update: { date: '2026-12-25', guidelineId: 'blynch-shah-pph-ch51' }, table: { columns: ['Step', 'What to do'], rows: [['1', 'Left side: enter 3 cm below the incision, exit 3 cm above it, 4 cm from the edge'], ['2', 'Over the fundus, about 4 cm from the cornu, and down the back'], ['3', 'Back wall: one horizontal bite at the level of the incision'], ['4', 'Back over the fundus; right side mirrors step 1'], ['5', 'Assistant compresses; pull both ends tight, tie, close the incision']] }, figure: { src: 'photo-b-lynch.webp', alt: 'Operative photo of a uterus held up at caesarean, with vertical compression sutures dividing it into columns', caption: 'B-Lynch suture tied for atony after abruption. The dark patches are bleeding into the muscle (Couvelaire uterus). Cropped.', credit: { text: 'Gaibor-Pazmiño et al., Front Med 2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12714593/', licence: 'CC BY 4.0' } } },
         {
           heading: 'PPH at caesarean section',
           text: 'Steps by team (FOGSI):',
@@ -226,12 +226,7 @@ export const postpartumHaemorrhage: Partial<Topic> = {
           text: 'Uterine artery ligation helps most with a torn hysterotomy angle and less in atony. Internal iliac ligation needs an experienced surgeon and controls bleeding in about half.',
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 41, pp.818–820; Ch 2, p.28' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
-          figure: {
-            src: 'fig-pph-vessel-ligation.svg',
-            dark: 'fig-pph-vessel-ligation.dark.svg',
-            alt: 'Front view of the uterus with the uterine arteries, internal iliac arteries and ureters, showing suture 1 through the side of the lower uterus and suture 2 on the internal iliac artery',
-            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 41, pp.818–820.' },
-          },
+          table: { columns: ['Vessel', 'Technique'], rows: [['Uterine artery', 'Stitch through the side of the uterus, front to back and out, taking some muscle'], ['Internal iliac', 'Tie 5 cm beyond the common iliac fork; check leg pulses before and after'], ['Watch the ureter', 'Runs under the uterine artery about 2 cm from the cervix']] },
         },
       ],
     },

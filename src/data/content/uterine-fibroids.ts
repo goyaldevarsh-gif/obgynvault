@@ -72,7 +72,7 @@ export const uterineFibroids: Partial<Topic> = {
           },
         },
         { text: 'The ESGE classification for submucosal fibroids: type 0 entirely in the cavity; type I less than 50% in the myometrium (angle <90°); type II 50% or more in the myometrium (angle ≥90°).', refs: [{ guidelineId: F, locator: 'Table 1' }] },
-        { heading: 'FIGO types on the uterus', text: 'Where each FIGO type sits: 0–2 distort the cavity, 3 touches the endometrium, 4 is within the wall, 5–7 are subserosal, 8 is elsewhere (e.g. cervical).', refs: [{ guidelineId: F, locator: 'Figure 1' }, { guidelineId: I }], figure: { src: 'fig-figo-fibroid.svg', alt: 'Schematic coronal uterus showing fibroid FIGO types 0 to 8 in their positions, with a table of definitions', caption: 'Schematic, not to scale.' } },
+        { heading: 'FIGO types on MRI', text: 'Where each FIGO type sits: 0–2 distort the cavity, 3 touches the endometrium, 4 is within the wall, 5–7 are subserosal, 8 is elsewhere (e.g. cervical).', refs: [{ guidelineId: F, locator: 'Figure 1' }, { guidelineId: I }], figure: { src: 'photo-fibroid-mri.webp', alt: 'Four sagittal MRI images of the uterus with fibroids of different FIGO types marked by arrows', caption: 'Sagittal T2 MRI. (A) Type 2. (B) Type 2–5 (white arrow) and type 5 (black arrows). (C) Type 2 (white arrow), type 4 (arrowhead), type 5 (black arrows). (D) Three type 0 (white arrows).', credit: { text: 'Donnez and Dolmans, Hum Reprod Update 2016', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5853598/', licence: 'CC BY 4.0' } } },
       ],
     },
     {
