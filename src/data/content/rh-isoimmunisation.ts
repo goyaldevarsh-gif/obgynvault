@@ -25,6 +25,7 @@ const K = 'akron-mfm-alloimm-2024';
 
 export const rhIsoimmunisation: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'An RhD-negative woman carrying an RhD-positive baby can make anti-D antibodies after fetomaternal haemorrhage. In a later pregnancy these cross the placenta and cause haemolytic disease of the fetus and newborn (HDFN), from mild jaundice to fetal anaemia, hydrops and death. Before anti-D prophylaxis about 16% of RhD-negative women became sensitised after two RhD-positive births; postpartum anti-D cut this to about 2%. Prevention rests on blood group and antibody screening at booking and 28 weeks, anti-D after every sensitising event, routine antenatal anti-D at 28 weeks, and a postnatal dose within 72 hours when the baby is RhD-positive. Dosing differs between India (FOGSI: 750 IU and 1500 IU), the UK (500 IU and above) and the US (300 micrograms). Women who are already sensitised need specialist fetal medicine care with antibody monitoring and MCA Doppler.',
@@ -42,6 +43,16 @@ export const rhIsoimmunisation: Partial<Topic> = {
       id: 'definition',
       title: 'Background & Burden',
       icon: 'definition',
+      lead: {
+        title: 'What anti-D did',
+        refs: [{ guidelineId: B, locator: 'BSH 2014 page' }, { guidelineId: BR, locator: 'Summary' }, { guidelineId: F, locator: 'FMH' }],
+        tiles: [
+          { value: '16%', label: 'Sensitised after two births without it' },
+          { value: '2%', label: 'With anti-D after birth' },
+          { value: 'Anti-D, K, c', label: 'Antibodies most likely to harm the baby' },
+          { value: '10 mL', label: 'Usual upper limit of fetal blood lost at delivery' },
+        ],
+      },
       body: [
         { text: 'Without prophylaxis, about 16% of RhD-negative women became sensitised after two RhD-positive deliveries; postpartum anti-D reduced this to about 2%.', refs: [{ guidelineId: B, locator: 'BSH 2014 page' }] },
         { text: 'Anti-D, anti-K (Kell) and anti-c are the antibodies most likely to cause significant HDFN.', refs: [{ guidelineId: BR, locator: 'Summary' }] },
@@ -58,10 +69,6 @@ export const rhIsoimmunisation: Partial<Topic> = {
       title: 'Screening',
       icon: 'lab',
       body: [
-        { text: 'FOGSI: blood group, Rh and indirect Coombs test at the first visit, regardless of the husband\'s Rh type. If negative, repeat the ICT at 28 weeks. After anti-D has been given, a repeat ICT is best avoided, or interpreted with specialist input, because passive anti-D is detected.', refs: [{ guidelineId: F, locator: 'Screening' }] },
-        { text: 'BSH: test all women for ABO, D group and clinically significant red cell antibodies at booking and at 28 weeks. Take the 28-week sample before giving routine anti-D, but do not wait for the result.', refs: [{ guidelineId: BR, locator: 'Summary' }, { guidelineId: B, locator: 'Group and screen' }] },
-        { text: 'Document the baby\'s blood group and Rh at delivery (cord blood).', refs: [{ guidelineId: F, locator: 'Postnatal' }] },
-        { heading: 'Weak D', text: 'ACOG advises giving anti-D to women with a weak D type in appropriate situations, and suggests molecular RHD typing to clarify. The older ICOG GCPR said weak D (Du-positive) women need no anti-D; check your laboratory policy.', refs: [{ guidelineId: A, locator: 'Weak D' }, { guidelineId: I, locator: 'p.6' }] },
         {
           heading: 'Antibody other than anti-D: does it matter?',
           text: 'A positive indirect Coombs test is not always anti-D. Ask the laboratory which antibody it is; anti-D injection does not prevent the others. Refer anti-K whatever the titre.',
@@ -77,6 +84,10 @@ export const rhIsoimmunisation: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'FOGSI: blood group, Rh and indirect Coombs test at the first visit, regardless of the husband\'s Rh type. If negative, repeat the ICT at 28 weeks. After anti-D has been given, a repeat ICT is best avoided, or interpreted with specialist input, because passive anti-D is detected.', refs: [{ guidelineId: F, locator: 'Screening' }] },
+        { text: 'BSH: test all women for ABO, D group and clinically significant red cell antibodies at booking and at 28 weeks. Take the 28-week sample before giving routine anti-D, but do not wait for the result.', refs: [{ guidelineId: BR, locator: 'Summary' }, { guidelineId: B, locator: 'Group and screen' }] },
+        { text: 'Document the baby\'s blood group and Rh at delivery (cord blood).', refs: [{ guidelineId: F, locator: 'Postnatal' }] },
+        { heading: 'Weak D', text: 'ACOG advises giving anti-D to women with a weak D type in appropriate situations, and suggests molecular RHD typing to clarify. The older ICOG GCPR said weak D (Du-positive) women need no anti-D; check your laboratory policy.', refs: [{ guidelineId: A, locator: 'Weak D' }, { guidelineId: I, locator: 'p.6' }] },
       ],
     },
     {
@@ -136,6 +147,15 @@ export const rhIsoimmunisation: Partial<Topic> = {
       id: 'early-pregnancy',
       title: 'Early Pregnancy (<12 Weeks): Changing Practice',
       icon: 'injection',
+      lead: {
+        title: 'Before 12 weeks: who says what',
+        refs: [{ guidelineId: AU }, { guidelineId: B, locator: '<12 weeks' }, { guidelineId: F, locator: 'Sensitising events' }],
+        tiles: [
+          { value: 'ACOG 2024', label: 'Can forgo testing and anti-D' },
+          { value: 'UK 500 IU', label: 'After surgical evacuation, ectopic or mole' },
+          { value: 'FOGSI 150 mcg', label: 'After miscarriage, termination, ectopic or mole' },
+        ],
+      },
       body: [
         { text: 'ACOG 2024 Clinical Practice Update: for abortion or pregnancy loss before 12+0 weeks, ACOG now suggests forgoing routine Rh testing and anti-D, whether managed medically or surgically; it can still be offered through shared decision-making.', refs: [{ guidelineId: AU }] },
         { text: 'UK practice still gives at least 500 IU before 12 weeks after surgical evacuation, ectopic pregnancy, molar pregnancy or miscarriage, without an FMH test.', refs: [{ guidelineId: B, locator: '<12 weeks' }] },
@@ -170,6 +190,16 @@ export const rhIsoimmunisation: Partial<Topic> = {
       id: 'postnatal',
       title: 'Postnatal Anti-D & FMH Testing',
       icon: 'followup',
+      lead: {
+        title: 'After birth',
+        refs: [{ guidelineId: F, locator: 'Postnatal' }, { guidelineId: A, locator: 'Level A' }, { guidelineId: B, locator: 'Postnatal' }, { guidelineId: I, locator: 'p.7' }, { guidelineId: F, locator: 'Postnatal, Other points' }, { guidelineId: A, locator: 'FMH' }, { guidelineId: I, locator: 'pp.6–7' }, { guidelineId: F, locator: 'FMH' }],
+        tiles: [
+          { value: '72 hours', label: 'Give anti-D within this if the baby is positive' },
+          { value: '300 mcg', label: 'FOGSI and ACOG (1500 IU)' },
+          { value: '500 IU', label: 'UK, plus an FMH test' },
+          { value: '30 mL', label: 'Fetal blood covered by 300 mcg (ACOG)' },
+        ],
+      },
       body: [
         { text: 'Test cord blood of every baby born to an RhD-negative mother. If the baby is RhD-positive (or unknown, UK), give anti-D within 72 hours: FOGSI and ACOG 300 mcg (1500 IU); UK at least 500 IU plus an FMH test. This applies to vaginal and caesarean birth.', refs: [{ guidelineId: F, locator: 'Postnatal' }, { guidelineId: A, locator: 'Level A' }, { guidelineId: B, locator: 'Postnatal' }, { guidelineId: I, locator: 'p.7' }] },
         { text: 'FOGSI: anti-D may be withheld if delivery is within 3 weeks of routine antenatal prophylaxis and there is no excess FMH. Give anti-D even if a tubal ligation is done.', refs: [{ guidelineId: F, locator: 'Postnatal, Other points' }] },
@@ -183,11 +213,6 @@ export const rhIsoimmunisation: Partial<Topic> = {
       title: 'The Sensitised Woman',
       icon: 'fetus',
       body: [
-        { text: 'Do not give anti-D to a woman who already has immune anti-D. Distinguish immune from passive anti-D (from recent prophylaxis) with laboratory advice.', refs: [{ guidelineId: I, locator: 'p.7' }, { guidelineId: AM, locator: 'Level A' }, { guidelineId: BR, locator: '6.1.1' }] },
-        { text: 'Refer to specialist obstetric or fetal medicine care. BSH 2025: refer immune anti-K at first detection whatever the titre, and offer paternal and fetal genotyping.', refs: [{ guidelineId: F, locator: 'Sensitised women' }, { guidelineId: BR, locator: 'Fig. 1' }] },
-        { text: 'ACOG: determine the father\'s red cell antigen status as part of initial management. Antibody titres are not appropriate for monitoring Kell sensitisation, and serial titres are not useful after a previously affected fetus or baby.', refs: [{ guidelineId: AM, locator: 'Level A' }] },
-        { text: 'Middle cerebral artery peak systolic velocity Doppler, in a centre with trained staff, is the standard non-invasive test for fetal anaemia.', refs: [{ guidelineId: AM, locator: 'Level A' }] },
-        { text: 'BSH 2025: offer paternal and fetal genotyping for any clinically significant antibody (cell-free fetal DNA for RHD, RHCE and KEL; timing depends on the method and gestation, so ask the laboratory). Anti-K titre thresholds are uncertain (≥32 versus ≥4 are both used), which is why anti-K is referred at any titre.', refs: [{ guidelineId: BR, locator: '4.6, 6.2 (via Lifeblood summary)' }] },
         {
           heading: 'Typical fetal medicine protocol (US MFM unit; follow your own FMU)',
           text: 'Working thresholds used by fetal medicine units (US hospital MFM protocol built on ACOG PB 192):',
@@ -202,6 +227,11 @@ export const rhIsoimmunisation: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Do not give anti-D to a woman who already has immune anti-D. Distinguish immune from passive anti-D (from recent prophylaxis) with laboratory advice.', refs: [{ guidelineId: I, locator: 'p.7' }, { guidelineId: AM, locator: 'Level A' }, { guidelineId: BR, locator: '6.1.1' }] },
+        { text: 'Refer to specialist obstetric or fetal medicine care. BSH 2025: refer immune anti-K at first detection whatever the titre, and offer paternal and fetal genotyping.', refs: [{ guidelineId: F, locator: 'Sensitised women' }, { guidelineId: BR, locator: 'Fig. 1' }] },
+        { text: 'ACOG: determine the father\'s red cell antigen status as part of initial management. Antibody titres are not appropriate for monitoring Kell sensitisation, and serial titres are not useful after a previously affected fetus or baby.', refs: [{ guidelineId: AM, locator: 'Level A' }] },
+        { text: 'Middle cerebral artery peak systolic velocity Doppler, in a centre with trained staff, is the standard non-invasive test for fetal anaemia.', refs: [{ guidelineId: AM, locator: 'Level A' }] },
+        { text: 'BSH 2025: offer paternal and fetal genotyping for any clinically significant antibody (cell-free fetal DNA for RHD, RHCE and KEL; timing depends on the method and gestation, so ask the laboratory). Anti-K titre thresholds are uncertain (≥32 versus ≥4 are both used), which is why anti-K is referred at any titre.', refs: [{ guidelineId: BR, locator: '4.6, 6.2 (via Lifeblood summary)' }] },
       ],
     },
   ],

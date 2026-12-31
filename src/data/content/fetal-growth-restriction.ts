@@ -19,6 +19,7 @@ const R = 'rcog-gtg-31';
 
 export const fetalGrowthRestriction: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'A small-for-gestational-age (SGA) fetus has an estimated fetal weight (EFW) or abdominal circumference (AC) below the 10th centile. Fetal growth restriction (FGR) means the fetus has failed to reach its growth potential because of a pathological process, most often placental. Early-onset FGR (before 32 weeks) is less common, more severe and tied to umbilical artery Doppler changes; late-onset FGR is commoner and subtler. Detection relies on serial fundal height and targeted scans. Surveillance uses umbilical artery Doppler with CTG, adding ductus venosus and computerised CTG in early FGR. Timing of birth balances the risk of stillbirth against prematurity and is set by Doppler findings and gestation.',
@@ -37,7 +38,6 @@ export const fetalGrowthRestriction: Partial<Topic> = {
       title: 'Definitions: SGA vs FGR',
       icon: 'definition',
       body: [
-        { text: 'SGA is a size label: EFW or AC below the 10th centile. FGR is a failure to meet biological growth potential because of a pathological factor. Many SGA fetuses are constitutionally small and healthy.', refs: [{ guidelineId: F, locator: 'pp.1–3' }, { guidelineId: R, locator: 'Summary' }] },
         {
           text: 'Delphi consensus definition (used by ISUOG and FOGSI), in the absence of congenital anomalies:',
           refs: [{ guidelineId: I, locator: 'Table 2' }, { guidelineId: F, locator: 'Table 1.2' }],
@@ -49,6 +49,7 @@ export const fetalGrowthRestriction: Partial<Topic> = {
             ],
           },
         },
+        { text: 'SGA is a size label: EFW or AC below the 10th centile. FGR is a failure to meet biological growth potential because of a pathological factor. Many SGA fetuses are constitutionally small and healthy.', refs: [{ guidelineId: F, locator: 'pp.1–3' }, { guidelineId: R, locator: 'Summary' }] },
         { text: 'ACOG and SMFM use a wider definition: any EFW or AC below the 10th centile is called FGR, using population charts such as Hadlock.', refs: [{ guidelineId: S, locator: 'Recs 1–2' }, { guidelineId: A, locator: 'Background' }] },
         { text: 'Early-onset FGR is about 30% of cases and late-onset about 70% (SMFM: 70–80%). Late-onset FGR is usually milder but harder to detect.', refs: [{ guidelineId: F, locator: 'Table 1.3' }, { guidelineId: S, locator: 'B5' }] },
         { text: 'A fall in growth of more than 2 quartiles (50 centiles) should prompt assessment for FGR even if the fetus is still above the 10th centile.', refs: [{ guidelineId: I, locator: 'Grade C' }, { guidelineId: F, locator: 'p.11' }] },
@@ -59,6 +60,15 @@ export const fetalGrowthRestriction: Partial<Topic> = {
       id: 'risk-prevention',
       title: 'Risk Factors & Prevention',
       icon: 'risk',
+      lead: {
+        title: 'Prevention',
+        refs: [{ guidelineId: F, locator: 'Table 2.2, p.5' }, { guidelineId: F, locator: 'p.7, Table 6.1' }, { guidelineId: A, locator: 'Prevention' }, { guidelineId: S, locator: 'B5' }, { guidelineId: S, locator: 'Recs 3–4' }, { guidelineId: A, locator: 'Level A' }],
+        tiles: [
+          { value: 'At booking', label: 'Assess risk' },
+          { value: '150 mg', label: 'Aspirin from 12–16 weeks may be considered (FOGSI)' },
+          { value: 'No benefit', label: 'Bed rest, sildenafil, supplements' },
+        ],
+      },
       body: [
         { text: 'Assess risk at booking (FOGSI Table 2.2 lists maternal, placental and fetal risk factors). Biochemical and ultrasound markers should not be used for universal FGR screening.', refs: [{ guidelineId: F, locator: 'Table 2.2, p.5' }] },
         { text: 'Aspirin: FOGSI says aspirin 150 mg from 12–16 weeks may be considered in selected high-risk women. ACOG says evidence is insufficient to give it routinely after a previous SGA baby, and recommends against it for FGR prevention alone (FOGSI Table 6.1 cites this too).', refs: [{ guidelineId: F, locator: 'p.7, Table 6.1' }, { guidelineId: A, locator: 'Prevention' }, { guidelineId: S, locator: 'B5' }] },
@@ -69,6 +79,15 @@ export const fetalGrowthRestriction: Partial<Topic> = {
       id: 'detection',
       title: 'Detection: Fundal Height & Scans',
       icon: 'imaging',
+      lead: {
+        title: 'Find the small baby',
+        refs: [{ guidelineId: N, locator: '1.2.30–1.2.32' }, { guidelineId: F, locator: 'pp.8–11' }, { guidelineId: A, locator: 'Surveillance' }, { guidelineId: I, locator: 'SGA' }],
+        tiles: [
+          { value: '24+0 weeks', label: 'Start fundal height (NICE)' },
+          { value: '3 cm', label: 'Lag that suggests FGR (FOGSI)' },
+          { value: '2 weeks', label: 'Shortest gap between growth scans' },
+        ],
+      },
       body: [
         { text: 'NICE: measure symphysis–fundal height at each appointment from 24+0 weeks (not more than every 2 weeks, and not if the woman is having serial growth scans) and plot it on a chart. If it is small, offer a growth and wellbeing scan; urgency depends on other findings such as reduced movements or high blood pressure.', refs: [{ guidelineId: N, locator: '1.2.30–1.2.32' }] },
         { text: 'FOGSI: fundal height rises about 1 cm a week from 14 to 32 weeks; a lag of 3 cm or more suggests FGR. A routine growth scan at 32–36 weeks is an alternative where universal scanning is the policy.', refs: [{ guidelineId: F, locator: 'pp.8–11' }] },
@@ -80,6 +99,15 @@ export const fetalGrowthRestriction: Partial<Topic> = {
       id: 'evaluation',
       title: 'Evaluating a Small Fetus',
       icon: 'lab',
+      lead: {
+        title: 'Look for a cause',
+        refs: [{ guidelineId: S, locator: 'Rec 5' }, { guidelineId: S, locator: 'Recs 6–7' }, { guidelineId: A, locator: 'Evaluation' }, { guidelineId: F, locator: 'Tables 5.2–5.4' }, { guidelineId: S, locator: 'Rec 8' }],
+        tiles: [
+          { value: 'Up to 20%', label: 'of early-onset FGR has an abnormality' },
+          { value: 'Microarray', label: 'With a malformation or polyhydramnios, or before 32 weeks' },
+          { value: 'CMV PCR', label: 'If amniocentesis is done' },
+        ],
+      },
       body: [
         { text: 'Detailed anatomy scan for early-onset FGR; up to 20% of these fetuses have structural or chromosomal abnormalities.', refs: [{ guidelineId: S, locator: 'Rec 5' }] },
         { text: 'Offer chromosomal microarray when FGR comes with a malformation or polyhydramnios at any gestation, and for unexplained isolated FGR before 32 weeks. FOGSI also lists karyotype and exome sequencing for early-onset or <3rd centile FGR.', refs: [{ guidelineId: S, locator: 'Recs 6–7' }, { guidelineId: A, locator: 'Evaluation' }, { guidelineId: F, locator: 'Tables 5.2–5.4' }] },
@@ -190,6 +218,16 @@ export const fetalGrowthRestriction: Partial<Topic> = {
       id: 'steroids-mgso4',
       title: 'Steroids & Magnesium Sulphate',
       icon: 'injection',
+      lead: {
+        title: 'Before an early birth',
+        refs: [{ guidelineId: S, locator: 'Rec 20' }, { guidelineId: F, locator: 'p.21' }, { guidelineId: I, locator: 'Grade B' }, { guidelineId: S, locator: 'Rec 21' }, { guidelineId: A, locator: 'Level A' }, { guidelineId: I, locator: 'MgSO4' }, { guidelineId: 'nice-ng25', locator: 'Magnesium sulfate for neuroprotection' }, { guidelineId: 'figo-mgso4-2021', locator: 'Section 4' }],
+        tiles: [
+          { value: '34 weeks', label: 'Steroids before this' },
+          { value: '1–7 days', label: 'Ideal gap before birth (FOGSI)' },
+          { value: '32 weeks', label: 'Magnesium before this' },
+          { value: '4 g, then 1 g/hour', label: 'Magnesium IV' },
+        ],
+      },
       body: [
         { text: 'Antenatal corticosteroids if birth is anticipated before 34 weeks (SMFM: before 33+6; also at 34+0 to 36+6 if birth is likely within 7 days and no previous course). FOGSI: up to 34 weeks, ideally 1–7 days before birth.', refs: [{ guidelineId: S, locator: 'Rec 20' }, { guidelineId: F, locator: 'p.21' }, { guidelineId: I, locator: 'Grade B' }] },
         { text: 'Magnesium sulphate for fetal neuroprotection when birth is before 32 weeks (SMFM recommends; ACOG says consider). ISUOG notes local thresholds vary from below 29 to below 33 weeks.', refs: [{ guidelineId: S, locator: 'Rec 21' }, { guidelineId: A, locator: 'Level A' }, { guidelineId: F, locator: 'p.21' }, { guidelineId: I, locator: 'MgSO4' }] },
@@ -200,6 +238,16 @@ export const fetalGrowthRestriction: Partial<Topic> = {
       id: 'mode',
       title: 'Mode of Birth & Labour',
       icon: 'delivery',
+      lead: {
+        title: 'How to deliver',
+        refs: [{ guidelineId: A, locator: 'Level C' }, { guidelineId: S, locator: 'Rec 19' }, { guidelineId: I, locator: 'Mode of delivery' }, { guidelineId: I, locator: 'Labour' }, { guidelineId: F, locator: 'p.35' }],
+        tiles: [
+          { value: 'FGR alone', label: 'Not a reason for caesarean' },
+          { value: 'Absent or reversed flow', label: 'Consider caesarean' },
+          { value: 'Late FGR', label: 'Induction is reasonable' },
+          { value: 'Continuous FHR', label: 'in labour' },
+        ],
+      },
       body: [
         { text: 'FGR alone is not an indication for caesarean (ACOG). Consider caesarean with absent or reversed end-diastolic flow, taking the whole picture into account (SMFM).', refs: [{ guidelineId: A, locator: 'Level C' }, { guidelineId: S, locator: 'Rec 19' }] },
         { text: 'ISUOG: in early FGR, elective caesarean if STV is abnormal, ductus venosus is altered, there is absent or reversed flow, BPP is abnormal, or for maternal reasons. In late FGR and SGA, induction is reasonable unless there is absent or reversed flow.', refs: [{ guidelineId: I, locator: 'Mode of delivery' }] },

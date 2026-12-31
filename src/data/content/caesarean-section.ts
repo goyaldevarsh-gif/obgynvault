@@ -15,6 +15,7 @@ const WI = 'who-peripartum-infection-2015';
 
 export const caesareanSection: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Classify every caesarean by urgency (categories 1–4) and audit rates with the Robson ten-group classification, which WHO proposes as the global standard and India has circulated to all States and LaQshya facilities. Category 1 birth should usually happen within 30 minutes of the decision and category 2 within 75 minutes. Do not routinely plan caesarean before 39 weeks. Before surgery give antacids, prophylactic antibiotics before skin incision (not co-amoxiclav) and thromboprophylaxis by risk; prefer regional anaesthesia. Technique: low transverse incision, blunt uterine extension, controlled cord traction for the placenta, single or double layer uterine closure as appropriate, no peritoneal closure, oxytocin 5 IU slow IV, and sutures rather than staples for skin. Afterwards: early eating, catheter out once mobile (at least 12 hours after the last regional top-up), regular paracetamol and an NSAID, and discharge after 24 hours if well.',
@@ -73,6 +74,17 @@ export const caesareanSection: Partial<Topic> = {
       id: 'technique',
       title: 'Operative Technique',
       icon: 'surgery',
+      lead: {
+        title: 'Layer by layer',
+        refs: [{ guidelineId: N, locator: '1.4.28–1.4.29' }, { guidelineId: N, locator: '1.4.30–1.4.32' }, { guidelineId: N, locator: '1.4.34–1.4.36' }, { guidelineId: N, locator: '1.4.37–1.4.41' }],
+        tiles: [
+          { value: 'Skin', label: 'Low, straight, transverse' },
+          { value: 'Uterus', label: 'Extend bluntly: less blood loss' },
+          { value: 'Placenta', label: 'Cord traction, not by hand' },
+          { value: 'Peritoneum', label: 'Do not suture' },
+          { value: 'Over 2 cm of fat', label: 'Close the subcutaneous layer' },
+        ],
+      },
       body: [
         { text: 'Low, transverse, straight skin incision; open layers bluntly, extending sharply if needed. A higher incision may be needed with BMI 40 or more; some cases need a vertical midline incision. Separate knives for skin and deeper layers do not reduce infection.', refs: [{ guidelineId: N, locator: '1.4.28–1.4.29' }] },
         { text: 'With a well-formed lower segment, extend the uterine incision bluntly (less blood loss). Fetal laceration risk is about 2%. Use forceps only if the head is difficult to deliver.', refs: [{ guidelineId: N, locator: '1.4.30–1.4.32' }] },
@@ -86,10 +98,6 @@ export const caesareanSection: Partial<Topic> = {
       title: 'Infection & VTE Prevention',
       icon: 'drug',
       body: [
-        { text: 'Offer prophylactic antibiotics before skin incision, choosing agents effective against endometritis, urinary and wound infection; do not use co-amoxiclav. Prophylaxis versus none roughly halves wound infection (RR 0.40) and endometritis (RR 0.38).', refs: [{ guidelineId: N, locator: '1.4.43–1.4.45' }, { guidelineId: WI, locator: 'Table 16a' }] },
-        { text: 'Vaginal cleansing with povidone-iodine before caesarean reduced endometritis (RR 0.45), especially with ruptured membranes (RR 0.24), in the WHO evidence review.', refs: [{ guidelineId: WI, locator: 'Tables 14a–14c' }] },
-        { text: 'Offer thromboprophylaxis, choosing the method by thromboembolic risk (see VTE in pregnancy).', refs: [{ guidelineId: N, locator: '1.4.46' }] },
-        { heading: 'Wound', text: 'Consider negative pressure wound therapy if BMI 35 or more. Remove dressings 6–24 hours after birth; advise loose clothing and gentle daily cleaning. LaQshya target: surgical site infection 5% or less in maternity OT, or a 30% fall from baseline.', refs: [{ guidelineId: N, locator: '1.7.2–1.7.4' }, { guidelineId: LQ, locator: 'Annexure C, indicator 10' }] },
         {
           heading: 'How deep is the infection?',
           text: 'All start within 30 days of surgery.',
@@ -104,12 +112,26 @@ export const caesareanSection: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Offer prophylactic antibiotics before skin incision, choosing agents effective against endometritis, urinary and wound infection; do not use co-amoxiclav. Prophylaxis versus none roughly halves wound infection (RR 0.40) and endometritis (RR 0.38).', refs: [{ guidelineId: N, locator: '1.4.43–1.4.45' }, { guidelineId: WI, locator: 'Table 16a' }] },
+        { text: 'Vaginal cleansing with povidone-iodine before caesarean reduced endometritis (RR 0.45), especially with ruptured membranes (RR 0.24), in the WHO evidence review.', refs: [{ guidelineId: WI, locator: 'Tables 14a–14c' }] },
+        { text: 'Offer thromboprophylaxis, choosing the method by thromboembolic risk (see VTE in pregnancy).', refs: [{ guidelineId: N, locator: '1.4.46' }] },
+        { heading: 'Wound', text: 'Consider negative pressure wound therapy if BMI 35 or more. Remove dressings 6–24 hours after birth; advise loose clothing and gentle daily cleaning. LaQshya target: surgical site infection 5% or less in maternity OT, or a 30% fall from baseline.', refs: [{ guidelineId: N, locator: '1.7.2–1.7.4' }, { guidelineId: LQ, locator: 'Annexure C, indicator 10' }] },
       ],
     },
     {
       id: 'postop',
       title: 'After the Operation',
       icon: 'followup',
+      lead: {
+        title: 'Recovery',
+        refs: [{ guidelineId: N, locator: '1.6.11–1.6.27' }, { guidelineId: N, locator: '1.6.28–1.6.32' }],
+        tiles: [
+          { value: '12 hours', label: 'Catheter stays at least this long after the last top-up' },
+          { value: '24 hours', label: 'Can go home if well and afebrile' },
+          { value: 'Paracetamol + NSAID', label: 'Regular, unless contraindicated' },
+          { value: 'No codeine', label: 'when breastfeeding' },
+        ],
+      },
       body: [
         { text: 'Analgesia: intrathecal diamorphine (up to 300 µg) where used, oral morphine or IV PCA as needed, regular paracetamol plus an NSAID unless contraindicated, laxatives with opioids. Avoid codeine-containing products when breastfeeding.', refs: [{ guidelineId: N, locator: '1.6.11–1.6.27' }] },
         { text: 'Eat and drink normally when recovering well. Remove the catheter once mobile after regional anaesthesia, but not sooner than 12 hours after the last top-up. Discharge after 24 hours if well and afebrile.', refs: [{ guidelineId: N, locator: '1.6.28–1.6.32' }] },
@@ -121,6 +143,16 @@ export const caesareanSection: Partial<Topic> = {
       id: 'request',
       title: 'Caesarean on Request',
       icon: 'counselling',
+      lead: {
+        title: 'If she asks',
+        refs: [{ guidelineId: N, locator: '1.2.23–1.2.31' }],
+        tiles: [
+          { value: 'Listen', label: 'Explore and record her reasons' },
+          { value: 'Inform', label: 'Balanced information and alternatives' },
+          { value: 'Refer', label: 'Perinatal mental health for fear of birth' },
+          { value: 'Support', label: 'Offer it within the unit' },
+        ],
+      },
       body: [
         { text: 'Ask for consent only after evidence-based information; women may decline caesarean. With no medical indication, explore and record her reasons, give balanced information and alternatives; offer perinatal mental health referral for fear of birth. After discussion, support the request and offer it within the unit.', refs: [{ guidelineId: N, locator: '1.2.23–1.2.31' }] },
       ],

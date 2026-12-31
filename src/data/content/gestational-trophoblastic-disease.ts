@@ -14,6 +14,7 @@ const CX = 'charing-cross-mole-guide';
 
 export const gestationalTrophoblasticDisease: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Suspect molar pregnancy on ultrasound but confirm it on histology of all products of conception. Evacuate by suction curettage (avoid medical evacuation for complete mole), give anti-D to Rh-negative women, and do not repeat evacuation routinely. Follow serum hCG every 1–2 weeks until normal, then as per mole type: partial mole stops after a confirmatory normal value; complete mole continues monthly for about 6 months (RCOG: 6 months from evacuation if normal within 56 days). Use reliable contraception during follow-up; combined pills are acceptable. Diagnose post-molar GTN on an hCG plateau or rise (FIGO 2000), stage with FIGO anatomy and the WHO/FIGO prognostic score: 6 or less is low risk (single-agent methotrexate or actinomycin D), 7 or more is high risk (EMA-CO) and needs referral to a specialist centre.',
@@ -91,6 +92,16 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
       id: 'evacuation',
       title: 'Evacuation Details',
       icon: 'surgery',
+      lead: {
+        title: 'Evacuating a mole',
+        refs: [{ guidelineId: R, locator: 'Evacuation' }, { guidelineId: F, locator: 'p.5' }, { guidelineId: R }, { guidelineId: FI }],
+        tiles: [
+          { value: 'Suction', label: 'Whatever the uterine size' },
+          { value: 'Oxytocin', label: 'Timing differs: see below' },
+          { value: 'Not routine', label: 'Prophylactic chemotherapy' },
+          { value: 'Hysterectomy', label: 'An option if family is complete; hCG follow-up still needed' },
+        ],
+      },
       body: [
         { heading: 'Method', text: 'Suction curettage for complete mole irrespective of uterine size; avoid medical evacuation. Partial mole: suction preferred; medical evacuation acceptable if fetal parts prevent suction. FOGSI: under general anaesthesia.', refs: [{ guidelineId: R, locator: 'Evacuation' }, { guidelineId: F, locator: 'p.5' }] },
         { heading: 'Cervical preparation', text: 'Safe immediately before evacuation (RCOG, grade D); FOGSI: PGE1 ripening not contraindicated.', refs: [{ guidelineId: R }, { guidelineId: F, locator: 'p.5' }] },
@@ -126,6 +137,16 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
       id: 'twin',
       title: 'Twin Mole with a Live Fetus',
       icon: 'fetus',
+      lead: {
+        title: 'What to expect',
+        refs: [{ guidelineId: R, locator: 'p.92' }, { guidelineId: FI }, { guidelineId: F, locator: 'p.5' }],
+        tiles: [
+          { value: '40%', label: 'Early fetal loss (RCOG)' },
+          { value: '36%', label: 'Preterm birth (RCOG)' },
+          { value: '40–60%', label: 'Live births (FIGO)' },
+          { value: '27–46%', label: 'GTN risk (FIGO)' },
+        ],
+      },
       body: [
         { text: 'Refer to fetal medicine and a GTD centre; counsel on perinatal risk; consider prenatal karyotyping. RCOG UK data: early fetal loss 40%, preterm birth 36%; GTN risk no higher than a singleton mole. FIGO: 40–60% live births and GTN risk 27–46%. Continuing is acceptable if there are no complications and genetic and ultrasound findings are normal.', refs: [{ guidelineId: R, locator: 'p.92' }, { guidelineId: FI }, { guidelineId: F, locator: 'p.5' }] },
       ],
@@ -178,12 +199,12 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
       title: 'Chemotherapy Regimens',
       icon: 'drug',
       body: [
+        { heading: 'High risk: EMA-CO (FIGO)', text: 'Refer to a specialist centre. Ultra-high risk: induction etoposide 100 mg/m² + cisplatin 20 mg/m² on days 1–2, weekly for 1–3 weeks, before EMA-CO.', table: { columns: ['Day', 'Drugs and doses'], rows: [['Day 1', 'Etoposide 100 mg/m² IV over 30 min; actinomycin D 0.5 mg IV; methotrexate 100 mg/m² IV bolus then 200 mg/m² over 12 hours'], ['Day 2', 'Etoposide 100 mg/m²; actinomycin D 0.5 mg; folinic acid 15 mg every 12 hours ×4, starting 24 hours after methotrexate'], ['Day 8', 'Vincristine 1 mg/m² (max 2 mg); cyclophosphamide 600 mg/m²']] }, refs: [{ guidelineId: FI, locator: 'Table 3' }, { guidelineId: E }, { guidelineId: F, locator: 'p.7' }] },
         { heading: 'Low risk (FIGO)', text: 'Methotrexate 50 mg IM on days 1, 3, 5, 7 with folinic acid 15 mg orally 24 hours after each dose (days 2, 4, 6, 8), every 2 weeks. Or methotrexate 0.4 mg/kg (max 25 mg) IV/IM daily for 5 days every 2 weeks. Or actinomycin D 1.25 mg/m² IV pulse every 2 weeks, or 0.5 mg IV daily for 5 days every 2 weeks.', refs: [{ guidelineId: FI, locator: 'Box 3' }] },
         { heading: 'Low risk (FOGSI)', text: 'Methotrexate 1 mg/kg IM on alternate days ×4 with folinic acid 0.1 mg/kg 24 hours after each dose, every 2 weeks; or actinomycin D 9–12 µg/kg IV daily ×5 days every 2 weeks. CBC, renal and liver function before each course; weekly hCG.', refs: [{ guidelineId: F, locator: 'p.7' }] },
         { heading: 'Start multi-agent directly (FIGO 2025)', text: 'Higher risk of single-agent failure: score 5–6, especially with metastases, or pre-treatment hCG 411,000 IU/L or more without metastases (149,000 or more with metastases or choriocarcinoma). These women should start multi-agent chemotherapy.', refs: [{ guidelineId: F25, locator: '5.4.1' }] },
         { heading: 'Resistance', text: 'Primary resistance: hCG rise or plateau (under 10% fall) during the first 2 cycles. Switch to the other single agent if hCG plateaus or rises or toxicity limits dosing; methotrexate to actinomycin D gives 76–87% response, best when hCG is low. Thresholds for multi-agent therapy vary: EOTTD actinomycin D if hCG 1000 IU/L or less, EMA-CO if over; Charing Cross uses 300 IU/L.', refs: [{ guidelineId: F25, locator: '5.4.1' }, { guidelineId: E }, { guidelineId: CX }] },
         { heading: 'Consolidation after normal hCG', text: 'Sources differ: RCOG 6 weeks; FIGO 2–3 cycles; EOTTD at least 2 cycles (4 weeks) for low risk; FOGSI at least 1, usually 2–3 courses.', refs: [{ guidelineId: R }, { guidelineId: FI }, { guidelineId: E }, { guidelineId: F, locator: 'p.7' }] },
-        { heading: 'High risk: EMA-CO (FIGO)', text: 'Refer to a specialist centre. Ultra-high risk: induction etoposide 100 mg/m² + cisplatin 20 mg/m² on days 1–2, weekly for 1–3 weeks, before EMA-CO.', table: { columns: ['Day', 'Drugs and doses'], rows: [['Day 1', 'Etoposide 100 mg/m² IV over 30 min; actinomycin D 0.5 mg IV; methotrexate 100 mg/m² IV bolus then 200 mg/m² over 12 hours'], ['Day 2', 'Etoposide 100 mg/m²; actinomycin D 0.5 mg; folinic acid 15 mg every 12 hours ×4, starting 24 hours after methotrexate'], ['Day 8', 'Vincristine 1 mg/m² (max 2 mg); cyclophosphamide 600 mg/m²']] }, refs: [{ guidelineId: FI, locator: 'Table 3' }, { guidelineId: E }, { guidelineId: F, locator: 'p.7' }] },
         { heading: 'After treatment', text: 'FIGO: hCG monthly for at least 12 months with contraception. Later pregnancies occur in about 80%; combination chemotherapy brings menopause earlier.', refs: [{ guidelineId: FI }, { guidelineId: R }] },
       ],
     },

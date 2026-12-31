@@ -17,6 +17,7 @@ const AF = 'aafp-lpb-2025';
 
 export const antepartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'APH is bleeding from the genital tract from 24+0 weeks until birth. Resuscitate the mother first, quantify loss (spotting, minor under 50 mL, major 50–1000 mL, massive over 1000 mL or shock), and never do a digital vaginal examination until placenta praevia is excluded on scan. Take FBC and group and save (crossmatch for major or massive bleeds), Kleihauer and anti-D for Rh-negative women, CTG from 26 weeks, steroids if preterm birth is likely and MgSO4 for neuroprotection when delivery is imminent at early gestations. Deliver immediately if the mother or fetus is compromised. Plan delivery of uncomplicated praevia at 36+0–37+0 weeks (RCOG; FOGSI 2010: at 37 completed weeks), earlier (34+0–36+6) after bleeding; vasa praevia by caesarean at 34–36 weeks.',

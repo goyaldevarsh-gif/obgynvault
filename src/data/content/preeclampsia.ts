@@ -15,6 +15,7 @@ const A = 'acog-pb-202';
 
 export const preeclampsia: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Preeclampsia is new-onset hypertension after 20 weeks of pregnancy with proteinuria or other maternal organ or uteroplacental dysfunction. FOGSI, NICE and ACOG agree on the core definition, urgent treatment of severe-range blood pressure, magnesium sulphate for severe disease, and delivery at 37 weeks for disease without severe features. They differ on aspirin dose and duration, the treatment target after severe hypertension, and how severity is named. This review brings their recommendations together, with the FOGSI 2026 recommendations given first for Indian practice.',
@@ -67,6 +68,16 @@ export const preeclampsia: Partial<Topic> = {
       id: 'screening',
       title: 'Screening & Prevention',
       icon: 'prevention',
+      lead: {
+        title: 'Who needs aspirin, and how much',
+        refs: [{ guidelineId: N, locator: '1.1.2' }, { guidelineId: N, locator: '1.1.3' }, { guidelineId: F, locator: '§5.1.1–5.1.4, p.14' }, { guidelineId: N, locator: '1.1.2–1.1.3' }, { guidelineId: A }],
+        tiles: [
+          { value: '1 high-risk factor', label: 'Previous hypertensive pregnancy, CKD, SLE or APS, diabetes, chronic hypertension' },
+          { value: 'More than 1 moderate', label: 'First pregnancy, age 40+, interval over 10 years, BMI 35+, family history, multiple pregnancy' },
+          { value: '75–150 mg', label: 'Daily, at bedtime' },
+          { value: '12–16 weeks', label: 'Best time to start' },
+        ],
+      },
       body: [
         { heading: 'Screening', text: 'FOGSI recommends universal screening for preeclampsia using the HDP Gestosis score; a total of 3 or more means "at risk". Repeat it at the first visit and at every antenatal visit until 32 weeks, or at least once per trimester or whenever a new risk factor appears.', refs: [{ guidelineId: F, locator: '§4.1, p.12' }] },
         { text: 'Where available, multimodal screening at 11–14 weeks combines maternal characteristics, mean arterial pressure, uterine artery Doppler pulsatility index and serum PlGF. FOGSI notes that combined markers improve prediction but are not cost-effective at present.', refs: [{ guidelineId: F, locator: '§4.2, p.13; Annexure 3' }] },
@@ -83,7 +94,6 @@ export const preeclampsia: Partial<Topic> = {
       title: 'Diagnosis & Assessment',
       icon: 'diagnosis',
       body: [
-        { heading: 'Proteinuria', text: 'Significant proteinuria is uPCR ≥30 mg/mmol, ACR ≥8 mg/mmol, ≥0.3 g in 24 hours, or ≥1+ on dipstick (FOGSI). NICE quantifies any dipstick result of 1+ or more with ACR or PCR, uses an automated strip reader in secondary care, and advises against first-morning samples and routine 24-hour collections.', refs: [{ guidelineId: F, locator: '§7.2, p.16' }, { guidelineId: N, locator: '1.2.2–1.2.7' }] },
         {
           heading: 'Laboratory thresholds',
           text: 'FOGSI laboratory markers of severe disease and HELLP:',
@@ -100,6 +110,7 @@ export const preeclampsia: Partial<Topic> = {
         },
         { text: 'Note for reviewer: FOGSI §6 lists different alert values (platelets <1,50,000/mm³, creatinine ≥1 mg/dL) from Annexure 2.', refs: [{ guidelineId: F, locator: '§6, p.16' }] },
         { text: 'NICE examples that should prompt admission: sustained systolic BP ≥160, creatinine ≥90 µmol/L, ALT >70 IU/L, platelets <150,000/µL, or signs of impending eclampsia or pulmonary oedema. The fullPIERS or PREP-S models can help predict risk (PREP-S only up to 34 weeks).', refs: [{ guidelineId: N, locator: '1.5.2–1.5.4' }] },
+        { heading: 'Proteinuria', text: 'Significant proteinuria is uPCR ≥30 mg/mmol, ACR ≥8 mg/mmol, ≥0.3 g in 24 hours, or ≥1+ on dipstick (FOGSI). NICE quantifies any dipstick result of 1+ or more with ACR or PCR, uses an automated strip reader in secondary care, and advises against first-morning samples and routine 24-hour collections.', refs: [{ guidelineId: F, locator: '§7.2, p.16' }, { guidelineId: N, locator: '1.2.2–1.2.7' }] },
         { heading: 'Angiogenic markers', text: 'Where available, PlGF or the sFlt-1/PlGF ratio can support the diagnosis and prognosis. Normal PlGF (≥5th centile, or ≥100 pg/mL) or a ratio <38 suggests no uteroplacental dysfunction. PlGF ≤12 pg/mL or a ratio >85 indicates high risk of complications.', refs: [{ guidelineId: F, locator: '§7.7, p.17' }] },
         { heading: 'Other investigations', text: 'Baseline bloods; coagulation profile if platelets are below 150,000; electrolytes in severe disease; obstetric ultrasound with Doppler; fundoscopy; maternal echocardiography preferably in all women with preeclampsia; MRI for diagnostic doubt, PRES or stroke.', refs: [{ guidelineId: F, locator: '§7.3–7.6, p.16–18' }] },
         {
@@ -184,6 +195,25 @@ export const preeclampsia: Partial<Topic> = {
       title: 'Magnesium Sulphate & Eclampsia',
       icon: 'emergency',
       body: [
+        { heading: 'Managing an eclamptic fit', text: 'Treat any convulsion in pregnancy as eclampsia until proven otherwise (consider epilepsy, tumour, haemorrhage, TTP/HUS, cerebral venous thrombosis, hypoglycaemia). Call for help first.', refs: [{ guidelineId: F, locator: '§10.1, §10.3–10.5, p.25–27' }, { guidelineId: N, locator: '1.8.4' }],
+          flow: {
+            caption: 'Eclamptic fit (FOGSI HDP, NICE)',
+            steps: [
+              { title: 'Fit: call for help', text: 'Treat any fit in pregnancy as eclampsia until proven otherwise.', tone: 'start' },
+              { title: 'Airway, breathing, circulation', text: 'Left lateral, mouth gag, prevent injury; oxygen, suction, SpO2 94% or more; IV access and bloods.', tone: 'urgent' },
+              { title: 'MgSO4 loading dose', text: 'Pritchard: 4 g IV of 20% + 5 g deep IM in each buttock. Or 4 g IV over 5–15 min, then 1 g/h (Zuspan, NICE).' },
+              { title: 'Fits again?', tone: 'decision', branches: [
+                { when: 'One more fit', then: '2 g IV over 10 min (FOGSI); NICE: 2–4 g IV over 5–15 min' },
+                { when: 'Still fitting', then: 'Anaesthetist: thiopentone, or intubate and ventilate; levetiracetam is an alternative; neurologist, CT/MRI' },
+              ] },
+              { title: 'Stabilise', text: 'Control BP; Foley with hourly urine; crystalloid 80 mL/h; check RR, reflexes and urine before each MgSO4 dose; steroids if under 34 weeks.' },
+              { title: 'Deliver once stable', text: 'Continue MgSO4 for 24 h after birth or the last fit, whichever is later.', tone: 'action' },
+            ],
+          },
+        },
+        { text: 'Airway: left lateral position, mouth gag, neck extension, prevent injury. Breathing: oxygen, suction, keep SpO2 ≥94%. Circulation: IV access, bloods, crystalloid at 80 mL/h, Foley catheter with hourly urine output, BP control, corticosteroids if under 34 weeks. Deliver once stabilised.', refs: [{ guidelineId: F, locator: '§10.3, p.25' }], bullet: true },
+        { text: 'Recurrent fits: involve the multidisciplinary team and continue MgSO4. The anaesthetist may give thiopentone 0.5 g in 20 mL 5% dextrose; if that fails, intubate and ventilate. IV levetiracetam is an alternative (loading 20–60 mg/kg over 15 min, maximum 3–4.5 g; then 500–1500 mg 12-hourly). Involve a neurologist and consider CT/MRI.', refs: [{ guidelineId: F, locator: '§10.5, p.26–27' }], bullet: true },
+        { text: 'Transient fetal bradycardia during a fit is not by itself a sign of fetal compromise; persistent bradycardia may mean abruption.', refs: [{ guidelineId: F, locator: '§10.7' }], bullet: true },
         { heading: 'Indications', text: 'FOGSI: a full loading and maintenance dose of MgSO4 for all women with severe preeclampsia, and as first-choice treatment for eclampsia. ACOG: for gestational hypertension or preeclampsia with severe features and for eclampsia, during stabilisation and for 24 hours after delivery, including during caesarean. In non-severe disease ACOG leaves the choice to clinician and patient.', refs: [{ guidelineId: F, locator: '§8.3, §10.2, §10.4' }, { guidelineId: A }] },
         { text: 'NICE: give IV MgSO4 for severe hypertension or severe preeclampsia with a previous or current eclamptic fit. Consider it for severe preeclampsia if birth is planned within 24 hours, or if there are severe features such as headache, visual scotomata, vomiting, epigastric pain or oliguria.', refs: [{ guidelineId: N, locator: '1.8.1–1.8.3' }] },
         {
@@ -215,25 +245,6 @@ export const preeclampsia: Partial<Topic> = {
           },
         },
         { text: 'Serum levels: therapeutic 4–7 mEq/L; reflexes lost above 7–10; respiratory depression above 10–12; cardiac arrest above 20–24.', refs: [{ guidelineId: F, locator: '§10.4.3' }] },
-        { heading: 'Managing an eclamptic fit', text: 'Treat any convulsion in pregnancy as eclampsia until proven otherwise (consider epilepsy, tumour, haemorrhage, TTP/HUS, cerebral venous thrombosis, hypoglycaemia). Call for help first.', refs: [{ guidelineId: F, locator: '§10.1, §10.3–10.5, p.25–27' }, { guidelineId: N, locator: '1.8.4' }],
-          flow: {
-            caption: 'Eclamptic fit (FOGSI HDP, NICE)',
-            steps: [
-              { title: 'Fit: call for help', text: 'Treat any fit in pregnancy as eclampsia until proven otherwise.', tone: 'start' },
-              { title: 'Airway, breathing, circulation', text: 'Left lateral, mouth gag, prevent injury; oxygen, suction, SpO2 94% or more; IV access and bloods.', tone: 'urgent' },
-              { title: 'MgSO4 loading dose', text: 'Pritchard: 4 g IV of 20% + 5 g deep IM in each buttock. Or 4 g IV over 5–15 min, then 1 g/h (Zuspan, NICE).' },
-              { title: 'Fits again?', tone: 'decision', branches: [
-                { when: 'One more fit', then: '2 g IV over 10 min (FOGSI); NICE: 2–4 g IV over 5–15 min' },
-                { when: 'Still fitting', then: 'Anaesthetist: thiopentone, or intubate and ventilate; levetiracetam is an alternative; neurologist, CT/MRI' },
-              ] },
-              { title: 'Stabilise', text: 'Control BP; Foley with hourly urine; crystalloid 80 mL/h; check RR, reflexes and urine before each MgSO4 dose; steroids if under 34 weeks.' },
-              { title: 'Deliver once stable', text: 'Continue MgSO4 for 24 h after birth or the last fit, whichever is later.', tone: 'action' },
-            ],
-          },
-        },
-        { text: 'Airway: left lateral position, mouth gag, neck extension, prevent injury. Breathing: oxygen, suction, keep SpO2 ≥94%. Circulation: IV access, bloods, crystalloid at 80 mL/h, Foley catheter with hourly urine output, BP control, corticosteroids if under 34 weeks. Deliver once stabilised.', refs: [{ guidelineId: F, locator: '§10.3, p.25' }], bullet: true },
-        { text: 'Recurrent fits: involve the multidisciplinary team and continue MgSO4. The anaesthetist may give thiopentone 0.5 g in 20 mL 5% dextrose; if that fails, intubate and ventilate. IV levetiracetam is an alternative (loading 20–60 mg/kg over 15 min, maximum 3–4.5 g; then 500–1500 mg 12-hourly). Involve a neurologist and consider CT/MRI.', refs: [{ guidelineId: F, locator: '§10.5, p.26–27' }], bullet: true },
-        { text: 'Transient fetal bradycardia during a fit is not by itself a sign of fetal compromise; persistent bradycardia may mean abruption.', refs: [{ guidelineId: F, locator: '§10.7' }], bullet: true },
         { heading: 'Referral from a peripheral centre', text: 'Give the Pritchard loading dose and write it in the referral note. Give oral nifedipine SR 20 mg or labetalol 200 mg (never sublingual nifedipine), and the first steroid dose if under 34 weeks. Transfer with an attendant, monitoring, the eclampsia kit, and advance notice to the receiving centre.', refs: [{ guidelineId: F, locator: '§10.13, p.28' }] },
       ],
     },
@@ -242,7 +253,6 @@ export const preeclampsia: Partial<Topic> = {
       title: 'HELLP Syndrome',
       icon: 'complications',
       body: [
-        { text: 'HELLP is diagnosed with LDH ≥600 U/L, AST ≥70 U/L and platelets <100 × 10⁹/L. Manage it as severe preeclampsia and anticipate coagulopathy and liver complications.', refs: [{ guidelineId: F, locator: 'Annexure 2C, p.41' }] },
         {
           heading: 'HELLP classes',
           text: 'Mississippi classes grade HELLP by the lowest platelet count. All need LDH 600 IU/L or more. Tennessee (complete HELLP): platelets 100 or less, AST 70 or more, LDH 600 or more.',
@@ -260,6 +270,7 @@ export const preeclampsia: Partial<Topic> = {
         { text: 'HELLP is an indication for immediate delivery after stabilisation.', refs: [{ guidelineId: F, locator: '§9.1.3, p.24' }] },
         { text: 'Do not give corticosteroids to speed up resolution of HELLP; give them only for fetal lung maturity where indicated.', refs: [{ guidelineId: F, locator: '§8.6, p.22' }] },
         { text: 'Regional anaesthesia needs platelets above 70–80 × 10⁹/L and normal coagulation; general anaesthesia is recommended in HELLP with severe thrombocytopenia.', refs: [{ guidelineId: F, locator: '§9.3, p.24' }] },
+        { heading: 'Key points', text: 'HELLP is diagnosed with LDH ≥600 U/L, AST ≥70 U/L and platelets <100 × 10⁹/L. Manage it as severe preeclampsia and anticipate coagulopathy and liver complications.', refs: [{ guidelineId: F, locator: 'Annexure 2C, p.41' }] },
         {
           heading: 'HELLP or something else?',
           text: 'Typical patterns. They overlap, so repeat the tests over hours and involve a physician early. ↑ mild, ↑↑ moderate, ↑↑↑ marked.',
@@ -282,6 +293,15 @@ export const preeclampsia: Partial<Topic> = {
       id: 'fluids-anaesthesia',
       title: 'Fluids & Anaesthesia',
       icon: 'fluids',
+      lead: {
+        title: 'Fluids and anaesthesia limits',
+        refs: [{ guidelineId: F, locator: '§8.5, p.21' }, { guidelineId: F, locator: '§9.3, p.24' }],
+        tiles: [
+          { value: '80 mL/h', label: 'Most total fluid from all sources, or 1 mL/kg/h' },
+          { value: 'No preload', label: 'Wrong fluids can cause pulmonary oedema' },
+          { value: '70–80 × 10⁹/L', label: 'Platelets must be above this for a spinal or epidural' },
+        ],
+      },
       body: [
         { heading: 'Fluids', text: 'Restrict total fluids (all sources) to 80 mL/h or 1 mL/kg/h using Ringer lactate or normal saline. Do not preload. FOGSI warns that inappropriate fluids can cause pulmonary oedema and maternal death.', refs: [{ guidelineId: F, locator: '§8.5, p.21' }] },
         { text: 'Point-of-care ultrasound of the IVC, lungs and LV outflow tract can guide fluid responsiveness and detect early pulmonary oedema (PCPNDT rules apply).', refs: [{ guidelineId: F, locator: '§8.5' }] },
@@ -293,7 +313,6 @@ export const preeclampsia: Partial<Topic> = {
       title: 'Fetal Surveillance',
       icon: 'fetus',
       body: [
-        { text: 'Baseline anomaly scan with uterine artery Doppler, then serial growth scans from 28 weeks if risk factors are present.', refs: [{ guidelineId: F, locator: '§7.9, p.17–18' }] },
         {
           text: 'FOGSI surveillance by clinical situation:',
           refs: [{ guidelineId: F, locator: '§7.9, p.17–18' }],
@@ -309,6 +328,7 @@ export const preeclampsia: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Baseline anomaly scan with uterine artery Doppler, then serial growth scans from 28 weeks if risk factors are present.', refs: [{ guidelineId: F, locator: '§7.9, p.17–18' }] },
         { text: 'Measure liquor (AFI or deepest pocket) at each growth scan, more often if oligohydramnios.', refs: [{ guidelineId: F, locator: '§7.9' }] },
       ],
     },
@@ -317,7 +337,6 @@ export const preeclampsia: Partial<Topic> = {
       title: 'Timing & Mode of Delivery',
       icon: 'delivery',
       body: [
-        { text: 'Delivery is the only definitive treatment for preeclampsia.', refs: [{ guidelineId: F, locator: '§9.1, p.23' }] },
         {
           text: 'Recommended timing:',
           refs: [{ guidelineId: F, locator: '§9.1, p.23–24' }, { guidelineId: N, locator: 'Table 3; 1.4.7' }, { guidelineId: A }],
@@ -332,6 +351,7 @@ export const preeclampsia: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Delivery is the only definitive treatment for preeclampsia.', refs: [{ guidelineId: F, locator: '§9.1, p.23' }] },
         { text: 'Deliver immediately (after stabilisation) for eclampsia or impending eclampsia, BP uncontrolled on three drug classes, HELLP, worsening platelets or liver function, abruption, renal dysfunction, pulmonary oedema, DIC, non-reassuring fetal status or intrauterine death. NICE adds maternal SpO2 <90% and reversed end-diastolic umbilical flow.', refs: [{ guidelineId: F, locator: '§9.1, p.24' }, { guidelineId: N, locator: '1.5.7' }] },
         { text: 'Antenatal corticosteroids for 24–34 weeks if birth is expected within 7 days (dexamethasone 6 mg IM 12-hourly × 4), but do not delay delivery only to complete the course.', refs: [{ guidelineId: F, locator: '§8.6, p.22' }, { guidelineId: A }] },
         { text: 'Mode: vaginal birth may be considered if conditions permit and the Bishop score is favourable; caesarean for obstetric indications. Women with eclampsia should deliver in a tertiary centre with HDU, NICU, blood bank, anaesthetist and neonatologist.', refs: [{ guidelineId: F, locator: '§10.7–10.8, p.27' }] },
@@ -341,6 +361,17 @@ export const preeclampsia: Partial<Topic> = {
       id: 'postpartum',
       title: 'Postpartum Care',
       icon: 'monitoring',
+      lead: {
+        title: 'After birth',
+        refs: [{ guidelineId: F, locator: '§10.9–10.11, §11.3' }, { guidelineId: N, locator: '1.5.13' }, { guidelineId: F, locator: '§10.9' }, { guidelineId: N, locator: '1.5.14, 1.5.19' }, { guidelineId: F, locator: '§11.1, p.29' }, { guidelineId: N, locator: '1.5.21–1.5.27' }, { guidelineId: F, locator: 'Checklist, p.31' }],
+        tiles: [
+          { value: '48 hours', label: 'BP every 4–6 hours at first (FOGSI)' },
+          { value: 'Days 3–5', label: 'Check BP again' },
+          { value: 'Above 140/90', label: 'Treat (FOGSI); NICE starts at 150/100' },
+          { value: 'No methyldopa', label: 'after delivery' },
+          { value: '6–8 weeks', label: 'Review with a urine dipstick' },
+        ],
+      },
       body: [
         { heading: 'Monitoring', text: 'FOGSI: BP every 4–6 hours for the first 48 hours, then twice daily at home for the first week; outpatient review within 3–5 days of discharge. NICE: at least four times a day as an inpatient, at least once between days 3 and 5, then on alternate days until normal.', refs: [{ guidelineId: F, locator: '§10.9–10.11, §11.3' }, { guidelineId: N, locator: '1.5.13' }] },
         { text: 'Treat persistent BP above 140/90 (FOGSI). NICE starts treatment in untreated women at 150/100 or above and allows transfer to community care when BP is 150/100 or less and bloods are stable.', refs: [{ guidelineId: F, locator: '§10.9' }, { guidelineId: N, locator: '1.5.14, 1.5.19' }] },
@@ -354,6 +385,16 @@ export const preeclampsia: Partial<Topic> = {
       id: 'long-term',
       title: 'Long-term Risk & Preconception',
       icon: 'followup',
+      lead: {
+        title: 'What to tell her',
+        refs: [{ guidelineId: N, locator: '1.10.1' }, { guidelineId: F, locator: '§12, p.32–33' }, { guidelineId: N, locator: '1.10.2' }, { guidelineId: F, locator: '§12; Checklist p.31' }, { guidelineId: F, locator: '§13, p.34' }, { guidelineId: N, locator: '1.10.4' }],
+        tiles: [
+          { value: '1 in 5', label: 'Recurrence overall' },
+          { value: '25–65%', label: 'Recurrence after early-onset severe disease' },
+          { value: 'Doubles', label: 'Long-term cardiovascular disease and death (FOGSI)' },
+          { value: '<135/85', label: 'BP goal before the next pregnancy in chronic hypertension' },
+        ],
+      },
       body: [
         { text: 'Recurrence is about 1 in 5 (NICE) or 20.7% overall (FOGSI); 25–65% after early-onset severe preeclampsia and 5–7% after preeclampsia without severe features.', refs: [{ guidelineId: N, locator: '1.10.1' }, { guidelineId: F, locator: '§12, p.32–33' }] },
         { text: 'A hypertensive disorder of pregnancy increases later hypertension and cardiovascular disease; FOGSI says it doubles long-term cardiovascular morbidity and mortality. Advise annual BP and cardiovascular risk assessment.', refs: [{ guidelineId: N, locator: '1.10.2' }, { guidelineId: F, locator: '§12; Checklist p.31' }] },
@@ -366,13 +407,13 @@ export const preeclampsia: Partial<Topic> = {
       title: 'Background: Burden',
       icon: 'epidemiology',
       body: [
-        { text: 'Preeclampsia/eclampsia and HELLP syndrome remain important worldwide, with pooled global prevalences of 0.43% and 0.39% in one meta-analysis.', refs: [{ guidelineId: F, locator: '§1, p.8' }] },
-        { text: 'In India, a systematic review of 22 studies (92,220 pregnancies) found a pooled prevalence of hypertensive disorders of pregnancy of 9% (95% CI 5–17%).', refs: [{ guidelineId: F, locator: '§1, p.8' }] },
         {
           text: 'Prevalence by zone of India:',
           refs: [{ guidelineId: F, locator: 'Table 1, p.8' }],
           table: { columns: ['Zone', 'HDP prevalence (95% CI)'], rows: [['Northern', '9.5% (8.7–10.3)'], ['Southern', '9.2% (8.9–9.5)'], ['Western', '8.9% (7.5–10.3)'], ['Central', '7.7% (7.1–8.2)']] },
         },
+        { text: 'Preeclampsia/eclampsia and HELLP syndrome remain important worldwide, with pooled global prevalences of 0.43% and 0.39% in one meta-analysis.', refs: [{ guidelineId: F, locator: '§1, p.8' }] },
+        { text: 'In India, a systematic review of 22 studies (92,220 pregnancies) found a pooled prevalence of hypertensive disorders of pregnancy of 9% (95% CI 5–17%).', refs: [{ guidelineId: F, locator: '§1, p.8' }] },
         { text: 'Barriers to better outcomes in India named by FOGSI: myths and misconceptions, poor transport, low socioeconomic status, limited multidisciplinary antenatal care, lack of accurate prediction, and too few high-dependency units.', refs: [{ guidelineId: F, locator: '§1, p.8' }] },
       ],
     },

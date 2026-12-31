@@ -14,6 +14,7 @@ const A = 'acog-aub-aafp';
 
 export const abnormalUterineBleeding: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Abnormal uterine bleeding (AUB) is bleeding from the uterine corpus that is abnormal in frequency, regularity, duration or volume. FOGSI, ACOG and NICE all use the FIGO system: normal limits for menstruation and the PALM-COEIN classification of causes (structural: polyp, adenomyosis, leiomyoma, malignancy/hyperplasia; non-structural: coagulopathy, ovulatory, endometrial, iatrogenic, not classified). Every woman needs a pregnancy test, blood count and ultrasound or hysteroscopy as indicated. Acute bleeding is controlled with high-dose progestogens, combined pills or tranexamic acid. Chronic heavy bleeding is usually treated first with the LNG-IUS, with tranexamic acid, NSAIDs, combined pills and progestogens as alternatives, and surgery when medical treatment fails.',
@@ -32,7 +33,6 @@ export const abnormalUterineBleeding: Partial<Topic> = {
       title: 'Definitions & Normal Limits',
       icon: 'definition',
       body: [
-        { text: 'Acute AUB is an episode of heavy bleeding that needs immediate treatment. Chronic AUB is bleeding abnormal in volume, regularity or timing for most of the past 6 months.', refs: [{ guidelineId: F, locator: 'p.9' }] },
         {
           text: 'FIGO normal limits (5th–95th percentiles):',
           refs: [{ guidelineId: F, locator: 'Table 1, p.9–10' }],
@@ -46,6 +46,7 @@ export const abnormalUterineBleeding: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Acute AUB is an episode of heavy bleeding that needs immediate treatment. Chronic AUB is bleeding abnormal in volume, regularity or timing for most of the past 6 months.', refs: [{ guidelineId: F, locator: 'p.9' }] },
         { text: 'Heavy menstrual bleeding is a subjective diagnosis. NICE stresses that its effect on quality of life, not the measured blood loss, should guide treatment.', refs: [{ guidelineId: F, locator: 'p.17' }, { guidelineId: N, locator: '1.1.1, 1.2.2' }] },
       ],
     },
@@ -79,19 +80,8 @@ export const abnormalUterineBleeding: Partial<Topic> = {
       title: 'History & Investigations',
       icon: 'lab',
       body: [
-        { text: 'Take a full history (bleeding pattern, symptoms suggesting structural disease, impact on life, medicines) and examine: weight, pallor, thyroid, breasts, acne and hirsutism, abdomen, speculum and bimanual examination.', refs: [{ guidelineId: F, locator: 'p.11 (A; L4)' }, { guidelineId: N, locator: '1.2.1–1.2.5' }] },
-        { text: 'NICE: with heavy bleeding and no other symptoms, drug treatment can start without examination (except before an LNG-IUS). Examine women with other symptoms and before any investigation.', refs: [{ guidelineId: N, locator: '1.2.3–1.2.5' }] },
         {
-          heading: 'Screen for a bleeding disorder',
-          text: 'Positive if any one of the following (90% sensitive):',
-          refs: [{ guidelineId: F, locator: 'Table 3, p.12 (B; L4)' }, { guidelineId: N, locator: '1.2.7' }],
-          table: {
-            columns: ['Criterion', 'Details'],
-            rows: [['Heavy bleeding since menarche', 'Alone is enough'], ['One of', 'Postpartum haemorrhage, surgical bleeding, bleeding with dental work'], ['Two or more of', 'Bruising 1–2 times a month, nosebleeds 1–2 times a month, frequent gum bleeding, family history of bleeding']],
-          },
-        },
-        { text: 'A positive screen needs haematology referral and von Willebrand tests (vWF antigen, ristocetin cofactor activity, factor VIII).', refs: [{ guidelineId: F, locator: 'p.12' }] },
-        {
+          heading: 'Laboratory tests',
           text: 'Laboratory tests:',
           refs: [{ guidelineId: F, locator: 'p.12' }, { guidelineId: N, locator: '1.2.6–1.2.9' }, { guidelineId: A }],
           table: {
@@ -105,6 +95,17 @@ export const abnormalUterineBleeding: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'Screen for a bleeding disorder', text: 'Positive if any one of the following (90% sensitive):',
+          refs: [{ guidelineId: F, locator: 'Table 3, p.12 (B; L4)' }, { guidelineId: N, locator: '1.2.7' }],
+          table: {
+            columns: ['Criterion', 'Details'],
+            rows: [['Heavy bleeding since menarche', 'Alone is enough'], ['One of', 'Postpartum haemorrhage, surgical bleeding, bleeding with dental work'], ['Two or more of', 'Bruising 1–2 times a month, nosebleeds 1–2 times a month, frequent gum bleeding, family history of bleeding']],
+          },
+        },
+        { text: 'A positive screen needs haematology referral and von Willebrand tests (vWF antigen, ristocetin cofactor activity, factor VIII).', refs: [{ guidelineId: F, locator: 'p.12' }] },
+        { heading: 'Key points', text: 'Take a full history (bleeding pattern, symptoms suggesting structural disease, impact on life, medicines) and examine: weight, pallor, thyroid, breasts, acne and hirsutism, abdomen, speculum and bimanual examination.', refs: [{ guidelineId: F, locator: 'p.11 (A; L4)' }, { guidelineId: N, locator: '1.2.1–1.2.5' }] },
+        { text: 'NICE: with heavy bleeding and no other symptoms, drug treatment can start without examination (except before an LNG-IUS). Examine women with other symptoms and before any investigation.', refs: [{ guidelineId: N, locator: '1.2.3–1.2.5' }] },
         { heading: 'Imaging', text: 'Ultrasound is mandatory in FOGSI to assess the uterus, adnexa and endometrium (TVS usually first, except in young girls). Doppler for suspected AVM, malignancy, or fibroid vs adenomyoma. Saline sonography and hysteroscopy for intracavitary lesions.', refs: [{ guidelineId: F, locator: 'p.12–13' }, { guidelineId: A }] },
         { text: 'NICE chooses between outpatient hysteroscopy and ultrasound on history: hysteroscopy (with vaginoscopy, scope ≤3.5 mm) for suspected submucous fibroids, polyps or endometrial disease; ultrasound if the uterus is palpable, a mass is suspected, or examination is difficult; TVS for suspected adenomyosis. Saline sonography, MRI and D&C are not first-line tests.', refs: [{ guidelineId: N, locator: '1.3.3–1.3.18' }] },
         { heading: 'Endometrial sampling', text: 'ACOG (via AAFP): biopsy all women aged 45 or older, and younger women with unopposed oestrogen exposure, persistent bleeding or failed medical treatment. NICE: consider biopsy at hysteroscopy for persistent intermenstrual or irregular bleeding, infrequent heavy bleeding with obesity or PCOS, tamoxifen use, or failed treatment; no blind biopsies. FOGSI gives no age cut-off.', refs: [{ guidelineId: A }, { guidelineId: N, locator: '1.3.10–1.3.11' }] },
@@ -172,8 +173,6 @@ export const abnormalUterineBleeding: Partial<Topic> = {
       title: 'Chronic Heavy Bleeding: Medical Treatment',
       icon: 'drug',
       body: [
-        { text: 'NICE: LNG-IUS is first line when there is no pathology, fibroids are under 3 cm without cavity distortion, or adenomyosis is suspected. If it is declined or unsuitable: tranexamic acid, NSAIDs, combined hormonal contraception or cyclical oral progestogens. Allow at least 6 cycles to judge the LNG-IUS.', refs: [{ guidelineId: N, locator: '1.4.3, 1.5.2–1.5.3' }] },
-        { text: 'FOGSI (non-structural causes): tranexamic acid first line, alone or with NSAIDs (B; L1); LNG-IUS if contraception is wanted (A; L1); cyclical progestogens day 5–25 second line (B; L1); combined pills if LNG-IUS is unsuitable (A; L4); Centchroman (ormeloxifene) when other options are unsuitable (B; L3); GnRH agonists as a last resort (B; L4). Luteal-phase-only progestogens are not recommended.', refs: [{ guidelineId: F, locator: 'p.17' }] },
         { heading: 'Doses at a glance (heavy menstrual bleeding)', text: 'Standard UK formulary doses for the first-line drugs. The FOGSI and NICE texts read did not give these doses.', refs: [{ guidelineId: 'nhs-highland-hmb-2024', locator: 'Formulary choices' }], table: { columns: ['Drug', 'Dose', 'Notes'], rows: [['Tranexamic acid', '1 g orally three times daily for up to 4 days during menses', 'Maximum 4 g a day; start at onset of bleeding'], ['Mefenamic acid', '500 mg orally three times daily for 5 days from onset', 'Also helps dysmenorrhoea; take with food'], ['Naproxen', '250–500 mg orally three times daily for 5 days', 'NSAID alternative'], ['Norethisterone', '5 mg orally three times daily, for up to 3 weeks', 'Short-term control of heavy bleeding'], ['LNG-IUS 52 mg', 'Licensed for 8 years for heavy bleeding', 'First line when no structural cause (NICE)']] }, update: { date: '2026-12-02', guidelineId: 'nhs-highland-hmb-2024' } },
         {
           text: 'Maintenance doses (ACOG via AAFP Table 4):',
@@ -191,6 +190,8 @@ export const abnormalUterineBleeding: Partial<Topic> = {
           },
         },
         { text: 'FOGSI gives no chronic doses for most of these drugs.', refs: [{ guidelineId: F }] },
+        { heading: 'Key points', text: 'NICE: LNG-IUS is first line when there is no pathology, fibroids are under 3 cm without cavity distortion, or adenomyosis is suspected. If it is declined or unsuitable: tranexamic acid, NSAIDs, combined hormonal contraception or cyclical oral progestogens. Allow at least 6 cycles to judge the LNG-IUS.', refs: [{ guidelineId: N, locator: '1.4.3, 1.5.2–1.5.3' }] },
+        { text: 'FOGSI (non-structural causes): tranexamic acid first line, alone or with NSAIDs (B; L1); LNG-IUS if contraception is wanted (A; L1); cyclical progestogens day 5–25 second line (B; L1); combined pills if LNG-IUS is unsuitable (A; L4); Centchroman (ormeloxifene) when other options are unsuitable (B; L3); GnRH agonists as a last resort (B; L4). Luteal-phase-only progestogens are not recommended.', refs: [{ guidelineId: F, locator: 'p.17' }] },
       ],
     },
     {
@@ -243,7 +244,6 @@ export const abnormalUterineBleeding: Partial<Topic> = {
       title: 'Adolescents',
       icon: 'adolescent',
       body: [
-        { text: 'Bleeding disorders cause 20–33% of severe or prolonged bleeding in adolescents. Exclude pregnancy, bleeding disorders and injury. Pelvic examination only if pregnancy is suspected; ultrasound is not mandatory (transabdominal if needed). Minimum tests: CBC, peripheral smear, ferritin, PT, aPTT.', refs: [{ guidelineId: F, locator: 'p.17' }] },
         {
           text: 'FOGSI adolescent regimens (as stated; some differ from the adult section):',
           refs: [{ guidelineId: F, locator: 'p.18–20' }],
@@ -258,6 +258,7 @@ export const abnormalUterineBleeding: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Bleeding disorders cause 20–33% of severe or prolonged bleeding in adolescents. Exclude pregnancy, bleeding disorders and injury. Pelvic examination only if pregnancy is suspected; ultrasound is not mandatory (transabdominal if needed). Minimum tests: CBC, peripheral smear, ferritin, PT, aPTT.', refs: [{ guidelineId: F, locator: 'p.17' }] },
       ],
     },
     {
@@ -265,9 +266,6 @@ export const abnormalUterineBleeding: Partial<Topic> = {
       title: 'Surgical Options',
       icon: 'surgery',
       body: [
-        { text: 'If medical treatment fails, is declined or symptoms are severe, consider referral for other drugs, second-generation endometrial ablation or hysterectomy. Do not use D&C as treatment.', refs: [{ guidelineId: N, locator: '1.5.6, 1.5.23' }] },
-        { text: 'Hysterectomy is the most effective treatment for heavy bleeding (SORT A). Choose the route individually, discuss total vs subtotal, and remove ovaries only with explicit consent. Hysterectomy can cause loss of ovarian function even when ovaries are kept.', refs: [{ guidelineId: A }, { guidelineId: N, locator: '1.4.9, 1.5.20–1.5.22' }] },
-        { text: 'After ablation, avoid pregnancy and use contraception if needed. FOGSI notes ablation is used less often now, with the LNG-IUS acting as "medical ablation".', refs: [{ guidelineId: N, locator: '1.4.6' }, { guidelineId: F, locator: 'p.17' }] },
         {
           heading: 'Ablation: who should not have it',
           text: 'Always sample the endometrium first.',
@@ -283,6 +281,9 @@ export const abnormalUterineBleeding: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'If medical treatment fails, is declined or symptoms are severe, consider referral for other drugs, second-generation endometrial ablation or hysterectomy. Do not use D&C as treatment.', refs: [{ guidelineId: N, locator: '1.5.6, 1.5.23' }] },
+        { text: 'Hysterectomy is the most effective treatment for heavy bleeding (SORT A). Choose the route individually, discuss total vs subtotal, and remove ovaries only with explicit consent. Hysterectomy can cause loss of ovarian function even when ovaries are kept.', refs: [{ guidelineId: A }, { guidelineId: N, locator: '1.4.9, 1.5.20–1.5.22' }] },
+        { text: 'After ablation, avoid pregnancy and use contraception if needed. FOGSI notes ablation is used less often now, with the LNG-IUS acting as "medical ablation".', refs: [{ guidelineId: N, locator: '1.4.6' }, { guidelineId: F, locator: 'p.17' }] },
       ],
     },
   ],

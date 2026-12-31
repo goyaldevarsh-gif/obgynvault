@@ -12,6 +12,7 @@ const VS = 'figo-vulva-staging-2021';
 
 export const cervicalVulvalCancer: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Any suspicious cervical lesion needs a biopsy (cone for suspected microinvasion). Stage cervical cancer with FIGO 2018, which now allows imaging and pathology and adds node stage IIIC; ICMR (2016) still uses FIGO 2009. Early disease (IA–IB2, IIA1) is treated by cone or simple hysterectomy for IA1 and radical hysterectomy with pelvic node dissection, or radiotherapy, for larger tumours, preferably by open surgery after the LACC trial. Locally advanced disease (IB3–IVA) is treated with concurrent chemoradiation: weekly cisplatin 40 mg/m² with pelvic radiotherapy and brachytherapy, completed within 8 weeks. Vulval cancer needs a punch or incision biopsy (not excision), care in a specialised centre, wide excision with clear margins, and groin node assessment (sentinel node for unifocal tumours under 4 cm with clinically negative groins).',
@@ -102,6 +103,16 @@ export const cervicalVulvalCancer: Partial<Topic> = {
       id: 'cx-special',
       title: 'Fertility-sparing, Pregnancy & Surgery Notes',
       icon: 'fertility',
+      lead: {
+        title: 'Special situations',
+        refs: [{ guidelineId: F, locator: 'Fertility-sparing, Follow-up' }, { guidelineId: I, locator: 'pp.18, 40' }, { guidelineId: F, locator: 'Pregnancy' }, { guidelineId: I, locator: 'pp.26–27' }, { guidelineId: F }, { guidelineId: I, locator: 'pp.25, 42–46' }],
+        tiles: [
+          { value: '2 cm or less', label: 'Trachelectomy, negative nodes (ICMR)' },
+          { value: 'After 20 weeks', label: 'Delay acceptable for IA2–IB2' },
+          { value: '34 weeks', label: 'Latest delivery' },
+          { value: 'Brachytherapy', label: 'Essential part of radiotherapy' },
+        ],
+      },
       body: [
         { heading: 'Fertility-sparing', text: 'Radical trachelectomy for IA2–IB1 (ICMR: tumour 2 cm or less, negative nodes), with nodes assessed first. Higher miscarriage and preterm birth rates afterwards. Follow-up cytology every 3 months for 2 years, then 6-monthly for 3 years.', refs: [{ guidelineId: F, locator: 'Fertility-sparing, Follow-up' }, { guidelineId: I, locator: 'pp.18, 40' }] },
         { heading: 'In pregnancy', text: 'Before 16–20 weeks, treat without delay. After 20 weeks, delay is acceptable for IA2–IB2 (neoadjuvant chemotherapy possible). Deliver by classical caesarean with radical hysterectomy at a tertiary centre, no later than 34 weeks. ICMR: IA1 can be observed with colposcopy every 3 months.', refs: [{ guidelineId: F, locator: 'Pregnancy' }, { guidelineId: I, locator: 'pp.26–27' }] },

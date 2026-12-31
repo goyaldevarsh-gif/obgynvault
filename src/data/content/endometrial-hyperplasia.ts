@@ -9,6 +9,7 @@ const R = 'rcog-gtg-67';
 
 export const endometrialHyperplasia: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Endometrial hyperplasia is classified by the WHO 2014 system into hyperplasia without atypia and atypical hyperplasia, and diagnosis needs histology. Without atypia, the risk of progression to cancer is under 5% over 20 years: correct risk factors (obesity, unopposed oestrogen), then treat with the LNG-IUS first line (continuous oral progestogens if declined) for at least 6 months, with biopsy every 6 months until two are negative. Atypical hyperplasia is managed by total hysterectomy, preferably laparoscopic; women who want fertility or are unfit for surgery can have LNG-IUS or oral progestogens after MDT discussion, with 3-monthly biopsies.',
@@ -53,6 +54,16 @@ export const endometrialHyperplasia: Partial<Topic> = {
       id: 'surgery-no-atypia',
       title: 'Surgery for Hyperplasia Without Atypia',
       icon: 'surgery',
+      lead: {
+        title: 'Offer hysterectomy if',
+        refs: [{ guidelineId: R, locator: '§7.4' }],
+        tiles: [
+          { value: 'Atypia', label: 'develops' },
+          { value: '12 months', label: 'of treatment without regression' },
+          { value: 'Relapse', label: 'after treatment' },
+          { value: 'Bleeding', label: 'that persists' },
+        ],
+      },
       body: [
         { text: 'Hysterectomy is not first line. Offer it to women who do not want to preserve fertility if there is progression to atypia, no regression despite 12 months of treatment, relapse after completing treatment, persistent bleeding, or the woman declines surveillance or medical treatment.', refs: [{ guidelineId: R, locator: '§7.4' }] },
         { text: 'Postmenopausal women: total hysterectomy with bilateral salpingo-oophorectomy. Premenopausal women: individualise removal of ovaries and consider bilateral salpingectomy. Laparoscopic route preferred; avoid supracervical (subtotal) hysterectomy. Endometrial ablation is not recommended.', refs: [{ guidelineId: R, locator: '§7.4' }] },
@@ -62,6 +73,16 @@ export const endometrialHyperplasia: Partial<Topic> = {
       id: 'atypia',
       title: 'Atypical Hyperplasia',
       icon: 'surgery',
+      lead: {
+        title: 'Atypical hyperplasia',
+        refs: [{ guidelineId: R, locator: '§8.1' }, { guidelineId: R, locator: '§8.2' }, { guidelineId: R, locator: '§8.3' }],
+        tiles: [
+          { value: 'Hysterectomy', label: 'Total, laparoscopic preferred' },
+          { value: 'LNG-IUS', label: 'First line if fertility is wanted or unfit for surgery' },
+          { value: '3 months', label: 'Between biopsies until two are negative' },
+          { value: '6–12 months', label: 'Then, until hysterectomy' },
+        ],
+      },
       body: [
         { heading: 'Surgery', text: 'Total hysterectomy, laparoscopic route preferred, because of the risk of underlying malignancy or progression. Intraoperative frozen section and routine lymphadenectomy give no benefit. Postmenopausal women: bilateral salpingo-oophorectomy; premenopausal: individualise ovarian removal and consider bilateral salpingectomy. Endometrial ablation is not recommended.', refs: [{ guidelineId: R, locator: '§8.1' }] },
         { heading: 'Fertility-sparing or unfit for surgery', text: 'Counsel about the risk of underlying or future cancer. Complete investigations to exclude invasive endometrial cancer or coexisting ovarian cancer, and discuss at a multidisciplinary meeting. LNG-IUS is first line, oral progestogens second best. Offer hysterectomy once fertility is no longer needed.', refs: [{ guidelineId: R, locator: '§8.2' }] },
@@ -72,6 +93,15 @@ export const endometrialHyperplasia: Partial<Topic> = {
       id: 'fertility',
       title: 'Wanting to Conceive',
       icon: 'fertility',
+      lead: {
+        title: 'Before she conceives',
+        refs: [{ guidelineId: R, locator: '§9' }],
+        tiles: [
+          { value: 'Clear sample first', label: 'At least one showing regression' },
+          { value: 'BMI under 30', label: 'Goal if obese' },
+          { value: 'Specialist', label: 'Refer; assisted reproduction may be considered' },
+        ],
+      },
       body: [
         { text: 'Show regression on at least one endometrial sample before trying to conceive. Refer to a fertility specialist; assisted reproduction may be considered, and regression should be achieved before it starts. Obese women should aim for BMI under 30.', refs: [{ guidelineId: R, locator: '§9' }] },
       ],
@@ -80,6 +110,16 @@ export const endometrialHyperplasia: Partial<Topic> = {
       id: 'hrt-tamoxifen',
       title: 'On HRT or Tamoxifen',
       icon: 'drug',
+      lead: {
+        title: 'Quick rules',
+        refs: [{ guidelineId: R, locator: '§10' }, { guidelineId: R, locator: '§11' }],
+        tiles: [
+          { value: 'No oestrogen alone', label: 'if she has a uterus' },
+          { value: 'Sequential HRT', label: 'Switch to continuous progestogen' },
+          { value: 'Tamoxifen', label: 'Report abnormal bleeding promptly' },
+          { value: 'LNG-IUS', label: 'Not routine on tamoxifen' },
+        ],
+      },
       body: [
         { heading: 'HRT', text: 'No systemic oestrogen-only HRT in women with a uterus. Women on sequential HRT who wish to continue should switch to continuous progestogen (LNG-IUS or continuous combined HRT). Women on continuous combined HRT should review the need for HRT; the LNG-IUS can be considered as the progestogen.', refs: [{ guidelineId: R, locator: '§10' }] },
         { heading: 'Tamoxifen', text: 'Tamoxifen raises the risk of hyperplasia and cancer; women should report abnormal bleeding or discharge promptly. Aromatase inhibitors are not known to raise these risks. The LNG-IUS reduces polyps and hyperplasia on tamoxifen but is not routinely recommended (uncertain effect on breast cancer recurrence). If hyperplasia develops, review the need for tamoxifen with the oncologist and manage by histological class.', refs: [{ guidelineId: R, locator: '§11' }] },

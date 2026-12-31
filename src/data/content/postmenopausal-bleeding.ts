@@ -14,6 +14,7 @@ const A = 'acog-co-734';
 
 export const postmenopausalBleeding: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Postmenopausal bleeding (PMB) is bleeding 12 months or more after the last period, and up to about 1 in 10 women with it have endometrial cancer, so every episode needs prompt assessment (Ireland: seen within 28 days; NICE: suspected cancer pathway at 55 or over). Examine the vulva, vagina and cervix, then do a transvaginal scan. An endometrium that is fully seen, uniform and 4 mm or less makes cancer very unlikely (negative predictive value over 99%). Sample the endometrium when it is thicker (HRT-dependent thresholds), irregular, not fully seen or has fluid, and use hysteroscopy for focal lesions, tamoxifen users and persistent or recurrent bleeding. Blind sampling alone is not enough, and D&C should not be first line. Unscheduled bleeding on HRT has its own risk-based pathway.',
@@ -78,6 +79,16 @@ export const postmenopausalBleeding: Partial<Topic> = {
       id: 'sampling',
       title: 'Sampling & Hysteroscopy',
       icon: 'surgery',
+      lead: {
+        title: 'Which test',
+        refs: [{ guidelineId: H, locator: 'Recs 15, 18–19, §2.5' }, { guidelineId: H, locator: '§2.5' }, { guidelineId: A }],
+        tiles: [
+          { value: 'Pipelle', label: 'Best outpatient sampler' },
+          { value: 'Hysteroscopy', label: 'Focal lesion, or lining not fully seen' },
+          { value: '7–10 days', label: 'Day surgery if outpatient tests fail' },
+          { value: 'Not first line', label: 'D&C alone' },
+        ],
+      },
       body: [
         { text: 'Pipelle was better than other outpatient sampling devices. Blind sampling alone is not sufficient; isolated D&C should not be first line. Diagnostic hysteroscopy when the scan shows focal pathology, or straight to office hysteroscopy if the endometrium is not fully seen.', refs: [{ guidelineId: H, locator: 'Recs 15, 18–19, §2.5' }] },
         { text: 'If outpatient investigation cannot be completed, schedule day surgery ideally within 7–10 days.', refs: [{ guidelineId: H, locator: '§2.5' }] },
@@ -90,7 +101,6 @@ export const postmenopausalBleeding: Partial<Topic> = {
       title: 'Unscheduled Bleeding on HRT',
       icon: 'drug',
       body: [
-        { text: 'Bleeding in the first 6 months of HRT or within 3 months of a change is expected; on continuous combined HRT, amenorrhoea is expected by about 6 months. It is not necessary to stop HRT before assessment.', refs: [{ guidelineId: B, locator: 'pp.7, 19' }, { guidelineId: G }] },
         {
           text: 'BMS 2026 risk factors.',
           refs: [{ guidelineId: B, locator: 'pp.4, 11, 21' }],
@@ -104,6 +114,7 @@ export const postmenopausalBleeding: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Bleeding in the first 6 months of HRT or within 3 months of a change is expected; on continuous combined HRT, amenorrhoea is expected by about 6 months. It is not necessary to stop HRT before assessment.', refs: [{ guidelineId: B, locator: 'pp.7, 19' }, { guidelineId: G }] },
         { text: 'Urgent scan within 6 weeks for heavy or prolonged bleeding, two minor risk factors, or bleeding persisting after 6 months of adjustment. Without risk factors, adjust the progestogen or preparation for 6 months in total; consider the 52 mg LNG-IUS. Hysteroscopy is generally preferred for investigation.', refs: [{ guidelineId: B, locator: 'pp.4–5, 21, 24' }] },
         { text: 'Ireland: on sequential HRT, refer if irregular bleeding persists despite adjustment; on continuous combined HRT, refer for bleeding beyond 6 months of starting or after a spell of amenorrhoea. Atypia or cancer: stop HRT and refer to gynae-oncology.', refs: [{ guidelineId: H, locator: 'Recs 25–26' }, { guidelineId: B, locator: 'p.25' }] },
       ],
@@ -113,9 +124,6 @@ export const postmenopausalBleeding: Partial<Topic> = {
       title: 'Causes & Risk Factors',
       icon: 'risk',
       body: [
-        { text: 'Cancer up to about 9–10%; hyperplasia up to 12.4% (atypical hyperplasia: about 9% progress to cancer). Atrophy is the commonest benign cause; polyps are also common. Over 90% of postmenopausal women with endometrial cancer present with bleeding.', refs: [{ guidelineId: H, locator: 'Ch2, §2.3' }, { guidelineId: G }, { guidelineId: A }] },
-        { text: 'Risk factors for endometrial cancer: obesity, unopposed oestrogen, tamoxifen, nulliparity, older age, Lynch syndrome (HNPCC), diabetes.', refs: [{ guidelineId: H, locator: '§2.3' }, { guidelineId: B, locator: 'p.11' }] },
-        { text: 'Atrophic findings: offer vaginal oestrogen (BMS); lubricants or moisturisers can ease examination.', refs: [{ guidelineId: B, locator: 'p.5' }, { guidelineId: G }] },
         {
           heading: 'How much does each factor raise the risk?',
           text: 'Relative risk of endometrial cancer.',
@@ -136,6 +144,9 @@ export const postmenopausalBleeding: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Cancer up to about 9–10%; hyperplasia up to 12.4% (atypical hyperplasia: about 9% progress to cancer). Atrophy is the commonest benign cause; polyps are also common. Over 90% of postmenopausal women with endometrial cancer present with bleeding.', refs: [{ guidelineId: H, locator: 'Ch2, §2.3' }, { guidelineId: G }, { guidelineId: A }] },
+        { text: 'Risk factors for endometrial cancer: obesity, unopposed oestrogen, tamoxifen, nulliparity, older age, Lynch syndrome (HNPCC), diabetes.', refs: [{ guidelineId: H, locator: '§2.3' }, { guidelineId: B, locator: 'p.11' }] },
+        { text: 'Atrophic findings: offer vaginal oestrogen (BMS); lubricants or moisturisers can ease examination.', refs: [{ guidelineId: B, locator: 'p.5' }, { guidelineId: G }] },
       ],
     },
   ],

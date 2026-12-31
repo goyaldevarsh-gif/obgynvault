@@ -22,6 +22,7 @@ const FG = 'figo-pas-classification';
 
 export const placentaAccretaSpectrum: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-17',
   overview:
     'Placenta accreta spectrum (PAS) is a placenta that is abnormally adherent to, or invades through, the uterine wall. Its main driver is a previous caesarean combined with a placenta praevia, so the risk climbs steeply with every repeat caesarean. Every woman with a low-lying placenta or praevia and a uterine scar should be screened by an experienced sonographer and, if PAS is suspected, referred to a specialist centre with a multidisciplinary team and massive-transfusion support. Planned delivery is at 36+1–37+0 weeks in the 2026 RCOG update if there is no bleeding or preterm risk, 35–36 weeks (FOGSI) or 34–35 weeks (ACOG). The usual operation is a caesarean hysterectomy with the placenta left in situ; forcing the placenta off is strongly discouraged. Leaving the placenta to resorb is an option only for carefully selected women in expert centres. Methotrexate is not recommended.',
@@ -41,9 +42,8 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       title: 'Definitions & FIGO Grading',
       icon: 'definition',
       body: [
-        { heading: 'Placenta praevia', text: 'The placenta lies directly over the internal os. A low-lying placenta has its edge less than 20 mm from the os after 16 weeks. The terms "partial" and "marginal" are no longer recommended.', refs: [{ guidelineId: R, locator: '4.2' }, { guidelineId: F }] },
-        { heading: 'PAS', text: 'Covers placenta accreta (adherent), increta (villi into the myometrium) and percreta (villi through the whole uterine wall, sometimes into the bladder or other organs).', refs: [{ guidelineId: R, locator: '2.2' }], update: { date: '2026-12-25', guidelineId: R } },
         {
+          heading: 'FIGO grades',
           text: 'FIGO clinical grading at surgery:',
           refs: [{ guidelineId: FG }],
           table: {
@@ -57,6 +57,8 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'PAS', text: 'Covers placenta accreta (adherent), increta (villi into the myometrium) and percreta (villi through the whole uterine wall, sometimes into the bladder or other organs).', refs: [{ guidelineId: R, locator: '2.2' }], update: { date: '2026-12-25', guidelineId: R } },
+        { heading: 'Placenta praevia', text: 'The placenta lies directly over the internal os. A low-lying placenta has its edge less than 20 mm from the os after 16 weeks. The terms "partial" and "marginal" are no longer recommended.', refs: [{ guidelineId: R, locator: '4.2' }, { guidelineId: F }] },
       ],
     },
     {
@@ -125,6 +127,16 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       id: 'praevia-followup',
       title: 'Praevia: Follow-up Scans & Cervical Length',
       icon: 'monitoring',
+      lead: {
+        title: 'Scan plan',
+        refs: [{ guidelineId: R, locator: 'GPP' }, { guidelineId: FD }, { guidelineId: F }, { guidelineId: R, locator: '4.2, Grade D' }, { guidelineId: R26, locator: '5.1.2 (evidence 2+)' }, { guidelineId: R, locator: 'Evidence text' }],
+        tiles: [
+          { value: '18+6–21+6 weeks', label: 'Localise the placenta' },
+          { value: '32 weeks', label: 'Repeat transvaginal scan if low' },
+          { value: '36 weeks', label: 'Again if it persists' },
+          { value: '30 mm or less', label: 'Cervix at 28–34 weeks: linked to bleeding (RCOG 2026)' },
+        ],
+      },
       body: [
         { text: 'Localise the placenta at the anomaly scan (18+6–21+6 weeks). Ask every woman about a previous caesarean at this scan.', refs: [{ guidelineId: R, locator: 'GPP' }, { guidelineId: FD }, { guidelineId: F }] },
         { text: 'If the placenta is low-lying or praevia, repeat a transvaginal scan at 32 weeks, and again at about 36 weeks if it persists and she has no symptoms. Transvaginal scanning is more accurate than transabdominal and is safe.', refs: [{ guidelineId: R, locator: '4.2, Grade D' }, { guidelineId: F }] },
@@ -135,6 +147,16 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       id: 'antenatal-bleeding',
       title: 'Antenatal Care & Bleeding in Praevia',
       icon: 'emergency',
+      lead: {
+        title: 'If she has praevia',
+        refs: [{ guidelineId: R, locator: '4.4' }, { guidelineId: F, locator: 'GPP' }, { guidelineId: F }, { guidelineId: R26, locator: '5.2.3 (A), 5.2.2 (C)' }],
+        tiles: [
+          { value: 'Any bleeding', label: 'Come in at once; also for contractions or pain' },
+          { value: 'Hb above 11 g/dL', label: 'Keep it there (FOGSI)' },
+          { value: '24+0–34+6 weeks', label: 'Steroids if preterm birth is expected (RCOG)' },
+          { value: 'No cerclage', label: 'FOGSI; RCOG only in trials' },
+        ],
+      },
       body: [
         { text: 'Decide on admission case by case. She should come in immediately with any bleeding, spotting, contractions or pain. Home care can be considered if she has no symptoms, support at home and quick access to hospital.', refs: [{ guidelineId: R, locator: '4.4' }, { guidelineId: F, locator: 'GPP' }] },
         { text: 'Bleeding before 29 weeks, repeated bleeds, a previous caesarean and a need for transfusion predict emergency delivery.', refs: [{ guidelineId: R, locator: '4.4' }] },
@@ -189,6 +211,16 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       id: 'mdt',
       title: 'Where & Who: Centre of Excellence',
       icon: 'referral',
+      lead: {
+        title: 'Who must be there',
+        refs: [{ guidelineId: FS, locator: 'Strong' }, { guidelineId: A, locator: 'Grade 1B' }, { guidelineId: R, locator: '7.3' }, { guidelineId: F, locator: 'Level 1B' }, { guidelineId: A }, { guidelineId: F }],
+        tiles: [
+          { value: 'Surgeons', label: 'Complex pelvic surgery skills, urology' },
+          { value: 'Anaesthesia', label: 'and critical care, ICU or HDU' },
+          { value: 'Blood bank', label: 'Able to run massive transfusion' },
+          { value: 'Neonatology', label: 'NICU on site' },
+        ],
+      },
       body: [
         { text: 'Suspected PAS should be delivered in a specialist centre (ACOG: level III or IV) by a dedicated multidisciplinary team.', refs: [{ guidelineId: FS, locator: 'Strong' }, { guidelineId: A, locator: 'Grade 1B' }, { guidelineId: R, locator: '7.3' }, { guidelineId: F, locator: 'Level 1B' }] },
         { text: 'The team includes obstetric/MFM surgeons with complex pelvic surgery skills, urology, interventional radiology (where available), anaesthesia, critical care and neonatology, with a blood bank able to run massive transfusion, ICU/HDU and NICU on site.', refs: [{ guidelineId: A }, { guidelineId: R, locator: '7.3' }, { guidelineId: F }] },
@@ -199,6 +231,16 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       id: 'blood',
       title: 'Blood Preparation',
       icon: 'fluids',
+      lead: {
+        title: 'Ready before surgery',
+        refs: [{ guidelineId: FS }, { guidelineId: F }, { guidelineId: R }, { guidelineId: F, locator: 'Grade D' }, { guidelineId: A, locator: 'Grade 1A' }],
+        tiles: [
+          { value: 'Hb above 11 g/dL', label: 'Oral or IV iron first (FOGSI)' },
+          { value: '14–16 G', label: 'Wide-bore cannulas' },
+          { value: '1:1:1 to 1:2:4', label: 'Red cells : FFP : platelets' },
+          { value: 'Fibrinogen', label: 'Low level best predicts severe bleeding' },
+        ],
+      },
       body: [
         { text: 'Optimise haemoglobin before surgery with oral or IV iron. FOGSI aims for Hb above 11 g/dL.', refs: [{ guidelineId: FS }, { guidelineId: F }] },
         { text: 'Plan blood availability with the transfusion lab in advance and document it. Have rapid infusers, fluid warmers and wide-bore (14–16 G) cannulas ready.', refs: [{ guidelineId: R }, { guidelineId: F, locator: 'Grade D' }] },
@@ -210,6 +252,16 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       id: 'surgery',
       title: 'Surgery: Caesarean Hysterectomy',
       icon: 'surgery',
+      lead: {
+        title: 'Main steps',
+        refs: [{ guidelineId: FS, locator: 'Weak' }, { guidelineId: A }, { guidelineId: F }, { guidelineId: R, locator: '6.4' }, { guidelineId: FS, locator: 'Strong' }, { guidelineId: R, locator: '8.4.1' }, { guidelineId: F, locator: 'Grade C' }],
+        tiles: [
+          { value: 'Midline skin cut', label: 'Consider for invasive PAS; map the edge by scan first' },
+          { value: 'Uterus', label: 'Cut away from the placenta' },
+          { value: 'Leave placenta', label: 'No uterotonics, no forced removal' },
+          { value: 'Hysterectomy', label: 'with placenta in situ; tranexamic acid 1 g IV where available' },
+        ],
+      },
       body: [
         { heading: 'Incision', text: 'Consider a midline vertical skin incision for invasive PAS. Place the hysterotomy away from the placenta, usually above its upper edge (often fundal). Map the placental edge with ultrasound beforehand. Lithotomy position is commonly used.', refs: [{ guidelineId: FS, locator: 'Weak' }, { guidelineId: A }, { guidelineId: F }, { guidelineId: R, locator: '6.4' }] },
         { heading: 'Placenta in situ', text: 'After delivering the baby, leave the placenta in place and do not give uterotonics. Caesarean hysterectomy with the placenta in situ is the accepted approach; forced removal is strongly discouraged. Total hysterectomy is preferred over subtotal for increta or percreta with praevia.', refs: [{ guidelineId: FS, locator: 'Strong' }, { guidelineId: A }, { guidelineId: R, locator: '8.4.1' }, { guidelineId: F, locator: 'Grade C' }] },
@@ -226,8 +278,6 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       title: 'Conservative Management',
       icon: 'management',
       body: [
-        { text: 'Approaches: leaving the placenta in situ, one-step conservative surgery, or the Triple-P procedure. Manual removal of a suspected PAS should be abandoned.', refs: [{ guidelineId: FC }] },
-        { text: 'Suits only women who want to keep fertility, accept long follow-up and are treated in an expert centre. ACOG/SMFM consider it investigational, for carefully selected cases. Not for women who are bleeding heavily.', refs: [{ guidelineId: FC }, { guidelineId: A, locator: 'Grade 2C' }, { guidelineId: R, locator: '8.5' }] },
         {
           text: 'Outcomes of leaving the placenta in situ (French series, 167 women):',
           refs: [{ guidelineId: FC }, { guidelineId: A }],
@@ -243,6 +293,8 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Approaches: leaving the placenta in situ, one-step conservative surgery, or the Triple-P procedure. Manual removal of a suspected PAS should be abandoned.', refs: [{ guidelineId: FC }] },
+        { text: 'Suits only women who want to keep fertility, accept long follow-up and are treated in an expert centre. ACOG/SMFM consider it investigational, for carefully selected cases. Not for women who are bleeding heavily.', refs: [{ guidelineId: FC }, { guidelineId: A, locator: 'Grade 2C' }, { guidelineId: R, locator: '8.5' }] },
         { text: 'Follow up weekly for 2 months, then monthly, with symptoms, ultrasound, Hb, white count and vaginal swabs. Give prophylactic antibiotics.', refs: [{ guidelineId: FC }] },
         { text: 'PAS recurs in 22–29% of later pregnancies.', refs: [{ guidelineId: FC }] },
         { text: 'FOGSI: partial myometrial resection can be considered where invasion is limited, in tertiary centres only. It also describes the Paily aorta clamp, an Indian low-resource technique that still awaits trials.', refs: [{ guidelineId: F, locator: 'Grade C' }] },
@@ -252,6 +304,13 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       id: 'methotrexate',
       title: 'Methotrexate: Not Recommended',
       icon: 'drug',
+      lead: {
+        title: 'Bottom line',
+        refs: [{ guidelineId: R, locator: '8.5, Grade C' }, { guidelineId: A }, { guidelineId: FC }, { guidelineId: F }],
+        tiles: [
+          { value: 'Do not give it', label: 'All four sources advise against methotrexate when the placenta is left in situ' },
+        ],
+      },
       body: [
         { text: 'All four sources advise against methotrexate when the placenta is left in situ.', refs: [{ guidelineId: R, locator: '8.5, Grade C' }, { guidelineId: A }, { guidelineId: FC }, { guidelineId: F }] },
       ],

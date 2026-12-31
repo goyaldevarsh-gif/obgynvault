@@ -23,6 +23,7 @@ const AS = 'asccp-2019';
 
 export const cervicalScreening: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Cervical cancer is largely preventable by HPV vaccination and by screening to find and treat pre-cancer. The best screening test is high-risk HPV DNA testing, which WHO strongly recommends over VIA or cytology; a sample can be taken by the provider or by the woman herself. In India the national programme still screens women aged 30 and above with VIA every five years at primary care level, treating eligible lesions by ablation; FOGSI recommends HPV testing every 5–10 years where available, cytology every 3 years or VIA every 3–5 years, from 30 (25 in well-resourced settings) to 65. HPV-positive women are either treated directly after checking eligibility for ablation (screen-and-treat) or triaged first by VIA, colposcopy, cytology or genotyping. Women living with HIV start at 25 and are screened more often. India began single-dose HPV vaccination of 14-year-old girls in February 2026. Vaccinated women still need screening.',
@@ -190,6 +191,16 @@ export const cervicalScreening: Partial<Topic> = {
       id: 'follow-up',
       title: 'Follow-up After Treatment',
       icon: 'monitoring',
+      lead: {
+        title: 'Test after treatment',
+        refs: [{ guidelineId: W, locator: 'Ch. 4' }, { guidelineId: F }, { guidelineId: UK, locator: 'Care pathway' }, { guidelineId: AS }],
+        tiles: [
+          { value: '12 months', label: 'HPV DNA (WHO); FOGSI 1 year' },
+          { value: '6 months', label: 'Test of cure (NHS England)' },
+          { value: '3 years', label: 'Then this often (ASCCP)' },
+          { value: '25 years', label: 'For at least (ASCCP)' },
+        ],
+      },
       body: [
         { text: 'WHO: retest with HPV DNA at 12 months, rather than cytology, VIA or co-testing. FOGSI: HPV DNA at 1 year (preferred) or cytology.', refs: [{ guidelineId: W, locator: 'Ch. 4' }, { guidelineId: F }] },
         { text: 'NHS England: test of cure at 6 months after treatment of CIN2/3; HPV-positive at that point goes back to colposcopy.', refs: [{ guidelineId: UK, locator: 'Care pathway' }] },
@@ -200,6 +211,15 @@ export const cervicalScreening: Partial<Topic> = {
       id: 'special',
       title: 'Special Groups',
       icon: 'risk',
+      lead: {
+        title: 'Special groups',
+        refs: [{ guidelineId: W }, { guidelineId: F, locator: 'p. 9, Table 5' }, { guidelineId: F, locator: 'p. 9' }, { guidelineId: AS }, { guidelineId: F, locator: 'p. 5' }],
+        tiles: [
+          { value: 'HIV', label: 'Start at 25, every 3–5 years' },
+          { value: 'Pregnant', label: 'Treat after delivery' },
+          { value: 'Vaccinated', label: 'Still needs screening' },
+        ],
+      },
       body: [
         { heading: 'Women living with HIV', text: 'Start at 25, screen every 3–5 years with HPV DNA, using screen-triage-and-treat, and follow up sooner after a positive test or treatment (FOGSI: 12 and 24 months). FOGSI Table 5 says the interval should not exceed 3 years, which conflicts with its own 3–5 year text.', refs: [{ guidelineId: W }, { guidelineId: F, locator: 'p. 9, Table 5' }] },
         { heading: 'Pregnancy', text: 'If screen-positive during pregnancy, it is good practice to defer treatment until after delivery. ASCCP: CIN3 is treated except during pregnancy.', refs: [{ guidelineId: F, locator: 'p. 9' }, { guidelineId: AS }] },
@@ -211,7 +231,6 @@ export const cervicalScreening: Partial<Topic> = {
       title: 'HPV Vaccination',
       icon: 'injection',
       body: [
-        { text: 'India national programme (launched 28 February 2026): a single dose of Gardasil-4 for about 1.15 crore girls aged 14, given only at government facilities with a medical officer present. Not given in pregnancy or with yeast or previous vaccine allergy.', refs: [{ guidelineId: MV }] },
         {
           text: 'FOGSI schedule:',
           refs: [{ guidelineId: F, locator: 'Table 1' }],
@@ -225,6 +244,7 @@ export const cervicalScreening: Partial<Topic> = {
             ],
           },
         },
+        { text: 'India national programme (launched 28 February 2026): a single dose of Gardasil-4 for about 1.15 crore girls aged 14, given only at government facilities with a medical officer present. Not given in pregnancy or with yeast or previous vaccine allergy.', refs: [{ guidelineId: MV }] },
         { text: 'Licensed ages: Cervarix 10–45 (girls); Gardasil-4 and Gardasil-9 9–45; Cervavac 9–26 (girls and boys).', refs: [{ guidelineId: F, locator: 'p. 5' }] },
         { text: 'Not recommended in pregnancy; if pregnancy occurs mid-course, complete after delivery. Inadvertent vaccination in pregnancy is not a reason for termination. Safe while breastfeeding.', refs: [{ guidelineId: F, locator: 'p. 5' }] },
       ],

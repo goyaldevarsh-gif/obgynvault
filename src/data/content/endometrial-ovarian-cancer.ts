@@ -13,6 +13,7 @@ const EO = 'esgo-esmo-ovarian-2024';
 
 export const endometrialOvarianCancer: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Endometrial cancer: once office sampling shows cancer, a D&C is not needed; get MRI pelvis where available and plan total hysterectomy with BSO and node staging. ESGO 2025 prefers minimally invasive surgery and sentinel node staging for disease presumed confined to the uterus, and asks for molecular classification and MMR testing in every case; ICMR (2019) still uses FIGO 2009, laparotomy and selective lymphadenectomy. Adjuvant treatment follows the risk group. Ovarian cancer: a suspicious adnexal mass (RMI over 250, complex mass, ascites) goes to a gynae-oncologist without FNAC. Treatment is staging or cytoreductive surgery aiming for no visible residual disease, or neoadjuvant chemotherapy when that is unlikely, with carboplatin-paclitaxel for 6 cycles. Test every high-grade non-mucinous cancer for BRCA, since PARP inhibitor maintenance depends on it.',
@@ -153,6 +154,16 @@ export const endometrialOvarianCancer: Partial<Topic> = {
       id: 'ec-fertility-lynch',
       title: 'Fertility-sparing & Lynch Syndrome',
       icon: 'fertility',
+      lead: {
+        title: 'Two special groups',
+        refs: [{ guidelineId: IU, locator: 'p.17' }, { guidelineId: EE, locator: 'Lynch' }, { guidelineId: IU, locator: 'pp.18–19' }],
+        tiles: [
+          { value: 'IA grade 1', label: 'Can try progestogen if young' },
+          { value: '3 months', label: 'Between biopsies' },
+          { value: '6–12 months', label: 'Stop if disease persists' },
+          { value: 'Before 40', label: 'Hysterectomy + BSO in most Lynch carriers' },
+        ],
+      },
       body: [
         { heading: 'Fertility-sparing (ICMR)', text: 'Young women with stage IA grade 1 disease without myometrial or cervical involvement: MPA 400–600 mg/day or megestrol 160–320 mg/day, with or without GnRH analogue or LNG-IUS. Endometrial biopsy ± hysteroscopy every 3 months; stop if disease persists beyond 6–12 months; hysterectomy after childbearing.', refs: [{ guidelineId: IU, locator: 'p.17' }] },
         { heading: 'Lynch syndrome', text: 'If MLH1 (or MLH1 + PMS2) is lost, test MLH1 promoter methylation. Carriers: surveillance from about 30 (ESGO) or annual sampling from 35 (ICMR); colonoscopy every 1–2 years; hysterectomy + BSO preferably before 40 for MLH1/MSH2/MSH6 and around menopause for PMS2.', refs: [{ guidelineId: EE, locator: 'Lynch' }, { guidelineId: IU, locator: 'pp.18–19' }] },
@@ -213,6 +224,16 @@ export const endometrialOvarianCancer: Partial<Topic> = {
       id: 'ov-prevention',
       title: 'Prevention & Hereditary Risk',
       icon: 'prevention',
+      lead: {
+        title: 'Lifetime ovarian cancer risk',
+        refs: [{ guidelineId: IO, locator: 'pp.2–3' }, { guidelineId: EO }],
+        tiles: [
+          { value: '26–54%', label: 'BRCA1' },
+          { value: '10–23%', label: 'BRCA2' },
+          { value: '40 years', label: 'Risk-reducing surgery by' },
+          { value: '42–65%', label: 'Reported fall in risk with salpingectomy, not yet proven' },
+        ],
+      },
       body: [
         { text: 'BRCA1 lifetime ovarian cancer risk 26–54%, BRCA2 10–23%. ICMR cites ACOG for risk-reducing surgery by 40 years; premenopausal BSO also halves breast cancer risk. Examine RRSO specimens with SEE-FIM.', refs: [{ guidelineId: IO, locator: 'pp.2–3' }, { guidelineId: EO }] },
         { text: 'Opportunistic salpingectomy (fimbria to cornu) can be offered at abdominal gynaecological surgery or sterilisation; risk reduction of 42–65% is reported but benefit is not yet proven.', refs: [{ guidelineId: IO, locator: 'pp.2–3' }] },

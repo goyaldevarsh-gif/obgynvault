@@ -25,6 +25,7 @@ const W15 = 'who-peripartum-infection-2015';
 
 export const intrapartumFeverSepsis: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-25',
   overview:
     'Fever in labour is 38°C or above once, or 37.5°C or above on two readings an hour apart (NICE). Suspected intra-amniotic infection (chorioamnionitis) is fever with another sign such as fetal tachycardia, maternal leukocytosis or purulent discharge (ACOG). Start intrapartum antibiotics as soon as infection is suspected and continue until birth; chorioamnionitis alone is rarely an indication for caesarean. Maternal sepsis is a time-critical emergency: think sepsis, use an early warning score, take blood cultures and lactate, and give a broad-spectrum antibiotic within 1 hour of meeting high-risk criteria, with senior obstetric, anaesthetic and (if organ dysfunction) critical care input. If the genital tract is the source, expedite birth. Tell the neonatal team.',
@@ -45,6 +46,16 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
       id: 'definitions',
       title: 'Definitions',
       icon: 'definition',
+      lead: {
+        title: 'Fever in labour',
+        refs: [{ guidelineId: N235, locator: '1.8.11, 1.8.20' }, { guidelineId: N121, locator: '1.11.5' }, { guidelineId: A, locator: 'Definitions' }],
+        tiles: [
+          { value: '38°C', label: 'One reading (NICE)' },
+          { value: '37.5°C twice', label: '1 hour apart (NICE)' },
+          { value: '38.0–38.9°C', label: 'plus one risk factor: suspected infection (ACOG)' },
+          { value: '39.0°C or above', label: 'Suspected infection on its own (ACOG)' },
+        ],
+      },
       body: [
         { heading: 'WHO definition', text: 'Maternal sepsis is a life-threatening condition defined as organ dysfunction resulting from infection during pregnancy, childbirth, post-abortion or the postpartum period. Identify it from simple bedside signs and act (antibiotics, fluids) before laboratory confirmation.', refs: [{ guidelineId: W17, locator: 'pp.2–3, Box 2' }] },
         { text: 'Maternal fever in labour (NICE): 38°C or above on a single reading, or 37.5°C or above on 2 consecutive readings 1 hour apart.', refs: [{ guidelineId: N235, locator: '1.8.11, 1.8.20' }, { guidelineId: N121, locator: '1.11.5' }] },
@@ -57,7 +68,21 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
       title: 'Recognising Sepsis',
       icon: 'diagnosis',
       body: [
-        { text: 'Risk factors include prolonged rupture of membranes, continued vaginal bleeding or offensive discharge, and recent birth, termination or miscarriage.', refs: [{ guidelineId: N255, locator: '1.2.1' }] },
+        {
+          heading: 'omqSOFA (SOMANZ)',
+          text: 'Quick bedside screen, 1 point each. A score of 2 or more, or altered mentation alone, needs senior review.',
+          refs: [{ guidelineId: 'lit-omqsofa-2019', locator: 'Table 1' }],
+          update: { date: '2026-12-25', guidelineId: 'lit-omqsofa-2019' },
+          table: {
+            columns: ['Sign', 'Scores 1 if'],
+            rows: [
+              ['Systolic BP', 'Under 90 mmHg'],
+              ['Respiratory rate', '25 or more a minute'],
+              ['Mental state', 'Not alert'],
+            ],
+          },
+        },
+        { heading: 'Key points', text: 'Risk factors include prolonged rupture of membranes, continued vaginal bleeding or offensive discharge, and recent birth, termination or miscarriage.', refs: [{ guidelineId: N255, locator: '1.2.1' }] },
         { text: 'Assess temperature, heart rate, respiratory rate, blood pressure, consciousness and oxygen saturation; consider an early warning score (see the MEWS tool in Labour room).', refs: [{ guidelineId: N255, locator: '1.1.8, 1.3.1' }] },
         {
           text: 'NICE NG255 risk stratification (paraphrased; check the table):',
@@ -74,20 +99,6 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
           },
         },
         { text: 'RCOG (2012) red flags prompting urgent hospital assessment include temperature over 38°C and sustained tachycardia over 90/min.', refs: [{ guidelineId: R, locator: '10' }] },
-        {
-          heading: 'omqSOFA (SOMANZ)',
-          text: 'Quick bedside screen, 1 point each. A score of 2 or more, or altered mentation alone, needs senior review.',
-          refs: [{ guidelineId: 'lit-omqsofa-2019', locator: 'Table 1' }],
-          update: { date: '2026-12-25', guidelineId: 'lit-omqsofa-2019' },
-          table: {
-            columns: ['Sign', 'Scores 1 if'],
-            rows: [
-              ['Systolic BP', 'Under 90 mmHg'],
-              ['Respiratory rate', '25 or more a minute'],
-              ['Mental state', 'Not alert'],
-            ],
-          },
-        },
       ],
     },
     {
@@ -166,7 +177,6 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
       title: 'Chorioamnionitis in Labour',
       icon: 'drug',
       body: [
-        { text: 'Offer intrapartum antibiotics with a clinical diagnosis of chorioamnionitis; give the first dose as soon as possible and continue until the baby is born.', refs: [{ guidelineId: N195, locator: '1.6.1, 1.6.4' }, { guidelineId: A }] },
         {
           text: 'Regimens as stated:',
           refs: [{ guidelineId: N195, locator: 'Table 1, 1.6.3' }, { guidelineId: A, locator: 'Table 1' }, { guidelineId: W15 }, { guidelineId: NT16, locator: 'Section G' }],
@@ -180,6 +190,7 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Offer intrapartum antibiotics with a clinical diagnosis of chorioamnionitis; give the first dose as soon as possible and continue until the baby is born.', refs: [{ guidelineId: N195, locator: '1.6.1, 1.6.4' }, { guidelineId: A }] },
         { text: 'ACOG: consider antibiotics even for isolated maternal fever unless another source is found and documented. Give antipyretics as well.', refs: [{ guidelineId: A }] },
         { heading: 'Birth', text: 'Intra-amniotic infection alone is rarely, if ever, an indication for caesarean; continue labour with continuous CTG. Fetal blood sample results may be falsely reassuring in sepsis.', refs: [{ guidelineId: A }, { guidelineId: N121, locator: '1.13.17–1.13.19' }] },
         { heading: 'After birth', text: 'ACOG: after caesarean, one additional dose; after vaginal birth, no further doses needed. Do not continue antibiotics automatically postpartum.', refs: [{ guidelineId: A, locator: 'Table 1' }] },
@@ -190,6 +201,16 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
       id: 'sepsis-labour',
       title: 'Sepsis During Labour',
       icon: 'management',
+      lead: {
+        title: 'Do together',
+        refs: [{ guidelineId: N121, locator: '1.13.4–1.13.6' }, { guidelineId: N121, locator: '1.13.8, 1.13.10' }, { guidelineId: N121, locator: '1.13.14, 1.13.17, 1.11.6' }],
+        tiles: [
+          { value: 'Senior team', label: 'Obstetrician, anaesthetist, midwife, coordinator' },
+          { value: 'Antibiotics first', label: 'Before the needle for regional analgesia' },
+          { value: 'Continuous CTG', label: 'Advise it' },
+          { value: 'Genital source?', label: 'Expedite the birth' },
+        ],
+      },
       body: [
         { text: 'Suspected sepsis: ongoing multidisciplinary review with a named lead (senior obstetrician, senior obstetric anaesthetist, senior midwife, labour ward coordinator). Confirmed: add a senior neonatologist and microbiologist; organ dysfunction: add an intensivist.', refs: [{ guidelineId: N121, locator: '1.13.4–1.13.6' }] },
         { text: 'Make a shared decision on induction, continuing or augmenting labour, instrumental birth or caesarean. If the genital tract is the source, expedite the birth.', refs: [{ guidelineId: N121, locator: '1.13.8, 1.13.10' }] },
@@ -201,6 +222,15 @@ export const intrapartumFeverSepsis: Partial<Topic> = {
       id: 'endometritis',
       title: 'Postpartum Endometritis',
       icon: 'drug',
+      lead: {
+        title: 'First-line antibiotics',
+        refs: [{ guidelineId: W15 }, { guidelineId: NT16, locator: 'Section G' }, { guidelineId: R, locator: 'Appendix 3' }],
+        tiles: [
+          { value: 'WHO', label: 'Clindamycin + gentamicin' },
+          { value: 'RCOG 2012', label: 'Gentamicin + cefotaxime' },
+          { value: 'India NCDC', label: 'As for septic abortion' },
+        ],
+      },
       body: [
         { text: 'WHO (2015, maintained): clindamycin + gentamicin first line (no doses given). India NCDC 2016: treat as for septic abortion (see Indian regimens).', refs: [{ guidelineId: W15 }, { guidelineId: NT16, locator: 'Section G' }] },
         { text: 'RCOG 2012 (Appendix 3): gentamicin plus cefotaxime; with penicillin allergy, options include gentamicin, clindamycin, ciprofloxacin and metronidazole; follow local antimicrobial guidance.', refs: [{ guidelineId: R, locator: 'Appendix 3' }] },

@@ -19,6 +19,7 @@ const DJ = 'mohfw-dakshata-jobaids';
 
 export const fetalMonitoringLabour: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Low-risk women in labour should have intermittent auscultation (IA), not routine admission or continuous CTG. Offer continuous CTG when antenatal or intrapartum risk factors are present. Review the CTG systematically every hour and classify it (NICE: normal, suspicious, pathological; ACOG: Category I, II, III). A suspicious or pathological trace calls for a full risk assessment and conservative measures (position, stop oxytocin, tocolysis for excessive contractions, IV fluids only for hypotension); facial oxygen and amnioinfusion are not recommended by NICE. If it stays pathological, or Category III does not respond to resuscitation, expedite birth. An acute bradycardia or prolonged deceleration of 3 minutes or more needs urgent review and birth if it lasts 9 minutes.',
@@ -109,10 +110,6 @@ export const fetalMonitoringLabour: Partial<Topic> = {
       title: 'Scalp Stimulation, FBS and Other Tests',
       icon: 'lab',
       body: [
-        { text: 'Fetal scalp stimulation: consider when the trace is suspicious with risk factors; no acceleration in response is a worrying sign and expedited birth may be needed (NICE). ACOG notes a 2023 Cochrane review found no clear evidence it is safe or effective.', refs: [{ guidelineId: N, locator: '1.6.1–1.6.2' }, { guidelineId: A }] },
-        { text: 'Fetal blood sampling: NICE (2022) could not make a recommendation because evidence is limited.', refs: [{ guidelineId: N, locator: '1.7.1' }] },
-        { text: 'ACOG recommends against routine ST-segment analysis, intrapartum fetal pulse oximetry and primary reliance on computerised interpretation.', refs: [{ guidelineId: A, locator: 'Recs 6–8' }] },
-        { text: 'Fetal scalp electrode (ACOG): use when external monitoring is inadequate. Do not use with unknown presenting part, HIV with viral load over 1,000 copies/mL, active genital herpes, placenta or vasa praevia, or a suspected fetal bleeding disorder.', refs: [{ guidelineId: A }] },
         {
           heading: 'Reading the cord gas',
           text: 'Sample both vessels: the artery shows the baby, the vein shows the placenta. Respiratory acidosis is short-lived cord compression and usually recovers fast. Metabolic acidosis (base deficit 12 mmol/L or more) means prolonged lack of oxygen; risk of harm rises when pH is about 7.0 or less.',
@@ -129,12 +126,25 @@ export const fetalMonitoringLabour: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Fetal scalp stimulation: consider when the trace is suspicious with risk factors; no acceleration in response is a worrying sign and expedited birth may be needed (NICE). ACOG notes a 2023 Cochrane review found no clear evidence it is safe or effective.', refs: [{ guidelineId: N, locator: '1.6.1–1.6.2' }, { guidelineId: A }] },
+        { text: 'Fetal blood sampling: NICE (2022) could not make a recommendation because evidence is limited.', refs: [{ guidelineId: N, locator: '1.7.1' }] },
+        { text: 'ACOG recommends against routine ST-segment analysis, intrapartum fetal pulse oximetry and primary reliance on computerised interpretation.', refs: [{ guidelineId: A, locator: 'Recs 6–8' }] },
+        { text: 'Fetal scalp electrode (ACOG): use when external monitoring is inadequate. Do not use with unknown presenting part, HIV with viral load over 1,000 copies/mL, active genital herpes, placenta or vasa praevia, or a suspected fetal bleeding disorder.', refs: [{ guidelineId: A }] },
       ],
     },
     {
       id: 'documentation',
       title: 'Documentation',
       icon: 'documentation',
+      lead: {
+        title: 'Write down',
+        refs: [{ guidelineId: N, locator: '1.3.6, 1.5.10' }],
+        tiles: [
+          { value: 'Every hour', label: 'The assessment' },
+          { value: 'Second clinician', label: 'In person, before the next one' },
+          { value: 'Bradycardia', label: 'Time review was sought and decision made' },
+        ],
+      },
       body: [
         { text: 'Record each hourly assessment; a second clinician reviews it in person before the next one. In acute bradycardia, record when urgent review was sought and when the decision was made.', refs: [{ guidelineId: N, locator: '1.3.6, 1.5.10' }] },
       ],

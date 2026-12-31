@@ -17,6 +17,7 @@ const N = 'nice-ng88';
 
 export const uterineFibroids: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Uterine fibroids (leiomyomas) are benign smooth-muscle tumours present in about 70% of women by menopause, of whom about a quarter need treatment. Most are found on ultrasound and need no treatment. Treatment is chosen by symptoms (heavy bleeding, pressure, infertility), fibroid size, number and FIGO type, and the woman\'s wish to keep her uterus or fertility. Options range from expectant management and medical therapy (LNG-IUS, tranexamic acid, hormonal treatment, GnRH analogues, ulipristal with liver monitoring) to hysteroscopic, laparoscopic or open myomectomy, uterine artery embolisation and hysterectomy.',
@@ -34,6 +35,16 @@ export const uterineFibroids: Partial<Topic> = {
       id: 'epidemiology',
       title: 'Epidemiology & Symptoms',
       icon: 'epidemiology',
+      lead: {
+        title: 'How common, when to worry',
+        refs: [{ guidelineId: F, locator: 'Epidemiology' }, { guidelineId: A, locator: 'Background' }, { guidelineId: I }],
+        tiles: [
+          { value: 'Up to 70%', label: 'have fibroids by menopause' },
+          { value: 'About 25%', label: 'need treatment' },
+          { value: 'Severe anaemia', label: 'Red flag' },
+          { value: 'Acute retention', label: 'Red flag; also severe pain' },
+        ],
+      },
       body: [
         { text: 'Reported prevalence ranges from 4.5% to 68.6% worldwide; fibroids are clinically apparent in about 25% of reproductive-age women. Indian data show 37.65% in rural and 24% in urban women.', refs: [{ guidelineId: F, locator: 'Epidemiology' }] },
         { text: 'Up to 70% of women have fibroids by menopause, and about 25% are significant enough to need treatment. Prevalence is 2–3 times higher in Black women than White women.', refs: [{ guidelineId: A, locator: 'Background' }] },
@@ -79,6 +90,16 @@ export const uterineFibroids: Partial<Topic> = {
       id: 'diagnosis',
       title: 'Assessment & Imaging',
       icon: 'diagnosis',
+      lead: {
+        title: 'Which test',
+        refs: [{ guidelineId: I }, { guidelineId: N, locator: '1.2.1–1.2.9' }, { guidelineId: F, locator: 'Diagnosis' }, { guidelineId: N, locator: '1.3.12' }, { guidelineId: N, locator: '1.3.4, 1.3.16–1.3.17' }, { guidelineId: N, locator: '1.5.16' }],
+        tiles: [
+          { value: 'Blood count', label: 'For every woman with heavy bleeding' },
+          { value: 'Ultrasound', label: 'First line, abdominal and vaginal' },
+          { value: 'Hysteroscopy', label: 'If submucosal or polyp suspected' },
+          { value: 'MRI', label: 'Large uterus, over 375 mL with more than 4 fibroids' },
+        ],
+      },
       body: [
         { text: 'ICMR essentials: full blood count and ultrasound. Thyroid function is desirable; MRI is optional at tertiary level.', refs: [{ guidelineId: I }] },
         { text: 'NICE: take a history of bleeding and related symptoms; examine; full blood count for every woman with heavy bleeding; test for a coagulation disorder if heavy since menarche or a suggestive history; do not test female hormones, and test thyroid only with other symptoms.', refs: [{ guidelineId: N, locator: '1.2.1–1.2.9' }] },
@@ -165,6 +186,16 @@ export const uterineFibroids: Partial<Topic> = {
       id: 'surgery',
       title: 'Surgical Treatment',
       icon: 'surgery',
+      lead: {
+        title: 'Which operation',
+        refs: [{ guidelineId: A, locator: 'Level B' }, { guidelineId: F, locator: 'Myomectomy' }, { guidelineId: F, locator: 'Hysteroscopic myomectomy' }, { guidelineId: N, locator: '1.5.7' }, { guidelineId: F, locator: 'Hysterectomy' }, { guidelineId: N, locator: '1.4.8, 1.5.20–1.5.22' }, { guidelineId: I }, { guidelineId: N, locator: '1.4.6, 1.5.17' }],
+        tiles: [
+          { value: 'Myomectomy', label: 'Wants children or her uterus' },
+          { value: 'Hysteroscopic', label: 'Types 0, 1 and 2, up to 4–5 cm' },
+          { value: 'Hysterectomy', label: 'Family complete: definitive' },
+          { value: 'Ablation', label: '3 cm or more, if device criteria are met' },
+        ],
+      },
       body: [
         { heading: 'Myomectomy', text: 'Recommended for symptomatic fibroids when the woman wants to keep her uterus or have children, after counselling about recurrence (ACOG Level B). Use a minimally invasive approach where feasible. Laparoscopic myomectomy causes less fall in haemoglobin and a shorter stay than open myomectomy. FOGSI suggests waiting 3 months after myomectomy before pregnancy.', refs: [{ guidelineId: A, locator: 'Level B' }, { guidelineId: F, locator: 'Myomectomy' }] },
         { heading: 'Hysteroscopic myomectomy', text: 'First line for symptomatic intracavitary fibroids. Experienced surgeons can remove types 0, 1 and 2 up to 4–5 cm; single-step success is about 88%.', refs: [{ guidelineId: F, locator: 'Hysteroscopic myomectomy' }, { guidelineId: N, locator: '1.5.7' }] },
@@ -178,10 +209,6 @@ export const uterineFibroids: Partial<Topic> = {
       title: 'UAE, Ablation & Fertility',
       icon: 'surgery',
       body: [
-        { text: 'Uterine artery embolisation controls symptoms and reduces size, with a shorter stay and quicker recovery, but more complications and re-interventions than surgery, and it may reduce fertility. Explain the effect on fertility before UAE or surgery.', refs: [{ guidelineId: F, locator: 'UAE' }, { guidelineId: N, locator: '1.4.4–1.4.5' }] },
-        { text: 'Laparoscopic radiofrequency ablation can be considered for women who want to keep their uterus, after counselling that data on pregnancy outcomes are limited (ACOG Level B).', refs: [{ guidelineId: A, locator: 'Level B' }] },
-        { text: 'ICMR: UAE, radiofrequency ablation and MRI-guided focused ultrasound may be considered at tertiary centres where available, for example in women with fibroids and subfertility.', refs: [{ guidelineId: I }] },
-        { text: 'Myomectomy may improve fertility. Hysteroscopic myomectomy is first line for intracavitary fibroids, and laparoscopic is preferred over open myomectomy. Poor closure after deep intramural myomectomy has been linked to uterine rupture in later pregnancy.', refs: [{ guidelineId: F, locator: 'Fertility, Myomectomy' }] },
         {
           heading: 'UAE: who should not have it',
           text: 'Check these before referral.',
@@ -203,6 +230,10 @@ export const uterineFibroids: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'Uterine artery embolisation controls symptoms and reduces size, with a shorter stay and quicker recovery, but more complications and re-interventions than surgery, and it may reduce fertility. Explain the effect on fertility before UAE or surgery.', refs: [{ guidelineId: F, locator: 'UAE' }, { guidelineId: N, locator: '1.4.4–1.4.5' }] },
+        { text: 'Laparoscopic radiofrequency ablation can be considered for women who want to keep their uterus, after counselling that data on pregnancy outcomes are limited (ACOG Level B).', refs: [{ guidelineId: A, locator: 'Level B' }] },
+        { text: 'ICMR: UAE, radiofrequency ablation and MRI-guided focused ultrasound may be considered at tertiary centres where available, for example in women with fibroids and subfertility.', refs: [{ guidelineId: I }] },
+        { text: 'Myomectomy may improve fertility. Hysteroscopic myomectomy is first line for intracavitary fibroids, and laparoscopic is preferred over open myomectomy. Poor closure after deep intramural myomectomy has been linked to uterine rupture in later pregnancy.', refs: [{ guidelineId: F, locator: 'Fertility, Myomectomy' }] },
       ],
     },
   ],

@@ -24,6 +24,7 @@ const W22 = 'who-acs-2022';
 
 export const promPprom: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-11-28',
   overview:
     'PROM is rupture of the membranes before labour; PPROM is rupture before 37 weeks. Confirm it with a sterile speculum examination and avoid digital vaginal examination unless in labour. In PPROM, the core management is expectant care with latency antibiotics (erythromycin; never co-amoxiclav), antenatal corticosteroids up to 34 weeks, magnesium sulfate for neuroprotection when birth is imminent before about 32 weeks, and close watch for intra-amniotic infection, which is an indication for delivery. Tocolysis is not recommended by RCOG or ACOG (FOGSI\'s 2025 algorithm differs). Plan birth by 37 weeks (NICE, RCOG); between 34 and 37 weeks either expectant care or delivery is reasonable (ACOG), and GBS-positive women beyond 34 weeks should be delivered. At term, offer induction, or expectant care for up to about 24 hours.',
@@ -43,6 +44,15 @@ export const promPprom: Partial<Topic> = {
       id: 'definition',
       title: 'Definition',
       icon: 'definition',
+      lead: {
+        title: 'Three terms',
+        refs: [{ guidelineId: A, locator: 'Box 1' }, { guidelineId: F, locator: 'p.3' }],
+        tiles: [
+          { value: 'PROM', label: 'Rupture before labour starts' },
+          { value: 'PPROM', label: 'Before 37 weeks' },
+          { value: 'Periviable', label: 'Before about 23–24 weeks' },
+        ],
+      },
       body: [
         { text: 'PROM: rupture of membranes before the onset of labour. PPROM: rupture before 37 weeks. Periviable PROM: before about 23–24 weeks (ACOG).', refs: [{ guidelineId: A, locator: 'Box 1' }, { guidelineId: F, locator: 'p.3' }] },
       ],
@@ -51,6 +61,16 @@ export const promPprom: Partial<Topic> = {
       id: 'diagnosis',
       title: 'Diagnosis',
       icon: 'diagnosis',
+      lead: {
+        title: 'Steps',
+        refs: [{ guidelineId: N25, locator: '1.3.1' }, { guidelineId: R }, { guidelineId: N25, locator: '1.3.1–1.3.3' }, { guidelineId: A, locator: 'Level C' }, { guidelineId: N235, locator: '1.7.3–1.7.4' }],
+        tiles: [
+          { value: 'Speculum', label: 'Sterile, look for pooling' },
+          { value: 'Pooling seen', label: 'No further test needed' },
+          { value: 'No pooling', label: 'Consider IGFBP-1 or PAMG-1' },
+          { value: 'Avoid', label: 'Digital examination unless in labour' },
+        ],
+      },
       body: [
         { text: 'Diagnosis rests on the history and a sterile speculum examination for pooling of fluid. If pooling is seen, no further test is needed.', refs: [{ guidelineId: N25, locator: '1.3.1' }, { guidelineId: R }] },
         { text: 'If no pooling: consider an IGFBP-1 or PAMG-1 test, but do not decide care on the result alone. If negative and no fluid seen, do not give prophylactic antibiotics.', refs: [{ guidelineId: N25, locator: '1.3.1–1.3.3' }, { guidelineId: R }] },
@@ -124,6 +144,16 @@ export const promPprom: Partial<Topic> = {
       id: 'term-prom',
       title: 'Term PROM (≥37 weeks)',
       icon: 'management',
+      lead: {
+        title: 'Term PROM in numbers',
+        refs: [{ guidelineId: N207, locator: '1.2.13–1.2.15' }, { guidelineId: N235, locator: '1.7.6–1.7.7' }, { guidelineId: N235, locator: '1.7.5' }, { guidelineId: N235, locator: '1.7.1, 1.7.8–1.7.9' }],
+        tiles: [
+          { value: '60%', label: 'Labour within 24 hours' },
+          { value: '24 hours', label: 'Offer induction if no labour by then' },
+          { value: '1% vs 0.5%', label: 'Serious neonatal infection, against intact membranes' },
+          { value: '4-hourly', label: 'Temperature while awake' },
+        ],
+      },
       body: [
         { text: 'Offer a choice: induction as soon as possible, or expectant management for up to 24 hours. Offer induction if labour has not started after about 24 hours, and respect a decision to wait longer.', refs: [{ guidelineId: N207, locator: '1.2.13–1.2.15' }, { guidelineId: N235, locator: '1.7.6–1.7.7' }] },
         { text: 'ACOG: induction should be recommended; a short expectant period of 12–24 hours is reasonable. Allow at least 12–18 hours of oxytocin before calling induction failed. No routine antibiotics at term without a GBS indication.', refs: [{ guidelineId: A, locator: 'Level B' }] },
@@ -136,6 +166,13 @@ export const promPprom: Partial<Topic> = {
       id: 'future',
       title: 'Next Pregnancy',
       icon: 'followup',
+      lead: {
+        title: 'Consider cerclage',
+        refs: [{ guidelineId: N25, locator: '1.2.4' }],
+        tiles: [
+          { value: '25 mm or less', label: 'Cervical length, with PPROM in a past pregnancy (NICE)' },
+        ],
+      },
       body: [
         { text: 'Consider prophylactic cerclage if the cervical length is 25 mm or less and there was PPROM in a previous pregnancy (NICE).', refs: [{ guidelineId: N25, locator: '1.2.4' }] },
       ],

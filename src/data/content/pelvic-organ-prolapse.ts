@@ -11,6 +11,7 @@ const IU = 'iuga-ics-pop-2016';
 
 export const pelvicOrganProlapse: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Examine and record prolapse by compartment with POP-Q, assess the pelvic floor, exclude a pelvic mass, and ask about bladder, bowel and sexual symptoms. Offer a choice that includes no treatment. First options are lifestyle advice, supervised pelvic floor muscle training for at least 16 weeks (stage 1–2) and a vaginal pessary, which suits most women at any stage. Offer surgery when conservative treatment fails or is declined: native-tissue anterior or posterior repair without mesh; for uterine prolapse hysterectomy or uterus-preserving surgery (sacrospinous hysteropexy, Manchester repair, sacrohysteropexy); for vault prolapse sacrospinous fixation or sacrocolpopexy; colpocleisis for frail women not wanting vaginal intercourse. Transvaginal mesh for anterior or posterior repair is research-only in the UK.',
@@ -57,6 +58,16 @@ export const pelvicOrganProlapse: Partial<Topic> = {
       id: 'conservative',
       title: 'Conservative: PFMT, Lifestyle & Oestrogen',
       icon: 'lifestyle',
+      lead: {
+        title: 'What to advise',
+        refs: [{ guidelineId: N, locator: '1.7.5' }, { guidelineId: AF }, { guidelineId: N, locator: '1.7.2' }, { guidelineId: N, locator: '1.7.4' }],
+        tiles: [
+          { value: '16 weeks', label: 'Supervised pelvic floor training, stage 1 or 2 (NICE)' },
+          { value: 'Lose weight', label: 'Avoid heavy lifting and constipation' },
+          { value: 'Stop smoking', label: 'Part of lifestyle advice' },
+          { value: 'Oestrogen ring', label: 'If creams or pessaries are hard to use' },
+        ],
+      },
       body: [
         { heading: 'Pelvic floor muscle training', text: 'NICE: supervised programme for at least 16 weeks as a first option for stage 1 or 2 prolapse. AAFP: 45–60 contractions a day in 2–3 sets; may slightly improve mild prolapse but does not reverse it.', refs: [{ guidelineId: N, locator: '1.7.5' }, { guidelineId: AF }] },
         { heading: 'Lifestyle', text: 'Advice on weight loss, avoiding heavy lifting and constipation, and stopping smoking. Obesity roughly tripled the odds of progression (OR 2.9) but weight loss does not reverse prolapse (AAFP).', refs: [{ guidelineId: N, locator: '1.7.2' }, { guidelineId: AF }] },
@@ -67,6 +78,16 @@ export const pelvicOrganProlapse: Partial<Topic> = {
       id: 'pessary',
       title: 'Pessary',
       icon: 'management',
+      lead: {
+        title: 'Pessary care',
+        refs: [{ guidelineId: N, locator: '1.7.6–1.7.9' }, { guidelineId: AF }],
+        tiles: [
+          { value: '6 months', label: 'Longest gap before removal' },
+          { value: '1–2 weeks', label: 'First check after fitting (AAFP)' },
+          { value: '30%', label: 'Get bacterial vaginosis, at most' },
+          { value: 'Ring or Gellhorn', label: 'Similar relief' },
+        ],
+      },
       body: [
         { text: 'Consider for symptomatic prolapse, alone or with PFMT. Before fitting: consider vaginal oestrogen, explain that several fittings may be needed, discuss effects on sex and describe complications. Remove at least once every 6 months; offer 6-monthly pessary clinic review to women at risk of complications. Refer to urogynaecology if no local pessary service.', refs: [{ guidelineId: N, locator: '1.7.6–1.7.9' }] },
         { text: 'AAFP: suitable at all stages; avoid if she is unlikely to follow care instructions (erosion risk), and dementia or pelvic pain may make it unsuitable. Short vaginal length, introitus wider than four fingerbreadths and prior hysterectomy predict failure. Ring and Gellhorn give similar symptom relief (PESSRI).', refs: [{ guidelineId: AF }] },
@@ -78,7 +99,6 @@ export const pelvicOrganProlapse: Partial<Topic> = {
       title: 'Surgery by Compartment',
       icon: 'surgery',
       body: [
-        { text: 'Offer surgery if symptoms have not improved with non-surgical treatment or she declined it. Use a decision aid covering options, risks, recurrence and uncertainty about mesh. Refer if the chosen procedure is not available locally.', refs: [{ guidelineId: N, locator: '1.8.1–1.8.2, 1.8.5' }] },
         {
           text: 'Options by compartment (NICE NG123).',
           refs: [{ guidelineId: N, locator: '1.8.8–1.8.23' }],
@@ -94,6 +114,7 @@ export const pelvicOrganProlapse: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Offer surgery if symptoms have not improved with non-surgical treatment or she declined it. Use a decision aid covering options, risks, recurrence and uncertainty about mesh. Refer if the chosen procedure is not available locally.', refs: [{ guidelineId: N, locator: '1.8.1–1.8.2, 1.8.5' }] },
         { heading: 'Continence', text: 'Do not offer surgery to prevent incontinence in continent women having prolapse surgery; warn those having anterior or apical repair about later urinary incontinence (AAFP: up to half may develop de novo stress incontinence).', refs: [{ guidelineId: N, locator: '1.8.3–1.8.4' }, { guidelineId: AF }] },
         { heading: 'Follow-up', text: 'Review 6 months after surgery with a vaginal examination and a check for mesh exposure if mesh was used.', refs: [{ guidelineId: N, locator: '1.8.24' }] },
       ],
@@ -102,6 +123,16 @@ export const pelvicOrganProlapse: Partial<Topic> = {
       id: 'mesh',
       title: 'Mesh: Rules & Complications',
       icon: 'complications',
+      lead: {
+        title: 'Mesh rules',
+        refs: [{ guidelineId: N, locator: '1.8.6, 1.1.4' }, { guidelineId: N, locator: '1.11.5, 1.11.8' }],
+        tiles: [
+          { value: 'Registry', label: 'Record it and give written implant details' },
+          { value: 'MDT', label: 'Reviews plans for vaginal mesh' },
+          { value: '1 cm² or larger', label: 'Exposure: consider removal' },
+          { value: '3 months', label: 'No response to other treatment: consider removal' },
+        ],
+      },
       body: [
         { text: 'If mesh is used, explain the type and whether it is permanent, record it in the national registry and give written implant details. A regional MDT should review plans for repeat same-site surgery, when vaginal mesh is an option, for mesh complications, and for women who may want children.', refs: [{ guidelineId: N, locator: '1.8.6, 1.1.4' }] },
         { text: 'Exposed mesh: consider partial or complete removal of the vaginal part if she does not want topical oestrogen, the exposure is 1 cm² or larger, there is extrusion, or no response to non-surgical treatment after 3 months. Complete removal carries a higher risk of urinary tract or bowel injury.', refs: [{ guidelineId: N, locator: '1.11.5, 1.11.8' }] },
@@ -112,7 +143,6 @@ export const pelvicOrganProlapse: Partial<Topic> = {
       title: 'Assessment & POP-Q',
       icon: 'diagnosis',
       body: [
-        { text: 'Consider referral to a clinician with expertise in prolapse when prolapse is found incidentally. Consider a validated pelvic floor symptom questionnaire. If the examination does not explain the symptoms, repeat it standing or squatting, or at another time.', refs: [{ guidelineId: N, locator: '1.6.2, 1.6.4, 1.6.6' }] },
         {
           text: 'POP-Q stages. Stage 0: no prolapse demonstrated.',
           refs: [{ guidelineId: IU, locator: 'p.659' }, { guidelineId: AF }],
@@ -126,6 +156,7 @@ export const pelvicOrganProlapse: Partial<Topic> = {
             ],
           },
         },
+        { text: 'Consider referral to a clinician with expertise in prolapse when prolapse is found incidentally. Consider a validated pelvic floor symptom questionnaire. If the examination does not explain the symptoms, repeat it standing or squatting, or at another time.', refs: [{ guidelineId: N, locator: '1.6.2, 1.6.4, 1.6.6' }] },
         { text: 'Ask about urinary and faecal incontinence, overactive bladder and sexual function; women often do not volunteer symptoms.', refs: [{ guidelineId: AF, locator: 'SORT (C)' }] },
         {
           heading: 'POP-Q points',

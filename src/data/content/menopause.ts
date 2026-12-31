@@ -23,6 +23,7 @@ const AC = 'acog-cpg-13';
 
 export const menopause: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Menopause is the last menstrual period, confirmed after 12 months without a period. In a healthy woman over 45 with typical symptoms it is a clinical diagnosis and needs no blood tests. Below 40, think of premature ovarian insufficiency (POI), confirmed by raised FSH on two samples weeks apart; these women need hormone replacement at least until the usual age of menopause. Menopausal hormone therapy (MHT/HRT) is the most effective treatment for hot flushes and night sweats and also protects bone. For healthy women under 60 or within 10 years of menopause, the benefits generally outweigh the risks. Women with a uterus need a progestogen with oestrogen. Transdermal oestrogen does not raise VTE or stroke risk the way oral oestrogen does. MHT is not used only to prevent heart disease or dementia. Vaginal oestrogen treats genitourinary symptoms safely, at any age and for as long as needed. When MHT is unsuitable, CBT, SSRIs/SNRIs, gabapentin or fezolinetant help vasomotor symptoms.',
@@ -43,10 +44,6 @@ export const menopause: Partial<Topic> = {
       title: 'Diagnosis',
       icon: 'diagnosis',
       body: [
-        { text: 'Natural menopause: 12 consecutive months without a period, diagnosed in retrospect. Menstrual irregularity is the only objective marker of the transition.', refs: [{ guidelineId: I, locator: 'Section I' }, { guidelineId: US }] },
-        { text: 'NICE: no laboratory tests needed in healthy women over 45 with symptoms. Do not use AMH, inhibin, oestradiol, antral follicle count or ovarian volume. Do not use FSH in women on combined contraception or high-dose progestogen.', refs: [{ guidelineId: N }] },
-        { text: 'IMS: hormone tests are for special situations and fertility questions. FSH above 40 IU/L on two tests at least 4 weeks apart with low oestradiol reliably marks menopause; FSH above 20 IU/L with flushes suggests ovarian insufficiency in perimenopause.', refs: [{ guidelineId: I, locator: 'Section I' }] },
-        { text: 'Vasomotor symptoms usually last from 6 months to 2 years, but in some women 10 years or more; about half have daily flushes that can persist 7–10 years.', refs: [{ guidelineId: I }, { guidelineId: US26 }] },
         {
           heading: 'STRAW+10 stages',
           text: 'Stage by bleeding pattern first; hormones only support it.',
@@ -54,12 +51,26 @@ export const menopause: Partial<Topic> = {
           update: { date: '2026-12-25', guidelineId: 'lit-straw10-2012' },
           figure: { src: 'fig-straw-stages.svg', dark: 'fig-straw-stages.dark.svg', alt: 'STRAW+10 stages from minus 3b late reproductive to plus 2 late postmenopause, with cycle pattern, hormones and symptoms', caption: 'Stages −5 and −4 (early and peak reproductive years) are not shown.', credit: { text: 'Harlow et al. 2012 (STRAW+10); drawn for ObGynVault' } },
         },
+        { heading: 'Key points', text: 'Natural menopause: 12 consecutive months without a period, diagnosed in retrospect. Menstrual irregularity is the only objective marker of the transition.', refs: [{ guidelineId: I, locator: 'Section I' }, { guidelineId: US }] },
+        { text: 'NICE: no laboratory tests needed in healthy women over 45 with symptoms. Do not use AMH, inhibin, oestradiol, antral follicle count or ovarian volume. Do not use FSH in women on combined contraception or high-dose progestogen.', refs: [{ guidelineId: N }] },
+        { text: 'IMS: hormone tests are for special situations and fertility questions. FSH above 40 IU/L on two tests at least 4 weeks apart with low oestradiol reliably marks menopause; FSH above 20 IU/L with flushes suggests ovarian insufficiency in perimenopause.', refs: [{ guidelineId: I, locator: 'Section I' }] },
+        { text: 'Vasomotor symptoms usually last from 6 months to 2 years, but in some women 10 years or more; about half have daily flushes that can persist 7–10 years.', refs: [{ guidelineId: I }, { guidelineId: US26 }] },
       ],
     },
     {
       id: 'poi',
       title: 'Premature Ovarian Insufficiency & Surgical Menopause',
       icon: 'risk',
+      lead: {
+        title: 'Menopause before 40',
+        refs: [{ guidelineId: N }, { guidelineId: I, locator: 'Section III, Grade C' }, { guidelineId: I }, { guidelineId: H }],
+        tiles: [
+          { value: 'Two samples', label: 'Raised FSH, 4–6 weeks apart (NICE)' },
+          { value: 'Above 25 IU/L', label: 'FSH (IMS)' },
+          { value: '4 months', label: 'without regular periods (IMS)' },
+          { value: 'HRT', label: 'Until the usual age of menopause' },
+        ],
+      },
       body: [
         { text: 'POI is loss of ovarian function before 40. NICE: diagnose from symptoms plus raised FSH on two samples 4–6 weeks apart, never on a single test. IMS (ESHRE 2015 criteria): oligo- or amenorrhoea for at least 4 months and FSH above 25 IU/L on two occasions more than 4 weeks apart.', refs: [{ guidelineId: N }, { guidelineId: I, locator: 'Section III, Grade C' }] },
         { text: 'Offer HRT or a combined hormonal contraceptive and continue until at least the average age of natural menopause. IMS prefers physiological-dose HT over contraceptives and reminds that HT is not contraception.', refs: [{ guidelineId: N }, { guidelineId: I }, { guidelineId: H }] },
@@ -132,7 +143,8 @@ export const menopause: Partial<Topic> = {
       title: 'Regimens & Routes',
       icon: 'drug',
       body: [
-        { text: 'Sequential (cyclic) regimen: progestogen for the last 10–14 days of each 28–30-day cycle, giving a monthly bleed; used in the perimenopause. Continuous combined: oestrogen and progestogen daily, aiming for no bleeding; lowers endometrial cancer risk compared with long-term sequential use.', refs: [{ guidelineId: US }, { guidelineId: N }] },
+        { heading: 'MHT doses (BMS)', text: 'Oestrogen dose bands and the progestogen dose needed to protect the endometrium. Higher oestrogen needs the higher progestogen dose. Indian Menopause Society doses were not read.', refs: [{ guidelineId: 'bms-hrt-prescribing-2026', locator: 'pp.1–3' }], table: { columns: ['Preparation', 'Low', 'Medium', 'High'], rows: [['Oral oestradiol', '0.5 mg daily', '1–2 mg daily', '3 mg daily'], ['Oestradiol patch (µg/24 h)', '25–37.5', '40–75', '100'], ['Oestradiol gel (Oestrogel pumps)', '1', '2–3', '4'], ['Micronised progesterone', 'Continuous 100 mg daily; sequential 200 mg', '—', 'Continuous 200 mg; sequential 300 mg'], ['Dydrogesterone', 'Continuous 10 mg daily; sequential 10 mg', '—', 'Sequential 20 mg'], ['Norethisterone', '5 mg (1 mg protects with low–medium oestrogen)', '—', '—'], ['Medroxyprogesterone', 'Continuous 2.5–5 mg; sequential 10 mg', 'Continuous 5 mg', 'Continuous 10 mg; sequential 20 mg'], ['LNG-IUS 52 mg', 'Endometrial protection up to 5 years', '—', '—'], ['Vaginal oestrogen', 'Oestradiol 10 µg tablet, 7.5 µg ring or 50 µg/g gel', '—', '—']] }, update: { date: '2026-12-02', guidelineId: 'bms-hrt-prescribing-2026' } },
+        { heading: 'Key points', text: 'Sequential (cyclic) regimen: progestogen for the last 10–14 days of each 28–30-day cycle, giving a monthly bleed; used in the perimenopause. Continuous combined: oestrogen and progestogen daily, aiming for no bleeding; lowers endometrial cancer risk compared with long-term sequential use.', refs: [{ guidelineId: US }, { guidelineId: N }] },
         { text: 'Unscheduled bleeding is common in the first 3 months of HRT.', refs: [{ guidelineId: N }] },
         { text: 'The LNG-IUS can provide endometrial protection (off-label in the US) and treats heavy bleeding.', refs: [{ guidelineId: US }, { guidelineId: I, locator: 'Grade B' }] },
         {
@@ -150,7 +162,6 @@ export const menopause: Partial<Topic> = {
             ],
           },
         },
-        { heading: 'MHT doses (BMS)', text: 'Oestrogen dose bands and the progestogen dose needed to protect the endometrium. Higher oestrogen needs the higher progestogen dose. Indian Menopause Society doses were not read.', refs: [{ guidelineId: 'bms-hrt-prescribing-2026', locator: 'pp.1–3' }], table: { columns: ['Preparation', 'Low', 'Medium', 'High'], rows: [['Oral oestradiol', '0.5 mg daily', '1–2 mg daily', '3 mg daily'], ['Oestradiol patch (µg/24 h)', '25–37.5', '40–75', '100'], ['Oestradiol gel (Oestrogel pumps)', '1', '2–3', '4'], ['Micronised progesterone', 'Continuous 100 mg daily; sequential 200 mg', '—', 'Continuous 200 mg; sequential 300 mg'], ['Dydrogesterone', 'Continuous 10 mg daily; sequential 10 mg', '—', 'Sequential 20 mg'], ['Norethisterone', '5 mg (1 mg protects with low–medium oestrogen)', '—', '—'], ['Medroxyprogesterone', 'Continuous 2.5–5 mg; sequential 10 mg', 'Continuous 5 mg', 'Continuous 10 mg; sequential 20 mg'], ['LNG-IUS 52 mg', 'Endometrial protection up to 5 years', '—', '—'], ['Vaginal oestrogen', 'Oestradiol 10 µg tablet, 7.5 µg ring or 50 µg/g gel', '—', '—']] }, update: { date: '2026-12-02', guidelineId: 'bms-hrt-prescribing-2026' } },
       ],
     },
     {
@@ -184,6 +195,16 @@ export const menopause: Partial<Topic> = {
       id: 'duration',
       title: 'Review, Duration & Stopping',
       icon: 'monitoring',
+      lead: {
+        title: 'Review and stop',
+        refs: [{ guidelineId: N }, { guidelineId: IO, locator: 'Grade C' }, { guidelineId: H }, { guidelineId: US26 }],
+        tiles: [
+          { value: '3 months', label: 'First review' },
+          { value: 'Every year', label: 'After that' },
+          { value: 'No fixed limit', label: 'NICE' },
+          { value: 'Mammogram', label: 'Every 1–3 years on MHT (IMS)' },
+        ],
+      },
       body: [
         { text: 'Review 3 months after starting, then yearly. There is no fixed time limit (NICE); review benefits and risks every year (IMS).', refs: [{ guidelineId: N }, { guidelineId: IO, locator: 'Grade C' }] },
         { text: 'The Menopause Society: no need to stop routinely at 60 or 65; continue for persistent symptoms, quality of life or bone after counselling. US family-medicine advice suggests considering a taper from 60.', refs: [{ guidelineId: H }, { guidelineId: US26 }] },
@@ -195,6 +216,16 @@ export const menopause: Partial<Topic> = {
       id: 'gsm',
       title: 'Genitourinary Syndrome (Vaginal Symptoms)',
       icon: 'drug',
+      lead: {
+        title: 'Vaginal symptoms',
+        refs: [{ guidelineId: I, locator: 'Grade A' }, { guidelineId: N }, { guidelineId: H }, { guidelineId: US }, { guidelineId: US, locator: 'SORT B' }],
+        tiles: [
+          { value: 'Oestrogen', label: 'Low-dose vaginal, first line' },
+          { value: 'No progestogen', label: 'Generally not needed' },
+          { value: '10 µg', label: 'Vaginal tablet daily for 2 weeks, then twice weekly' },
+          { value: 'Breast cancer', label: 'Second line, with oncology' },
+        ],
+      },
       body: [
         { text: 'Low-dose vaginal oestrogen is first line, including for women already on systemic HRT, at any age and for as long as needed. A progestogen is generally not needed.', refs: [{ guidelineId: I, locator: 'Grade A' }, { guidelineId: N }, { guidelineId: H }, { guidelineId: US }] },
         { text: 'Vaginal lubricants and moisturisers also work, alone or with oestrogen.', refs: [{ guidelineId: US, locator: 'SORT B' }] },
@@ -207,8 +238,8 @@ export const menopause: Partial<Topic> = {
       title: 'Non-hormonal Options',
       icon: 'drug',
       body: [
-        { heading: 'ACOG 2026 (CPG 13)', text: 'Strongly recommended if MHT is not wanted or not possible: SSRIs or SNRIs (also treat depression; avoid fluoxetine and paroxetine with tamoxifen) and neurokinin receptor antagonists, fezolinetant (NK3; boxed warning, liver tests before and during the first 9 months) or elinzanetant (NK1 and NK3; liver tests at baseline and 3 months). Suggested: gabapentin at bedtime when other non-hormonal options fail or are not tolerated; CBT, mindfulness, exercise, hypnosis and acupuncture. Clonidine is not recommended as primary treatment; oxybutynin is limited by side effects. Phytoestrogens and herbal supplements are not supported.', update: { date: '2026-12-17', guidelineId: AC }, refs: [{ guidelineId: AC, locator: 'Strong and conditional recommendations (news summary)' }] },
         {
+          heading: 'Options and doses',
           text: 'For vasomotor symptoms (The Menopause Society 2023):',
           refs: [{ guidelineId: NH }],
           table: {
@@ -226,6 +257,7 @@ export const menopause: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'ACOG 2026 (CPG 13)', text: 'Strongly recommended if MHT is not wanted or not possible: SSRIs or SNRIs (also treat depression; avoid fluoxetine and paroxetine with tamoxifen) and neurokinin receptor antagonists, fezolinetant (NK3; boxed warning, liver tests before and during the first 9 months) or elinzanetant (NK1 and NK3; liver tests at baseline and 3 months). Suggested: gabapentin at bedtime when other non-hormonal options fail or are not tolerated; CBT, mindfulness, exercise, hypnosis and acupuncture. Clonidine is not recommended as primary treatment; oxybutynin is limited by side effects. Phytoestrogens and herbal supplements are not supported.', update: { date: '2026-12-17', guidelineId: AC }, refs: [{ guidelineId: AC, locator: 'Strong and conditional recommendations (news summary)' }] },
         { text: 'NICE: do not routinely offer SSRIs, SNRIs or clonidine as first-line treatment for vasomotor symptoms alone. CBT can be offered alongside HRT or when HRT is unsuitable, and also helps mood and sleep.', refs: [{ guidelineId: N }] },
         { text: 'Avoid paroxetine and fluoxetine in women taking tamoxifen.', refs: [{ guidelineId: N }, { guidelineId: US }] },
         { text: 'IMS: non-hormonal prescription drugs when MHT is contraindicated or declined; lifestyle measures for mild symptoms; complementary therapies with caution.', refs: [{ guidelineId: I, locator: 'Grade B' }] },
@@ -235,6 +267,16 @@ export const menopause: Partial<Topic> = {
       id: 'tibolone-testosterone',
       title: 'Tibolone & Testosterone',
       icon: 'drug',
+      lead: {
+        title: 'When to use',
+        refs: [{ guidelineId: IO, locator: 'Appendix 4, Grade A' }, { guidelineId: I }, { guidelineId: T }, { guidelineId: N }],
+        tiles: [
+          { value: 'Tibolone 2.5 mg', label: 'daily, within 10 years of menopause' },
+          { value: 'Avoid tibolone', label: 'Stroke risk or after breast cancer' },
+          { value: 'Testosterone', label: 'Only for low desire causing distress' },
+          { value: '6 months', label: 'Stop testosterone if no benefit' },
+        ],
+      },
       body: [
         { heading: 'Tibolone', text: '2.5 mg daily; an option within 10 years of menopause, preferred over MHT for women with dense breasts, and helpful for low libido with less spotting. Use with caution over 60; avoid with stroke risk factors and after breast cancer.', refs: [{ guidelineId: IO, locator: 'Appendix 4, Grade A' }, { guidelineId: I }] },
         { heading: 'Testosterone', text: 'The only evidence-based indication is low sexual desire causing distress (HSDD), when HRT alone has not helped. Aim for premenopausal levels, check total testosterone at baseline and after 3–6 weeks, and stop if there is no benefit by 6 months.', refs: [{ guidelineId: T }, { guidelineId: N }] },
@@ -246,10 +288,6 @@ export const menopause: Partial<Topic> = {
       title: 'Bone Health',
       icon: 'lab',
       body: [
-        { text: 'DXA of spine and hip for all women 5 or more years after menopause, or earlier with one high-risk factor or more than two risk factors. Repeat about every 2 years on the same machine. Use FRAX where DXA is unavailable.', refs: [{ guidelineId: IO, locator: 'Grade B–C' }] },
-        { text: 'Calcium: total intake over 800 mg/day, with no more than 500 mg in a single dose.', refs: [{ guidelineId: IO, locator: 'Grade B' }] },
-        { text: 'Vitamin D: for deficiency 60,000 IU weekly for 8 weeks; maintenance 2,000 IU daily or 60,000 IU once or twice a month. Upper limit 4,000 IU/day.', refs: [{ guidelineId: IO, locator: 'Grade B' }] },
-        { text: 'HRT lowers fragility fracture risk while it is taken.', refs: [{ guidelineId: N }, { guidelineId: US26 }] },
         {
           heading: 'Reading the DXA',
           text: 'Use the T-score after menopause and the Z-score (same age) before it. The score is only part of the risk: add age, previous fracture and FRAX.',
@@ -265,6 +303,10 @@ export const menopause: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'Key points', text: 'DXA of spine and hip for all women 5 or more years after menopause, or earlier with one high-risk factor or more than two risk factors. Repeat about every 2 years on the same machine. Use FRAX where DXA is unavailable.', refs: [{ guidelineId: IO, locator: 'Grade B–C' }] },
+        { text: 'Calcium: total intake over 800 mg/day, with no more than 500 mg in a single dose.', refs: [{ guidelineId: IO, locator: 'Grade B' }] },
+        { text: 'Vitamin D: for deficiency 60,000 IU weekly for 8 weeks; maintenance 2,000 IU daily or 60,000 IU once or twice a month. Upper limit 4,000 IU/day.', refs: [{ guidelineId: IO, locator: 'Grade B' }] },
+        { text: 'HRT lowers fragility fracture risk while it is taken.', refs: [{ guidelineId: N }, { guidelineId: US26 }] },
         {
           heading: 'Oestrogen, tamoxifen or raloxifene?',
           text: '+ acts like oestrogen, − blocks it. Raloxifene protects bone without stimulating the endometrium, but it does not help hot flushes.',
@@ -286,6 +328,16 @@ export const menopause: Partial<Topic> = {
       id: 'contraception',
       title: 'Contraception in the Perimenopause',
       icon: 'drug',
+      lead: {
+        title: 'Before menopause',
+        refs: [{ guidelineId: N }, { guidelineId: I }, { guidelineId: I, locator: 'Section II, Grade B' }],
+        tiles: [
+          { value: 'HRT', label: 'is not contraception' },
+          { value: 'Combined pill', label: 'Healthy, normal-weight non-smokers' },
+          { value: 'Past VTE', label: 'Progestogen-only' },
+          { value: '45–50', label: 'Consider the switch to HT' },
+        ],
+      },
       body: [
         { text: 'Discuss contraception with perimenopausal women; HRT is not a contraceptive.', refs: [{ guidelineId: N }, { guidelineId: I }] },
         { text: 'IMS: healthy, normal-weight non-smokers can continue combined pills up to menopause; progestogen-only methods suit women with previous VTE; IUDs are suitable. Consider switching to HT at about 45–50 if FSH is above 30 IU/L and oestradiol below 20 pg/mL on two tests 6 weeks apart.', refs: [{ guidelineId: I, locator: 'Section II, Grade B' }] },

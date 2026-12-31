@@ -15,6 +15,7 @@ const W = 'who-intrapartum-2018';
 
 export const assistedVaginalBirth: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Assisted vaginal birth (ventouse or forceps) is offered for suspected fetal compromise, a prolonged second stage, or when pushing should be avoided. Do it only when every safety check is met: head no more than 1/5 palpable, cervix fully dilated, membranes ruptured, station at or below the spines, position known (scan if unsure), adequate analgesia, empty bladder, consent and a backup plan. Low-risk procedures can be done in the labour room; mid-cavity, rotational or doubtful cases are a trial in theatre. Vacuum should be complete within 3 pulls (plus up to 3 gentle pulls over the perineum), stopped after 2 cup detachments, and avoided below 32 weeks. Avoid sequential instruments. Afterwards give a single IV dose of amoxicillin-clavulanate, check the bladder, reassess VTE risk and debrief.',
@@ -52,6 +53,16 @@ export const assistedVaginalBirth: Partial<Topic> = {
       id: 'indications',
       title: 'Indications and Contraindications',
       icon: 'diagnosis',
+      lead: {
+        title: 'Before you apply',
+        refs: [{ guidelineId: H, locator: 'Rec 6; indications' }, { guidelineId: N, locator: '1.9.38' }, { guidelineId: H, locator: 'Recs 9–10; contraindications' }],
+        tiles: [
+          { value: 'Baby', label: 'Suspected compromise' },
+          { value: 'Mother', label: 'Prolonged second stage, or should not push' },
+          { value: 'Do not', label: 'Head over 1/5 palpable, above the spines, or cervix not fully dilated' },
+          { value: '32 weeks', label: 'No ventouse below this, or on a face' },
+        ],
+      },
       body: [
         { heading: 'Indications', text: 'Fetal: suspected fetal compromise. Maternal: prolonged second stage; shortening the second stage for maternal benefit (for example, heart disease or other conditions where pushing should be avoided). Often more than one coexists.', refs: [{ guidelineId: H, locator: 'Rec 6; indications' }, { guidelineId: N, locator: '1.9.38' }] },
         { text: 'NICE: offer forceps or ventouse for concern about the baby, a prolonged second stage, or at the woman\'s request. If she declines, explain the options left (caesarean may no longer be possible if the head is very low) and support her decision.', refs: [{ guidelineId: N, locator: '1.9.38–1.9.39' }] },
@@ -98,6 +109,15 @@ export const assistedVaginalBirth: Partial<Topic> = {
       id: 'failure',
       title: 'Failed Attempt and Sequential Instruments',
       icon: 'emergency',
+      lead: {
+        title: 'If it fails',
+        refs: [{ guidelineId: H, locator: 'Rec 30' }, { guidelineId: H, locator: 'Recs 35–36' }],
+        tiles: [
+          { value: 'Avoid', label: 'A second instrument' },
+          { value: 'Weigh up', label: 'Forceps against a caesarean with a deeply impacted head' },
+          { value: 'Call', label: 'Neonatologist after any failed attempt' },
+        ],
+      },
       body: [
         { text: 'Avoid sequential instruments. If the head is on the pelvic floor after a failed ventouse, weigh the risks of forceps against a caesarean with a deeply impacted head.', refs: [{ guidelineId: H, locator: 'Rec 30' }] },
         { text: 'At caesarean after a failed attempt, anticipate an impacted head and use recognised disimpaction manoeuvres. Alert the neonatologist after any failed or sequential attempt.', refs: [{ guidelineId: H, locator: 'Recs 35–36' }] },
@@ -108,10 +128,6 @@ export const assistedVaginalBirth: Partial<Topic> = {
       title: 'Aftercare',
       icon: 'drug',
       body: [
-        { text: 'Antibiotic: a single prophylactic IV dose of amoxicillin-clavulanate or a similar broad-spectrum antibiotic (HSE, Grade 1A). NICE: single IV co-amoxiclav within 6 h of cord clamping, or a local alternative if penicillin-allergic. No dose is stated in either; use the local protocol.', refs: [{ guidelineId: H, locator: 'Aftercare recs' }, { guidelineId: N, locator: '1.9.43' }] },
-        { text: 'Pain: regular NSAID (diclofenac or ibuprofen) and paracetamol unless contraindicated.', refs: [{ guidelineId: H, locator: 'Aftercare recs' }] },
-        { text: 'Bladder: warn about retention; record time and volume of the first void and check residual if retention is suspected. After a theatre trial under neuraxial block, keep an indwelling catheter for 6–12 h.', refs: [{ guidelineId: H, locator: 'Aftercare recs' }] },
-        { text: 'Reassess VTE risk and give thromboprophylaxis if indicated. Paired cord blood gases where possible.', refs: [{ guidelineId: H, locator: 'Rec 3; aftercare recs' }] },
         {
           heading: 'Scalp swelling after birth',
           text: 'Suspect a subgaleal bleed if the swelling crosses sutures and keeps growing. It can cause shock; quoted mortality is 12–18%.',
@@ -119,12 +135,25 @@ export const assistedVaginalBirth: Partial<Topic> = {
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: { columns: ['Swelling', 'Where', 'Clue'], rows: [['Caput', 'Oedema under the skin', 'Crosses sutures; largest at birth, gone in days'], ['Cephalohaematoma', 'Blood under the periosteum', 'Stops at the suture; lasts weeks'], ['Subgaleal bleed', 'Blood under the galea', 'Crosses sutures, can reach neck and ears; shock']] }, figure: { src: 'photo-newborn-scalp.webp', alt: 'Medical illustration of the head cut across. On the right, three scalp collections by layer: caput succedaneum under the skin, subgaleal bleed under the galea, cephalohaematoma under the periosteum', caption: 'Right side: the three scalp swellings by layer. Left side: bleeds inside the skull.', credit: { text: 'Chaturvedi et al., Insights Imaging 2018. Artist: Nadezhda D. Kiriyak', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5825313/', licence: 'CC BY 4.0' } },
         },
+        { heading: 'Key points', text: 'Antibiotic: a single prophylactic IV dose of amoxicillin-clavulanate or a similar broad-spectrum antibiotic (HSE, Grade 1A). NICE: single IV co-amoxiclav within 6 h of cord clamping, or a local alternative if penicillin-allergic. No dose is stated in either; use the local protocol.', refs: [{ guidelineId: H, locator: 'Aftercare recs' }, { guidelineId: N, locator: '1.9.43' }] },
+        { text: 'Pain: regular NSAID (diclofenac or ibuprofen) and paracetamol unless contraindicated.', refs: [{ guidelineId: H, locator: 'Aftercare recs' }] },
+        { text: 'Bladder: warn about retention; record time and volume of the first void and check residual if retention is suspected. After a theatre trial under neuraxial block, keep an indwelling catheter for 6–12 h.', refs: [{ guidelineId: H, locator: 'Aftercare recs' }] },
+        { text: 'Reassess VTE risk and give thromboprophylaxis if indicated. Paired cord blood gases where possible.', refs: [{ guidelineId: H, locator: 'Rec 3; aftercare recs' }] },
       ],
     },
     {
       id: 'counselling',
       title: 'Debrief and Next Birth',
       icon: 'counselling',
+      lead: {
+        title: 'Next time',
+        refs: [{ guidelineId: H, locator: 'Aftercare and psychological support recs' }, { guidelineId: H, locator: 'Final recs (Grade 1C)' }],
+        tiles: [
+          { value: '78–91%', label: 'Spontaneous vaginal birth next time' },
+          { value: '6 weeks', label: 'Refer suspected PTSD' },
+          { value: 'Physiotherapy', label: 'Offer for leaking urine' },
+        ],
+      },
       body: [
         { text: 'Review before discharge, ideally by the operator; offer a birth reflections service; refer suspected PTSD at 6 weeks. Transient urinary incontinence is common: offer pelvic floor physiotherapy.', refs: [{ guidelineId: H, locator: 'Aftercare and psychological support recs' }] },
         { text: 'Next labour: after an uncomplicated assisted birth, 78–91% have a spontaneous vaginal birth. Individualise care, including offering caesarean, after OASI, pelvic floor dysfunction or psychological trauma.', refs: [{ guidelineId: H, locator: 'Final recs (Grade 1C)' }] },

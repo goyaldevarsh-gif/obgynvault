@@ -14,6 +14,7 @@ const G549 = 'nhs-ggc-549';
 
 export const ovarianCystAdnexalMass: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Assess every adnexal mass with transvaginal ultrasound, a pregnancy test in women of reproductive age, and a risk-of-malignancy assessment (IOTA simple rules or RMI I). Before the menopause, simple cysts under 5 cm need no follow-up, 5–7 cm are rescanned, and over 7 cm need MRI or surgery; CA-125 is not needed for a clear simple cyst, and women under 40 with a complex mass need LDH, AFP and hCG. After the menopause, simple cysts under 3 cm need no follow-up, 3–5 cm are followed with CA-125 and scans, and over 5 cm are referred. A high RMI (200 locally; NICE 250) or any IOTA M feature means gynae-oncology referral. Operate laparoscopically where possible, avoid spillage, and consent for oophorectomy. Torsion is an emergency and surgery should not wait.',
@@ -85,6 +86,16 @@ export const ovarianCystAdnexalMass: Partial<Topic> = {
       id: 'surgery',
       title: 'Surgery',
       icon: 'surgery',
+      lead: {
+        title: 'At surgery',
+        refs: [{ guidelineId: R62, locator: '6.4–6.5' }, { guidelineId: R62, locator: '6.7, 6.9' }, { guidelineId: R62, locator: '6.6' }],
+        tiles: [
+          { value: 'Laparoscopy', label: 'Preferred to laparotomy' },
+          { value: 'Avoid spillage', label: 'Consider a tissue bag' },
+          { value: 'Under 0.2%', label: 'Chemical peritonitis after a dermoid spill' },
+          { value: '53–84%', label: 'recur after aspiration' },
+        ],
+      },
       body: [
         { text: 'Laparoscopy is preferred to laparotomy; laparotomy may suit large masses with solid parts. Surgery should be by an experienced surgeon with suitable equipment, or the woman should be referred.', refs: [{ guidelineId: R62, locator: '6.4–6.5' }] },
         { text: 'Avoid spillage; consider a tissue bag. If spillage occurs, wash out with plenty of warm fluid. Chemical peritonitis after dermoid spill occurs in under 0.2%. Retrieve the specimen through the umbilical port.', refs: [{ guidelineId: R62, locator: '6.7, 6.9' }] },
@@ -96,6 +107,14 @@ export const ovarianCystAdnexalMass: Partial<Topic> = {
       id: 'torsion',
       title: 'Torsion & Pregnancy',
       icon: 'emergency',
+      lead: {
+        title: 'Act or watch',
+        refs: [{ guidelineId: G549 }, { guidelineId: G514 }, { guidelineId: AF }, { guidelineId: AF, locator: 'SORT (C)' }],
+        tiles: [
+          { value: 'Torsion', label: 'Emergency: do not wait for an MDT' },
+          { value: 'Pregnancy', label: 'Simple, silent masses can be observed' },
+        ],
+      },
       body: [
         { heading: 'Torsion', text: 'Ovarian torsion is an emergency; surgery should not wait for MDT discussion. Torsion needs gynaecology consultation.', refs: [{ guidelineId: G549 }, { guidelineId: G514 }, { guidelineId: AF }] },
         { heading: 'Pregnancy', text: 'Asymptomatic, non-suspicious adnexal masses found in pregnancy can be safely observed.', refs: [{ guidelineId: AF, locator: 'SORT (C)' }] },

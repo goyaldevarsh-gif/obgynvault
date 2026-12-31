@@ -17,6 +17,7 @@ const A = 'acog-gdm-aafp';
 
 export const gestationalDiabetes: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'Gestational diabetes is hyperglycaemia first recognised in pregnancy. Indian guidance (MoHFW 2018 and FOGSI 2024) uses universal screening with a single-step 75 g OGTT taken in the fasting or non-fasting state, with a 2-hour value of ≥140 mg/dL (the DIPSI "One Nation, One Test" approach). NICE tests women with risk factors using a fasting 75 g OGTT. ACOG prefers the two-step 50 g then 100 g method. All four agree on starting with nutrition and exercise, using insulin when targets are not met (metformin as an alternative), avoiding delivery before 39 weeks in well-controlled GDM, and testing for diabetes after birth.',
@@ -35,13 +36,14 @@ export const gestationalDiabetes: Partial<Topic> = {
       title: 'Screening & Diagnosis',
       icon: 'screening',
       body: [
-        { heading: 'Indian approach (MoHFW, FOGSI)', text: 'Universal testing of all pregnant women, because Indian women are at high risk. Test at the first antenatal contact; if negative, repeat at 24–28 weeks and at least 4 weeks after the first test. Women presenting after 28 weeks get one test.', refs: [{ guidelineId: M, locator: '§4.4, p.4' }, { guidelineId: F, locator: 'p.6' }] },
-        { text: 'Method: 75 g glucose dissolved in about 300 mL water, drunk within 5–10 minutes, taken fasting or non-fasting. Measure venous plasma glucose (or use a plasma-calibrated glucometer) at 2 hours. If the woman vomits within 30 minutes, repeat the test the next day.', refs: [{ guidelineId: M, locator: '§3, §4.5, p.3–5' }] },
         {
+          heading: 'Indian approach (MoHFW, FOGSI)',
           text: 'Interpretation of the 2-hour value:',
           refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: M, locator: 'p.5' }],
           table: { columns: ['2-h plasma glucose', 'Interpretation'], rows: [['≥140 mg/dL (7.8 mmol/L)', 'GDM'], ['120–139 mg/dL', 'Gestational glucose intolerance: follow up (FOGSI)'], ['<120 mg/dL', 'Normal: repeat test as scheduled']] },
         },
+        { text: 'Universal testing of all pregnant women, because Indian women are at high risk. Test at the first antenatal contact; if negative, repeat at 24–28 weeks and at least 4 weeks after the first test. Women presenting after 28 weeks get one test.', refs: [{ guidelineId: M, locator: '§4.4, p.4' }, { guidelineId: F, locator: 'p.6' }] },
+        { text: 'Method: 75 g glucose dissolved in about 300 mL water, drunk within 5–10 minutes, taken fasting or non-fasting. Measure venous plasma glucose (or use a plasma-calibrated glucometer) at 2 hours. If the woman vomits within 30 minutes, repeat the test the next day.', refs: [{ guidelineId: M, locator: '§3, §4.5, p.3–5' }] },
         { text: 'FOGSI timing differs slightly: repeat at 24–26 weeks, and again at 32–34 weeks in high-risk women.', refs: [{ guidelineId: F, locator: 'p.6' }] },
         { heading: 'NICE', text: 'Assess risk at booking: BMI over 30, previous baby of 4.5 kg or more, previous GDM, first-degree relative with diabetes, or high-risk ethnicity. Offer a 75 g OGTT at 24–28 weeks if any is present. After previous GDM, offer early self-monitoring or an OGTT soon after booking, repeated at 24–28 weeks if normal. Do not use fasting glucose, random glucose, HbA1c, glucose challenge test or urine glucose to assess risk.', refs: [{ guidelineId: N }] },
         { text: 'NICE diagnostic thresholds: fasting plasma glucose ≥5.6 mmol/L or 2-hour ≥7.8 mmol/L. Measure HbA1c at diagnosis to look for pre-existing type 2 diabetes.', refs: [{ guidelineId: N }] },
@@ -77,12 +79,12 @@ export const gestationalDiabetes: Partial<Topic> = {
       title: 'Nutrition & Exercise',
       icon: 'lifestyle',
       body: [
-        { text: 'Start medical nutrition therapy and exercise as soon as GDM is diagnosed, and review after 2 weeks (1 week if diagnosed in the third trimester).', refs: [{ guidelineId: F, locator: 'p.8–9' }, { guidelineId: M, locator: '§4.7, p.6' }] },
         {
           text: 'FOGSI nutrition prescription:',
           refs: [{ guidelineId: F, locator: 'p.8–9' }],
           table: { columns: ['Component', 'Recommendation'], rows: [['Carbohydrate', '35–45% of calories, at least 135 g/day, in 3 meals and 2–4 snacks'], ['Protein', '1.5 g/kg/day'], ['Fibre', '30–40 g/day'], ['Saturated fat', '<10% of calories'], ['Exercise', 'At least 30 min of moderate aerobic activity, 5 or more days a week']] },
         },
+        { text: 'Start medical nutrition therapy and exercise as soon as GDM is diagnosed, and review after 2 weeks (1 week if diagnosed in the third trimester).', refs: [{ guidelineId: F, locator: 'p.8–9' }, { guidelineId: M, locator: '§4.7, p.6' }] },
         { text: 'MoHFW calculates energy needs from ICMR BMR × activity level, adds 350 kcal/day in the second and third trimesters, and adjusts by ±500 kcal by BMI category. Walking 30 minutes a day is advised.', refs: [{ guidelineId: M, locator: '§4.7, p.7–9' }] },
         { text: 'NICE: refer every woman to a dietitian; advise switching from high to low glycaemic-index foods and regular exercise such as a 30-minute walk after meals.', refs: [{ guidelineId: N }] },
       ],
@@ -152,6 +154,16 @@ export const gestationalDiabetes: Partial<Topic> = {
       id: 'fetal',
       title: 'Fetal Surveillance',
       icon: 'fetus',
+      lead: {
+        title: 'Growth scans in GDM',
+        refs: [{ guidelineId: M, locator: '§4.8, p.16–17' }, { guidelineId: F, locator: 'p.6–7' }, { guidelineId: N }],
+        tiles: [
+          { value: '28–30 and 34–36 weeks', label: 'MoHFW' },
+          { value: 'Every 3–4 weeks', label: 'from 28 weeks (FOGSI)' },
+          { value: 'Every 4 weeks', label: 'from 28 to 36 weeks (NICE)' },
+          { value: 'From 36 weeks', label: 'Weekly NST and BPP if on medication (FOGSI)' },
+        ],
+      },
       body: [
         { text: 'MoHFW: anomaly scan at 18–20 weeks if GDM is diagnosed before 20 weeks; growth scans at 28–30 and 34–36 weeks (at least 3 weeks apart) for biometry and liquor; daily fetal movement count.', refs: [{ guidelineId: M, locator: '§4.8, p.16–17' }] },
         { text: 'FOGSI: growth and liquor scans every 3–4 weeks from 28 weeks. Weekly NST and BPP from 36 weeks for women on medication. Well-controlled diet-only GDM needs no special fetal testing. Daily fetal movement count from 32 weeks.', refs: [{ guidelineId: F, locator: 'p.6–7' }] },
@@ -186,12 +198,12 @@ export const gestationalDiabetes: Partial<Topic> = {
       title: 'Intrapartum & Neonatal Care',
       icon: 'delivery',
       body: [
-        { text: 'Most women with GDM need no insulin in labour. Give the usual night-before insulin, withhold the morning dose, and keep glucose 70–120 mg/dL with checks every 1–2 hours in active labour (FOGSI). NICE keeps capillary glucose 4–7 mmol/L with hourly checks and uses IV dextrose and insulin if outside this range.', refs: [{ guidelineId: F, locator: 'p.11' }, { guidelineId: N }] },
         {
           text: 'Insulin in 500 mL normal saline at 100 mL/h by blood glucose (FOGSI; same table in MoHFW):',
           refs: [{ guidelineId: F, locator: 'p.11' }, { guidelineId: M, locator: 'summary' }],
           table: { columns: ['Blood glucose (mg/dL)', 'Insulin added'], rows: [['90–120', '0 U'], ['120–140', '4 U'], ['140–180', '6 U'], ['>180', '8 U']] },
         },
+        { text: 'Most women with GDM need no insulin in labour. Give the usual night-before insulin, withhold the morning dose, and keep glucose 70–120 mg/dL with checks every 1–2 hours in active labour (FOGSI). NICE keeps capillary glucose 4–7 mmol/L with hourly checks and uses IV dextrose and insulin if outside this range.', refs: [{ guidelineId: F, locator: 'p.11' }, { guidelineId: N }] },
         { text: 'Newborn: early breastfeeding and glucose checks (FOGSI: at birth and at 6, 12, 24 and 48 hours). Aim for ≥40 mg/dL in the first 24 hours and 50–60 mg/dL after 24–48 hours.', refs: [{ guidelineId: F, locator: 'p.12' }] },
       ],
     },
@@ -200,13 +212,13 @@ export const gestationalDiabetes: Partial<Topic> = {
       title: 'Postpartum & Long-term Follow-up',
       icon: 'followup',
       body: [
-        { text: 'Stop glucose-lowering treatment after birth and check glucose before discharge to exclude persistent hyperglycaemia. Encourage breastfeeding.', refs: [{ guidelineId: N }, { guidelineId: F, locator: 'p.12–13' }] },
         {
           heading: 'India: 75 g OGTT',
           text: 'Repeat the 75 g OGTT at 6 weeks (MoHFW) or 6–12 weeks (FOGSI):',
           refs: [{ guidelineId: F, locator: 'p.12–13' }, { guidelineId: M, locator: '§3, p.3' }],
           table: { columns: ['2-h glucose', 'Result', 'Next step'], rows: [['<140 mg/dL', 'Normal', 'Yearly test (MoHFW: refer to NCD clinic)'], ['140–199 mg/dL', 'Impaired glucose tolerance', 'Diet, exercise or metformin; yearly OGTT'], ['≥200 mg/dL', 'Diabetes', 'Treat and refer']] },
         },
+        { heading: 'Key points', text: 'Stop glucose-lowering treatment after birth and check glucose before discharge to exclude persistent hyperglycaemia. Encourage breastfeeding.', refs: [{ guidelineId: N }, { guidelineId: F, locator: 'p.12–13' }] },
         { heading: 'NICE', text: 'Fasting plasma glucose at 6–13 weeks (or HbA1c after 13 weeks); do not routinely use an OGTT. Fasting <6.0 mmol/L is low risk, 6.0–6.9 high risk, ≥7.0 probable type 2 diabetes. HbA1c <39 mmol/mol low risk, 39–47 high risk, ≥48 diabetes. Check HbA1c yearly if the postnatal test is negative.', refs: [{ guidelineId: N }] },
         { text: 'In the next pregnancy, offer early self-monitoring or an early OGTT, repeated later if normal.', refs: [{ guidelineId: N }] },
         { text: 'ACOG (via AAFP): insulin resistance usually resolves after birth, but the lifetime risk of type 2 diabetes stays high. Lifestyle change, breastfeeding and metformin for impaired glucose tolerance can reduce it.', refs: [{ guidelineId: A }] },

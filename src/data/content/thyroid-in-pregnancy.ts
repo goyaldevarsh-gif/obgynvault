@@ -15,6 +15,7 @@ const AC = 'acog-pb-223';
 
 export const thyroidInPregnancy: Partial<Topic> = {
   status: 'draft',
+  pictureFirst: true,
   updatedAt: '2026-12-31',
   overview:
     'FOGSI advises FT4, TSH and anti-TPO at the first antenatal visit and uses TSH upper limits of 2.5 mIU/L in the first trimester and 3.0 in the second and third. The ATA (2026) prefers laboratory, trimester-specific ranges (or 0.1–4.0 mU/L in the first two trimesters) and recommends risk-based rather than universal testing. Treat overt hypothyroidism with levothyroxine; for subclinical hypothyroidism FOGSI decides on TSH plus TPO status, while ATA 2026 decides on TSH alone and no longer treats TPO-positive euthyroid women. Women already on levothyroxine should increase the dose by about 25–30% as soon as pregnancy is confirmed and aim for TSH 0.5–2.5. For hyperthyroidism, PTU is preferred in the first trimester; titrate on FT4. Return to the pre-pregnancy dose after birth and recheck at 6 weeks.',
@@ -101,6 +102,16 @@ export const thyroidInPregnancy: Partial<Topic> = {
       id: 'known-hypo',
       title: 'Known Hypothyroidism on Levothyroxine',
       icon: 'drug',
+      lead: {
+        title: 'On levothyroxine and pregnant',
+        refs: [{ guidelineId: A, locator: 'Box 3' }, { guidelineId: FP }, { guidelineId: A, locator: 'Tables 2 and 4' }],
+        tiles: [
+          { value: '+25%', label: 'On a positive test (ATA); FOGSI 30%' },
+          { value: '0.5–2.5 mU/L', label: 'TSH goal' },
+          { value: 'Every 4 weeks', label: 'TSH in the first half' },
+          { value: '60 minutes', label: 'Take it before breakfast' },
+        ],
+      },
       body: [
         { text: 'Increase the dose as soon as pregnancy is confirmed: ATA about 25% on a positive pregnancy test (most women need about 25% more by week 12 and 50% by week 20); FOGSI 30%.', refs: [{ guidelineId: A, locator: 'Box 3' }, { guidelineId: FP }] },
         { text: 'Overtreatment is more likely if pre-pregnancy TSH was below 1.5, the dose was above 100 µg/day, or the increase is taken as two extra tablets a week.', refs: [{ guidelineId: A, locator: 'Box 3' }] },
@@ -115,8 +126,8 @@ export const thyroidInPregnancy: Partial<Topic> = {
       title: 'Hyperthyroidism & Graves’ Disease',
       icon: 'drug',
       body: [
-        { text: 'Radioactive iodine is contraindicated in pregnancy. NICE: avoid it first-line if pregnant or planning pregnancy (or fathering a child) within 4 to 6 months.', refs: [{ guidelineId: FU, locator: 'Kulkarni' }, { guidelineId: N, locator: '1.6' }] },
         { heading: 'Choice of drug', text: 'Added birth-defect risk is up to 3% with PTU and up to 5% with methimazole or carbimazole.', table: { columns: ['Guideline', 'Advice'], rows: [['FOGSI', 'PTU in the first trimester, then switch to methimazole in the second'], ['NICE', 'PTU if pregnant or trying to conceive within 6 months'], ['ATA 2026', 'Switch methimazole to PTU before conception. If conceiving on methimazole, discuss switching early (weeks 6–10 most sensitive). Stopping in the first trimester is possible if relapse risk is low. Continuing PTU vs switching after 16 weeks is unclear.']] }, refs: [{ guidelineId: FU, locator: 'Kulkarni' }, { guidelineId: N, locator: '1.6' }, { guidelineId: AH }] },
+        { heading: 'Key points', text: 'Radioactive iodine is contraindicated in pregnancy. NICE: avoid it first-line if pregnant or planning pregnancy (or fathering a child) within 4 to 6 months.', refs: [{ guidelineId: FU, locator: 'Kulkarni' }, { guidelineId: N, locator: '1.6' }] },
         { heading: 'Doses (FOGSI)', text: 'PTU 50–150 mg three times daily to start, then 50 mg two or three times daily. Methimazole 10–20 mg once daily, then adjust to thyroid function.', refs: [{ guidelineId: FU, locator: 'Kulkarni' }] },
         { heading: 'Monitoring', text: 'Titrate on FT4, not TSH; reduce the dose when FT4 reaches the upper limit of normal. Thyroid function every 3–4 weeks at first. ATA 2026: high-normal to slightly raised FT4 is probably safest.', refs: [{ guidelineId: FU, locator: 'Kulkarni' }, { guidelineId: AH }] },
         { heading: 'Fetus', text: 'Uncontrolled disease can cause growth restriction, fetal tachycardia and fetal goitre: record fetal heart rate and thyroid size on anomaly and growth scans.', refs: [{ guidelineId: FU, locator: 'Kulkarni' }] },
@@ -128,6 +139,16 @@ export const thyroidInPregnancy: Partial<Topic> = {
       id: 'postpartum',
       title: 'After Birth & Postpartum Thyroiditis',
       icon: 'followup',
+      lead: {
+        title: 'After birth',
+        refs: [{ guidelineId: A, locator: 'Sect F' }, { guidelineId: FP }, { guidelineId: FU, locator: 'Medhekar' }],
+        tiles: [
+          { value: '6 weeks', label: 'Recheck TSH on the pre-pregnancy dose' },
+          { value: '10%', label: 'Get postpartum thyroiditis, at most' },
+          { value: '3 and 6 months', label: 'TSH if at risk' },
+          { value: 'TSH over 10', label: 'Treat; also if symptomatic' },
+        ],
+      },
       body: [
         { text: 'Known hypothyroidism: return to the pre-pregnancy dose and recheck TSH at 6 weeks. Levothyroxine started in pregnancy may be stopped, especially at 50 µg/day or less, with TSH 6 weeks later. TPO-positive women: TSH every year.', refs: [{ guidelineId: A, locator: 'Sect F' }, { guidelineId: FP }] },
         { text: 'Postpartum thyroiditis affects up to 10%. No routine screening; test TSH at 3 and 6 months if TPO positive, type 1 diabetes, postpartum depression or previous postpartum thyroiditis.', refs: [{ guidelineId: FP }, { guidelineId: FU, locator: 'Medhekar' }] },
@@ -139,6 +160,15 @@ export const thyroidInPregnancy: Partial<Topic> = {
       id: 'iodine',
       title: 'Iodine & Breastfeeding',
       icon: 'prevention',
+      lead: {
+        title: 'Iodine per day',
+        refs: [{ guidelineId: A, locator: 'Sect D, Table 3' }],
+        tiles: [
+          { value: '250 µg', label: 'Total in pregnancy and lactation' },
+          { value: '150 µg', label: 'Supplement, from 3 months before, if at risk' },
+          { value: '500 µg', label: 'Do not exceed' },
+        ],
+      },
       body: [
         { text: 'Aim for 250 µg/day iodine in pregnancy and lactation; supplement 150 µg/day from at least 3 months before pregnancy in women at risk; avoid more than 500 µg/day.', refs: [{ guidelineId: A, locator: 'Sect D, Table 3' }] },
         { text: 'Antithyroid drugs in breast milk: methimazole/carbimazole at most 0.1–0.2% of the maternal dose; PTU below 0.1%.', refs: [{ guidelineId: A, locator: 'Fig 4' }] },
