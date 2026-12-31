@@ -132,12 +132,15 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'normal-labour': {
       guidelineId: 'williams-obs-24',
       kind: 'addition',
-      note: 'Added from a standard textbook: figure: station; figure: fetal head diameters; table: how the head moves through the pelvis.',
+      note: 'Added from a standard textbook: figure: station; figure: fetal head diameters; table: how the head moves through the pelvis. Also added 31 Dec from a standard textbook: figure and classification: pelvic types (Caldwell–Moloy); table: pelvic planes and diameters; figure: position of the fetal head.',
       detected: '2026-12-31',
       changes: [
         'Figure: station',
         'Figure: fetal head diameters',
         'Table: how the head moves through the pelvis',
+        'Figure and classification: pelvic types (Caldwell–Moloy)',
+        'Table: pelvic planes and diameters',
+        'Figure: position of the fetal head',
       ],
     },
     'anaemia-in-pregnancy': {

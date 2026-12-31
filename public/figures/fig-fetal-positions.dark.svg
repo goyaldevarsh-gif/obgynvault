@@ -1,0 +1,91 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 830' width='720' height='830' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='830' fill='#16212D'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#E7EEF6' text-anchor='start'>Which way is the head facing?</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#A7B6C6' text-anchor='start'>What your finger feels. Symphysis at the top, her left on your right.</text>
+<circle cx='130.0' cy='194.0' r='88' fill='#1D2834' stroke='#B9A37F' stroke-width='5' />
+<rect x='114.0' y='97.0' width='32.0' height='13.0' rx='5' fill='#4A4134' stroke='#B9A37F' stroke-width='2' />
+<g transform='rotate(-45 130 194)'>
+<ellipse cx='130.0' cy='194.0' rx='52' ry='70' fill='#6E5143' stroke='#E7EEF6' stroke-width='2' />
+<line x1='130.0' y1='158.0' x2='130.0' y2='228.0' stroke='#B9A37F' stroke-width='3.5' stroke-linecap='round' />
+<path d='M130,158 L94,144 M130,158 L166,144 M84,228 L176,228 M130,228 L130,260' fill='none' stroke='#B9A37F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M130,148 l-10,17 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M130,214 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='130.0' y='306.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='middle'>ROA</text>
+<circle cx='360.0' cy='194.0' r='88' fill='#1D2834' stroke='#B9A37F' stroke-width='5' />
+<rect x='344.0' y='97.0' width='32.0' height='13.0' rx='5' fill='#4A4134' stroke='#B9A37F' stroke-width='2' />
+<g transform='rotate(0 360 194)'>
+<ellipse cx='360.0' cy='194.0' rx='52' ry='70' fill='#6E5143' stroke='#E7EEF6' stroke-width='2' />
+<line x1='360.0' y1='158.0' x2='360.0' y2='228.0' stroke='#B9A37F' stroke-width='3.5' stroke-linecap='round' />
+<path d='M360,158 L324,144 M360,158 L396,144 M314,228 L406,228 M360,228 L360,260' fill='none' stroke='#B9A37F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M360,148 l-10,17 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M360,214 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='360.0' y='306.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='middle'>OA</text>
+<circle cx='590.0' cy='194.0' r='88' fill='#1D2834' stroke='#B9A37F' stroke-width='5' />
+<rect x='574.0' y='97.0' width='32.0' height='13.0' rx='5' fill='#4A4134' stroke='#B9A37F' stroke-width='2' />
+<g transform='rotate(45 590 194)'>
+<ellipse cx='590.0' cy='194.0' rx='52' ry='70' fill='#6E5143' stroke='#E7EEF6' stroke-width='2' />
+<line x1='590.0' y1='158.0' x2='590.0' y2='228.0' stroke='#B9A37F' stroke-width='3.5' stroke-linecap='round' />
+<path d='M590,158 L554,144 M590,158 L626,144 M544,228 L636,228 M590,228 L590,260' fill='none' stroke='#B9A37F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M590,148 l-10,17 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M590,214 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='590.0' y='306.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='middle'>LOA</text>
+<circle cx='130.0' cy='412.0' r='88' fill='#1D2834' stroke='#B9A37F' stroke-width='5' />
+<rect x='114.0' y='315.0' width='32.0' height='13.0' rx='5' fill='#4A4134' stroke='#B9A37F' stroke-width='2' />
+<g transform='rotate(-90 130 412)'>
+<ellipse cx='130.0' cy='412.0' rx='52' ry='70' fill='#6E5143' stroke='#E7EEF6' stroke-width='2' />
+<line x1='130.0' y1='376.0' x2='130.0' y2='446.0' stroke='#B9A37F' stroke-width='3.5' stroke-linecap='round' />
+<path d='M130,376 L94,362 M130,376 L166,362 M84,446 L176,446 M130,446 L130,478' fill='none' stroke='#B9A37F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M130,366 l-10,17 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M130,432 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='130.0' y='524.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='middle'>ROT</text>
+<path d='M290,378 l-10,18 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<text x='310.0' y='388.0' font-size='14.5' font-weight='700' fill='#E7EEF6' text-anchor='start'>Posterior</text>
+<text x='310.0' y='406.0' font-size='14.5' font-weight='700' fill='#E7EEF6' text-anchor='start'>fontanelle: 3 sutures</text>
+<path d='M290,428 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<text x='310.0' y='438.0' font-size='14.5' font-weight='700' fill='#E7EEF6' text-anchor='start'>Anterior</text>
+<text x='310.0' y='456.0' font-size='14.5' font-weight='700' fill='#E7EEF6' text-anchor='start'>fontanelle: 4 sutures</text>
+<circle cx='590.0' cy='412.0' r='88' fill='#1D2834' stroke='#B9A37F' stroke-width='5' />
+<rect x='574.0' y='315.0' width='32.0' height='13.0' rx='5' fill='#4A4134' stroke='#B9A37F' stroke-width='2' />
+<g transform='rotate(90 590 412)'>
+<ellipse cx='590.0' cy='412.0' rx='52' ry='70' fill='#6E5143' stroke='#E7EEF6' stroke-width='2' />
+<line x1='590.0' y1='376.0' x2='590.0' y2='446.0' stroke='#B9A37F' stroke-width='3.5' stroke-linecap='round' />
+<path d='M590,376 L554,362 M590,376 L626,362 M544,446 L636,446 M590,446 L590,478' fill='none' stroke='#B9A37F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M590,366 l-10,17 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M590,432 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='590.0' y='524.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='middle'>LOT</text>
+<circle cx='130.0' cy='630.0' r='88' fill='#1D2834' stroke='#B9A37F' stroke-width='5' />
+<rect x='114.0' y='533.0' width='32.0' height='13.0' rx='5' fill='#4A4134' stroke='#B9A37F' stroke-width='2' />
+<g transform='rotate(-135 130 630)'>
+<ellipse cx='130.0' cy='630.0' rx='52' ry='70' fill='#6E5143' stroke='#E7EEF6' stroke-width='2' />
+<line x1='130.0' y1='594.0' x2='130.0' y2='664.0' stroke='#B9A37F' stroke-width='3.5' stroke-linecap='round' />
+<path d='M130,594 L94,580 M130,594 L166,580 M84,664 L176,664 M130,664 L130,696' fill='none' stroke='#B9A37F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M130,584 l-10,17 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M130,650 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='130.0' y='742.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='middle'>ROP</text>
+<circle cx='360.0' cy='630.0' r='88' fill='#1D2834' stroke='#B9A37F' stroke-width='5' />
+<rect x='344.0' y='533.0' width='32.0' height='13.0' rx='5' fill='#4A4134' stroke='#B9A37F' stroke-width='2' />
+<g transform='rotate(180 360 630)'>
+<ellipse cx='360.0' cy='630.0' rx='52' ry='70' fill='#6E5143' stroke='#E7EEF6' stroke-width='2' />
+<line x1='360.0' y1='594.0' x2='360.0' y2='664.0' stroke='#B9A37F' stroke-width='3.5' stroke-linecap='round' />
+<path d='M360,594 L324,580 M360,594 L396,580 M314,664 L406,664 M360,664 L360,696' fill='none' stroke='#B9A37F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M360,584 l-10,17 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M360,650 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='360.0' y='742.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='middle'>OP</text>
+<circle cx='590.0' cy='630.0' r='88' fill='#1D2834' stroke='#B9A37F' stroke-width='5' />
+<rect x='574.0' y='533.0' width='32.0' height='13.0' rx='5' fill='#4A4134' stroke='#B9A37F' stroke-width='2' />
+<g transform='rotate(135 590 630)'>
+<ellipse cx='590.0' cy='630.0' rx='52' ry='70' fill='#6E5143' stroke='#E7EEF6' stroke-width='2' />
+<line x1='590.0' y1='594.0' x2='590.0' y2='664.0' stroke='#B9A37F' stroke-width='3.5' stroke-linecap='round' />
+<path d='M590,594 L554,580 M590,594 L626,580 M544,664 L636,664 M590,664 L590,696' fill='none' stroke='#B9A37F' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M590,584 l-10,17 l20,0 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M590,650 l12,14 l-12,14 l-12,-14 Z' fill='#2BB8AB' stroke='#E7EEF6' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='590.0' y='742.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='middle'>LOP</text>
+<rect x='24.0' y='752.0' width='672.0' height='67.9' rx='14' fill='#2A2213' stroke='#E9AD5C' stroke-width='1.5' />
+<text x='42.0' y='783.0' font-size='17' font-weight='600' fill='#E7EEF6' text-anchor='start'>Find the small triangle: that is where the occiput points.</text>
+<text x='42.0' y='805.4' font-size='17' font-weight='600' fill='#E7EEF6' text-anchor='start'>O = occiput, L/R = her side, A/T/P = front, side, back.</text></svg>

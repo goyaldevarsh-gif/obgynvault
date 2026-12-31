@@ -36,6 +36,42 @@ export const normalLabour: Partial<Topic> = {
   ],
   sections: [
     {
+      id: 'pelvis',
+      title: 'The Pelvis',
+      icon: 'classification',
+      body: [
+        {
+          heading: 'Pelvic types (Caldwell–Moloy)',
+          text: 'The back half decides the type; the front half only gives a tendency. Shape alone does not decide the mode of birth: progress in labour does.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 2, pp.33–34' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-pelvic-types.svg',
+            dark: 'fig-pelvic-types.dark.svg',
+            alt: 'Four pelvic inlets seen from above: gynecoid almost round, android heart-shaped, anthropoid long from front to back, platypelloid flat and wide',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 2, pp.33–34.' },
+          },
+        },
+        {
+          heading: 'Pelvic planes',
+          text: 'Obstetric conjugate = diagonal conjugate (measured on examination) minus 1.5–2 cm.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 2, pp.32–33' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Plane', 'Diameter', 'Normal'],
+            rows: [
+              ['Inlet', 'Obstetric conjugate', '10 cm or more'],
+              ['Inlet', 'Transverse', 'About 13 cm'],
+              ['Midpelvis', 'Interspinous (smallest)', '10 cm or more'],
+              ['Midpelvis', 'Front to back', '11.5 cm or more'],
+              ['Outlet', 'Pubic arch angle', '90–100°'],
+            ],
+          },
+        },
+      ],
+    },
+    {
       id: 'definition',
       title: 'Stages and Expected Duration',
       icon: 'definition',
@@ -128,6 +164,18 @@ export const normalLabour: Partial<Topic> = {
               ['6. External rotation', 'Head turns back to line up with the shoulders'],
               ['7. Expulsion', 'Anterior shoulder, then posterior shoulder, then the body'],
             ],
+          },
+        },
+        {
+          heading: 'Position of the head',
+          text: 'About two thirds of vertex presentations lie with the occiput on her left. If caput hides the sutures, confirm with a quick scan before any instrument.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 22, p.437' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-fetal-positions.svg',
+            dark: 'fig-fetal-positions.dark.svg',
+            alt: 'Eight views of the fetal head on vaginal examination: OA, LOA, LOT, LOP, OP, ROP, ROT and ROA, with the triangular posterior fontanelle pointing to the occiput',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 22, p.437.' },
           },
         },
       ],
