@@ -32,6 +32,16 @@ const at = (topic: string, section: string, what: string): UpdatePlace => ({ top
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    id: 'app-textbook-labour-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
+    title: 'Normal labour: pelvis types and head position',
+    body: 'Four pelvic shapes, pelvic diameters, and how to read the head position by the fontanelles. Not yet verified.',
+    where: 'Normal labour topic', to: '/topics/normal-labour',
+    places: [
+      at('normal-labour', 'pelvis', 'Figure: pelvic types. Table: diameters'),
+      at('normal-labour', 'progress', 'Figure: position of the fetal head'),
+    ],
+  },
+  {
     id: 'app-textbook-rh-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
     title: 'Rh isoimmunisation: how it develops, and other antibodies',
     body: 'A drawing of how Rh disease starts and where anti-D works, and which other red cell antibodies need referral. Not yet verified.',

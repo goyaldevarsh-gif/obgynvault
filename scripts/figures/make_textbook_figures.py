@@ -789,6 +789,60 @@ def fig_rh(c):
     s.footer(654, ['Anti-D works between steps 1 and 2, before she makes her own', 'antibody. Once she is sensitised it does not help.'], tone='teal')
     return s
 
+# ------------------------------------------------ Pelvic types (Obs Ch 2)
+def fig_pelvis(c):
+    s = Svg(W, 790, c)
+    s.title('Four pelvic inlet shapes', 'Seen from above. Sacrum at the top, pubis at the bottom.')
+    data = [('Gynecoid', 'Almost round. About half of women.', 'teal', lambda a: (112 * math.cos(a), 92 * math.sin(a)), 4),
+            ('Android', 'Heart-shaped, narrow in front.', 'red', None, -26),
+            ('Anthropoid', 'Long front to back.', 'amber', lambda a: (78 * math.cos(a), 104 * math.sin(a)), 0),
+            ('Platypelloid', 'Flat and wide.', 'amber', lambda a: (126 * math.cos(a), 62 * math.sin(a)), 0)]
+    for i, (n, t, tone, f, wy) in enumerate(data):
+        x, y = 20 + (i % 2) * 344, 100 + (i // 2) * 310
+        card(s, x, y, 336, 298, None)
+        X, Y = x + 168, y + 168
+        if f:
+            P = [f(k * math.pi / 40) for k in range(80)]
+            P = [(X + a, Y + b + (24 * math.exp(-(a / 26) ** 2) if b < 0 else 0)) for a, b in P]
+            half = f(0)[0]
+            s.path(d_of(P, True), fill='fluid', stroke='bone_line', sw=13)
+        else:
+            half = 106
+            s.path(f'M{X},{Y-52} C{X+30},{Y-92} {X+112},{Y-82} {X+108},{Y-26} C{X+102},{Y+30} {X+34},{Y+66} {X},{Y+92} C{X-34},{Y+66} {X-102},{Y+30} {X-108},{Y-26} C{X-112},{Y-82} {X-30},{Y-92} {X},{Y-52} Z', fill='fluid', stroke='bone_line', sw=13)
+        s.line(X - half, Y + wy, X + half, Y + wy, stroke=tone, sw=3.5, dash='8 6')
+        s.text(X, Y + wy - 10, 'back', size=15, weight=700, fill='muted', anchor='middle')
+        s.text(X, Y + wy + 24, 'front', size=15, weight=700, fill='muted', anchor='middle')
+        s.text(x + 20, y + 32, n, size=19, weight=800, fill=f'{tone}_ink')
+        s.text(x + 20, y + 54, t, size=16, weight=600, fill='muted')
+    s.footer(726, ['Dashed line: the widest side-to-side diameter. Many pelves are mixed.'])
+    return s
+
+# ------------------------------------------------ Fetal positions (Obs Ch 22)
+def fig_positions(c):
+    s = Svg(W, 830, c)
+    s.title('Which way is the head facing?', 'What your finger feels. Symphysis at the top, her left on your right.')
+    G = [('ROA', 0, 0, -45), ('OA', 1, 0, 0), ('LOA', 2, 0, 45), ('ROT', 0, 1, -90), (None, 1, 1, 0), ('LOT', 2, 1, 90), ('ROP', 0, 2, -135), ('OP', 1, 2, 180), ('LOP', 2, 2, 135)]
+    for n, cx, cy, a in G:
+        X, Y = 130 + cx * 230, 194 + cy * 218
+        if not n:
+            s.path(f'M{X-70},{Y-34} l-10,18 l20,0 Z', fill='amber', stroke='ink', sw=2)
+            s.lines(X - 50, Y - 24, ['Posterior', 'fontanelle: 3 sutures'], size=14.5, lh=18, weight=700)
+            s.path(f'M{X-70},{Y+16} l12,14 l-12,14 l-12,-14 Z', fill='teal', stroke='ink', sw=2)
+            s.lines(X - 50, Y + 26, ['Anterior', 'fontanelle: 4 sutures'], size=14.5, lh=18, weight=700)
+            continue
+        s.circle(X, Y, 88, fill='panel', stroke='bone_line', sw=5)
+        s.rect(X - 16, Y - 97, 32, 13, fill='bone', stroke='bone_line', sw=2, rx=5)
+        s.add(f"<g transform='rotate({a} {X} {Y})'>")
+        ellipse(s, X, Y, 52, 70, fill='decidua', stroke='ink', sw=2)
+        s.line(X, Y - 36, X, Y + 34, stroke='bone_line', sw=3.5)
+        s.path(f'M{X},{Y-36} L{X-36},{Y-50} M{X},{Y-36} L{X+36},{Y-50} M{X-46},{Y+34} L{X+46},{Y+34} M{X},{Y+34} L{X},{Y+66}', stroke='bone_line', sw=3)
+        s.path(f'M{X},{Y-46} l-10,17 l20,0 Z', fill='amber', stroke='ink', sw=1.8)
+        s.path(f'M{X},{Y+20} l12,14 l-12,14 l-12,-14 Z', fill='teal', stroke='ink', sw=1.8)
+        s.add('</g>')
+        s.text(X, Y + 112, n, size=18, weight=800, anchor='middle')
+    s.footer(752, ['Find the small triangle: that is where the occiput points.', 'O = occiput, L/R = her side, A/T/P = front, side, back.'])
+    return s
+
 
 FIGS = {
     'fig-labour-station': fig_station, 'fig-head-diameters': fig_diameters, 'fig-spiral-arteries': fig_spiral,
@@ -800,6 +854,8 @@ FIGS = {
     'fig-newborn-scalp': fig_scalp, 'fig-forceps-check': fig_forceps,
     'fig-brachial-plexus': fig_plexus,
     'fig-rh-disease': fig_rh,
+    'fig-pelvic-types': fig_pelvis,
+    'fig-fetal-positions': fig_positions,
 }
 
 if __name__ == '__main__':

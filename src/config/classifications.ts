@@ -36,6 +36,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'Caesarean scar pregnancy types', hint: 'On the scar vs in the niche', topic: 'ectopic-pregnancy', section: 'special-sites', heading: 'Caesarean scar pregnancy types', group: 'Pregnancy', terms: 'csp cesarean' },
   { name: 'Complete vs partial mole', hint: 'Genetics, p57, GTN risk', topic: 'gestational-trophoblastic-disease', section: 'types', group: 'Pregnancy', terms: 'hydatidiform gtd' },
   // Labour & birth
+  { name: 'Pelvic types (Caldwell–Moloy)', hint: 'Four inlet shapes', topic: 'normal-labour', section: 'pelvis', heading: 'Pelvic types (Caldwell–Moloy)', group: 'Labour & birth', terms: 'gynecoid gynaecoid android anthropoid platypelloid pelvis' },
   { name: 'Bishop score', hint: 'Is the cervix favourable', topic: 'induction-of-labour', section: 'assessment', heading: 'Bishop score', group: 'Labour & birth', terms: 'cervix induction' },
   { name: 'Flamm score', hint: 'Chance of VBAC on admission', topic: 'vbac', section: 'counselling', heading: 'Flamm score', group: 'Labour & birth', terms: 'tolac' },
   { name: 'Types of breech', hint: 'Frank, complete, footling', topic: 'breech-ecv', section: 'types', group: 'Labour & birth' },
