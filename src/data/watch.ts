@@ -457,6 +457,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const FEED: FeedItem[] = [
+  { id: 'app-classifications-menu-2026-12-31', date: '2026-12-31', kind: 'app', title: 'Classifications now in the Menu', body: 'Classifications has its own place in the Menu, sorted into obstetrics and gynaecology, with search and the source shown for each.', to: '/classifications' },
   { id: 'app-textbook-gyn-2026-12-31', date: '2026-12-31', kind: 'topic', title: 'Textbook figures and tables: gynaecology', body: 'New drawings and tables in 11 topics: cervical cancer stages, prolapse support levels, endometriosis sites, PCOS loop, cycle and tests, tumour markers and more. From Williams and Speroff, redrawn for ObGynVault. Not yet verified.', to: '/topics/cervical-vulval-cancer' },
   { id: 'app-textbook-obs-2026-12-31', date: '2026-12-31', kind: 'topic', title: 'Textbook figures and tables: obstetrics', body: 'New drawings and tables in 17 topics: station, head diameters, cerclage, vessel ligation, cord gases, normal blood results and more. From Williams, redrawn for ObGynVault. Not yet verified.', to: '/topics/normal-labour' },
   { id: 'app-photos-2026-12-25', date: '2026-12-25', kind: 'topic', title: 'Real photos and scans added', body: 'Slides, scans and drawings in 11 topics, each with its source and licence: clue cells, complete mole, vasa praevia, breech types and more. Not yet verified.', to: '/topics/pid-vaginal-discharge' },

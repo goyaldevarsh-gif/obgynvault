@@ -78,7 +78,7 @@ export function PageHeader({
           <ArrowLeft className="size-5" />
         </button>
       )}
-      <h1 className={`min-w-0 flex-1 line-clamp-2 font-bold leading-tight text-navy ${title.length > 26 ? 'text-base' : 'text-lg'}`}>{title}</h1>
+      <h1 className={`min-w-0 flex-1 line-clamp-2 font-bold leading-tight text-navy ${title.length > 26 ? 'text-base' : 'text-lg max-[359px]:text-base'}`}>{title}</h1>
       {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
       {location.pathname !== '/search' && (
         <Link to="/search" state={{ focus: true }} aria-label="Search" className="grid size-10 shrink-0 place-items-center rounded-full text-navy hover:bg-surface">

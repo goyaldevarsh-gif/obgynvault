@@ -1,8 +1,9 @@
-import { getTopic } from '@/data';
+import { getGuideline, getSource, getTopic } from '@/data';
+import type { SourceId } from '@/types/content';
 
 /**
  * Every classification, staging system and grading table in the app, and where it sits.
- * Drives Tools > Classifications and the Classifications button on topic pages. No clinical text lives here.
+ * Drives the Classifications screen (☰ menu) and the Classifications button on topic pages. No clinical text lives here.
  */
 export interface ClassificationInfo {
   name: string;
@@ -84,7 +85,35 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'STRAW+10 stages', hint: 'Menopause transition', topic: 'menopause', section: 'diagnosis', heading: 'STRAW+10 stages', group: 'Fertility & hormones', terms: 'perimenopause' },
 ];
 
-export const CLASS_GROUPS = ['Pregnancy', 'Labour & birth', 'Fetus & twins', 'Gynaecology', 'Cancer & pre-cancer', 'Fertility & hormones'] as const;
+export type ClassGroup = ClassificationInfo['group'];
+
+/** The two halves of the Classifications screen. Sorted by group, not by topic, so ectopic sites sit with pregnancy. */
+export const CLASS_SPECIALTIES: Array<{ label: string; groups: Array<{ key: ClassGroup; label: string }> }> = [
+  {
+    label: 'Obstetrics',
+    groups: [
+      { key: 'Pregnancy', label: 'Pregnancy' },
+      { key: 'Labour & birth', label: 'Labour & birth' },
+      { key: 'Fetus & twins', label: 'Fetus & twins' },
+    ],
+  },
+  {
+    label: 'Gynaecology',
+    groups: [
+      { key: 'Gynaecology', label: 'General gynaecology' },
+      { key: 'Cancer & pre-cancer', label: 'Cancer & pre\u2011cancer' },
+      { key: 'Fertility & hormones', label: 'Fertility & hormones' },
+    ],
+  },
+];
+
+/** Who the table comes from: the bodies cited by its own paragraph (the first table of the section when no heading is given). */
+export const classificationSources = (c: ClassificationInfo): SourceId[] => {
+  const body = getTopic(c.topic)?.sections.find((s) => s.id === c.section)?.body ?? [];
+  const point = c.heading ? body.find((p) => p.heading === c.heading) : (body.find((p) => p.table) ?? body[0]);
+  const ids = (point?.refs ?? []).map((r) => getGuideline(r.guidelineId)?.sourceId).filter((x): x is SourceId => !!x);
+  return [...new Set(ids)].sort((a, b) => getSource(a).priority - getSource(b).priority);
+};
 
 export const classificationsForTopic = (slug: string) => CLASSIFICATIONS.filter((c) => c.topic === slug);
 
