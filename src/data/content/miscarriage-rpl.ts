@@ -41,7 +41,7 @@ export const miscarriageRpl: Partial<Topic> = {
       icon: 'definition',
       body: [
         {
-          text: 'Examine the cervix and scan: the os and the uterine contents give the type.',
+          text: 'Examine the cervix and scan: the os and the uterine contents give the type.', figure: { src: 'photo-retained-tissue.webp', alt: 'Transabdominal ultrasound of the uterus with colour flow inside thick tissue in the cavity', caption: 'Retained tissue: thick, echogenic material in the cavity with blood flow on Doppler.', credit: { text: 'Schonert et al., Cureus 2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11954578/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: 'msd-abortion-types', locator: 'Table' }, { guidelineId: 'statpearls-epl', locator: 'Evaluation' }],
           update: { date: '2026-12-25', guidelineId: 'msd-abortion-types' },
           table: {

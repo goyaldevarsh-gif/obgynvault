@@ -263,6 +263,8 @@ export const vteInPregnancy: Partial<Topic> = {
       title: 'Diagnosing DVT & PE',
       icon: 'diagnosis',
       body: [
+        { heading: 'Suspected DVT', text: 'Compression duplex ultrasound of the proximal veins. If negative but suspicion remains high, stop anticoagulation and repeat the scan on days 3 and 7. For suspected iliac vein thrombosis consider Doppler, MR venography or contrast venography.', figure: { src: 'photo-dvt-femoral.webp', alt: 'Groin ultrasound with an arrow on a femoral vein filled with grey clot', caption: 'DVT in a pregnant woman: clot fills the left common femoral vein (arrow), which does not compress. Cropped.', credit: { text: 'Serrano Reyes et al., Cureus 2025', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12284382/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: RB, locator: '4.1' }, { guidelineId: A, locator: 'Level A' }] },
+        { heading: 'Suspected PE', text: 'ECG and chest X-ray first. If there are leg symptoms or signs, do compression duplex; a positive scan confirms VTE. If not, do a V/Q scan or CTPA, choosing CTPA if the chest X-ray is abnormal.', figure: { src: 'photo-pe-ctpa.webp', alt: 'Axial CT pulmonary angiogram with an arrow on a clot across the pulmonary trunk bifurcation', caption: 'CT pulmonary angiogram in early pregnancy: saddle embolus at the bifurcation (arrow). Cropped.', credit: { text: 'Alharmoodi et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12976449/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: RB, locator: '4.2' }] },
         {
           heading: 'CTPA or V/Q scan?',
           text: 'Radiation trade-off to discuss with the woman:',
@@ -275,10 +277,8 @@ export const vteInPregnancy: Partial<Topic> = {
             ],
           },
         },
-        { heading: 'Suspected PE', text: 'ECG and chest X-ray first. If there are leg symptoms or signs, do compression duplex; a positive scan confirms VTE. If not, do a V/Q scan or CTPA, choosing CTPA if the chest X-ray is abnormal.', refs: [{ guidelineId: RB, locator: '4.2' }] },
         { text: 'D-dimer should not be used to investigate acute VTE in pregnancy, and pretest probability scores are not validated in pregnancy.', refs: [{ guidelineId: RB, locator: '4.3–4.4' }] },
         { heading: 'Key points', text: 'Start treatment-dose LMWH as soon as VTE is suspected, unless strongly contraindicated, and continue until objective testing excludes it. Take FBC, coagulation screen, U&E and LFTs first.', refs: [{ guidelineId: RB, locator: '5, 6.1' }] },
-        { heading: 'Suspected DVT', text: 'Compression duplex ultrasound of the proximal veins. If negative but suspicion remains high, stop anticoagulation and repeat the scan on days 3 and 7. For suspected iliac vein thrombosis consider Doppler, MR venography or contrast venography.', refs: [{ guidelineId: RB, locator: '4.1' }, { guidelineId: A, locator: 'Level A' }] },
       ],
     },
     {

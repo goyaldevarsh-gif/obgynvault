@@ -56,7 +56,7 @@ export const abnormalUterineBleeding: Partial<Topic> = {
       icon: 'classification',
       body: [
         {
-          text: 'Causes of AUB:',
+          text: 'Causes of AUB:', figure: { src: 'photo-endometrial-polyp.webp', alt: 'Transvaginal ultrasound of a rounded mass in the uterine cavity, with colour flow running into it', caption: 'Endometrial polyp on transvaginal scan, with colour Doppler on the right.', credit: { text: 'Abdeen et al., Curr Med Imaging 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13728977/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: F, locator: 'Table 2, p.10' }, { guidelineId: A }],
           table: {
             columns: ['Code', 'Cause', 'Notes'],

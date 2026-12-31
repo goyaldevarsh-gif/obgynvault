@@ -166,7 +166,7 @@ export const antenatalCare: Partial<Topic> = {
         },
         {
           heading: '11–14-week scan (ISUOG): NT and nasal bone',
-          text: 'Do the scan at 11+0–14+0 weeks and date the pregnancy by the best-quality CRL between 45 and 84 mm. NT measurement is part of the screening protocol and should be done only by trained staff: fetus in a neutral position, image magnified so calipers move in 0.1 mm steps, cross calipers on the echogenic margins, three measurements with the largest used for risk. NT cut-offs and follow-up follow local protocol.',
+          text: 'Do the scan at 11+0–14+0 weeks and date the pregnancy by the best-quality CRL between 45 and 84 mm. NT measurement is part of the screening protocol and should be done only by trained staff: fetus in a neutral position, image magnified so calipers move in 0.1 mm steps, cross calipers on the echogenic margins, three measurements with the largest used for risk. NT cut-offs and follow-up follow local protocol.', figure: { src: 'photo-crl-nt.webp', alt: 'Two first-trimester ultrasound views: the whole fetus measured head to rump, and the neck in profile', caption: 'A: crown-rump length. B: nuchal translucency. Cropped.', credit: { text: 'Korniluk et al., J Clin Med 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13565941/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: IS, locator: 'General considerations; Crown–rump length; Nuchal translucency' }],
           update: { date: '2026-12-18', guidelineId: IS },
         },

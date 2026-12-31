@@ -165,18 +165,8 @@ export const vbac: Partial<Topic> = {
       id: 'rupture',
       title: 'Uterine Rupture: Recognise & Act',
       icon: 'emergency',
-      lead: {
-        title: 'Think rupture',
-        refs: [{ guidelineId: F }, { guidelineId: R, locator: '8.1' }, { guidelineId: FG, locator: 'Rec 29' }, { guidelineId: F, locator: 'GPP' }, { guidelineId: FG, locator: '§7.2' }, { guidelineId: 'nice-ng207', locator: '1.7.7' }],
-        tiles: [
-          { value: '75–80%', label: 'have an abnormal CTG, usually a prolonged deceleration' },
-          { value: 'Pain', label: 'Constant, or new scar tenderness' },
-          { value: 'Under 10%', label: 'show the classic triad' },
-          { value: 'Category 1', label: 'Immediate caesarean' },
-        ],
-      },
       body: [
-        { text: 'An abnormal CTG, usually a prolonged deceleration, is the most consistent finding (75–80% of cases).', refs: [{ guidelineId: F }, { guidelineId: R, locator: '8.1' }, { guidelineId: FG, locator: 'Rec 29' }] },
+        { text: 'An abnormal CTG, usually a prolonged deceleration, is the most consistent finding (75–80% of cases).', figure: { src: 'photo-scar-rupture.webp', alt: 'Operative photo of the uterus with labels on the fundus and the site of rupture', caption: 'Ruptured caesarean scar at laparotomy, found after a VBAC. Cropped.', credit: { text: 'Olagundoye et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12917422/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: F }, { guidelineId: R, locator: '8.1' }, { guidelineId: FG, locator: 'Rec 29' }] },
         { text: 'Other signs: severe abdominal pain persisting between contractions, acute scar tenderness, maternal tachycardia, hypotension or shock, vaginal bleeding, haematuria, cessation of contractions, loss of station. The classic triad appears in under 10%; dehiscence may be silent in up to 48%.', refs: [{ guidelineId: F, locator: 'GPP' }, { guidelineId: R, locator: '8.1' }, { guidelineId: FG, locator: '§7.2' }] },
         { text: 'Suspected rupture is an emergency: immediate category 1 caesarean (NICE NG207), with senior obstetric, anaesthetic and neonatal teams.', refs: [{ guidelineId: 'nice-ng207', locator: '1.7.7' }, { guidelineId: F }] },
       ],

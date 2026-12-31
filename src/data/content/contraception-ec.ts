@@ -81,7 +81,7 @@ export const contraceptionEc: Partial<Topic> = {
         { heading: 'Chhaya in breastfeeding', text: 'Safe for breastfeeding women: no effect on the quantity or quality of milk. Expected effects are delayed, prolonged or, over time, scanty periods; these are not harmful and reverse on stopping.', refs: [{ guidelineId: CB }] },
         {
           heading: 'How well each method works',
-          text: 'US figures: pregnancies per 100 women in the first year. Numbers vary slightly between sources.',
+          text: 'US figures: pregnancies per 100 women in the first year. Numbers vary slightly between sources.', figure: { src: 'photo-implant-xray.webp', alt: 'X-ray of a shoulder and upper arm with an arrow on a thin rod in the soft tissue', caption: 'Contraceptive implant (arrow) on X-ray. This one had moved up from where it was put in.', credit: { text: 'Wali & BinBakr, Cureus 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11441831/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 38-2, p.696' }],
           update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
           table: {

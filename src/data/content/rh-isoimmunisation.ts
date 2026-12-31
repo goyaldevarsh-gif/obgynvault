@@ -55,7 +55,7 @@ export const rhIsoimmunisation: Partial<Topic> = {
       },
       body: [
         { text: 'Without prophylaxis, about 16% of RhD-negative women became sensitised after two RhD-positive deliveries; postpartum anti-D reduced this to about 2%.', refs: [{ guidelineId: B, locator: 'BSH 2014 page' }] },
-        { text: 'Anti-D, anti-K (Kell) and anti-c are the antibodies most likely to cause significant HDFN.', refs: [{ guidelineId: BR, locator: 'Summary' }] },
+        { text: 'Anti-D, anti-K (Kell) and anti-c are the antibodies most likely to cause significant HDFN.', figure: { src: 'photo-hydrops.webp', alt: 'Cross-section of a fetal chest on ultrasound with fluid around the lungs and thick skin', caption: 'What hydrops looks like: pleural effusion (asterisks) and skin oedema (arrows). This fetus had a chromosomal cause, not Rh disease.', credit: { text: 'Sugai et al., Cureus 2024', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11254385/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: BR, locator: 'Summary' }] },
         { text: 'Fetomaternal haemorrhage is usually under 4 mL in the first trimester and under 10 mL at delivery.', refs: [{ guidelineId: F, locator: 'FMH' }] },
         {
           heading: 'How it develops',
@@ -213,6 +213,7 @@ export const rhIsoimmunisation: Partial<Topic> = {
       title: 'The Sensitised Woman',
       icon: 'fetus',
       body: [
+        { text: 'Middle cerebral artery peak systolic velocity Doppler, in a centre with trained staff, is the standard non-invasive test for fetal anaemia.', figure: { src: 'photo-mca-psv.webp', alt: 'Fetal middle cerebral artery Doppler with tall systolic peaks', caption: 'Raised MCA peak systolic velocity, 76.6 cm/s (1.69 MoM), in Rh disease: severe fetal anaemia.', credit: { text: 'Haroon et al., Qatar Med J 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13613763/', licence: 'CC BY 4.0' } }, refs: [{ guidelineId: AM, locator: 'Level A' }] },
         {
           heading: 'Typical fetal medicine protocol (US MFM unit; follow your own FMU)',
           text: 'Working thresholds used by fetal medicine units (US hospital MFM protocol built on ACOG PB 192):',
@@ -230,7 +231,6 @@ export const rhIsoimmunisation: Partial<Topic> = {
         { heading: 'Key points', text: 'Do not give anti-D to a woman who already has immune anti-D. Distinguish immune from passive anti-D (from recent prophylaxis) with laboratory advice.', refs: [{ guidelineId: I, locator: 'p.7' }, { guidelineId: AM, locator: 'Level A' }, { guidelineId: BR, locator: '6.1.1' }] },
         { text: 'Refer to specialist obstetric or fetal medicine care. BSH 2025: refer immune anti-K at first detection whatever the titre, and offer paternal and fetal genotyping.', refs: [{ guidelineId: F, locator: 'Sensitised women' }, { guidelineId: BR, locator: 'Fig. 1' }] },
         { text: 'ACOG: determine the father\'s red cell antigen status as part of initial management. Antibody titres are not appropriate for monitoring Kell sensitisation, and serial titres are not useful after a previously affected fetus or baby.', refs: [{ guidelineId: AM, locator: 'Level A' }] },
-        { text: 'Middle cerebral artery peak systolic velocity Doppler, in a centre with trained staff, is the standard non-invasive test for fetal anaemia.', refs: [{ guidelineId: AM, locator: 'Level A' }] },
         { text: 'BSH 2025: offer paternal and fetal genotyping for any clinically significant antibody (cell-free fetal DNA for RHD, RHCE and KEL; timing depends on the method and gestation, so ask the laboratory). Anti-K titre thresholds are uncertain (≥32 versus ≥4 are both used), which is why anti-K is referred at any titre.', refs: [{ guidelineId: BR, locator: '4.6, 6.2 (via Lifeblood summary)' }] },
       ],
     },
