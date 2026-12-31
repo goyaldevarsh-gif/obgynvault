@@ -147,10 +147,12 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'assisted-vaginal-birth': {
       guidelineId: 'nhs-borders-abp',
       kind: 'addition',
-      note: 'Added: figure of ventouse flexion point.',
-      detected: '2026-12-25',
+      note: 'Added: figure of ventouse flexion point. Also added 31 Dec from a standard textbook: figure: forceps parts and correct application; figure: newborn scalp swellings by layer.',
+      detected: '2026-12-31',
       changes: [
         'Figure: ventouse flexion point',
+        'Figure: forceps parts and correct application',
+        'Figure: newborn scalp swellings by layer',
       ],
     },
     'breech-ecv': {

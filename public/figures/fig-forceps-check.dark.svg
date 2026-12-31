@@ -1,0 +1,52 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 800' width='720' height='800' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='800' fill='#16212D'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#E7EEF6' text-anchor='start'>Forceps: parts and a correct application</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#A7B6C6' text-anchor='start'>Occiput anterior. Check all three before you pull.</text>
+<path d='M60,172 C130,132 190,196 262,206 L500,214 C560,218 600,214 640,206' fill='none' stroke='#E7EEF6' stroke-width='16' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M60,172 C130,132 190,196 262,206 L500,214 C560,218 600,214 640,206' fill='none' stroke='#3D4D5E' stroke-width='10' stroke-linejoin='round' stroke-linecap='round' />
+<rect x='404.0' y='200.0' width='30.0' height='30.0' rx='5' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='2' />
+<path d='M62,150 C120,112 176,168 236,180' fill='none' stroke='#2BB8AB' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' stroke-dasharray='6 5'/>
+<text x='130.0' y='256.0' font-size='17' font-weight='800' fill='#E7EEF6' text-anchor='middle'>Blade</text>
+<text x='324.0' y='256.0' font-size='17' font-weight='800' fill='#E7EEF6' text-anchor='middle'>Shank</text>
+<text x='419.0' y='256.0' font-size='17' font-weight='800' fill='#E7EEF6' text-anchor='middle'>Lock</text>
+<text x='570.0' y='256.0' font-size='17' font-weight='800' fill='#E7EEF6' text-anchor='middle'>Handle</text>
+<text x='250.0' y='136.0' font-size='16' font-weight='700' fill='#6FD6CB' text-anchor='start'>Pelvic curve: follows the birth canal</text>
+<text x='28.0' y='286.0' font-size='16' font-weight='600' fill='#A7B6C6' text-anchor='start'>Seen from above, each blade also has a cephalic curve that hugs the head.</text>
+<ellipse cx='224.0' cy='478.0' rx='128' ry='156' fill='#6E5143' stroke='#E7EEF6' stroke-width='2.5' />
+<line x1='224.0' y1='416.0' x2='224.0' y2='630.0' stroke='#B9A37F' stroke-width='4' stroke-linecap='round' />
+<path d='M224,416 L128,376 M224,416 L320,376' fill='none' stroke='#B9A37F' stroke-width='4' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M224,405 L213,425 L235,425 Z' fill='#E9AD5C' stroke='#E7EEF6' stroke-width='2' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M74,660 C72,568 78,458 112,374' fill='none' stroke='#E7EEF6' stroke-width='20' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M74,660 C72,568 78,458 112,374' fill='none' stroke='#3D4D5E' stroke-width='13' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M374,660 C376,568 370,458 336,374' fill='none' stroke='#E7EEF6' stroke-width='20' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M374,660 C376,568 370,458 336,374' fill='none' stroke='#3D4D5E' stroke-width='13' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='230.0' y1='528.0' x2='350.0' y2='528.0' stroke='#2BB8AB' stroke-width='2.5' stroke-linecap='round' />
+<path d='M341.0,532.3 L350.0,528.0 L341.0,523.7' fill='none' stroke='#2BB8AB' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M239.0,523.7 L230.0,528.0 L239.0,532.3' fill='none' stroke='#2BB8AB' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<line x1='218.0' y1='528.0' x2='98.0' y2='528.0' stroke='#2BB8AB' stroke-width='2.5' stroke-linecap='round' />
+<path d='M107.0,523.7 L98.0,528.0 L107.0,532.3' fill='none' stroke='#2BB8AB' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<path d='M209.0,532.3 L218.0,528.0 L209.0,523.7' fill='none' stroke='#2BB8AB' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round' />
+<text x='224.0' y='316.0' font-size='15' font-weight='700' fill='#A7B6C6' text-anchor='middle'>Symphysis side</text>
+<circle cx='284.0' cy='560.0' r='15' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='284.0' y='566.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>1</text>
+<circle cx='158.0' cy='358.0' r='15' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='158.0' y='364.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>2</text>
+<circle cx='248.0' cy='388.0' r='15' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='248.0' y='394.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>3</text>
+<circle cx='424.0' cy='354.0' r='17' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='424.0' y='360.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>1</text>
+<text x='452.0' y='352.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Sagittal suture</text>
+<text x='452.0' y='376.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>in the midline, the same</text>
+<text x='452.0' y='397.1' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>distance from both blades</text>
+<circle cx='424.0' cy='446.0' r='17' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='424.0' y='452.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>2</text>
+<text x='452.0' y='444.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Lambdoid sutures</text>
+<text x='452.0' y='468.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>the same distance from the</text>
+<text x='452.0' y='489.1' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>blade on each side</text>
+<circle cx='424.0' cy='538.0' r='17' fill='#132E2C' stroke='#2BB8AB' stroke-width='3' />
+<text x='424.0' y='544.5' font-size='19' font-weight='800' fill='#E7EEF6' text-anchor='middle'>3</text>
+<text x='452.0' y='536.0' font-size='18' font-weight='800' fill='#E7EEF6' text-anchor='start'>Posterior fontanelle</text>
+<text x='452.0' y='560.0' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>midway between the blades,</text>
+<text x='452.0' y='581.1' font-size='16' font-weight='500' fill='#A7B6C6' text-anchor='start'>towards the symphysis</text>
+<rect x='24.0' y='690.0' width='672.0' height='90.9' rx='14' fill='#2A2213' stroke='#E9AD5C' stroke-width='1.5' />
+<text x='42.0' y='721.0' font-size='17' font-weight='600' fill='#E7EEF6' text-anchor='start'>Not symmetrical, or will not lock? Take the blades off and re-examine</text>
+<text x='42.0' y='743.4' font-size='17' font-weight='600' fill='#E7EEF6' text-anchor='start'>the head. Never force them. A blade over the brow and one over the</text>
+<text x='42.0' y='765.9' font-size='17' font-weight='600' fill='#E7EEF6' text-anchor='start'>occiput will slip.</text></svg>
