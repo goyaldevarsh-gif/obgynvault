@@ -50,7 +50,7 @@ export const perinealTearsOasis: Partial<Topic> = {
             ],
           },
         },
-        { heading: 'Classification', text: '1st skin and/or vaginal mucosa; 2nd perineal muscles; 3a under 50% of EAS; 3b over 50% of EAS; 3c EAS and IAS; 4th sphincter complex and anorectal mucosa. If in doubt, grade higher.', refs: [{ guidelineId: R, locator: '§4.1' }, { guidelineId: F, locator: 'p.4, Table 1' }], figure: { src: 'fig-perineal-tears.svg', alt: 'Schematic of perineal tear degrees from 1st degree to 4th degree, showing skin, perineal muscles, external and internal anal sphincter and anorectal mucosa', caption: 'Depth of the tear through each layer. Schematic, not to scale.' } },
+        { heading: 'Classification', text: '1st skin and/or vaginal mucosa; 2nd perineal muscles; 3a under 50% of EAS; 3b over 50% of EAS; 3c EAS and IAS; 4th sphincter complex and anorectal mucosa. If in doubt, grade higher.', refs: [{ guidelineId: R, locator: '§4.1' }, { guidelineId: F, locator: 'p.4, Table 1' }], figure: { src: 'art-oasi-grades.webp', alt: 'Cross-section of the anal sphincter showing how deep 3a, 3b, 3c and fourth-degree tears go', caption: 'How deep each sphincter tear goes. EAS = external, IAS = internal anal sphincter.', credit: { text: 'Pagkaki et al., Diagnostics 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13206232/', licence: 'CC BY 4.0' } } },
       ],
     },
     {
@@ -63,19 +63,12 @@ export const perinealTearsOasis: Partial<Topic> = {
         { heading: 'Episiotomy indications', text: 'Not routine in spontaneous birth. Indications: operative vaginal birth, suspected fetal compromise, high risk of severe tear, soft-tissue dystocia, female genital mutilation (FOGSI). OASI bundle: always with forceps; with vacuum in first births; may be omitted in multiparae.', refs: [{ guidelineId: N, locator: '1.9.16, 1.9.22' }, { guidelineId: W, locator: 'Rec 39' }, { guidelineId: F, locator: 'pp.4–5 (Level A–B)' }, { guidelineId: B, locator: 'p.3' }] },
         { heading: 'Technique', text: 'Mediolateral from the fourchette, usually to the right: 60° from the midline when the perineum is distended (RCOG, OASI bundle); NICE 45–60° to the vertical. Give effective analgesia first except in an emergency.', refs: [{ guidelineId: R, locator: '§5.2' }, { guidelineId: N, locator: '1.9.21, 1.9.23' }, { guidelineId: B, locator: 'p.3' }] },
         { heading: 'OASI Care Bundle', text: 'Antenatal information at 32–36 weeks; manual perineal protection at all singleton vaginal births unless declined; mediolateral episiotomy at 60° when indicated; systematic examination including PR after every vaginal birth. In a UK multicentre study OASI fell from 3.3% to 3.0% (aOR 0.80) with no change in caesarean rate.', refs: [{ guidelineId: B, locator: 'pp.1–4' }] },
-        { heading: 'Episiotomy angle', text: 'Mediolateral from the fourchette, usually to the right, 60° from the midline at crowning (NICE 45–60°).', refs: [{ guidelineId: R, locator: '§5.2' }, { guidelineId: N, locator: '1.9.21, 1.9.23' }, { guidelineId: B, locator: 'p.3' }], figure: { src: 'fig-episiotomy-angle.svg', alt: 'Schematic of a mediolateral episiotomy cut from the fourchette to the woman\'s right at 60 degrees from the midline', caption: 'Schematic, not to scale.' } },
+        { heading: 'Episiotomy angle', text: 'Mediolateral from the fourchette, usually to the right, 60° from the midline at crowning (NICE 45–60°).', refs: [{ guidelineId: R, locator: '§5.2' }, { guidelineId: N, locator: '1.9.21, 1.9.23' }, { guidelineId: B, locator: 'p.3' }], figure: { src: 'art-episiotomy.webp', alt: 'Medical illustration: gloved fingers protect the baby\'s head while scissors cut from the fourchette, angled away from the anus', caption: 'Mediolateral cut, angled 45–60° from the midline.', credit: { text: 'Spinelli et al., J Clin Med 2021', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8347477/', licence: 'CC BY 4.0' } } },
         {
           heading: 'Midline or mediolateral',
           text: 'RCOG, NICE and FOGSI use mediolateral, because a midline cut runs straight towards the anal sphincter.',
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 2, pp.21–23; Table 27-2, p.551' }],
-          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
-          figure: {
-            src: 'fig-perineal-muscles.svg',
-            dark: 'fig-perineal-muscles.dark.svg',
-            alt: 'Perineal muscles from below, with a midline cut pointing at the anal sphincter and a mediolateral cut angled away from it',
-            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 2, pp.21–23.' },
-          },
-          table: {
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' }, table: {
             compact: true,
             columns: ['Feature', 'Midline', 'Mediolateral'],
             rows: [

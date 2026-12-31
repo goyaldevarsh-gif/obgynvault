@@ -42,12 +42,7 @@ export const endometriosis: Partial<Topic> = {
           text: 'Check these sites on examination, scan and laparoscopy. Stage predicts symptoms poorly: stage I can hurt a lot, stage IV very little.',
           refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 10, pp.283–285' }],
           update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
-          figure: {
-            src: 'fig-endometriosis-sites.svg',
-            dark: 'fig-endometriosis-sites.dark.svg',
-            alt: 'Front view of the uterus with common sites: ovary, pouch of Douglas, uterosacral ligaments, anterior pouch; and less common sites',
-            credit: { text: 'Drawn for ObGynVault. Facts from Williams Gynecology 2e, Ch 10, pp.283–286.' },
-          },
+          table: { columns: ['Often', 'Less often'], rows: [['Ovary', 'Rectovaginal septum'], ['Pouch of Douglas', 'Fallopian tube'], ['Uterosacral ligaments', 'Outer surface of the uterus'], ['Front pouch, by the bladder', 'Ureter, bowel, appendix, umbilicus']], compact: true }, figure: { src: 'art-endometriosis-sites.webp', alt: 'Medical illustration of the uterus, tubes, ovaries, broad ligament and bowel with endometriosis deposits', caption: 'Areas often involved.', credit: { text: 'Alimi et al., Cureus 2018. Artist: David Fisher', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6257623/', licence: 'CC BY 3.0' } },
         },
       ],
     },

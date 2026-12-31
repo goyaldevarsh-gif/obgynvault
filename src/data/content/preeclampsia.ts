@@ -60,14 +60,7 @@ export const preeclampsia: Partial<Topic> = {
           heading: 'Why it happens',
           text: 'Shallow trophoblast invasion leaves the spiral arteries narrow, so the placenta is poorly perfused. This is most typical of early-onset disease.',
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 40, p.732' }],
-          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
-          figure: {
-            src: 'fig-spiral-arteries.svg',
-            dark: 'fig-spiral-arteries.dark.svg',
-            alt: 'Two panels. Normal pregnancy: wide funnel-shaped spiral artery lined by trophoblast into the myometrium. Preeclampsia: narrow coiled artery with trophoblast only near the surface',
-            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 40, p.732.' },
-          },
-        },
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' } },
       ],
     },
     {

@@ -208,7 +208,7 @@ export const ectopicPregnancy: Partial<Topic> = {
         {
           text: 'FOGSI management by site (refer to a tertiary centre):',
           update: { date: '2026-12-25', guidelineId: F },
-          figure: { src: 'fig-ectopic-sites.svg', dark: 'fig-ectopic-sites.dark.svg', alt: 'Front view of the uterus, tubes and ovaries marking six ectopic sites: ampullary tube, interstitial, caesarean scar, cervical, ovarian and abdominal, with the management for each', caption: 'Schematic. Tubal management follows the medical and surgical criteria in this topic.', credit: { text: 'the guidelines cited below; drawn for ObGynVault' } },
+          figure: { src: 'photo-tubal-ectopic.webp', alt: 'Laparoscopic view of a swollen, congested right fallopian tube, marked by an arrow', caption: 'Unruptured tubal ectopic at laparoscopy: swollen, congested right tube (arrow).', credit: { text: 'Shrivastava et al., Cureus 2026', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13356928/', licence: 'CC BY 4.0' } },
           refs: [{ guidelineId: F, locator: 'Special sites' }],
           table: {
             columns: ['Site', 'Diagnostic clue', 'Management'],

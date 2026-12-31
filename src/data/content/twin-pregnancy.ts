@@ -112,7 +112,7 @@ export const twinPregnancy: Partial<Topic> = {
           text: 'ISUOG still uses Quintero to stage TTTS.',
           refs: [{ guidelineId: 'isuog-twins-2025', locator: 'Table 1' }],
           update: { date: '2026-12-25', guidelineId: 'isuog-twins-2025' },
-          figure: { src: 'fig-ttts-quintero.svg', dark: 'fig-ttts-quintero.dark.svg', alt: 'Five diagrams of monochorionic twins showing Quintero stages I to V', caption: 'Schematic, not to scale.', credit: { text: 'ISUOG 2025, Table 1; drawn for ObGynVault' } },
+          table: { columns: ['Stage', 'Finding'], rows: [['I', 'Donor pocket 2 cm or less, recipient pocket 8 cm or more'], ['II', 'Donor bladder not seen'], ['III', 'Critical Doppler in either twin: UA absent or reversed, DV reversed a-wave, or pulsatile umbilical vein'], ['IV', 'Hydrops in one or both'], ['V', 'Death of one or both']] },
         },
         {
           heading: 'Selective FGR types',

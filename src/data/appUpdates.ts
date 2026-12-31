@@ -32,6 +32,25 @@ const at = (topic: string, section: string, what: string): UpdatePlace => ({ top
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    id: 'app-real-images-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'improved',
+    title: 'Real clinical images in place of drawings',
+    body: 'Scans, operative photos and medical illustrations from open-access journals, each with its source. Not yet verified.',
+    where: 'In the topics below',
+    places: [
+      at('assisted-vaginal-birth', 'aftercare', 'Scalp swellings by layer'),
+      at('shoulder-dystocia', 'complications', 'Brachial plexus and MRI of torn roots'),
+      at('uterine-fibroids', 'classification', 'Fibroid types on MRI'),
+      at('postpartum-haemorrhage', 'mechanical-surgical', 'B-Lynch suture in place, with steps'),
+      at('antepartum-haemorrhage', 'abruption', 'Clot behind the placenta'),
+      at('antepartum-haemorrhage', 'praevia', 'Low-lying placenta on TVS'),
+      at('ectopic-pregnancy', 'special-sites', 'Tubal ectopic at laparoscopy'),
+      at('endometriosis', 'epidemiology', 'Where endometriosis is found'),
+      at('perineal-tears-oasis', 'prevention', 'Episiotomy angle'),
+      at('perineal-tears-oasis', 'stepwise', 'Sphincter tear grades'),
+      at('cervical-vulval-cancer', 'cx-staging', 'Cervical cancer stages on MRI'),
+    ],
+  },
+  {
     id: 'app-textbook-set2-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
     title: 'More textbook tables',
     body: 'New tables from Williams, in our own words. Tap one to open it. Not yet verified.',
@@ -70,10 +89,10 @@ export const APP_UPDATES: AppUpdate[] = [
   {
     id: 'app-textbook-rh-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
     title: 'Rh isoimmunisation: how it develops, and other antibodies',
-    body: 'A drawing of how Rh disease starts and where anti-D works, and which other red cell antibodies need referral. Not yet verified.',
+    body: 'How Rh disease starts and where anti-D works, and which other red cell antibodies need referral. Not yet verified.',
     where: 'Rh isoimmunisation topic', to: '/topics/rh-isoimmunisation',
     places: [
-      at('rh-isoimmunisation', 'definition', 'Figure: how Rh disease develops'),
+      at('rh-isoimmunisation', 'definition', 'How Rh disease develops'),
       at('rh-isoimmunisation', 'screening', 'Table: antibodies other than anti-D'),
     ],
   },
@@ -95,7 +114,7 @@ export const APP_UPDATES: AppUpdate[] = [
     body: 'Tell Erb from Klumpke palsy at a glance, and see how risk rises with birthweight. Not yet verified.',
     where: 'Shoulder dystocia topic', to: '/topics/shoulder-dystocia',
     places: [
-      at('shoulder-dystocia', 'complications', 'Figure: Erb and Klumpke palsy'),
+      at('shoulder-dystocia', 'complications', 'Table and image: Erb and Klumpke palsy'),
       at('shoulder-dystocia', 'risk', 'Table: risk by birthweight'),
     ],
   },
@@ -105,7 +124,7 @@ export const APP_UPDATES: AppUpdate[] = [
     body: 'Check that forceps are applied correctly, and recognise newborn scalp swellings by layer. Not yet verified.',
     where: 'Assisted vaginal birth topic', to: '/topics/assisted-vaginal-birth',
     places: [
-      at('assisted-vaginal-birth', 'procedure', 'Figure: is the forceps application correct?'),
+      at('assisted-vaginal-birth', 'procedure', 'Table: is the forceps application correct?'),
       at('assisted-vaginal-birth', 'aftercare', 'Figure: scalp swelling after birth'),
     ],
   },
@@ -116,13 +135,13 @@ export const APP_UPDATES: AppUpdate[] = [
     where: '17 obstetric topics',
     places: [
       at('normal-labour', 'progress', 'Figures: station and head diameters. Table: how the head moves'),
-      at('postpartum-haemorrhage', 'mechanical-surgical', 'Figure: uterine and internal iliac artery ligation'),
+      at('postpartum-haemorrhage', 'mechanical-surgical', 'Table: uterine and internal iliac artery ligation'),
       at('postpartum-haemorrhage', 'blood-products', 'Table: what one unit of each blood product gives'),
-      at('preeclampsia', 'definition', 'Figure: why it happens (spiral arteries)'),
+      at('preeclampsia', 'definition', 'Why it happens (spiral arteries)'),
       at('preeclampsia', 'hellp', 'Table: HELLP or something else?'),
       at('antepartum-haemorrhage', 'abruption', 'Figure: revealed or concealed abruption'),
-      at('preterm-labour', 'prevention', 'Figure: McDonald and Shirodkar cerclage'),
-      at('perineal-tears-oasis', 'prevention', 'Figure and table: midline or mediolateral episiotomy'),
+      at('preterm-labour', 'prevention', 'McDonald or Shirodkar cerclage'),
+      at('perineal-tears-oasis', 'prevention', 'Table: midline or mediolateral episiotomy'),
       at('fetal-monitoring-labour', 'adjuncts', 'Table: reading a cord blood gas'),
       at('antenatal-care', 'investigations', 'Table: normal blood results in pregnancy'),
       at('gestational-diabetes', 'pharmacotherapy', 'Figure: how long each insulin works'),
@@ -142,8 +161,8 @@ export const APP_UPDATES: AppUpdate[] = [
     body: 'New drawings, tables and notes in 11 topics, from Williams and Speroff, redrawn for ObGynVault. Not yet verified.',
     where: '11 gynaecology topics',
     places: [
-      at('cervical-vulval-cancer', 'cx-staging', 'Figure: cervical cancer stages. Table: types of hysterectomy'),
-      at('pelvic-organ-prolapse', 'assessment', 'Figure: DeLancey levels of support'),
+      at('cervical-vulval-cancer', 'cx-staging', 'MRI: cervical cancer stages. Table: types of hysterectomy'),
+      at('pelvic-organ-prolapse', 'assessment', 'Table: DeLancey levels of support'),
       at('endometriosis', 'epidemiology', 'Figure: where endometriosis is found'),
       at('pcos', 'epidemiology', 'Figure: insulin and androgen loop'),
       at('infertility-evaluation', 'ovulation', 'Figure: which test on which day'),

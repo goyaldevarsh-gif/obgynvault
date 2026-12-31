@@ -164,10 +164,10 @@ export const infertilityEvaluation: Partial<Topic> = {
         { text: 'Uterus: transvaginal ultrasound for fibroids, adenomyosis, polyps, Müllerian anomalies and hydrosalpinx (ICMR). Saline sonography or 3D scanning is better than 2D (WHO, ESHRE). Hysteroscopy only if a cavity problem is suspected (NICE); it is the definitive test and treatment (ASRM).', refs: [{ guidelineId: IF }, { guidelineId: W }, { guidelineId: E }, { guidelineId: N, locator: '1.18.16' }, { guidelineId: A }] },
         {
           heading: 'Uterine anomalies',
-          text: 'ASRM 2021 has nine groups: the uterine shapes below plus Müllerian agenesis, cervical agenesis, longitudinal and transverse vaginal septum, and complex anomalies.',
+          text: 'ASRM 2021 has nine groups: the shapes below plus Müllerian agenesis, cervical agenesis, longitudinal and transverse vaginal septum, and complex anomalies.',
           refs: [{ guidelineId: 'asrm-mac-2021', locator: 'Classification' }],
           update: { date: '2026-12-25', guidelineId: 'asrm-mac-2021' },
-          figure: { src: 'fig-mullerian-anomalies.svg', dark: 'fig-mullerian-anomalies.dark.svg', alt: 'Six uterine shapes: normal, arcuate, septate, bicornuate, unicornuate and didelphys, with the ASRM 2021 measurements', caption: 'Schematic, not to scale.', credit: { text: 'ASRM 2021; drawn for ObGynVault' } },
+          table: { columns: ['Type', 'Look for'], rows: [['Arcuate', 'Dip 1 cm or less: normal variant'], ['Septate', 'Flat outer fundus; dip over 1 cm, angle under 90°'], ['Bicornuate', 'Outer cleft over 1 cm'], ['Unicornuate', 'One horn, with or without a rudimentary horn'], ['Didelphys', 'Two uteri, two cervices']] },
         },
         { heading: 'Uterine shapes on 3D scan', text: 'Coronal view, which shows the cavity and the fundus together.', refs: [{ guidelineId: 'asrm-mac-2021', locator: 'Classification' }], update: { date: '2026-12-25', guidelineId: 'asrm-mac-2021' }, figure: { src: 'photo-uterine-anomalies-3d.webp', alt: 'Six 3D ultrasound views labelled normal, subseptate, septate, bicornuate, unicornuate and dysmorphic (T-shaped) uterus', caption: 'Real 3D scans. The labels follow the ESHRE/ESGE names (subseptate, dysmorphic), not ASRM.', credit: { text: 'Jayaprakasan and Ojha, J Clin Med 2022', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8911320/', licence: 'CC BY 4.0' } } },
       ],

@@ -50,14 +50,7 @@ export const rhIsoimmunisation: Partial<Topic> = {
           heading: 'How it develops',
           text: 'About 2% are sensitised by the time of a first birth, so the first baby usually escapes. Anti-D has to be given before she makes her own antibody.',
           refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 15, pp.306–307' }],
-          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
-          figure: {
-            src: 'fig-rh-disease.svg',
-            dark: 'fig-rh-disease.dark.svg',
-            alt: 'Three steps. D-positive fetal cells enter a D-negative mother; she makes antibody; in the next pregnancy IgG crosses the placenta and destroys the red cells of a D-positive baby. Anti-D works between steps one and two',
-            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 15, pp.306–307.' },
-          },
-        },
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' } },
       ],
     },
     {

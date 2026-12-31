@@ -138,12 +138,7 @@ export const pelvicOrganProlapse: Partial<Topic> = {
           text: 'Find which level has failed; it guides the repair.',
           refs: [{ guidelineId: 'williams-gyn-2', locator: 'Ch 24, p.640' }],
           update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
-          figure: {
-            src: 'fig-vaginal-support.svg',
-            dark: 'fig-vaginal-support.dark.svg',
-            alt: 'Front view of the vagina with three levels of support: ligaments at the top, side attachments in the middle, perineal body at the bottom',
-            credit: { text: 'Drawn for ObGynVault. Facts from Williams Gynecology 2e, Ch 24, p.640.' },
-          },
+          table: { columns: ['Level', 'Held by', 'If it fails'], rows: [['I: top', 'Cardinal and uterosacral ligaments', 'Uterus or vault comes down; enterocele'], ['II: middle', 'Side walls tied to the arcus tendineus', 'Front wall drops (cystocele)'], ['III: bottom', 'Perineal body and muscles', 'Gaping opening; low front or back bulge']] },
         },
       ],
     },

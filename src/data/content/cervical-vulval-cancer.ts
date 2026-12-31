@@ -76,16 +76,11 @@ export const cervicalVulvalCancer: Partial<Topic> = {
         },
         { text: 'If in doubt, assign the lower stage; do not re-stage at recurrence. Bullous oedema alone is not stage IV.', refs: [{ guidelineId: F, locator: 'Staging' }] },
         {
-          heading: 'Stages in pictures',
-          text: 'Same stages as the table above.',
+          heading: 'Stages on MRI',
+          text: 'Three of the stages above, on MRI.',
           refs: [{ guidelineId: 'figo-cervix-2021', locator: 'Table 1' }],
           update: { date: '2026-12-31', guidelineId: 'figo-cervix-2021' },
-          figure: {
-            src: 'fig-cervical-cancer-stages.svg',
-            dark: 'fig-cervical-cancer-stages.dark.svg',
-            alt: 'Six panels: IB in the cervix, IIA upper vagina, IIB parametrium, IIIA lower vagina, IIIB pelvic side wall, IVA bladder',
-            credit: { text: 'Drawn for ObGynVault. Stages from FIGO 2018 (2021 cancer report).' },
-          },
+          figure: { src: 'photo-cervical-cancer-mri.webp', alt: 'MRI images of cervical cancer at three stages: confined to the cervix, spread to both parametria, and through the bladder wall', caption: 'T2 MRI. Top: IB3, 45 mm tumour still in the cervix. Bottom left: IIIB, spread to both parametria (arrows) with a blocked left ureter (arrowheads). Bottom right: IVA, through the bladder wall (arrow). Cropped and combined.', credit: { text: 'Shakur et al., Cancers 2023', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10605640/', licence: 'CC BY 4.0' } },
         },
         {
           heading: 'Types of hysterectomy',
