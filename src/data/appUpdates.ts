@@ -32,6 +32,16 @@ const at = (topic: string, section: string, what: string): UpdatePlace => ({ top
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    id: 'app-textbook-rh-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
+    title: 'Rh isoimmunisation: how it develops, and other antibodies',
+    body: 'A drawing of how Rh disease starts and where anti-D works, and which other red cell antibodies need referral. Not yet verified.',
+    where: 'Rh isoimmunisation topic', to: '/topics/rh-isoimmunisation',
+    places: [
+      at('rh-isoimmunisation', 'definition', 'Figure: how Rh disease develops'),
+      at('rh-isoimmunisation', 'screening', 'Table: antibodies other than anti-D'),
+    ],
+  },
+  {
     id: 'app-whats-new-tabs-2026-12-31', date: '2026-12-31', kind: 'app', tag: 'feature',
     title: "What's new now covers the app too",
     body: 'See day by day what was added and where to find it. Guideline changes have their own tab.',

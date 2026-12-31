@@ -25,7 +25,7 @@ const K = 'akron-mfm-alloimm-2024';
 
 export const rhIsoimmunisation: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'An RhD-negative woman carrying an RhD-positive baby can make anti-D antibodies after fetomaternal haemorrhage. In a later pregnancy these cross the placenta and cause haemolytic disease of the fetus and newborn (HDFN), from mild jaundice to fetal anaemia, hydrops and death. Before anti-D prophylaxis about 16% of RhD-negative women became sensitised after two RhD-positive births; postpartum anti-D cut this to about 2%. Prevention rests on blood group and antibody screening at booking and 28 weeks, anti-D after every sensitising event, routine antenatal anti-D at 28 weeks, and a postnatal dose within 72 hours when the baby is RhD-positive. Dosing differs between India (FOGSI: 750 IU and 1500 IU), the UK (500 IU and above) and the US (300 micrograms). Women who are already sensitised need specialist fetal medicine care with antibody monitoring and MCA Doppler.',
   keyPoints: [
@@ -46,6 +46,18 @@ export const rhIsoimmunisation: Partial<Topic> = {
         { text: 'Without prophylaxis, about 16% of RhD-negative women became sensitised after two RhD-positive deliveries; postpartum anti-D reduced this to about 2%.', refs: [{ guidelineId: B, locator: 'BSH 2014 page' }] },
         { text: 'Anti-D, anti-K (Kell) and anti-c are the antibodies most likely to cause significant HDFN.', refs: [{ guidelineId: BR, locator: 'Summary' }] },
         { text: 'Fetomaternal haemorrhage is usually under 4 mL in the first trimester and under 10 mL at delivery.', refs: [{ guidelineId: F, locator: 'FMH' }] },
+        {
+          heading: 'How it develops',
+          text: 'About 2% are sensitised by the time of a first birth, so the first baby usually escapes. Anti-D has to be given before she makes her own antibody.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 15, pp.306–307' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-rh-disease.svg',
+            dark: 'fig-rh-disease.dark.svg',
+            alt: 'Three steps. D-positive fetal cells enter a D-negative mother; she makes antibody; in the next pregnancy IgG crosses the placenta and destroys the red cells of a D-positive baby. Anti-D works between steps one and two',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 15, pp.306–307.' },
+          },
+        },
       ],
     },
     {
@@ -57,6 +69,21 @@ export const rhIsoimmunisation: Partial<Topic> = {
         { text: 'BSH: test all women for ABO, D group and clinically significant red cell antibodies at booking and at 28 weeks. Take the 28-week sample before giving routine anti-D, but do not wait for the result.', refs: [{ guidelineId: BR, locator: 'Summary' }, { guidelineId: B, locator: 'Group and screen' }] },
         { text: 'Document the baby\'s blood group and Rh at delivery (cord blood).', refs: [{ guidelineId: F, locator: 'Postnatal' }] },
         { heading: 'Weak D', text: 'ACOG advises giving anti-D to women with a weak D type in appropriate situations, and suggests molecular RHD typing to clarify. The older ICOG GCPR said weak D (Du-positive) women need no anti-D; check your laboratory policy.', refs: [{ guidelineId: A, locator: 'Weak D' }, { guidelineId: I, locator: 'p.6' }] },
+        {
+          heading: 'Antibody other than anti-D: does it matter?',
+          text: 'A positive indirect Coombs test is not always anti-D. Ask the laboratory which antibody it is; anti-D injection does not prevent the others. Refer anti-K whatever the titre.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 15-1, p.308' }, { guidelineId: BR, locator: 'Fig. 1' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Risk to the baby', 'Antibodies', 'What to do'],
+            rows: [
+              ['Mild to severe, hydrops possible', 'Anti-K, anti-c, anti-E, anti-C, anti-Fyᵃ (Duffy)', 'Fetal assessment'],
+              ['Mild to severe', 'Anti-Jkᵃ (Kidd), anti-M, anti-S, anti-s, anti-U', 'Fetal assessment'],
+              ['Mild at most', 'Anti-N, anti-Jkᵇ, Lutheran', 'Routine care'],
+              ['None proven', 'Anti-Lewis, anti-I, anti-Fyᵇ', 'Routine care'],
+            ],
+          },
+        },
       ],
     },
     {

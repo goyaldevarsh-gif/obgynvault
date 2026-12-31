@@ -1,0 +1,94 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 740' width='720' height='740' font-family="Manrope,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"><rect width='720' height='740' fill='#FFFFFF'/><text x='28.0' y='46.0' font-size='27' font-weight='800' fill='#102A43' text-anchor='start'>How Rh disease develops</text>
+<text x='28.0' y='74.0' font-size='17' font-weight='600' fill='#486581' text-anchor='start'>And the one step that anti-D blocks.</text>
+<rect x='20.0' y='96.0' width='680.0' height='168.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<rect x='40.0' y='114.0' width='146.0' height='132.0' rx='12' fill='#F2B8B5' />
+<rect x='186.0' y='114.0' width='16.0' height='132.0' rx='0' fill='#9E3A52' />
+<rect x='202.0' y='114.0' width='142.0' height='132.0' rx='12' fill='#EAF4FB' />
+<text x='52.0' y='136.0' font-size='14.5' font-weight='800' fill='#102A43' text-anchor='start'>Mother</text>
+<text x='332.0' y='136.0' font-size='14.5' font-weight='800' fill='#102A43' text-anchor='end'>Baby</text>
+<circle cx='74.0' cy='166.0' r='15' fill='#F4F7FA' stroke='#829AB1' stroke-width='2.5' />
+<text x='74.0' y='172.0' font-size='13.5' font-weight='800' fill='#486581' text-anchor='middle'>D−</text>
+<circle cx='64.0' cy='214.0' r='15' fill='#F4F7FA' stroke='#829AB1' stroke-width='2.5' />
+<text x='64.0' y='220.0' font-size='13.5' font-weight='800' fill='#486581' text-anchor='middle'>D−</text>
+<circle cx='112.0' cy='224.0' r='15' fill='#F4F7FA' stroke='#829AB1' stroke-width='2.5' />
+<text x='112.0' y='230.0' font-size='13.5' font-weight='800' fill='#486581' text-anchor='middle'>D−</text>
+<circle cx='240.0' cy='168.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' />
+<text x='240.0' y='174.0' font-size='13.5' font-weight='800' fill='#B42318' text-anchor='middle'>D+</text>
+<circle cx='300.0' cy='192.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' />
+<text x='300.0' y='198.0' font-size='13.5' font-weight='800' fill='#B42318' text-anchor='middle'>D+</text>
+<circle cx='244.0' cy='218.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' />
+<text x='244.0' y='224.0' font-size='13.5' font-weight='800' fill='#B42318' text-anchor='middle'>D+</text>
+<line x1='222.0' y1='192.0' x2='158.0' y2='192.0' stroke='#C53030' stroke-width='3' stroke-linecap='round' />
+<path d='M167.0,187.7 L158.0,192.0 L167.0,196.3' fill='none' stroke='#C53030' stroke-width='3' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='136.0' cy='188.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' />
+<text x='136.0' y='194.0' font-size='13.5' font-weight='800' fill='#B42318' text-anchor='middle'>D+</text>
+<text x='366.0' y='140.0' font-size='18.5' font-weight='800' fill='#102A43' text-anchor='start'>1. Sensitising event</text>
+<text x='366.0' y='170.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>D-positive fetal cells enter a</text>
+<text x='366.0' y='196.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>D-negative mother: birth, bleed,</text>
+<text x='366.0' y='222.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>miscarriage, procedure, trauma.</text>
+<rect x='20.0' y='280.0' width='680.0' height='168.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<rect x='40.0' y='298.0' width='146.0' height='132.0' rx='12' fill='#F2B8B5' />
+<rect x='186.0' y='298.0' width='16.0' height='132.0' rx='0' fill='#9E3A52' />
+<rect x='202.0' y='298.0' width='142.0' height='132.0' rx='12' fill='#EAF4FB' />
+<text x='52.0' y='320.0' font-size='14.5' font-weight='800' fill='#102A43' text-anchor='start'>Mother</text>
+<text x='332.0' y='320.0' font-size='14.5' font-weight='800' fill='#102A43' text-anchor='end'>Baby</text>
+<circle cx='74.0' cy='350.0' r='15' fill='#F4F7FA' stroke='#829AB1' stroke-width='2.5' />
+<text x='74.0' y='356.0' font-size='13.5' font-weight='800' fill='#486581' text-anchor='middle'>D−</text>
+<circle cx='70.0' cy='402.0' r='15' fill='#F4F7FA' stroke='#829AB1' stroke-width='2.5' />
+<text x='70.0' y='408.0' font-size='13.5' font-weight='800' fill='#486581' text-anchor='middle'>D−</text>
+<g transform='rotate(0 120 352)'>
+<path d='M120,366 L120,352 L110,340 M120,352 L130,340' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<g transform='rotate(30 154 376)'>
+<path d='M154,390 L154,376 L144,364 M154,376 L164,364' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<g transform='rotate(-20 112 398)'>
+<path d='M112,412 L112,398 L102,386 M112,398 L122,386' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<g transform='rotate(10 152 414)'>
+<path d='M152,428 L152,414 L142,402 M152,414 L162,402' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<circle cx='244.0' cy='360.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' />
+<text x='244.0' y='366.0' font-size='13.5' font-weight='800' fill='#B42318' text-anchor='middle'>D+</text>
+<circle cx='298.0' cy='392.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' />
+<text x='298.0' y='398.0' font-size='13.5' font-weight='800' fill='#B42318' text-anchor='middle'>D+</text>
+<text x='366.0' y='324.0' font-size='18.5' font-weight='800' fill='#102A43' text-anchor='start'>2. She makes antibody</text>
+<text x='366.0' y='354.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>First pregnancy is usually safe.</text>
+<text x='366.0' y='380.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>Memory stays for life. Only IgG</text>
+<text x='366.0' y='406.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>crosses the placenta, not IgM.</text>
+<rect x='20.0' y='464.0' width='680.0' height='168.0' rx='14' fill='#FFFFFF' stroke='#BCCCDC' stroke-width='1.2' />
+<rect x='40.0' y='482.0' width='146.0' height='132.0' rx='12' fill='#F2B8B5' />
+<rect x='186.0' y='482.0' width='16.0' height='132.0' rx='0' fill='#9E3A52' />
+<rect x='202.0' y='482.0' width='142.0' height='132.0' rx='12' fill='#EAF4FB' />
+<text x='52.0' y='504.0' font-size='14.5' font-weight='800' fill='#102A43' text-anchor='start'>Mother</text>
+<text x='332.0' y='504.0' font-size='14.5' font-weight='800' fill='#102A43' text-anchor='end'>Baby</text>
+<g transform='rotate(0 70 546)'>
+<path d='M70,560 L70,546 L60,534 M70,546 L80,534' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<g transform='rotate(20 112 530)'>
+<path d='M112,544 L112,530 L102,518 M112,530 L122,518' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<g transform='rotate(-20 92 588)'>
+<path d='M92,602 L92,588 L82,576 M92,588 L102,576' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<line x1='136.0' y1='560.0' x2='226.0' y2='560.0' stroke='#20A69A' stroke-width='3.5' stroke-linecap='round' />
+<path d='M217.0,564.3 L226.0,560.0 L217.0,555.7' fill='none' stroke='#20A69A' stroke-width='3.5' stroke-linejoin='round' stroke-linecap='round' />
+<circle cx='262.0' cy='538.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' stroke-dasharray='5 5'/>
+<g transform='rotate(60 282 530)'>
+<path d='M282,544 L282,530 L272,518 M282,530 L292,518' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<circle cx='298.0' cy='582.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' stroke-dasharray='5 5'/>
+<g transform='rotate(60 318 574)'>
+<path d='M318,588 L318,574 L308,562 M318,574 L328,562' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<circle cx='250.0' cy='590.0' r='15' fill='#FDECEC' stroke='#C53030' stroke-width='2.5' stroke-dasharray='5 5'/>
+<g transform='rotate(60 270 582)'>
+<path d='M270,596 L270,582 L260,570 M270,582 L280,570' fill='none' stroke='#20A69A' stroke-width='4.5' stroke-linejoin='round' stroke-linecap='round' />
+</g>
+<text x='366.0' y='508.0' font-size='18.5' font-weight='800' fill='#102A43' text-anchor='start'>3. Next D-positive baby</text>
+<text x='366.0' y='538.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>IgG crosses and destroys fetal</text>
+<text x='366.0' y='564.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>red cells: anaemia, then heart</text>
+<text x='366.0' y='590.0' font-size='16.5' font-weight='500' fill='#102A43' text-anchor='start'>failure, hydrops and death.</text>
+<rect x='24.0' y='654.0' width='672.0' height='67.9' rx='14' fill='#E6F6F4' stroke='#20A69A' stroke-width='1.5' />
+<text x='42.0' y='685.0' font-size='17' font-weight='600' fill='#102A43' text-anchor='start'>Anti-D works between steps 1 and 2, before she makes her own</text>
+<text x='42.0' y='707.4' font-size='17' font-weight='600' fill='#102A43' text-anchor='start'>antibody. Once she is sensitised it does not help.</text></svg>
