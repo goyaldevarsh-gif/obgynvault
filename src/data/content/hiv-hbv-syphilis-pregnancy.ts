@@ -18,7 +18,7 @@ const TM = 'naco-evths-training-2024';
 
 export const hivHbvSyphilisPregnancy: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'India aims to eliminate vertical transmission of HIV, syphilis and hepatitis B. Screen every pregnant woman for HIV and syphilis in the first trimester (dual rapid test at the first ANC visit) and for HBsAg, and rescreen women at risk in the third trimester or in labour. HIV: start lifelong ART at once (test and treat), check viral load at 32–36 weeks, deliver at a CEmONC facility and give the baby ARV prophylaxis within an hour of birth, with early infant diagnosis at 6 weeks. Syphilis: give benzathine penicillin 2.4 million IU IM as soon as she screens reactive (one dose for early syphilis, three weekly doses for late or unknown duration), treat the partner and follow up titres; there is no proven alternative to penicillin. Hepatitis B: give the baby the birth-dose vaccine within 24 hours plus HBIG, consider tenofovir from the second trimester for high viral load or HBeAg positive mothers (WHO), and support breastfeeding; HBV alone is not an indication for caesarean.',
   keyPoints: [
@@ -103,6 +103,23 @@ export const hivHbvSyphilisPregnancy: Partial<Topic> = {
         { text: 'WHO 2024: tenofovir from the second trimester if HBV DNA is 200,000 IU/mL or more or HBeAg positive; where testing is not available, it can be offered to all HBsAg-positive women. Continue until at least delivery or completion of the infant vaccine series, longer if she needs treatment herself. Indian technical guidance gives no pregnancy threshold.', refs: [{ guidelineId: WH }, { guidelineId: HB }] },
         { heading: 'Baby', text: 'Hepatitis B vaccine birth dose as soon as possible, ideally within 24 hours (still give if late). HBIG 0.5 mL (100 IU) IM within 12–24 hours in the other thigh: the NVHCP flyer gives it to all babies of HBsAg-positive mothers; the 2019 technical guideline to babies of HBeAg-positive and/or high viral load mothers. Test the infant only after 1 year.', refs: [{ guidelineId: HB, locator: 'pp.24–27' }, { guidelineId: HF }] },
         { text: 'Breastfeeding is allowed unless the nipple or surrounding skin is injured or diseased. HBV alone is not an indication for caesarean or termination. Vaccinating an already infected mother has no benefit.', refs: [{ guidelineId: HB, locator: 'pp.24–25' }, { guidelineId: BH, locator: '§9.1.7' }] },
+        {
+          heading: 'Which hepatitis is it?',
+          text: 'A simple first reading when a pregnant woman has raised liver enzymes. Add hepatitis E in India: it is the dangerous one in pregnancy.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 55-3, p.1089' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Pattern', 'HBsAg', 'IgM anti-HBc', 'IgM anti-HAV', 'Anti-HCV'],
+            rows: [
+              ['Acute A', '−', '−', '+', '−'],
+              ['Acute B', '+', '+', '−', '−'],
+              ['Chronic B', '+', '−', '−', '−'],
+              ['Acute A on chronic B', '+', '−', '+', '−'],
+              ['Acute C', '−', '−', '−', '+'],
+            ],
+          },
+        },
       ],
     },
   ],

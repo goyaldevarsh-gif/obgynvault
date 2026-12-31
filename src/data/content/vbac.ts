@@ -20,7 +20,7 @@ const W = 'who-iol-2011';
 
 export const vbac: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Most women with one previous lower-segment caesarean, a singleton cephalic pregnancy at term and no contraindication can be offered a planned vaginal birth after caesarean (VBAC). Success is about 72–75%, rising to 85–90% after a previous vaginal birth; the main risk is uterine rupture, about 1 in 200 (0.5%). Labour must be in a unit with continuous electronic fetal monitoring, immediate caesarean capability and on-site blood. Spontaneous labour is safest; induction or augmentation raises rupture risk 2–3-fold, misoprostol must not be used, mechanical ripening is preferred, and oxytocin is used cautiously. An abnormal CTG, usually a prolonged deceleration, is the most consistent sign of rupture. If a repeat caesarean is chosen, plan it after 39+0 weeks.',
   keyPoints: [
@@ -44,6 +44,25 @@ export const vbac: Partial<Topic> = {
         { heading: 'Inter-delivery interval', text: 'FOGSI and FIGO: an interval of at least 18 months is ideal; under 18 months triples rupture risk (FOGSI). RCOG: under 12 months is a risk factor to weigh but not a contraindication.', refs: [{ guidelineId: F, locator: 'Grade C' }, { guidelineId: FG, locator: 'Rec 11' }, { guidelineId: R, locator: '6.4' }] },
         { heading: 'Big baby', text: 'FIGO: 4000 g or more lowers success; offer planned repeat caesarean when the estimated fetal weight is over 4500 g.', refs: [{ guidelineId: FG, locator: 'Rec 2–3' }] },
         { text: 'Routine measurement of lower-segment scar thickness is not recommended.', refs: [{ guidelineId: FG, locator: 'Rec 13' }, { guidelineId: F }] },
+        {
+          heading: 'Rupture risk by previous scar',
+          text: 'Read the old operation note: the incision matters more than the number.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 31-3, p.613' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Previous scar', 'Rupture risk'],
+            rows: [
+              ['One low transverse', '0.2–0.9%'],
+              ['More than one low transverse', '0.9–1.8%'],
+              ['Low vertical', '1–7%'],
+              ['Classical', '2–9%'],
+              ['T-shaped', '4–9%'],
+              ['Past rupture, lower segment', '2–6%'],
+              ['Past rupture, upper uterus', '9–32%'],
+            ],
+          },
+        },
       ],
     },
     {

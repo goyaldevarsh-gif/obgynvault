@@ -23,7 +23,7 @@ const AS = 'asccp-2019';
 
 export const cervicalScreening: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-25',
+  updatedAt: '2026-12-31',
   overview:
     'Cervical cancer is largely preventable by HPV vaccination and by screening to find and treat pre-cancer. The best screening test is high-risk HPV DNA testing, which WHO strongly recommends over VIA or cytology; a sample can be taken by the provider or by the woman herself. In India the national programme still screens women aged 30 and above with VIA every five years at primary care level, treating eligible lesions by ablation; FOGSI recommends HPV testing every 5–10 years where available, cytology every 3 years or VIA every 3–5 years, from 30 (25 in well-resourced settings) to 65. HPV-positive women are either treated directly after checking eligibility for ablation (screen-and-treat) or triaged first by VIA, colposcopy, cytology or genotyping. Women living with HIV start at 25 and are screened more often. India began single-dose HPV vaccination of 14-year-old girls in February 2026. Vaccinated women still need screening.',
   keyPoints: [
@@ -130,6 +130,21 @@ export const cervicalScreening: Partial<Topic> = {
         { text: 'India programme: VIA-positive women are referred to the CHC or district hospital for confirmation, colposcopy and cryotherapy; biopsy-needing cases go to the district or tertiary centre.', refs: [{ guidelineId: M, locator: 'iii' }, { guidelineId: MN, locator: 'Ch. 4' }] },
         { text: 'NHS England: HPV-positive with abnormal cytology, refer for colposcopy; HPV-positive with normal cytology, repeat in 12 months, and refer at the third consecutive HPV-positive result.', refs: [{ guidelineId: UK, locator: 'Care pathway' }] },
         { text: 'US (ASCCP 2019): management is based on risk. Refer for colposcopy when the immediate risk of CIN3+ is 4% or more; HPV16/18-positive with normal cytology goes straight to colposcopy.', refs: [{ guidelineId: AS }] },
+        {
+          heading: 'If CIN is left untreated',
+          text: 'This is why CIN 1 can be watched and CIN 3 is treated.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 29-1, p.738' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Grade', 'Goes away', 'Stays', 'Becomes CIS', 'Becomes invasive'],
+            rows: [
+              ['CIN 1', '57%', '32%', '11%', '1%'],
+              ['CIN 2', '43%', '35%', '22%', '5%'],
+              ['CIN 3', '32%', '56%', '−', '12%'],
+            ],
+          },
+        },
       ],
     },
     {

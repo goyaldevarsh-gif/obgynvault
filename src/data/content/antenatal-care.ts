@@ -105,6 +105,24 @@ export const antenatalCare: Partial<Topic> = {
             ],
           },
         },
+        {
+          heading: 'Down syndrome screening: how good is each test?',
+          text: 'Detection rates at about 5% screen-positive. All are screening tests: confirm with CVS or amniocentesis.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 14-5, p.289' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Test', 'Detects'],
+            rows: [
+              ['NT alone', '64–70%'],
+              ['First trimester: NT, PAPP-A, hCG', '79–87%'],
+              ['Triple test', '61–70%'],
+              ['Quadruple test', '74–81%'],
+              ['Integrated (first + second trimester)', '94–96%'],
+              ['Cell-free DNA (high-risk women)', '98%'],
+            ],
+          },
+        },
       ],
     },
     {
@@ -173,6 +191,25 @@ export const antenatalCare: Partial<Topic> = {
         { text: 'Take IFA apart from calcium, and not with tea, coffee or milk.', refs: [{ guidelineId: M }, { guidelineId: CA }] },
         { text: 'WHO: vitamin A only where deficiency is severe; zinc only in research; reduce caffeine if intake is above 300 mg/day.', refs: [{ guidelineId: W, locator: 'A.4, A.5, A.10' }] },
         { text: 'No source reviewed gave iodine advice.', refs: [{ guidelineId: W }] },
+        {
+          heading: 'Medicines that harm the fetus',
+          text: 'Ask about these at booking and before conception. Do not stop antiepileptics or warfarin suddenly: refer the same day.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 12, pp.246–252' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Medicine', 'Harm'],
+            rows: [
+              ['Valproate', 'Neural tube defects (about 4%), other malformations (9%), lower IQ'],
+              ['ACE inhibitors and ARBs', 'Fetal kidney failure, low liquor, small lungs'],
+              ['Warfarin', 'Weeks 6–9: small nose, stippled bones'],
+              ['Isotretinoin, acitretin', 'Ear, face, brain, heart and thymus defects'],
+              ['Methotrexate', 'Skull, face and limb defects; miscarriage'],
+              ['Mycophenolate', 'Miscarriage in almost half; ear defects'],
+              ['Lithium', 'Ebstein anomaly (heart); neonatal toxicity near term'],
+              ['Radioactive iodine', 'Permanent fetal hypothyroidism'],
+            ],
+          },
+        },
       ],
     },
     {
@@ -196,6 +233,22 @@ export const antenatalCare: Partial<Topic> = {
         { heading: 'Urine', text: 'Dipstick for protein at every visit.', refs: [{ guidelineId: N, locator: '1.2.28' }, { guidelineId: M }] },
         { heading: 'Fundal height', text: 'After 24 weeks fundal height in cm roughly equals gestational weeks; refer for a gap of 3 cm or more or no growth (MoHFW), or more than 4 weeks (ICMR). NICE: measure at each visit after 24 weeks and plot on a chart; scan if large or small.', refs: [{ guidelineId: M }, { guidelineId: I }, { guidelineId: N, locator: '1.2.30–1.2.32' }] },
         { heading: 'Fetus', text: 'Fetal heart rate 120–160 is normal. Check the lie from 32 weeks and refer any non-cephalic presentation to an FRU.', refs: [{ guidelineId: M }] },
+        {
+          heading: 'Weight gain by BMI',
+          text: 'US targets for one baby, converted from pounds. Indian programmes use about 9–11 kg overall.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 9-5, p.177' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['BMI before pregnancy', 'Total gain'],
+            rows: [
+              ['Under 18.5', '12.5–18 kg'],
+              ['18.5–24.9', '11.5–16 kg'],
+              ['25–29.9', '7–11.5 kg'],
+              ['30 or more', '5–9 kg'],
+            ],
+          },
+        },
       ],
     },
     {

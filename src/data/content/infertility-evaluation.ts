@@ -181,6 +181,23 @@ export const infertilityEvaluation: Partial<Topic> = {
         { text: 'Stop smoking (brief advice at every visit); avoid alcohol or keep to 1–2 units once or twice a week.', refs: [{ guidelineId: N, locator: '1.6–1.7' }, { guidelineId: W }] },
         { text: 'NICE gives specific advice for women with a BMI of 30 or more, and for those below 18.5 with menstrual disturbance.', refs: [{ guidelineId: N, locator: '1.9–1.10' }] },
         { text: 'Offer rubella vaccination if not immune and avoid pregnancy for 1 month afterwards. Give folic acid (see the Routine Antenatal Care topic).', refs: [{ guidelineId: N, locator: '1.15.1, 1.20.2' }] },
+        {
+          heading: 'How much does it matter?',
+          text: 'Infertility also rises with her age: 8% at 20–29, 15% at 30–34, 22% at 35–39 and 29% at 40–44.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Tables 19-2 and 19-5, pp.508, 514' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Factor', 'Effect'],
+            rows: [
+              ['BMI over 35', 'Twice the time to conceive'],
+              ['BMI under 19', 'Four times the time to conceive'],
+              ['Smoking', '60% higher risk of infertility'],
+              ['More than 2 drinks a day', '60% higher risk of infertility'],
+              ['Over 250 mg caffeine a day', '45% lower chance each cycle'],
+            ],
+          },
+        },
       ],
     },
     {

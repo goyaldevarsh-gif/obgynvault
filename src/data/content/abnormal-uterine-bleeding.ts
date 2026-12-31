@@ -14,7 +14,7 @@ const A = 'acog-aub-aafp';
 
 export const abnormalUterineBleeding: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'Abnormal uterine bleeding (AUB) is bleeding from the uterine corpus that is abnormal in frequency, regularity, duration or volume. FOGSI, ACOG and NICE all use the FIGO system: normal limits for menstruation and the PALM-COEIN classification of causes (structural: polyp, adenomyosis, leiomyoma, malignancy/hyperplasia; non-structural: coagulopathy, ovulatory, endometrial, iatrogenic, not classified). Every woman needs a pregnancy test, blood count and ultrasound or hysteroscopy as indicated. Acute bleeding is controlled with high-dose progestogens, combined pills or tranexamic acid. Chronic heavy bleeding is usually treated first with the LNG-IUS, with tranexamic acid, NSAIDs, combined pills and progestogens as alternatives, and surgery when medical treatment fails.',
   keyPoints: [
@@ -108,6 +108,21 @@ export const abnormalUterineBleeding: Partial<Topic> = {
         { heading: 'Imaging', text: 'Ultrasound is mandatory in FOGSI to assess the uterus, adnexa and endometrium (TVS usually first, except in young girls). Doppler for suspected AVM, malignancy, or fibroid vs adenomyoma. Saline sonography and hysteroscopy for intracavitary lesions.', refs: [{ guidelineId: F, locator: 'p.12–13' }, { guidelineId: A }] },
         { text: 'NICE chooses between outpatient hysteroscopy and ultrasound on history: hysteroscopy (with vaginoscopy, scope ≤3.5 mm) for suspected submucous fibroids, polyps or endometrial disease; ultrasound if the uterus is palpable, a mass is suspected, or examination is difficult; TVS for suspected adenomyosis. Saline sonography, MRI and D&C are not first-line tests.', refs: [{ guidelineId: N, locator: '1.3.3–1.3.18' }] },
         { heading: 'Endometrial sampling', text: 'ACOG (via AAFP): biopsy all women aged 45 or older, and younger women with unopposed oestrogen exposure, persistent bleeding or failed medical treatment. NICE: consider biopsy at hysteroscopy for persistent intermenstrual or irregular bleeding, infrequent heavy bleeding with obesity or PCOS, tamoxifen use, or failed treatment; no blind biopsies. FOGSI gives no age cut-off.', refs: [{ guidelineId: A }, { guidelineId: N, locator: '1.3.10–1.3.11' }] },
+        {
+          heading: 'Von Willebrand types',
+          text: 'Levels in IU/dL; 50–200 is normal. Interpret with a haematologist: oestrogen, pregnancy and acute illness raise the levels.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 8-3, p.235' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Type', 'Activity (RCo)', 'Antigen', 'Factor VIII'],
+            rows: [
+              ['1: partial lack', 'Under 30', 'Under 30', 'Low or normal'],
+              ['2: faulty factor', 'Under 30', 'Under 30 to 200', 'Low or normal'],
+              ['3: almost none', 'Under 3', 'Under 3', 'Under 10'],
+            ],
+          },
+        },
       ],
     },
     {
@@ -253,6 +268,21 @@ export const abnormalUterineBleeding: Partial<Topic> = {
         { text: 'If medical treatment fails, is declined or symptoms are severe, consider referral for other drugs, second-generation endometrial ablation or hysterectomy. Do not use D&C as treatment.', refs: [{ guidelineId: N, locator: '1.5.6, 1.5.23' }] },
         { text: 'Hysterectomy is the most effective treatment for heavy bleeding (SORT A). Choose the route individually, discuss total vs subtotal, and remove ovaries only with explicit consent. Hysterectomy can cause loss of ovarian function even when ovaries are kept.', refs: [{ guidelineId: A }, { guidelineId: N, locator: '1.4.9, 1.5.20–1.5.22' }] },
         { text: 'After ablation, avoid pregnancy and use contraception if needed. FOGSI notes ablation is used less often now, with the LNG-IUS acting as "medical ablation".', refs: [{ guidelineId: N, locator: '1.4.6' }, { guidelineId: F, locator: 'p.17' }] },
+        {
+          heading: 'Ablation: who should not have it',
+          text: 'Always sample the endometrium first.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 8-5, p.240' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            columns: ['Do not do it', 'Think twice'],
+            rows: [
+              ['Pregnant, or wants children', 'High cancer risk: obesity, anovulation, tamoxifen, diabetes'],
+              ['Hyperplasia or genital cancer', 'Large or distorted cavity'],
+              ['Acute pelvic infection', 'Past classical caesarean or full-thickness myomectomy'],
+              ['After menopause, or expects no periods at all', 'IUD in place: take it out first'],
+            ],
+          },
+        },
       ],
     },
   ],

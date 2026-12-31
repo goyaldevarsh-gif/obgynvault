@@ -19,7 +19,7 @@ const R = 'rcog-gtg-31';
 
 export const fetalGrowthRestriction: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-27',
+  updatedAt: '2026-12-31',
   overview:
     'A small-for-gestational-age (SGA) fetus has an estimated fetal weight (EFW) or abdominal circumference (AC) below the 10th centile. Fetal growth restriction (FGR) means the fetus has failed to reach its growth potential because of a pathological process, most often placental. Early-onset FGR (before 32 weeks) is less common, more severe and tied to umbilical artery Doppler changes; late-onset FGR is commoner and subtler. Detection relies on serial fundal height and targeted scans. Surveillance uses umbilical artery Doppler with CTG, adding ductus venosus and computerised CTG in early FGR. Timing of birth balances the risk of stillbirth against prematurity and is set by Doppler findings and gestation.',
   keyPoints: [
@@ -110,6 +110,22 @@ export const fetalGrowthRestriction: Partial<Topic> = {
         { text: 'ISUOG uses multimodal monitoring (Doppler plus computerised CTG or BPP). In late FGR with UA PI >95th centile, Doppler once or twice a week; confirm an abnormal MCA or CPR within 24 hours. In early FGR with absent or reversed flow, review every 2–3 days.', refs: [{ guidelineId: I, locator: 'Surveillance' }] },
         { text: 'MCA Doppler and CPR help time birth at or near term, but should not be used to time delivery before 32 weeks. SMFM and ACOG do not recommend routine ductus venosus or MCA Doppler in US practice.', refs: [{ guidelineId: I, locator: 'Surveillance' }, { guidelineId: S, locator: 'Rec 13' }, { guidelineId: A, locator: 'Surveillance' }] },
         { text: 'Start CTG or BPP only from a gestation at which delivery would be considered for the baby\'s benefit.', refs: [{ guidelineId: A, locator: 'Surveillance' }] },
+        {
+          heading: 'Biophysical profile: how to score',
+          text: '2 points each, 30 minutes of scanning. Largest pool of 2 cm or less needs further evaluation whatever the total. Act on the score together with Doppler and gestation.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 17-2, p.342' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Component', 'Scores 2'],
+            rows: [
+              ['Non-stress test', '2 or more accelerations (15 beats, 15 seconds) in 20–40 minutes'],
+              ['Breathing', 'One episode lasting 30 seconds or more'],
+              ['Movement', '3 or more body or limb movements'],
+              ['Tone', 'One extension with return to flexion'],
+              ['Liquor', 'A pocket of at least 2 × 2 cm'],
+            ],
+          },
+        },
       ],
     },
     {

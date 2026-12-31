@@ -14,7 +14,7 @@ const A = 'acog-co-734';
 
 export const postmenopausalBleeding: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Postmenopausal bleeding (PMB) is bleeding 12 months or more after the last period, and up to about 1 in 10 women with it have endometrial cancer, so every episode needs prompt assessment (Ireland: seen within 28 days; NICE: suspected cancer pathway at 55 or over). Examine the vulva, vagina and cervix, then do a transvaginal scan. An endometrium that is fully seen, uniform and 4 mm or less makes cancer very unlikely (negative predictive value over 99%). Sample the endometrium when it is thicker (HRT-dependent thresholds), irregular, not fully seen or has fluid, and use hysteroscopy for focal lesions, tamoxifen users and persistent or recurrent bleeding. Blind sampling alone is not enough, and D&C should not be first line. Unscheduled bleeding on HRT has its own risk-based pathway.',
   keyPoints: [
@@ -116,6 +116,26 @@ export const postmenopausalBleeding: Partial<Topic> = {
         { text: 'Cancer up to about 9–10%; hyperplasia up to 12.4% (atypical hyperplasia: about 9% progress to cancer). Atrophy is the commonest benign cause; polyps are also common. Over 90% of postmenopausal women with endometrial cancer present with bleeding.', refs: [{ guidelineId: H, locator: 'Ch2, §2.3' }, { guidelineId: G }, { guidelineId: A }] },
         { text: 'Risk factors for endometrial cancer: obesity, unopposed oestrogen, tamoxifen, nulliparity, older age, Lynch syndrome (HNPCC), diabetes.', refs: [{ guidelineId: H, locator: '§2.3' }, { guidelineId: B, locator: 'p.11' }] },
         { text: 'Atrophic findings: offer vaginal oestrogen (BMS); lubricants or moisturisers can ease examination.', refs: [{ guidelineId: B, locator: 'p.5' }, { guidelineId: G }] },
+        {
+          heading: 'How much does each factor raise the risk?',
+          text: 'Relative risk of endometrial cancer.',
+          refs: [{ guidelineId: 'williams-gyn-2', locator: 'Table 33-1, p.818' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-gyn-2' },
+          table: {
+            compact: true,
+            columns: ['Factor', 'Relative risk'],
+            rows: [
+              ['Oestrogen alone, long term, high dose', '10–20'],
+              ['PCOS', '5'],
+              ['Tamoxifen, high total dose', '3–7'],
+              ['Obesity', '2–5'],
+              ['Never had a baby', '3'],
+              ['Late menopause', '2–3'],
+              ['Diabetes or hypertension', '1.3–3'],
+              ['Combined pill, long use', '0.3–0.5 (protects)'],
+            ],
+          },
+        },
       ],
     },
   ],

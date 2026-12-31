@@ -13,7 +13,7 @@ const B = 'nhs-borders-nvp-2026';
 
 export const hyperemesisGravidarum: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-11-28',
+  updatedAt: '2026-12-31',
   overview:
     'Hyperemesis gravidarum (HG) is severe nausea and vomiting starting before 16 weeks that stops a woman eating and drinking normally and limits daily life. Grade severity with the PUQE score, exclude other causes, and treat in steps: diet and first-line antiemetics (antihistamines, phenothiazines or doxylamine–pyridoxine), then combinations, then second-line metoclopramide or ondansetron, with day-care IV rehydration when oral treatment fails. Admit if she cannot keep antiemetics down, is clinically dehydrated or has lost over 5% of body weight, or has a comorbidity. Rehydrate with 0.9% saline plus potassium (not dextrose), give thiamine, and offer LMWH while admitted. Steroids are reserved for refractory cases. FOGSI and RCOG differ on ketonuria and on ondansetron in the first trimester.',
   keyPoints: [
@@ -28,6 +28,31 @@ export const hyperemesisGravidarum: Partial<Topic> = {
     { text: 'Refractory: corticosteroids only after IV fluids and regular antiemetics have failed, with antiemetics: IV hydrocortisone 100 mg twice daily, then oral prednisolone 40–50 mg daily tapered (RCOG); screen for GDM.', refs: [{ guidelineId: R, locator: '5.2.1 (Grade A)' }, { guidelineId: F, locator: 'p.7' }] },
   ],
   sections: [
+    {
+      id: 'complications',
+      title: 'Complications',
+      icon: 'complications',
+      body: [
+        {
+          heading: 'Do not miss',
+          text: 'Rare, but each can kill or leave permanent damage.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 54-2, p.1071' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            columns: ['Complication', 'Suspect when'],
+            rows: [
+              ['Wernicke encephalopathy (low thiamine)', 'Confusion, unsteady gait, double vision or nystagmus'],
+              ['Mallory–Weiss tear', 'Blood in the vomit after repeated retching'],
+              ['Oesophageal rupture (Boerhaave)', 'Sudden severe chest pain, air under the skin'],
+              ['Pneumothorax or pneumomediastinum', 'Breathless or chest pain after retching'],
+              ['Acute kidney injury', 'Low urine output, rising creatinine; may need dialysis'],
+              ['Vitamin K deficiency', 'Bruising or a raised PT'],
+              ['Depression', 'Low mood; may be cause or effect'],
+            ],
+          },
+        },
+      ],
+    },
     {
       id: 'diagnosis',
       title: 'Definition & Assessment',

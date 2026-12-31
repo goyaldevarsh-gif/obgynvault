@@ -36,6 +36,62 @@ export interface FeedItem {
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
   lastChecked: '2026-12-17',
   pending: {
+    'endometrial-hyperplasia': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: cancer risk in the older four-type classification.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: cancer risk in the older four-type classification',
+      ],
+    },
+    'postmenopausal-bleeding': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: how much each factor raises cancer risk.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: how much each factor raises cancer risk',
+      ],
+    },
+    'abnormal-uterine-bleeding': {
+      guidelineId: 'williams-gyn-2',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: types of von Willebrand disease; table: when not to do endometrial ablation.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: types of von Willebrand disease',
+        'Table: when not to do endometrial ablation',
+      ],
+    },
+    'hyperemesis-gravidarum': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: complications of severe vomiting.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: complications of severe vomiting',
+      ],
+    },
+    'vte-in-pregnancy': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: clot risk by thrombophilia; table: when thrombophilia tests can be trusted.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: clot risk by thrombophilia',
+        'Table: when thrombophilia tests can be trusted',
+      ],
+    },
+    'hiv-hbv-syphilis-pregnancy': {
+      guidelineId: 'williams-obs-24',
+      kind: 'addition',
+      note: 'Added from a standard textbook: table: reading hepatitis tests.',
+      detected: '2026-12-31',
+      changes: [
+        'Table: reading hepatitis tests',
+      ],
+    },
     'rh-isoimmunisation': {
       guidelineId: 'williams-obs-24',
       kind: 'addition',
@@ -58,10 +114,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'urinary-incontinence': {
       guidelineId: 'williams-gyn-2',
       kind: 'addition',
-      note: 'Added from a standard textbook: table: stress or urgency incontinence.',
+      note: 'Added from a standard textbook: table: stress or urgency incontinence. Also added 31 Dec from a standard textbook: table: medicines that cause leaking.',
       detected: '2026-12-31',
       changes: [
         'Table: stress or urgency incontinence',
+        'Table: medicines that cause leaking',
       ],
     },
     'cervical-vulval-cancer': {
@@ -188,10 +245,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'cervical-screening': {
       guidelineId: 'msd-bethesda',
       kind: 'addition',
-      note: 'Added: Bethesda system.',
-      detected: '2026-12-25',
+      note: 'Added: Bethesda system. Also added 31 Dec from a standard textbook: table: what happens to untreated CIN.',
+      detected: '2026-12-31',
       changes: [
         'Bethesda system',
+        'Table: what happens to untreated CIN',
       ],
     },
     'contraception-ec': {
@@ -207,10 +265,12 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'endometrial-ovarian-cancer': {
       guidelineId: 'figo-ovary-2021',
       kind: 'addition',
-      note: 'Added: FIGO Ovarian, Tube and Peritoneal Staging.',
-      detected: '2026-12-25',
+      note: 'Added: FIGO Ovarian, Tube and Peritoneal Staging. Also added 31 Dec from a standard textbook: table: type I and type II endometrial cancer; table: node risk by grade and depth.',
+      detected: '2026-12-31',
       changes: [
         'FIGO Ovarian, Tube and Peritoneal Staging',
+        'Table: type I and type II endometrial cancer',
+        'Table: node risk by grade and depth',
       ],
     },
     'endometriosis': {
@@ -228,10 +288,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'fetal-growth-restriction': {
       guidelineId: 'smfm-cs-52',
       kind: 'addition',
-      note: 'Added: figure of umbilical artery waveforms.',
-      detected: '2026-12-25',
+      note: 'Added: figure of umbilical artery waveforms. Also added 31 Dec from a standard textbook: table: biophysical profile scoring.',
+      detected: '2026-12-31',
       changes: [
         'Figure: umbilical artery waveforms',
+        'Table: biophysical profile scoring',
       ],
     },
     'fetal-monitoring-labour': {
@@ -278,13 +339,14 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'infertility-evaluation': {
       guidelineId: 'lit-poseidon-2019',
       kind: 'addition',
-      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan. Also added 31 Dec from a standard textbook: figure: which test on which day.',
+      note: 'Added: POSEIDON groups, Uterine anomalies, photos: uterine shapes on 3D scan. Also added 31 Dec from a standard textbook: figure: which test on which day. Also added 31 Dec from a standard textbook: table: how lifestyle affects fertility.',
       detected: '2026-12-31',
       changes: [
         'POSEIDON groups',
         'Uterine anomalies',
         'Photos: uterine shapes on 3D scan',
         'Figure: which test on which day',
+        'Table: how lifestyle affects fertility',
       ],
     },
     'intrapartum-fever-sepsis': {
@@ -376,20 +438,23 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     'vbac': {
       guidelineId: 'fogsi-vbac-gcpr',
       kind: 'addition',
-      note: 'Added: figure of uterine scars and VBAC, Flamm score.',
-      detected: '2026-12-25',
+      note: 'Added: figure of uterine scars and VBAC, Flamm score. Also added 31 Dec from a standard textbook: table: rupture risk by previous scar.',
+      detected: '2026-12-31',
       changes: [
         'Figure: uterine scars and VBAC',
         'Flamm score',
+        'Table: rupture risk by previous scar',
       ],
     },
     'antenatal-care': {
       guidelineId: 'williams-obs-24',
       kind: 'addition',
-      note: 'Added from a standard textbook: table: normal blood results in pregnancy.',
+      note: 'Added from a standard textbook: table: Down syndrome screening tests compared; table: weight gain by BMI; table: medicines that harm the fetus.',
       detected: '2026-12-31',
       changes: [
-        'Table: normal blood results in pregnancy',
+        'Table: Down syndrome screening tests compared',
+        'Table: weight gain by BMI',
+        'Table: medicines that harm the fetus',
       ],
     },
     'placenta-accreta-spectrum': {
@@ -440,18 +505,19 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'miscarriage-rpl': {
       guidelineId: 'nice-ng126',
-      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: Types of Miscarriage.',
-      detected: '2026-12-25',
+      note: 'NICE NG126 anti-D recommendations updated June 2026 (1.18.1–1.18.5). Also added 25 Dec: Types of Miscarriage. Also added 31 Dec from a standard textbook: table: risk of another miscarriage.',
+      detected: '2026-12-31',
       changes: [
         'No anti-D up to and including 11+6 weeks, including threatened miscarriage',
         'At 12+0–12+6 weeks: offer at least 250 IU (medical or surgical); consider for heavy or recurrent threatened miscarriage',
         'BSH line now notes the difference from NICE 2026',
         'Types of Miscarriage',
+        'Table: risk of another miscarriage',
       ],
     },
     'menopause': {
       guidelineId: 'acog-cpg-13',
-      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled. Also added 25 Dec: STRAW+10 stages. Also added 31 Dec from a standard textbook: table: reading the DXA T-score.',
+      note: 'New ACOG CPG 13 (October 2026) replaces PB 141; added from news summaries, guideline itself paywalled. Also added 25 Dec: STRAW+10 stages. Also added 31 Dec from a standard textbook: table: reading the DXA T-score. Also added 31 Dec from a standard textbook: table: what oestrogen, tamoxifen and raloxifene do.',
       detected: '2026-12-31',
       changes: [
         'MHT before 60 or within 10 years of menopause (ACOG strong)',
@@ -459,6 +525,7 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
         'Gabapentin, CBT, mindfulness, exercise, hypnosis, acupuncture suggested; clonidine and herbals not supported',
         'STRAW+10 stages',
         'Table: reading the DXA T-score',
+        'Table: what oestrogen, tamoxifen and raloxifene do',
       ],
     },
     'shoulder-dystocia': {
