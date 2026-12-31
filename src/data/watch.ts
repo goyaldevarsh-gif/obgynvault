@@ -443,12 +443,14 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'shoulder-dystocia': {
       guidelineId: 'rcog-gtg-42-2026',
-      note: 'RCOG GTG 42 third edition (Sept 2026) replaces 2012; definition, scope and maternal morbidity lines updated from the RCOG page; full text not yet read.',
-      detected: '2026-12-04',
+      note: 'RCOG GTG 42 third edition (Sept 2026) replaces 2012; definition, scope and maternal morbidity lines updated from the RCOG page; full text not yet read. Also added 31 Dec from a standard textbook: table: what happens as birthweight rises; figure: Erb and Klumpke palsy.',
+      detected: '2026-12-31',
       changes: [
         'Definition: impacted shoulder after the head is born; head-to-body >60 s proposed but not routinely collected',
         'New note: 3rd edition published Sept 2026; manoeuvre steps still follow the 2012 edition',
         'Mother: PPH ~11% and OASI 3.8%, unchanged by number or type of manoeuvres',
+        'Table: what happens as birthweight rises',
+        'Figure: Erb and Klumpke palsy',
       ],
     },
   },

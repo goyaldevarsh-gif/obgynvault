@@ -18,7 +18,7 @@ const N = 'nice-ng235';
 
 export const shoulderDystocia: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-04',
+  updatedAt: '2026-12-31',
   overview:
     'Shoulder dystocia is a delivery that needs additional obstetric manoeuvres after the head has delivered and gentle traction has failed. It complicates roughly 0.6–0.7% of vaginal births and is largely unpredictable: risk factors such as macrosomia and diabetes have poor predictive value, and about half of affected babies weigh under 4 kg. Management is a team drill. Recognise it, call for help and say "shoulder dystocia" out loud, and start timing. McRoberts position with suprapubic pressure is first line. If that fails, deliver the posterior arm or use internal rotation; all-fours is an alternative. Third-line measures are rarely needed. Never use fundal pressure, and avoid downward, lateral or jerky traction. Document every step and have the baby examined by a neonatal clinician.',
   keyPoints: [
@@ -52,6 +52,22 @@ export const shoulderDystocia: Partial<Topic> = {
         { text: 'Strongest associations: fetal macrosomia (OR 16.1), previous shoulder dystocia (OR 8.25) and maternal diabetes (OR 1.8). Babies of diabetic mothers have a 2–4-fold higher risk at the same weight.', refs: [{ guidelineId: A }, { guidelineId: R, locator: '4.1' }] },
         { text: 'Prediction is poor. Conventional risk factors predicted only 16% of cases with infant morbidity, 48% of cases occur in babies under 4000 g, and most babies of 4500 g or more do not get shoulder dystocia. Ultrasound weight estimates at term have an error of at least 10%.', refs: [{ guidelineId: R, locator: '4.1, Table 1' }, { guidelineId: A }] },
         { text: 'RCOG does not recommend prediction models.', refs: [{ guidelineId: R, locator: '4.1' }] },
+        {
+          heading: 'Risk by birthweight',
+          text: 'One large US hospital, 1998–2012; percent of births. The risk rises steeply from 4500 g, but the caesarean rate in these groups was also higher.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Table 44-4, p.886' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          table: {
+            compact: true,
+            columns: ['Birthweight', 'Shoulder dystocia', 'Erb palsy', '3rd/4th degree tear'],
+            rows: [
+              ['Under 4000 g', '0.2%', '0.2%', '4%'],
+              ['4000–4499 g', '2%', '1.3%', '5%'],
+              ['4500–4999 g', '7%', '2.6%', '7%'],
+              ['5000 g or more', '15%', '5.9%', '10%'],
+            ],
+          },
+        },
       ],
     },
     {
@@ -123,6 +139,18 @@ export const shoulderDystocia: Partial<Topic> = {
         { heading: 'Baby', text: 'Brachial plexus injury in 2.3–16% of shoulder dystocia deliveries (RCOG; up to 20% transient, AAFP); under 10% are permanent. Some brachial plexus injuries occur without shoulder dystocia, even after caesarean. Also humeral and clavicle fractures and hypoxic injury.', refs: [{ guidelineId: R, locator: '1' }, { guidelineId: A }] },
         { text: 'The baby should be examined for injury by a neonatal clinician.', refs: [{ guidelineId: R, locator: '6.4' }] },
         { heading: 'Mother', text: 'Postpartum haemorrhage in about 11% and third- or fourth-degree tears in 3.8%; these rates do not change with the number or type of manoeuvres used. Examine the perineum and vagina carefully.', refs: [{ guidelineId: R3, locator: 'Introduction' }, { guidelineId: R, locator: '1' }], update: { date: '2026-12-04', guidelineId: R3 } },
+        {
+          heading: 'Which palsy is it?',
+          text: 'Look at the arm and the grip at the newborn examination. If the hand is limp, look for Horner syndrome too: it points to a severe injury of all the roots.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 33, p.648' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-brachial-plexus.svg',
+            dark: 'fig-brachial-plexus.dark.svg',
+            alt: 'Two babies. Erb palsy, roots C5 and C6: arm hangs straight and turned in with a flexed wrist, grip usually kept. Klumpke palsy, roots C8 and T1: the elbow bends but the hand is limp',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 33, p.648.' },
+          },
+        },
       ],
     },
     {
