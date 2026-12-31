@@ -15,7 +15,7 @@ const W = 'who-intrapartum-2018';
 
 export const assistedVaginalBirth: Partial<Topic> = {
   status: 'draft',
-  updatedAt: '2026-12-05',
+  updatedAt: '2026-12-31',
   overview:
     'Assisted vaginal birth (ventouse or forceps) is offered for suspected fetal compromise, a prolonged second stage, or when pushing should be avoided. Do it only when every safety check is met: head no more than 1/5 palpable, cervix fully dilated, membranes ruptured, station at or below the spines, position known (scan if unsure), adequate analgesia, empty bladder, consent and a backup plan. Low-risk procedures can be done in the labour room; mid-cavity, rotational or doubtful cases are a trial in theatre. Vacuum should be complete within 3 pulls (plus up to 3 gentle pulls over the perineum), stopped after 2 cup detachments, and avoided below 32 weeks. Avoid sequential instruments. Afterwards give a single IV dose of amoxicillin-clavulanate, check the bladder, reassess VTE risk and debrief.',
   keyPoints: [
@@ -85,6 +85,18 @@ export const assistedVaginalBirth: Partial<Topic> = {
         { heading: 'Ventouse cup placement', text: 'Place the cup over the flexion point: on the sagittal suture, 3 cm in front of the posterior fontanelle. Know the exact position first; scan if unsure.', refs: [{ guidelineId: 'nhs-borders-abp', locator: 'Technique, step F' }, { guidelineId: H, locator: 'Rec 8' }], update: { date: '2026-12-25', guidelineId: 'nhs-borders-abp' }, figure: { src: 'fig-ventouse-flexion-point.svg', dark: 'fig-ventouse-flexion-point.dark.svg', alt: 'Fetal skull seen from above with anterior and posterior fontanelles and the sagittal suture; the flexion point is marked 3 cm in front of the posterior fontanelle with a ventouse cup centred on it', caption: 'Schematic; a 6 cm cup centred on the flexion point reaches about to the posterior fontanelle.', credit: { text: 'NHS Borders assisted birth guideline; drawn for ObGynVault' } } },
         { heading: 'Urgent cases', text: 'Weigh time to birth by each route, time to theatre, and the chance of a safe vaginal birth.', refs: [{ guidelineId: H, locator: 'Rec 19' }, { guidelineId: N, locator: '1.9.34' }] },
         { heading: 'Do not', text: 'Manual fundal pressure is not recommended in the second stage (WHO).', refs: [{ guidelineId: W, locator: 'Rec 40' }] },
+        {
+          heading: 'Forceps: is the application correct?',
+          text: 'Check three landmarks before traction. If the blades are not symmetrical or will not lock, remove them and re-examine the head.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 29, pp.578–579' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-forceps-check.svg',
+            dark: 'fig-forceps-check.dark.svg',
+            alt: 'Side view of a forceps branch with blade, shank, lock and handle, and the fetal head from below in occiput anterior with a blade on each side: sagittal suture in the midline, lambdoid sutures equidistant, posterior fontanelle midway between the blades',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 29, pp.578–579.' },
+          },
+        },
       ],
     },
     {
@@ -105,6 +117,18 @@ export const assistedVaginalBirth: Partial<Topic> = {
         { text: 'Pain: regular NSAID (diclofenac or ibuprofen) and paracetamol unless contraindicated.', refs: [{ guidelineId: H, locator: 'Aftercare recs' }] },
         { text: 'Bladder: warn about retention; record time and volume of the first void and check residual if retention is suspected. After a theatre trial under neuraxial block, keep an indwelling catheter for 6–12 h.', refs: [{ guidelineId: H, locator: 'Aftercare recs' }] },
         { text: 'Reassess VTE risk and give thromboprophylaxis if indicated. Paired cord blood gases where possible.', refs: [{ guidelineId: H, locator: 'Rec 3; aftercare recs' }] },
+        {
+          heading: 'Scalp swelling after birth',
+          text: 'Suspect a subgaleal bleed if the swelling crosses sutures and keeps growing. It can cause shock; quoted mortality is 12–18%.',
+          refs: [{ guidelineId: 'williams-obs-24', locator: 'Ch 33, pp.646–647' }],
+          update: { date: '2026-12-31', guidelineId: 'williams-obs-24' },
+          figure: {
+            src: 'fig-newborn-scalp.svg',
+            dark: 'fig-newborn-scalp.dark.svg',
+            alt: 'Three cut sections of the scalp. Caput: oedema under the skin, crosses the suture. Cephalohaematoma: blood under the periosteum, stops at the suture. Subgaleal haemorrhage: blood under the galea, spreads across the whole scalp',
+            credit: { text: 'Drawn for ObGynVault. Facts from Williams Obstetrics 24e, Ch 33, pp.646–647.' },
+          },
+        },
       ],
     },
     {

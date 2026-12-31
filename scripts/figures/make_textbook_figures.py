@@ -596,6 +596,107 @@ def fig_haemo(c):
     return s
 
 
+# ------------------------------------------------ Second set
+def poly(f, a, b, n=60, rev=False):
+    P = [(a + (b - a) * i / n, f(a + (b - a) * i / n)) for i in range(n + 1)]
+    return P[::-1] if rev else P
+
+
+def d_of(P, close=False):
+    return 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in P) + (' Z' if close else '')
+
+
+def ellipse(s, x, y, rx, ry, fill='panel', stroke=None, sw=2, extra=''):
+    st = f" stroke='{s.c.get(stroke, stroke)}' stroke-width='{sw}'" if stroke else ''
+    s.add(f"<ellipse cx='{x:.1f}' cy='{y:.1f}' rx='{rx}' ry='{ry}' fill='{s.c.get(fill, fill)}'{st} {extra}/>")
+
+
+# ------------------------------------------------ Assisted birth: scalp swellings (Obs Ch 33)
+def fig_scalp(c):
+    s = Svg(W, 850, c)
+    s.title('Newborn scalp swellings: which layer?', 'Cut through the scalp, with a skull suture in the middle.')
+    A, B, M = 40, 400, 220
+    items = [('Caput succedaneum', 'teal', ['Oedema under the skin.', 'Crosses suture lines.', 'Largest at birth, gone in', 'hours to a few days.']),
+             ('Cephalohaematoma', 'amber', ['Blood under the periosteum.', 'Stops at the suture line.', 'Appears hours later, lasts', 'weeks or months.']),
+             ('Subgaleal haemorrhage', 'red', ['Blood under the galea.', 'Crosses sutures, can reach', 'the neck, eyes and ears.', 'Shock: treat as emergency.'])]
+    for i, (n, tone, t) in enumerate(items):
+        y = 104 + i * 226
+        card(s, 20, y, W - 40, 212, tone)
+        base = y + 128
+        curve = lambda x: ((x - M) / 180) ** 2 * 18
+        bump = lambda x, a, b, h: h * math.sin(math.pi * (x - a) / (b - a)) ** 0.6 if a < x < b else 0
+        zero = lambda x: 0
+        cap = (lambda x: bump(x, 100, 340, 34)) if i == 0 else zero
+        cep = (lambda x: bump(x, 66, M - 8, 40)) if i == 1 else zero
+        gal = (lambda x: bump(x, A + 2, B - 2, 36)) if i == 2 else zero
+        bone = lambda x: base + curve(x)
+        peri = lambda x: bone(x) - 5 - cep(x)
+        galea = lambda x: peri(x) - 15 - gal(x)
+        skin = lambda x: galea(x) - 18 - cap(x)
+        s.path(d_of(poly(skin, A, B) + poly(galea, A, B, rev=True), True), fill='tissue' if i else 'teal')
+        s.path(d_of(poly(galea, A, B) + poly(peri, A, B, rev=True), True), fill='red' if i == 2 else 'decidua')
+        if i == 0:
+            s.path(d_of(poly(lambda x: skin(x) + 9, A, B) + poly(skin, A, B, rev=True), True), fill='tissue')
+            for a, b in ((A, 100), (340, B)):
+                s.path(d_of(poly(skin, a, b) + poly(galea, a, b, rev=True), True), fill='tissue')
+        if i == 1:
+            s.path(d_of(poly(peri, 66, M - 8) + poly(bone, 66, M - 8, rev=True), True), fill='red')
+        for a, b in ((A, M - 7), (M + 7, B)):
+            s.path(d_of(poly(bone, a, b) + poly(lambda x: bone(x) + 30, a, b, rev=True), True), fill='bone', stroke='bone_line', sw=2)
+        s.path(d_of(poly(peri, A, B)), stroke='placenta', sw=2.5)
+        s.path(d_of(poly(galea, A, B)), stroke='ink', sw=3)
+        s.path(d_of(poly(skin, A, B)), stroke='tissue_dark', sw=3)
+        s.text(M, base + 56, 'suture', size=14.5, weight=700, fill='muted', anchor='middle')
+        s.text(120, base + 32, 'bone', size=14.5, weight=700, fill='muted', anchor='middle')
+        s.text(428, y + 44, n, size=18.5, weight=800, fill=f'{tone}_ink')
+        s.lines(428, y + 76, t, size=16.5, lh=26, weight=500)
+    y = 802
+    x = 28
+    for col, t, w in (('tissue_dark', 'Skin', 92), ('ink', 'Galea (tough sheet)', 212), ('placenta', 'Periosteum (stuck to each bone)', 0)):
+        s.line(x, y, x + 26, y, stroke=col, sw=4)
+        s.text(x + 34, y + 6, t, size=16, weight=700)
+        x += w + 10
+    return s
+
+
+# ------------------------------------------------ Assisted birth: forceps (Obs Ch 29)
+def fig_forceps(c):
+    s = Svg(W, 800, c)
+    s.title('Forceps: parts and a correct application', 'Occiput anterior. Check all three before you pull.')
+    s.path('M60,172 C130,132 190,196 262,206 L500,214 C560,218 600,214 640,206', stroke='ink', sw=16)
+    s.path('M60,172 C130,132 190,196 262,206 L500,214 C560,218 600,214 640,206', stroke='line', sw=10)
+    s.rect(404, 200, 30, 30, fill='amber', stroke='ink', sw=2, rx=5)
+    s.path('M62,150 C120,112 176,168 236,180', stroke='teal', sw=3, extra="stroke-dasharray='6 5'")
+    for x, t in ((130, 'Blade'), (324, 'Shank'), (419, 'Lock'), (570, 'Handle')):
+        s.text(x, 256, t, size=17, weight=800, anchor='middle')
+    s.text(250, 136, 'Pelvic curve: follows the birth canal', size=16, weight=700, fill='teal_ink')
+    s.text(28, 286, 'Seen from above, each blade also has a cephalic curve that hugs the head.', size=16, weight=600, fill='muted')
+    # head from below
+    X, Y = 224, 478
+    ellipse(s, X, Y, 128, 156, fill='decidua', stroke='ink', sw=2.5)
+    pf = Y - 62
+    s.line(X, pf, X, Y + 152, stroke='bone_line', sw=4)
+    s.path(f'M{X},{pf} L{X-96},{pf-40} M{X},{pf} L{X+96},{pf-40}', stroke='bone_line', sw=4)
+    s.path(f'M{X},{pf-11} L{X-11},{pf+9} L{X+11},{pf+9} Z', fill='amber', stroke='ink', sw=2)
+    for sg in (-1, 1):
+        s.path(f'M{X+sg*150},{Y+182} C{X+sg*152},{Y+90} {X+sg*146},{Y-20} {X+sg*112},{Y-104}', stroke='ink', sw=20)
+        s.path(f'M{X+sg*150},{Y+182} C{X+sg*152},{Y+90} {X+sg*146},{Y-20} {X+sg*112},{Y-104}', stroke='line', sw=13)
+    s.arrow(X + 6, Y + 50, X + 126, Y + 50, stroke='teal', sw=2.5, both=True)
+    s.arrow(X - 6, Y + 50, X - 126, Y + 50, stroke='teal', sw=2.5, both=True)
+    s.text(X, 316, 'Symphysis side', size=15, weight=700, fill='muted', anchor='middle')
+    s.num(X + 60, Y + 82, 1, tone='teal', r=15)
+    s.num(X - 66, pf - 58, 2, tone='teal', r=15)
+    s.num(X + 24, pf - 28, 3, tone='teal', r=15)
+    y = 346
+    for n, a, b in ((1, 'Sagittal suture', ['in the midline, the same', 'distance from both blades']), (2, 'Lambdoid sutures', ['the same distance from the', 'blade on each side']), (3, 'Posterior fontanelle', ['midway between the blades,', 'towards the symphysis'])):
+        s.num(424, y + 8, n, tone='teal')
+        s.text(452, y + 6, a, size=18, weight=800)
+        s.lines(452, y + 30, b, size=16, weight=500, fill='muted')
+        y += 92
+    s.footer(690, ['Not symmetrical, or will not lock? Take the blades off and re-examine', 'the head. Never force them. A blade over the brow and one over the', 'occiput will slip.'])
+    return s
+
+
 FIGS = {
     'fig-labour-station': fig_station, 'fig-head-diameters': fig_diameters, 'fig-spiral-arteries': fig_spiral,
     'fig-abruption-types': fig_abruption, 'fig-pph-vessel-ligation': fig_vessels, 'fig-twin-split': fig_zygosity,
@@ -603,6 +704,7 @@ FIGS = {
     'fig-mole-genetics': fig_mole, 'fig-cycle-tests': fig_cycle, 'fig-pcos-loop': fig_pcos,
     'fig-vaginal-support': fig_support, 'fig-endometriosis-sites': fig_endo, 'fig-cervical-cancer-stages': fig_cx,
     'fig-heart-pregnancy': fig_haemo,
+    'fig-newborn-scalp': fig_scalp, 'fig-forceps-check': fig_forceps,
 }
 
 if __name__ == '__main__':
