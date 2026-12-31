@@ -5,7 +5,7 @@ import { LogoMark, Wordmark } from '@/components/brand/Logo';
 import { Sheet, VoiceButton } from '@/components/ui';
 import { MenuButton } from '@/components/layout/NavDrawer';
 import { FEED, getGuideline, getTopic, WATCH } from '@/data';
-import { markFeedSeen, seenIds, useUnreadCount } from '@/lib/feed';
+import { feedLink, markFeedSeen, seenIds, useUnreadCount } from '@/lib/feed';
 import { useReviews } from '@/store/ReviewContext';
 import { useVault } from '@/store/VaultContext';
 
@@ -103,8 +103,6 @@ export default function HomePage() {
   );
 }
 
-const KIND_DOT = { guideline: 'bg-amber', topic: 'bg-teal', app: 'bg-navy-300' } as const;
-const KIND_LABEL = { guideline: 'Guideline', topic: 'New topic', app: 'App' } as const;
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 
 /** Small bell at the top of Home; the amber count shows unread What's new items. */
@@ -129,7 +127,7 @@ function WhatsNewButton({ unread, onOpen }: { unread: number; onOpen: () => void
   );
 }
 
-/** What's new in a sheet: latest items, unverified guideline changes flagged, link to the full page. Opening marks them read. */
+/** What's new in a sheet: latest app updates and guideline changes, unverified guideline changes flagged, link to the full page. Opening marks them read. */
 function WhatsNewSheet({ onClose }: { onClose: () => void }) {
   const { hasOpenUpdate } = useReviews();
   // Remember what was unread at the moment the sheet opened, so the "New" marks stay visible while it is open.
@@ -138,7 +136,14 @@ function WhatsNewSheet({ onClose }: { onClose: () => void }) {
     return new Set(FEED.filter((f) => !seen.has(f.id)).map((f) => f.id));
   });
   useEffect(() => markFeedSeen(), []);
-  const items = FEED.slice(0, 6);
+  const groups = [
+    { label: 'In the app', items: FEED.filter((f) => f.kind !== 'guideline').slice(0, 5), note: undefined },
+    {
+      label: 'Guidelines',
+      items: FEED.filter((f) => f.kind === 'guideline').slice(0, 3),
+      note: `Checked ${shortDate(WATCH.lastChecked)} · checked on the 2nd and 16th`,
+    },
+  ];
   const unverified = (to?: string) => {
     const slug = to?.startsWith('/topics/') ? to.slice('/topics/'.length) : undefined;
     return !!slug && hasOpenUpdate(slug);
@@ -146,41 +151,38 @@ function WhatsNewSheet({ onClose }: { onClose: () => void }) {
 
   return (
     <Sheet title="What's new" onClose={onClose}>
-      <p className="px-1 pb-1 text-[13px] text-navy-400">Guidelines checked {shortDate(WATCH.lastChecked)} · checked on the 2nd and 16th</p>
-      <ul className="divide-y divide-navy-100/70">
-        {items.map((f) => {
-          const flag = f.kind === 'guideline' && unverified(f.to);
-          const inner = (
-            <>
-              <span aria-hidden className={`mt-[7px] size-2 shrink-0 rounded-full ${KIND_DOT[f.kind]}`} />
-              <span className="min-w-0 flex-1">
-                <span className="line-clamp-2 text-[15px] font-semibold leading-snug text-navy group-hover:text-teal-700">{f.title}</span>
-                <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-navy-400">
-                  <span>
-                    {KIND_LABEL[f.kind]} · {shortDate(f.date)}
-                  </span>
-                  {fresh.has(f.id) && <span className="font-bold text-teal-700 dark:text-teal-200">New</span>}
-                  {flag && (
-                    <span className="rounded-full bg-amber-50 px-2 py-px text-[11px] font-bold text-amber-700 ring-1 ring-amber/30">Not yet verified</span>
-                  )}
-                </span>
-              </span>
-              {f.to && <ChevronRight className="mt-0.5 size-4 shrink-0 text-navy-300" aria-hidden />}
-            </>
-          );
-          return (
-            <li key={f.id}>
-              {f.to ? (
-                <Link to={f.to} onClick={onClose} className="group flex items-start gap-3 px-1 py-3">
-                  {inner}
-                </Link>
-              ) : (
-                <div className="flex items-start gap-3 px-1 py-3">{inner}</div>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      {groups.map((g) => (
+        <section key={g.label} aria-label={g.label} className="mb-3">
+          <h3 className="px-1 pt-1 text-[12px] font-bold uppercase tracking-wider text-navy-400">{g.label}</h3>
+          {g.note && <p className="px-1 text-[13px] text-navy-400">{g.note}</p>}
+          <ul className="divide-y divide-navy-100/70">
+            {g.items.map((f) => {
+              const flag = f.kind === 'guideline' && unverified(f.to);
+              return (
+                <li key={f.id}>
+                  <Link to={feedLink(f)} onClick={onClose} className="group flex items-start gap-3 px-1 py-3">
+                    <span aria-hidden className={`mt-[7px] size-2 shrink-0 rounded-full ${f.kind === 'guideline' ? 'bg-amber' : 'bg-teal'}`} />
+                    <span className="min-w-0 flex-1">
+                      <span className="text-[15px] font-semibold leading-snug text-navy group-hover:text-teal-700">{f.title}</span>
+                      <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-navy-500">
+                        <span>
+                          {shortDate(f.date)}
+                          {f.where && ` · ${f.where}`}
+                        </span>
+                        {fresh.has(f.id) && <span className="font-bold text-teal-700 dark:text-teal-200">New</span>}
+                        {flag && (
+                          <span className="rounded-full bg-amber-50 px-2 py-px text-[11px] font-bold text-amber-700 ring-1 ring-amber/30">Not yet verified</span>
+                        )}
+                      </span>
+                    </span>
+                    <ChevronRight className="mt-0.5 size-4 shrink-0 text-navy-300" aria-hidden />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
       <Link
         to="/updates"
         onClick={onClose}

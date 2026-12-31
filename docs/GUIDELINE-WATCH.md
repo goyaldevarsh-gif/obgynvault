@@ -9,6 +9,7 @@ Changed on 5 Dec 2026 from monthly on the 4th (owner wanted a check every 15 day
   `update: { date: 'YYYY-MM-DD', guidelineId: '<source>' }` on the `CitedPoint`. The same guideline must be in `refs`.
 - `WATCH.pending[slug]` in `src/data/watch.ts` holds `{ guidelineId, note, detected, changes[] }`. The topic shows an amber
   "Updated … not yet verified" banner and What's new lists it under "Updated, not yet verified".
+- Also add a `kind: 'guideline'` entry at the top of `WATCH_FEED` in `src/data/watch.ts` (Guidelines tab of What's new).
 - Readers can record "Matches source" or "Found a problem" on any topic (Firestore `readerChecks`). Problems appear in Admin.
 - The run ends with a Hinglish summary listing each changed line for the owner to verify.
 
