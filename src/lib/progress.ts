@@ -13,16 +13,17 @@ export interface ProgressView {
   completedAt: string | null;
 }
 
+/** Anchor of Management in short. It has its own tab, so it is not a part of the full topic. */
 export const KEY_STEPS = 'key-steps';
 
-/** Countable parts of a topic: the short summary plus every section. */
-export const partsOf = (topic: Pick<Topic, 'sections'>): string[] => [KEY_STEPS, ...topic.sections.map((s) => s.id)];
+/** Countable parts of a topic: every section. */
+export const partsOf = (topic: Pick<Topic, 'sections'>): string[] => topic.sections.map((s) => s.id);
 
 export function viewProgress(topic: Pick<Topic, 'sections'>, p: TopicProgress | undefined): ProgressView {
   const parts = partsOf(topic);
   const read = parts.filter((x) => p?.read.includes(x)).length;
   const completedAt = p?.completedAt ?? null;
-  return { fraction: completedAt ? 1 : read / parts.length, read, total: parts.length, completedAt };
+  return { fraction: completedAt ? 1 : read / (parts.length || 1), read, total: parts.length, completedAt };
 }
 
 /** Adds newly read parts. Returns the same array when nothing changed, so callers can skip a save. */

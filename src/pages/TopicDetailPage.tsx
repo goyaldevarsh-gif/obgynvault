@@ -50,7 +50,7 @@ export default function TopicDetailPage() {
   const [mode, setMode] = useState<Mode>('full');
   const [layout, setLayout] = useState<Layout>(() => (readJSON<Layout>(LAYOUT_KEY, 'parts') === 'page' ? 'page' : 'parts'));
   const byPart = mode === 'full' && layout === 'parts';
-  const [partId, setPartId] = useState(() => partByVisit.get(visit) ?? KEY_STEPS);
+  const [partId, setPartId] = useState(() => partByVisit.get(visit) ?? '');
   const [headerBottom, setHeaderBottom] = useState(64);
   const partTop = useRef<HTMLDivElement>(null);
   // Where the reader stopped on an earlier visit. Read once, so it does not move while reading.
@@ -62,12 +62,10 @@ export default function TopicDetailPage() {
   /** Guideline whose summary sheet is open. */
   const [gSheet, setGSheet] = useState<string | null>(null);
   const [figuresOpen, setFiguresOpen] = useState(false);
-  const [flowOpen, setFlowOpen] = useState(false);
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [statusInfo, setStatusInfo] = useState(false);
   const [stickyTop, setStickyTop] = useState<number | null>(null);
   const [scrolledTo, setScrolledTo] = useState('');
-  const activeId = byPart ? partId : scrolledTo;
 
   // Reset per topic.
   useEffect(() => {
@@ -78,7 +76,6 @@ export default function TopicDetailPage() {
     setMode('full');
     scrollByMode.current = { short: null, full: null };
     setStatusInfo(false);
-    setFlowOpen(false);
     setOverviewOpen(false);
     setSheet(null);
     setGSheet(null);
@@ -142,6 +139,12 @@ export default function TopicDetailPage() {
   const jumpTo = (id: string) => {
     setSheet(null);
     setGSheet(null);
+    // The summary lives only under its own tab.
+    if (id === KEY_STEPS) {
+      changeMode('short');
+      scrollToId(id);
+      return;
+    }
     if (mode !== 'full') {
       scrollByMode.current[mode] = window.scrollY;
       scrollByMode.current.full = null;
@@ -150,10 +153,10 @@ export default function TopicDetailPage() {
     if (layout === 'parts') {
       // Section ids and "section--line" ids open their part; guideline table and references sit after the last part.
       const sec = id.split('--')[0];
-      if (sec === KEY_STEPS || ordered.some((x) => x.id === sec)) {
+      if (ordered.some((x) => x.id === sec)) {
         openPart(sec);
         if (sec === id) return;
-      } else openPart(ordered[ordered.length - 1]?.id ?? KEY_STEPS);
+      } else openPart(ordered[ordered.length - 1]?.id ?? '');
     }
     scrollToId(id);
   };
@@ -161,14 +164,14 @@ export default function TopicDetailPage() {
     writeJSON(LAYOUT_KEY, to);
     setLayout(to);
     // Stay at the section being read.
-    if (to === 'parts') openPart(scrolledTo || KEY_STEPS);
-    else if (partId !== KEY_STEPS) scrollToId(partId);
+    if (to === 'parts') openPart(scrolledTo);
+    else if (at > 0) scrollToId(partId);
   };
 
   // Deep link: /topics/:slug#section-id scrolls to that section (used by Emergency).
   useEffect(() => {
     const id = decodeURIComponent(hash.slice(1));
-    if (id && (topic?.sections.some((x) => x.id === id.split('--')[0]) || id === 'key-steps' || (id === 'positions' && topic?.positions?.length))) jumpTo(id);
+    if (id && (topic?.sections.some((x) => x.id === id.split('--')[0]) || id === KEY_STEPS || (id === 'positions' && topic?.positions?.length))) jumpTo(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash, topic?.slug]);
 
@@ -212,6 +215,8 @@ export default function TopicDetailPage() {
     ];
     return g.filter((x) => x.secs.length);
   }, [ordered]);
+  /** Part on screen: the first one until the reader picks another. */
+  const at = Math.max(0, ordered.findIndex((x) => x.id === partId));
   const numberOf = useMemo(() => new Map(ordered.map((s, i) => [s.id, i + 1])), [ordered]);
 
   // Every flowchart, table and figure, in page order.
@@ -240,18 +245,13 @@ export default function TopicDetailPage() {
   const classes = classificationsForTopic(topic.slug);
   const hasNote = !!noteFor('topic', topic.slug)?.text;
   const shortLabel = topic.status === 'sample' ? 'Key points' : 'Management in short';
+  const parts: TopicPart[] = groups.flatMap((g) => g.secs.map((x) => ({ id: x.id, title: x.title, group: g.label, tone: PART_TONE[g.key].label })));
+  const activeId = byPart ? parts[at]?.id : scrolledTo;
   const activeSec = ordered.find((s) => s.id === activeId);
-  const parts: TopicPart[] = [
-    { id: KEY_STEPS, title: shortLabel, group: 'Summary', tone: 'text-teal-700 dark:text-teal-200' },
-    ...groups.flatMap((g) => g.secs.map((x) => ({ id: x.id, title: x.title, group: g.label, tone: PART_TONE[g.key].label }))),
-  ];
-  const at = Math.max(0, parts.findIndex((p) => p.id === partId));
-  /** Part by part counts the summary as part 1, so section numbers match "Part n of m". */
-  const secNo = (id: string) => (numberOf.get(id) ?? 0) + (byPart ? 1 : 0);
   const figureCount = graphics.length;
   const nextPart = parts[at + 1];
   const readNow = new Set(progress.find((p) => p.slug === topic.slug)?.read);
-  const resumeAt = readBefore && !readBefore.completedAt && readBefore.read.length > 1 ? parts.findIndex((p) => !readBefore.read.includes(p.id)) : -1;
+  const resumeAt = readBefore && !readBefore.completedAt && parts.some((p) => readBefore.read.includes(p.id)) ? parts.findIndex((p) => !readBefore.read.includes(p.id)) : -1;
 
   /** The article's outline: same list in the desktop panel, the mobile sheet and the inline Contents block. */
   const outline = (variant: 'panel' | 'sheet' | 'inline') => {
@@ -266,7 +266,7 @@ export default function TopicDetailPage() {
     const box = (k: string) => cx('rounded-xl ring-1', PART_TONE[k].box, variant === 'panel' ? 'p-1.5 pt-2' : 'p-2 pt-2.5');
     return (
       <div className={variant === 'panel' ? 'space-y-2' : 'space-y-2.5'}>
-        <button type="button" onClick={() => (mode === 'full' ? jumpTo(KEY_STEPS) : changeMode('short'))} className={cx(row(false), 'bg-surface ring-1 ring-teal/30')}>
+        <button type="button" onClick={() => jumpTo(KEY_STEPS)} aria-current={mode === 'short' ? 'location' : undefined} className={row(mode === 'short')}>
           <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-teal" aria-hidden />
           <span className="min-w-0 text-teal-800 dark:text-teal-200">{shortLabel}</span>
         </button>
@@ -279,8 +279,8 @@ export default function TopicDetailPage() {
                 const showSubs = subs.length > 0 && (variant !== 'panel' || activeId === s.id);
                 return (
                   <li key={s.id}>
-                    <button type="button" onClick={() => jumpTo(s.id)} aria-current={activeId === s.id ? 'location' : undefined} className={row(activeId === s.id && mode === 'full')}>
-                      <span className="w-5 shrink-0 tabular-nums text-navy-400">{secNo(s.id)}</span>
+                    <button type="button" onClick={() => jumpTo(s.id)} aria-current={activeId === s.id && mode === 'full' ? 'location' : undefined} className={row(activeId === s.id && mode === 'full')}>
+                      <span className="w-5 shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}</span>
                       <span className="min-w-0 flex-1">{s.title}</span>
                       {readNow.has(s.id) && <Check className="mt-0.5 size-4 shrink-0 text-teal" strokeWidth={3} aria-label="Read" />}
                       {variant !== 'panel' && <ChevronRight className="mt-0.5 size-4 shrink-0 text-navy-300" aria-hidden />}
@@ -290,7 +290,7 @@ export default function TopicDetailPage() {
                         {subs.map((x, j) => (
                           <li key={x.id}>
                             <button type="button" onClick={() => jumpTo(x.id)} className={sub}>
-                              <span className="shrink-0 tabular-nums text-navy-400">{secNo(s.id)}.{j + 1}</span>
+                              <span className="shrink-0 tabular-nums text-navy-400">{numberOf.get(s.id)}.{j + 1}</span>
                               <span className="min-w-0">{x.title}</span>
                             </button>
                           </li>
@@ -349,7 +349,7 @@ export default function TopicDetailPage() {
   };
 
   const keySteps = (
-    <section id="key-steps" data-part={KEY_STEPS} className="scroll-mt-32 overflow-hidden rounded-2xl bg-surface ring-1 ring-teal/30">
+    <section id={KEY_STEPS} className="scroll-mt-32 overflow-hidden rounded-2xl bg-surface ring-1 ring-teal/30">
       <h2 className="flex items-center gap-2 bg-ink px-4 py-3 text-[16.5px] font-extrabold text-white dark:bg-teal-900">
         <CheckCircle2 className="size-5 fill-teal text-ink dark:text-teal-900" aria-hidden />
         {shortLabel}
@@ -369,27 +369,23 @@ export default function TopicDetailPage() {
     </section>
   );
 
-  const flowchart = (open: boolean) =>
-    glance && (
-      <section className="overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70">
-        <button type="button" onClick={() => setFlowOpen(!flowOpen)} aria-expanded={open} className="flex w-full items-center gap-2 px-4 py-3 text-left text-[15px] font-bold text-navy">
-          <Workflow className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden />
-          <span className="min-w-0 flex-1">Flowchart: {glance.sec.title}</span>
-          <ChevronDown className={cx('size-4 shrink-0 text-navy-400 transition', open && 'rotate-180')} aria-hidden />
-        </button>
-        {open && (
-          <div className="space-y-2 px-3 pb-3">
-            <FlowDiagram flow={glance.p.flow!} />
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <CitationChips refs={glance.p.refs} />
-              <button type="button" onClick={() => jumpTo(glance.sec.id)} className="text-xs font-bold text-teal-700 hover:text-teal dark:text-teal-200">
-                Full details →
-              </button>
-            </div>
-          </div>
-        )}
-      </section>
-    );
+  const flowchart = glance && (
+    <section className="overflow-hidden rounded-2xl bg-surface ring-1 ring-navy-100/70">
+      <h2 className="flex items-center gap-2 px-4 py-3 text-[15px] font-bold text-navy">
+        <Workflow className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden />
+        <span className="min-w-0 flex-1">Flowchart: {glance.sec.title}</span>
+      </h2>
+      <div className="space-y-2 px-3 pb-3">
+        <FlowDiagram flow={glance.p.flow!} />
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <CitationChips refs={glance.p.refs} />
+          <button type="button" onClick={() => jumpTo(glance.sec.id)} className="text-xs font-bold text-teal-700 hover:text-teal dark:text-teal-200">
+            Full details →
+          </button>
+        </div>
+      </div>
+    </section>
+  );
 
   const guideList = (
     <div className="-mx-3">
@@ -637,7 +633,7 @@ export default function TopicDetailPage() {
                     {m === 'short' ? shortLabel : 'Full topic'}
                   </span>
                   <span className="mt-0.5 block text-[11.5px] font-medium text-navy-500">
-                    {m === 'short' ? 'One short page' : `${parts.length} parts${figureCount ? `, ${figureCount} figures & tables` : ''}`}
+                    {m === 'short' ? 'One short page' : `${parts.length} ${parts.length === 1 ? 'part' : 'parts'}${figureCount ? `, ${figureCount} figures & tables` : ''}`}
                   </span>
                 </button>
               ))}
@@ -647,7 +643,7 @@ export default function TopicDetailPage() {
           {mode === 'short' && (
             <div className="mt-4 space-y-4">
               {keySteps}
-              {flowchart(true)}
+              {flowchart}
               <button
                 type="button"
                 onClick={() => changeMode('full')}
@@ -681,9 +677,9 @@ export default function TopicDetailPage() {
                 onGo={(i) => openPart(parts[i].id)}
                 onJump={jumpTo}
               />
-              {at === 0 ? (
+              {at === 0 && (
                 <>
-                  {resumeAt > 1 && (
+                  {resumeAt > 0 && (
                     <button type="button" onClick={() => openPart(parts[resumeAt].id)} className="flex w-full items-center gap-3 rounded-2xl bg-teal-50 px-4 py-3 text-left ring-1 ring-teal/30">
                       <span className="min-w-0 flex-1">
                         <span className="block text-[12px] font-semibold text-navy-500">Continue where you left off</span>
@@ -692,14 +688,11 @@ export default function TopicDetailPage() {
                       <ArrowRight className="size-5 shrink-0 text-teal-700 dark:text-teal" aria-hidden />
                     </button>
                   )}
-                  {keySteps}
-                  {flowchart(flowOpen)}
                   {calcLinks && <div className="xl:hidden">{calcLinks}</div>}
                   {overview}
                 </>
-              ) : (
-                section(ordered[at - 1])
               )}
+              {ordered[at] && section(ordered[at])}
               {nextPart ? (
                 <button
                   type="button"
@@ -743,8 +736,6 @@ export default function TopicDetailPage() {
                 {contentsOpen && <div className="border-t border-navy-100 px-2 pb-2">{outline('inline')}</div>}
               </nav>
 
-              {keySteps}
-              {flowchart(flowOpen)}
               {calcLinks && <div className="xl:hidden">{calcLinks}</div>}
 
               {overview}

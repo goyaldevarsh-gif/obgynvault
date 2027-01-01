@@ -32,6 +32,12 @@ const at = (topic: string, section: string, what: string): UpdatePlace => ({ top
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    id: 'app-short-tab-only-2027-01-01', date: '2027-01-01', kind: 'app', tag: 'fixed',
+    title: 'Management in short stays in its own tab',
+    body: 'Full topic now starts straight at the first part. The summary and its flowchart show only when you tap Management in short.',
+    where: 'Any topic › the two tabs at the top',
+  },
+  {
     id: 'app-more-photos-2026-12-31', date: '2026-12-31', kind: 'topic', tag: 'content',
     title: '26 more real photos and scans',
     body: 'In 21 topics, most of which had no image before. Each shows its source. Not yet verified.',
