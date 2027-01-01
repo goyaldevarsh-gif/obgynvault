@@ -6,9 +6,9 @@ const topic = { sections: [{ id: 'a' }, { id: 'b' }, { id: 'c' }] } as Pick<Topi
 const entry = (o: Partial<TopicProgress> = {}): TopicProgress => ({ slug: 't', read: [], completedAt: null, changedAt: '', ...o });
 
 describe('topic progress', () => {
-  it('counts the summary and each section, ignoring sections that no longer exist', () => {
-    expect(viewProgress(topic, undefined)).toMatchObject({ fraction: 0, read: 0, total: 4 });
-    expect(viewProgress(topic, entry({ read: ['key-steps', 'a', 'removed'] }))).toMatchObject({ fraction: 0.5, read: 2 });
+  it('counts each section, ignoring the summary (older saves) and sections that no longer exist', () => {
+    expect(viewProgress(topic, undefined)).toMatchObject({ fraction: 0, read: 0, total: 3 });
+    expect(viewProgress(topic, entry({ read: ['key-steps', 'a', 'removed'] }))).toMatchObject({ fraction: 1 / 3, read: 1 });
   });
   it('never completes by reading alone', () => {
     expect(viewProgress(topic, entry({ read: ['key-steps', 'a', 'b', 'c'] })).completedAt).toBeNull();

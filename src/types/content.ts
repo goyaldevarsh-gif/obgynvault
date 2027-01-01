@@ -166,7 +166,7 @@ export interface Note {
 /** What a reader has read of one topic, and whether they marked it complete. */
 export interface TopicProgress {
   slug: string;
-  /** Ids of the parts read ('key-steps' and section ids). */
+  /** Ids of the parts read (section ids; older saves also hold 'key-steps'). */
   read: string[];
   completedAt: string | null;
   /** Last tap on Mark complete / not complete; decides which device wins when syncing. '' = never tapped. */
