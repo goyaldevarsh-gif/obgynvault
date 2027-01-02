@@ -1,4 +1,4 @@
-import { ChevronRight, CloudOff, CheckCircle2, X } from 'lucide-react';
+import { ChevronRight, CloudOff, CheckCircle2, Download, X } from 'lucide-react';
 import { Fragment, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
@@ -11,6 +11,7 @@ import { useAuth } from '@/store/AuthContext';
 import { menu, useMenuOpen } from './menuStore';
 import { NAV_GROUPS, isNavActive } from './navItems';
 import { ContentsTree } from './ContentsTree';
+import { openInstallGuide, useInstalled } from '@/lib/install';
 import { dismissMenuHint, useMenuHint } from '@/lib/menuHint';
 
 /**
@@ -22,6 +23,7 @@ export function NavDrawer() {
   const { pathname, search, key } = useLocation();
   const unread = useUnreadCount();
   const online = useOnline();
+  const installed = useInstalled();
   const name = useName();
   const { role, email } = useAuth();
   const isStaff = role === 'admin' || role === 'editor';
@@ -141,6 +143,20 @@ export function NavDrawer() {
             );
           })}
         </nav>
+        {!installed && (
+          <button
+            type="button"
+            onClick={() => { menu.close(); openInstallGuide(); }}
+            className="flex min-h-12 items-center gap-3 border-t border-navy-100 px-5 py-2.5 text-left hover:bg-canvas"
+          >
+            <Download className="size-5 shrink-0 text-teal" aria-hidden />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-semibold leading-tight text-navy">Install app</span>
+              <span className="mt-0.5 block text-xs font-medium text-navy-400">Add it to your home screen</span>
+            </span>
+            <ChevronRight className="size-4 shrink-0 text-navy-300" aria-hidden />
+          </button>
+        )}
         <p className="flex items-center gap-1.5 border-t border-navy-100 px-5 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 text-xs font-medium text-navy-400">
           {online ? <CheckCircle2 className="size-3.5 text-teal" aria-hidden /> : <CloudOff className="size-3.5" aria-hidden />}
           {online ? 'Works offline: all topics and tools are saved on this device' : 'Offline: everything still works'}

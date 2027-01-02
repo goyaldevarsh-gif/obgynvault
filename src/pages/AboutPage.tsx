@@ -5,6 +5,7 @@ import {
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { AccordionItem, Chip } from '@/components/ui';
+import { openInstallGuide } from '@/lib/install';
 import { GUIDELINES, SOURCES } from '@/data';
 import { AUTHORED_TOPICS } from '@/data/content';
 
@@ -16,7 +17,7 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'disclaimer', label: 'Disclaimer' },
 ];
 
-interface Step { icon: LucideIcon; title: string; text: string; to?: string; link?: string }
+interface Step { icon: LucideIcon; title: string; text: string; to?: string; link?: string; onClick?: () => void }
 
 const QUICK_START: Step[] = [
   { icon: Search, title: 'Search anything', text: 'Type a condition, drug or guideline (e.g. "PPH", "MgSO4", "NG133"). Results cover topics and guidelines together.', to: '/search', link: 'Open search' },
@@ -34,7 +35,7 @@ const FEATURES: Step[] = [
   { icon: Newspaper, title: "What's new", text: 'What was added to the app, day by day, with where to find it, and guideline changes in their own tab. Guidelines are checked twice a month and changes are added to topics straight away.', to: '/updates', link: "Open What's new" },
   { icon: Bookmark, title: 'Profile & settings', text: 'Bookmark topics and guidelines, keep your own notes (e.g. local protocol), and see your reading history and progress. Tap Mark complete at the end of a topic when you have finished it. Sign in to sync across devices.', to: '/vault', link: 'Open Profile' },
   { icon: Type, title: 'Text size and theme', text: 'Menu (☰) → Profile & settings → "Text & theme" sets font size, spacing and light or dark mode.', to: '/vault?tab=display', link: 'Change display' },
-  { icon: Download, title: 'Install as an app', text: 'Android (Chrome): menu ⋮ → "Add to Home screen" or "Install app". iPhone (Safari): Share → "Add to Home Screen". The app then opens full screen and updates itself.' },
+  { icon: Download, title: 'Install as an app', text: 'Add ObGynVault to your home screen on Android or iPhone. It then opens full screen and updates itself.', onClick: openInstallGuide, link: 'Show me how' },
   { icon: WifiOff, title: 'Works offline', text: 'Pages you have opened once stay available without internet, which helps in labour rooms and OTs with poor signal.' },
 ];
 
@@ -64,6 +65,7 @@ function StepCard({ s }: { s: Step }) {
         <h3 className="font-bold text-navy">{s.title}</h3>
         <p className="mt-0.5 text-sm leading-relaxed text-navy-600">{s.text}</p>
         {s.to && <Link to={s.to} className="mt-1.5 inline-block text-sm font-semibold text-teal-700">{s.link} →</Link>}
+        {s.onClick && <button type="button" onClick={s.onClick} className="mt-1.5 block text-sm font-semibold text-teal-700">{s.link} →</button>}
       </div>
     </div>
   );
