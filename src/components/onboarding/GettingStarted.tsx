@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { ArrowRight, BookmarkCheck, CheckCircle2, ChevronLeft, FileCheck2, Quote, Search, ShieldAlert, Siren, Type } from 'lucide-react';
+import { ArrowRight, BookmarkCheck, CheckCircle2, ChevronLeft, Download, FileCheck2, Quote, Search, ShieldAlert, Siren, Type } from 'lucide-react';
 import { LogoMark } from '@/components/brand/Logo';
 import { getSource, PRIORITY_SOURCES, TOPICS } from '@/data';
 import { cx } from '@/lib/format';
 import { loadName, saveName } from '@/lib/profile';
+import { isInstalled } from '@/lib/install';
+import { HomeScreenArt, InstallGuide } from '@/components/install/InstallGuide';
 import { resetMenuHint } from '@/lib/menuHint';
 import welcomeArt from '@/assets/onboarding/welcome.webp';
 import sourcesArt from '@/assets/onboarding/sources.webp';
@@ -50,7 +52,14 @@ function Floating({ className, children }: { className: string; children: ReactN
   return <div className={cx('absolute flex items-center gap-1.5 rounded-xl bg-surface px-2.5 py-1.5 text-xs font-bold text-navy shadow-card ring-1 ring-navy-100/60', className)}>{children}</div>;
 }
 
-const SLIDES = [
+interface Slide {
+  title: string;
+  body: string;
+  art: ReactNode;
+  install?: boolean;
+}
+
+const SLIDES: Slide[] = [
   {
     title: 'Your OBG guideline companion',
     body: 'Deep, well-organised topic reviews for obstetrics and gynaecology. Summary first, then the details when you need them.',
@@ -63,6 +72,14 @@ const SLIDES = [
         </Blob>
       </Art>
     ),
+  },
+  {
+    // Second, not last: on iPhone the installed app starts with empty storage, so the tour runs again there.
+    install: true,
+    title: 'Keep it on your phone',
+    body: 'Opens full screen from your home screen, and works offline.',
+    // Short screens: the steps matter more than the picture.
+    art: <div className="[@media(max-height:640px)]:hidden"><HomeScreenArt /></div>,
   },
   {
     title: 'Every line is cited',
@@ -125,18 +142,28 @@ export function GettingStarted() {
   const [i, setI] = useState(0);
   const [agreed, setAgreed] = useState(false);
   const [name, setName] = useState(loadName);
+  // Decided when the tour opens, so the pages do not shift if the app is installed halfway through.
+  const [withInstall, setWithInstall] = useState(() => !isInstalled());
+  const slides = SLIDES.filter((s) => !s.install || withInstall);
+  const [sawInstall, setSawInstall] = useState(false);
   const startX = useRef<number | null>(null);
-  const last = i === SLIDES.length - 1;
+  const last = i === slides.length - 1;
 
   useEffect(() => {
     const show = () => {
       setI(0);
       setAgreed(false);
+      setWithInstall(!isInstalled());
+      setSawInstall(false);
       setOpen(true);
     };
     window.addEventListener(SHOW_ONBOARDING_EVENT, show);
     return () => window.removeEventListener(SHOW_ONBOARDING_EVENT, show);
   }, []);
+
+  useEffect(() => {
+    if (open && slides[i].install) setSawInstall(true);
+  }, [open, i, slides]);
 
   useEffect(() => {
     if (!open) return;
@@ -161,7 +188,8 @@ export function GettingStarted() {
   };
   const next = () => (last ? agreed && finish() : setI(i + 1));
   const back = () => i > 0 && setI(i - 1);
-  const slide = SLIDES[i];
+  const slide = slides[i];
+  const installAt = slides.findIndex((s) => s.install);
 
   return createPortal(
     <div
@@ -188,7 +216,7 @@ export function GettingStarted() {
             <span />
           )}
           {!last && (
-            <button type="button" onClick={() => setI(SLIDES.length - 1)} className="rounded-full px-3 py-1.5 text-sm font-semibold text-navy-500">
+            <button type="button" onClick={() => setI(slides.length - 1)} className="rounded-full px-3 py-1.5 text-sm font-semibold text-navy-500">
               Skip
             </button>
           )}
@@ -200,6 +228,11 @@ export function GettingStarted() {
             <h2 className="font-display text-[26px] font-extrabold leading-tight tracking-tight text-navy">{slide.title}</h2>
             <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-navy-500">{slide.body}</p>
           </div>
+          {slide.install && (
+            <div className="mx-auto w-full max-w-sm">
+              <InstallGuide />
+            </div>
+          )}
           {i === 0 && (
             <label className="mx-auto block w-full max-w-sm">
               <span className="mb-1.5 block text-center text-xs font-semibold uppercase tracking-wide text-navy-400">What should we call you?</span>
@@ -219,11 +252,17 @@ export function GettingStarted() {
               I understand this is a reference aid, not a substitute for clinical judgement.
             </label>
           )}
+          {/* Skipped straight here: one quiet way back to the install steps. */}
+          {last && installAt >= 0 && !sawInstall && (
+            <button type="button" onClick={() => setI(installAt)} className="mx-auto flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-teal-700 dark:text-teal-200">
+              <Download className="size-4" aria-hidden /> Add it to your home screen
+            </button>
+          )}
         </div>
 
         <div className="shrink-0 space-y-4 pb-5 pt-3">
           <div className="flex justify-center gap-2" aria-hidden>
-            {SLIDES.map((_, k) => (
+            {slides.map((_, k) => (
               <span key={k} className={cx('h-2 rounded-full transition-all', k === i ? 'w-6 bg-teal' : 'w-2 bg-navy-200')} />
             ))}
           </div>

@@ -32,6 +32,12 @@ const at = (topic: string, section: string, what: string): UpdatePlace => ({ top
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    id: 'app-install-guide-2027-01-02', date: '2027-01-02', kind: 'app', tag: 'feature',
+    title: 'Install ObGynVault on your phone',
+    body: 'Simple steps for Android and iPhone to add the app to your home screen. New users see them in the welcome tour.',
+    where: 'Menu › Install app (hidden once installed)',
+  },
+  {
     id: 'app-gtn-figo-2026-2027-01-02', date: '2027-01-02', kind: 'app', tag: 'improved',
     title: 'GTN score calculator follows FIGO 2026',
     body: 'Seven factors instead of eight: previous chemotherapy no longer counts. New tumour size bands, and 13 or more shows as ultra-high risk. Not yet verified.',

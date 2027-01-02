@@ -10,6 +10,7 @@ import { ReviewProvider } from '@/store/ReviewContext';
 import { ReaderChecksProvider } from '@/store/ReaderChecksContext';
 import { PageSkeleton } from '@/components/ui/Skeleton';
 import { GettingStarted } from '@/components/onboarding/GettingStarted';
+import { InstallSheet } from '@/components/install/InstallGuide';
 import { UpdateBanner } from '@/components/layout/UpdateBanner';
 
 // Route-level code splitting keeps the first load small on mobile networks.
@@ -100,6 +101,7 @@ export default function App() {
           <ToastProvider>
             <RouterProvider router={router} />
             <GettingStarted />
+            <InstallSheet />
             <UpdateBanner />
           </ToastProvider>
         </VaultProvider>
