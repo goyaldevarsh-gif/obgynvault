@@ -1,4 +1,4 @@
-import { Check, CheckCircle2, Copy, Download, Ellipsis, EllipsisVertical, ExternalLink, Menu, Share, SquarePlus, type LucideIcon } from 'lucide-react';
+import { Camera, Check, CheckCircle2, Copy, Download, Ellipsis, EllipsisVertical, ExternalLink, Menu, Phone as PhoneIcon, Share, SquarePlus, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Sheet } from '@/components/ui';
 import { appUrl, chromeIntent, device, onOpenInstallGuide, promptInstall, useCanPrompt, useInstalled, type Browser } from '@/lib/install';
@@ -152,17 +152,22 @@ export function InstallGuide() {
   );
 }
 
-/** A row of a phone's home screen with our icon on it: what the reader gets at the end. */
+/** A row of a phone's home screen, our icon between two everyday apps: what the reader gets at the end. */
 export function HomeScreenArt() {
-  const ghost = <span className="size-13 rounded-[14px] bg-white/15" />;
+  const app = (Icon: LucideIcon, label: string, bg: string) => (
+    <span className="flex w-20 flex-col items-center gap-1.5">
+      <span className={cx('grid size-13 place-items-center rounded-[14px] text-white', bg)}><Icon className="size-6" /></span>
+      <span className="text-[11px] font-medium leading-none text-white/70">{label}</span>
+    </span>
+  );
   return (
-    <div aria-hidden className="mx-auto flex w-full max-w-[280px] items-start justify-between rounded-[1.75rem] bg-gradient-to-br from-[#1b3a57] to-[#102a43] px-5 py-4 shadow-card ring-1 ring-navy-100/40">
-      {ghost}
+    <div aria-hidden className="mx-auto flex w-full max-w-[280px] items-start justify-between rounded-[1.75rem] bg-gradient-to-br from-[#1b3a57] to-[#102a43] px-3 py-4 shadow-card ring-1 ring-navy-100/40">
+      {app(PhoneIcon, 'Phone', 'bg-[#2f9e5b]')}
       <span className="flex w-20 flex-col items-center gap-1.5">
         <img src={`${import.meta.env.BASE_URL}apple-touch-icon.png`} alt="" className="size-13 rounded-[14px] shadow-float ring-2 ring-teal" />
-        <span className="text-[11px] font-semibold leading-none text-white">ObGynVault</span>
+        <span className="text-[11px] font-bold leading-none text-white">ObGynVault</span>
       </span>
-      {ghost}
+      {app(Camera, 'Camera', 'bg-[#627d98]')}
     </div>
   );
 }
