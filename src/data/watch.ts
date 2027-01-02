@@ -34,7 +34,7 @@ export interface FeedItem {
 }
 
 export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate> } = {
-  lastChecked: '2026-12-17',
+  lastChecked: '2027-01-02',
   pending: {
     'caesarean-section': {
       guidelineId: 'williams-gyn-2',
@@ -132,11 +132,13 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
       ],
     },
     'cervical-vulval-cancer': {
-      guidelineId: 'figo-cervix-2021',
-      kind: 'addition',
-      note: 'Added from a standard textbook: figure: cervical cancer stages; table: types of hysterectomy.',
-      detected: '2026-12-31',
+      guidelineId: 'figo-cervix-2025',
+      note: 'FIGO 2025 cervix chapter replaces 2021. Also added in Dec 2026 from a standard textbook: figure: cervical cancer stages; table: types of hysterectomy.',
+      detected: '2027-01-02',
       changes: [
+        'Less radical surgery for low-risk early disease',
+        'Induction chemotherapy and pembrolizumab with chemoradiation',
+        'Sentinel nodes increasingly accepted',
         'Figure: cervical cancer stages',
         'Table: types of hysterectomy',
       ],
@@ -170,11 +172,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
       ],
     },
     'preterm-labour': {
-      guidelineId: 'williams-obs-24',
-      kind: 'addition',
-      note: 'Added from a standard textbook: figure: McDonald and Shirodkar cerclage.',
-      detected: '2026-12-31',
+      guidelineId: 'acog-cpg-12',
+      note: 'New ACOG cerclage guideline (September 2026), from published summaries. Also added in Dec 2026 from a standard textbook: figure: McDonald and Shirodkar cerclage.',
+      detected: '2027-01-02',
       changes: [
+        'Table: ACOG 2026 cerclage rules',
         'Figure: McDonald and Shirodkar cerclage',
       ],
     },
@@ -264,11 +266,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
       ],
     },
     'contraception-ec': {
-      guidelineId: 'cdc-usmec-2024',
-      kind: 'addition',
-      note: 'Added: MEC categories 1–4. Also added 31 Dec from a standard textbook: table: failure rates, perfect and typical use.',
-      detected: '2026-12-31',
+      guidelineId: 'fsrh-ec-2017',
+      note: 'FSRH emergency contraception guideline amended in April 2026. Also added in Dec 2026: MEC categories 1–4. Also added 31 Dec from a standard textbook: table: failure rates, perfect and typical use.',
+      detected: '2027-01-02',
       changes: [
+        'Higher BMI linked to more IUD expulsion',
         'MEC categories 1–4',
         'Table: failure rates, perfect and typical use',
       ],
@@ -318,11 +320,17 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
       ],
     },
     'gestational-trophoblastic-disease': {
-      guidelineId: 'lit-joyce-gtd-2022',
-      kind: 'addition',
-      note: 'Added: Complete vs Partial Mole, photos: complete mole. Also added 31 Dec from a standard textbook: figure: how a mole forms.',
-      detected: '2026-12-31',
+      guidelineId: 'figo-gtn-2026',
+      note: 'FIGO published new GTN staging in July 2026: seven-factor score, new stages and hCG criteria. The GTN calculator follows it. Also added in Dec 2026: Complete vs Partial Mole, photos: complete mole. Also added 31 Dec from a standard textbook: figure: how a mole forms.',
+      detected: '2027-01-02',
       changes: [
+        'GTN criteria: plateau or rise of 10%, or histology of choriocarcinoma, PSTT or ETT',
+        'Imaging: lung lesions count only from 1 cm; when to add brain and abdominal scans',
+        'Stages I–IV, now including nodes',
+        'Score: previous chemotherapy removed; size bands 3–5 cm and over 5 cm; vagina scores 0',
+        'Risk: 0–6 low, 7–12 high, 13 or more ultra-high',
+        'Score 5–6: who may need multi-agent treatment first',
+        'PSTT and ETT: 48-month cut-off',
         'Complete vs Partial Mole',
         'Photos: complete mole',
         'Figure: how a mole forms',
@@ -372,11 +380,12 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
       ],
     },
     'ovarian-cyst-adnexal-mass': {
-      guidelineId: 'rcog-gtg-62',
-      kind: 'addition',
-      note: 'Added: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid. Also added 31 Dec from a standard textbook: table: tumour markers in young women. Also added 31 Dec from a standard textbook: table: ovarian tumour types and markers.',
-      detected: '2026-12-31',
+      guidelineId: 'nice-ng12',
+      note: 'NICE changed its CA-125 referral cut-offs by age (NG12, April 2026). Also added in Dec 2026: figure of IOTA simple rules, O-RADS ultrasound (v2022), photos: endometrioma and dermoid. Also added 31 Dec from a standard textbook: table: tumour markers in young women. Also added 31 Dec from a standard textbook: table: ovarian tumour types and markers.',
+      detected: '2027-01-02',
       changes: [
+        'CA-125 cut-offs by age, 40 and over',
+        '39 or under: do not use CA-125 alone',
         'Figure: IOTA simple rules',
         'O-RADS ultrasound (v2022)',
         'Photos: endometrioma and dermoid',
@@ -463,11 +472,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
       ],
     },
     'antenatal-care': {
-      guidelineId: 'williams-obs-24',
-      kind: 'addition',
-      note: 'Added from a standard textbook: table: Down syndrome screening tests compared; table: weight gain by BMI; table: medicines that harm the fetus.',
-      detected: '2026-12-31',
+      guidelineId: 'rcog-gtg-77',
+      note: 'New RCOG guideline on cell-free DNA screening (GTG 77, November 2026), from its web page and author summary. Also added in Dec 2026 from a standard textbook: table: Down syndrome screening tests compared; table: weight gain by BMI; table: medicines that harm the fetus.',
+      detected: '2027-01-02',
       changes: [
+        'Cell-free DNA: who, when, twins, confirming a high-chance result',
         'Table: Down syndrome screening tests compared',
         'Table: weight gain by BMI',
         'Table: medicines that harm the fetus',
@@ -475,10 +484,16 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'placenta-accreta-spectrum': {
       guidelineId: 'rcog-gtg-27a-2026',
-      note: 'RCOG GTG 27a 2026 update (June 2026) replaces 2018; PAS timing, steroids, cell salvage, MRI and risk factors updated from the PMC copy. Also added 25 Dec: figure of depth of placental invasion, photo: placental lacunae.',
-      detected: '2026-12-25',
+      note: 'RCOG GTG 27a 2026 now read in full: surgery, balloons, conservative care and recurrence updated. Its PAS timing contradicts itself, so both windows are shown. Earlier (17 Dec): RCOG GTG 27a 2026 update (June 2026) replaces 2018; PAS timing, steroids, cell salvage, MRI and risk factors updated from the PMC copy. Also added 25 Dec: figure of depth of placental invasion, photo: placental lacunae.',
+      detected: '2027-01-02',
       changes: [
-        'PAS planned birth 36+1–37+0 weeks if no preterm or bleeding risk (was 35+0–36+6)',
+        'PAS planned birth: 36+1–37+0 weeks (key recommendations) and 35+0–36+6 weeks (section 10.2)',
+        'Uncomplicated praevia in the timing table: no later than 37+6 weeks',
+        'Uterus-preserving surgery preferable where possible, expert surgeons only',
+        'Unsure it is PAS: watch up to 5 minutes, no oxytocic drugs',
+        'Stents not routine; iliac ligation no benefit; REBOA if blood is declined',
+        'Methotrexate: not used (Grade D)',
+        'Next pregnancy: recurrence 10–30%, rupture 3.3%',
         'Steroids 24+0–34+6 weeks, MgSO4 to 30+0 (was 34+0–35+6)',
         'New PAS risk factors: curettage, endometritis, hysteroscopic surgery, ablation, UAE, myomectomy',
         'Caesarean scar pregnancy is a precursor of praevia and PAS',
@@ -492,9 +507,11 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
     },
     'antepartum-haemorrhage': {
       guidelineId: 'rcog-gtg-27a-2026',
-      note: 'RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated. Also added 25 Dec: figure of placental edge distance, Abruption grades, Vasa praevia types, photo: vasa praevia on scan. Also added 31 Dec from a standard textbook: figure: revealed and concealed abruption.',
-      detected: '2026-12-31',
+      note: 'Both timing tables now match RCOG GTG 27a 2026. Earlier (17 Dec): RCOG GTG 27a 2026 update: praevia birth timing, steroids, tocolysis and cell salvage updated. Also added 25 Dec: figure of placental edge distance, Abruption grades, Vasa praevia types, photo: vasa praevia on scan. Also added 31 Dec from a standard textbook: figure: revealed and concealed abruption.',
+      detected: '2027-01-02',
       changes: [
+        'Timing tables: praevia no later than 37+6 weeks (was 36+0–37+0)',
+        'Timing table: PAS shows both RCOG 2026 windows',
         'Praevia or low-lying placenta: planned birth no later than 37+6 weeks (was 36+0–37+0)',
         'Steroids 24+0–34+6 weeks, MgSO4 to 30+0; cervical length 30 mm or less linked to bleeding',
         'Tocolysis for 48 h only to allow steroids (§5.2.2)',
@@ -561,6 +578,14 @@ export const WATCH: { lastChecked: string; pending: Record<string, PendingUpdate
 };
 
 export const WATCH_FEED: FeedItem[] = [
+  { id: 'guideline-figo-gtn-2027-01-02', date: '2027-01-02', kind: 'guideline', title: 'FIGO 2026 staging and score for GTN', body: 'Seven-factor score (previous chemotherapy removed), new stages, 13 or more is ultra-high risk. The calculator is updated too. Not yet verified.', to: '/topics/gestational-trophoblastic-disease' },
+  { id: 'guideline-rcog-gtg27a-full-2027-01-02', date: '2027-01-02', kind: 'guideline', title: 'RCOG PAS guideline 2026, now read in full', body: 'Surgery, balloons, conservative care and recurrence updated. RCOG gives two different birth windows for PAS; both are shown. Not yet verified.', to: '/topics/placenta-accreta-spectrum' },
+  { id: 'guideline-rcog-gtg27a-aph-2027-01-02', date: '2027-01-02', kind: 'guideline', title: 'Praevia timing tables corrected (RCOG 2026)', body: 'Both tables now say birth no later than 37+6 weeks for uncomplicated praevia. Not yet verified.', to: '/topics/antepartum-haemorrhage' },
+  { id: 'guideline-nice-ng12-ca125-2027-01-02', date: '2027-01-02', kind: 'guideline', title: 'NICE: CA-125 cut-offs now depend on age', body: '35 at 40–49, 31 at 50–59, 24 at 60–69, 25 at 70–79, 31 from 80. At 39 or under, do not use CA-125 alone. Not yet verified.', to: '/topics/ovarian-cyst-adnexal-mass' },
+  { id: 'guideline-rcog-gtg77-2027-01-02', date: '2027-01-02', kind: 'guideline', title: 'RCOG: first guideline on cell-free DNA screening', body: 'GTG 77, November 2026: who to offer it to, when, twins, and confirming a high-chance result. From summaries. Not yet verified.', to: '/topics/antenatal-care' },
+  { id: 'guideline-acog-cpg12-2027-01-02', date: '2027-01-02', kind: 'guideline', title: 'ACOG cerclage guideline 2026', body: 'Who to offer cerclage, timing, twins, transabdominal cerclage and removal. From summaries. Not yet verified.', to: '/topics/preterm-labour' },
+  { id: 'guideline-figo-cervix-2027-01-02', date: '2027-01-02', kind: 'guideline', title: 'FIGO cervical cancer update 2025', body: 'Simple hysterectomy for selected low-risk tumours, induction chemotherapy, pembrolizumab with chemoradiation, sentinel nodes. Not yet verified.', to: '/topics/cervical-vulval-cancer' },
+  { id: 'guideline-fsrh-ec-2027-01-02', date: '2027-01-02', kind: 'guideline', title: 'FSRH emergency contraception: April 2026 amendment', body: 'Higher BMI is linked to more IUD expulsion. Not yet verified.', to: '/topics/contraception-ec' },
   { id: 'guideline-rcog-gtg27a-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'RCOG Placenta Praevia & PAS (GTG 27a) 2026 update', body: 'PAS birth now 36+1–37+0 weeks, praevia no later than 37+6, steroids 24+0–34+6, cell salvage Grade B, wider PAS risk factors. Not yet verified.', to: '/topics/placenta-accreta-spectrum' },
   { id: 'guideline-rcog-gtg27a-aph-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'Praevia timing and steroids updated (RCOG 2026)', body: 'Antepartum haemorrhage topic: praevia birth no later than 37+6 weeks and steroids 24+0–34+6 weeks per the new GTG 27a. Not yet verified.', to: '/topics/antepartum-haemorrhage' },
   { id: 'guideline-nice-ng126-antid-ectopic-2026-12-17', date: '2026-12-17', kind: 'guideline', title: 'NICE anti-D: none before 12 weeks (ectopic)', body: 'NICE NG126 June 2026: no anti-D up to 11+6 weeks; at least 250 IU at 12+0–12+6 weeks. Not yet verified.', to: '/topics/ectopic-pregnancy' },

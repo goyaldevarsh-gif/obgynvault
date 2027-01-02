@@ -32,6 +32,12 @@ const at = (topic: string, section: string, what: string): UpdatePlace => ({ top
 
 export const APP_UPDATES: AppUpdate[] = [
   {
+    id: 'app-gtn-figo-2026-2027-01-02', date: '2027-01-02', kind: 'app', tag: 'improved',
+    title: 'GTN score calculator follows FIGO 2026',
+    body: 'Seven factors instead of eight: previous chemotherapy no longer counts. New tumour size bands, and 13 or more shows as ultra-high risk. Not yet verified.',
+    where: 'Menu › Calculators › GTN score', to: '/tools/calculators',
+  },
+  {
     id: 'app-short-tab-only-2027-01-01', date: '2027-01-01', kind: 'app', tag: 'fixed',
     title: 'Management in short stays in its own tab',
     body: 'Full topic now starts straight at the first part. The summary and its flowchart show only when you tap Management in short.',

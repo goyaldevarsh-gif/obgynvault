@@ -16,7 +16,7 @@ const CB = 'nhsrc-fp-cho';
 export const contraceptionEc: Partial<Topic> = {
   status: 'draft',
   pictureFirst: true,
-  updatedAt: '2026-12-31',
+  updatedAt: '2027-01-02',
   overview:
     'India’s national programme offers condoms, combined pills (Mala-N), weekly ormeloxifene (Chhaya), injectable DMPA (Antara), copper IUCDs (380A for 10 years, 375 for 5 years), emergency pills and sterilisation. Start most methods any time you are reasonably sure she is not pregnant: within the first 5 days of the cycle for pills (7 days for DMPA) no backup is needed; later, use condoms for 7 days. Check eligibility with WHO MEC: no combined pills with BP 160/100 or more, migraine with aura, current VTE, breast cancer, or smoking at 35 or older. For emergency contraception, the copper IUD is most effective (up to 5 days after sex or expected ovulation); levonorgestrel 1.5 mg works best within 72 hours (ineffective beyond 96 hours) and ulipristal 30 mg up to 120 hours, and both may be less effective at higher body weight.',
   keyPoints: [
@@ -148,6 +148,7 @@ export const contraceptionEc: Partial<Topic> = {
             ],
           },
         },
+        { heading: 'IUD and higher BMI', text: 'FSRH, April 2026 amendment: a higher BMI is linked to more IUD expulsion (good practice point).', refs: [{ guidelineId: F, locator: 'p.vii, §9.2.3' }], update: { date: '2027-01-02', guidelineId: F } },
         { text: 'Oral EC does not work if taken after ovulation. Enzyme inducers in the last 28 days: Cu-IUD preferred. Repeat EC in the same cycle is allowed, but do not give LNG within 5 days after ulipristal. Start regular contraception immediately after LNG; delay hormonal methods 5 days after ulipristal and use condoms.', refs: [{ guidelineId: F, locator: '§8, 10.1, 15, 18.2' }] },
         { text: 'Breastfeeding: no interruption needed after ulipristal per FSRH; LNG product information advises avoiding nursing for at least 8 hours.', refs: [{ guidelineId: F, locator: '§12.2–12.3' }] },
         { text: 'Ulipristal is not part of the Indian national programme; the programme ECP is LNG 1.5 mg within 72 hours.', refs: [{ guidelineId: C, locator: 'pp.20–21' }] },
@@ -195,5 +196,5 @@ export const contraceptionEc: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Read on 28 Nov 2026. The MoHFW OCP Reference Manual 2016 could not be fetched, so national POP rules, the Chhaya 30 mg dose and its contraindications are not covered (government sites blocked automated access again on 28 Nov 2026; check the PDF by hand). WHO MEC 6th edition main document not read (web annex only); COC contraindications are from the WHO Handbook. FSRH amendment date needs checking. Not read: MoHFW IUCD manual 2018, MoHFW sterilisation standards (NSV backup and semen analysis), FOGSI, FSRH COC/UKMEC, NICE CG30. Postpartum and post-abortion timing: see Postpartum Contraception.',
+    'Read on 28 Nov 2026. The MoHFW OCP Reference Manual 2016 could not be fetched, so national POP rules, the Chhaya 30 mg dose and its contraindications are not covered (government sites blocked automated access again on 28 Nov 2026; check the PDF by hand). WHO MEC 6th edition main document not read (web annex only); COC contraindications are from the WHO Handbook. FSRH: last amended April 2026 (checked 2 Jan 2027). Not read: MoHFW IUCD manual 2018, MoHFW sterilisation standards (NSV backup and semen analysis), FOGSI, FSRH COC/UKMEC, NICE CG30. Postpartum and post-abortion timing: see Postpartum Contraception.',
 };

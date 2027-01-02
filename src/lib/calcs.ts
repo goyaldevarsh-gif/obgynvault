@@ -225,15 +225,16 @@ export function bppBand(score: number) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// FIGO 2000 / modified WHO prognostic score for GTN (FIGO 2021 update Table 2; GTD topic).
-// ≤6 low risk, ≥7 high risk, ≥13 ultra-high risk.
+// FIGO 2026 prognostic score for GTN, seven factors (Ngan et al. 2026, Tables 5 and 6; GTD topic).
+// 0–6 low risk, 7–12 high risk, ≥13 ultra-high risk.
 // ---------------------------------------------------------------------------------------------
 export const gtnAgePoints = (age: number) => (age >= 40 ? 1 : 0);
 export const gtnIntervalPoints = (months: number) => (months < 4 ? 0 : months <= 6 ? 1 : months <= 12 ? 2 : 4);
 export const gtnHcgPoints = (iu: number) => (iu < 1e3 ? 0 : iu < 1e4 ? 1 : iu < 1e5 ? 2 : 4);
 export function gtnRisk(total: number) {
   if (total >= 13) return { level: 'high' as const, text: 'Ultra-high risk (13 or more): danger of early death. GTD centre; FIGO gives induction etoposide + cisplatin before EMA-CO' };
-  if (total >= 7) return { level: 'high' as const, text: 'High risk (7 or more): EMA-CO in a specialist centre' };
+  if (total >= 7) return { level: 'high' as const, text: 'High risk (7 to 12): EMA-CO in a specialist centre' };
+  if (total >= 5) return { level: 'low' as const, text: 'Low risk (6 or less), but at 5–6 some women may benefit from multi-agent treatment first (very high hCG, metastases or choriocarcinoma): see the GTD topic' };
   return { level: 'low' as const, text: 'Low risk (6 or less): single-agent methotrexate or actinomycin D' };
 }
 

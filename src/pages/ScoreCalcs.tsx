@@ -88,7 +88,6 @@ interface GtnState {
   size?: number;
   site?: number;
   count?: number;
-  chemo?: number;
 }
 
 export function GtnCalc() {
@@ -99,18 +98,18 @@ export function GtnCalc() {
   const age = typed(v.age);
   const months = typed(v.months);
   const hcg = typed(v.hcg);
-  const parts = [age !== null ? gtnAgePoints(age) : null, months !== null ? gtnIntervalPoints(months) : null, hcg !== null ? gtnHcgPoints(hcg) : null, v.antecedent ?? null, v.size ?? null, v.site ?? null, v.count ?? null, v.chemo ?? null];
+  const parts = [age !== null ? gtnAgePoints(age) : null, months !== null ? gtnIntervalPoints(months) : null, hcg !== null ? gtnHcgPoints(hcg) : null, v.antecedent ?? null, v.size ?? null, v.site ?? null, v.count ?? null];
   const answered = parts.filter((x) => x !== null).length;
   const total = parts.reduce<number>((a, b) => a + (b ?? 0), 0);
   const risk = gtnRisk(total);
-  const dirty = v.age !== '' || v.months !== '' || v.hcg !== '' || [v.antecedent, v.size, v.site, v.count, v.chemo].some((x) => x !== undefined);
+  const dirty = v.age !== '' || v.months !== '' || v.hcg !== '' || [v.antecedent, v.size, v.site, v.count].some((x) => x !== undefined);
   const pts = (n: number | null) => (n === null ? '' : `${n} pt${n === 1 ? '' : 's'}`);
   return (
-    <Panel title="GTN prognostic score (FIGO / WHO)">
+    <Panel title="GTN prognostic score (FIGO 2026)">
       <div className="flex items-center justify-between gap-2">
         <span className={cx('rounded-full px-3 py-1 text-xs font-extrabold', tone[risk.level])}>
-          Score {total} · {total >= 7 ? 'High risk' : 'Low risk'}
-          {answered < 8 ? ` (${answered}/8)` : ''}
+          Score {total} · {total >= 13 ? 'Ultra-high risk' : total >= 7 ? 'High risk' : 'Low risk'}
+          {answered < 7 ? ` (${answered}/7)` : ''}
         </span>
         <ClearUndo dirty={dirty} onClear={s.clear} onUndo={s.undo} canUndo={s.canUndo} />
       </div>
@@ -132,16 +131,15 @@ export function GtnCalc() {
         </label>
       </div>
       <p className="-mt-1 text-xs text-navy-500">Interval = months from the index (antecedent) pregnancy to the start of treatment. hCG = pre-treatment serum level.</p>
-      <Pick label="Antecedent pregnancy" value={v.antecedent} onChange={(antecedent) => set({ antecedent })} options={[[0, 'Mole', 0], [1, 'Abortion', 1], [2, 'Term', 2]]} />
-      <Pick label="Largest tumour incl. uterus" value={v.size} onChange={(size) => set({ size })} options={[[0, 'Under 3 cm', 0], [1, '3–4 cm', 1], [2, '5 cm or more', 2]]} />
-      <Pick label="Site of metastases" value={v.site} onChange={(site) => set({ site })} options={[[0, 'None / lung', 0], [1, 'Spleen, kidney', 1], [2, 'GI tract', 2], [4, 'Brain, liver', 4]]} info="Score the highest-scoring site present." />
-      <Pick label="Number of metastases" value={v.count} onChange={(count) => set({ count })} options={[[0, 'None', 0], [1, '1–4', 1], [2, '5–8', 2], [4, 'Over 8', 4]]} />
-      <Pick label="Previous failed chemotherapy" value={v.chemo} onChange={(chemo) => set({ chemo })} options={[[0, 'None', 0], [2, 'Single drug', 2], [4, '2 or more drugs', 4]]} />
-      <Result rows={[['FIGO / WHO score', `${total}${answered < 8 ? ` (${8 - answered} item${8 - answered === 1 ? '' : 's'} left)` : ''}`]]} />
+      <Pick label="Antecedent pregnancy" value={v.antecedent} onChange={(antecedent) => set({ antecedent })} options={[[0, 'Mole', 0], [1, 'Abortion, miscarriage, ectopic', 1], [2, 'Term', 2]]} />
+      <Pick label="Largest tumour (uterus or metastasis)" value={v.size} onChange={(size) => set({ size })} options={[[0, 'Under 3 cm', 0], [1, '3–5 cm', 1], [2, 'Over 5 cm', 2]]} />
+      <Pick label="Site of metastases" value={v.site} onChange={(site) => set({ site })} options={[[0, 'None / lung, vagina', 0], [1, 'Spleen, kidney', 1], [2, 'GI tract', 2], [4, 'Brain, liver', 4]]} info="Score the highest-scoring site present." />
+      <Pick label="Number of metastases" value={v.count} onChange={(count) => set({ count })} options={[[0, 'None', 0], [1, '1–4', 1], [2, '5–8', 2], [4, 'Over 8', 4]]} info="Count lung lesions only if 1 cm or more. Do not count the uterine tumour." />
+      <Result rows={[['FIGO score', `${total}${answered < 7 ? ` (${7 - answered} item${7 - answered === 1 ? '' : 's'} left)` : ''}`]]} />
       <p className={cx('rounded-xl px-3 py-2 text-sm font-bold', tone[risk.level])}>{risk.text}</p>
       <p className="text-xs leading-relaxed text-navy-500">
-        Report as FIGO stage:score (e.g. II:4). Placental-site and epithelioid trophoblastic tumours are not scored.
-        <CitationChips refs={[{ guidelineId: 'figo-gtd-2021', locator: 'Table 2' }, { guidelineId: 'eottd-gtd-2020' }]} />
+        Report as FIGO stage:score (e.g. II:4). Placental-site and epithelioid trophoblastic tumours are not scored. FIGO 2026 no longer scores previous failed chemotherapy. Not yet verified.
+        <CitationChips refs={[{ guidelineId: 'figo-gtn-2026', locator: 'Tables 5, 6' }, { guidelineId: 'eottd-gtd-2020' }]} />
       </p>
       <Link to="/topics/gestational-trophoblastic-disease" className="block text-sm font-bold text-teal-700">Open GTD topic →</Link>
     </Panel>

@@ -14,11 +14,12 @@ const FF = 'fogsi-focus-ptl';
 const N = 'nice-ng25';
 const A = 'acog-ptl-aafp';
 const H = 'hse-acs-2024';
+const C12 = 'acog-cpg-12';
 
 export const pretermLabour: Partial<Topic> = {
   status: 'draft',
   pictureFirst: true,
-  updatedAt: '2026-12-31',
+  updatedAt: '2027-01-02',
   overview:
     'Preterm birth is birth before 37 completed weeks. India carries more than a fifth of the world burden, about 3 million preterm births a year, and prematurity is a leading cause of neonatal death. Prevention targets women with a previous spontaneous preterm birth or a short cervix, using vaginal progesterone or cerclage. When a woman presents in preterm labour, the steps that improve outcome for the baby are antenatal corticosteroids, magnesium sulphate for neuroprotection at early gestations, and birth in a unit with neonatal intensive care. Tocolysis only buys time (about 48 hours) to give these and to transfer in utero.',
   keyPoints: [
@@ -116,6 +117,23 @@ export const pretermLabour: Partial<Topic> = {
         { text: 'Weekly 17-hydroxyprogesterone caproate 250 mg IM (from 16–20 to 36 weeks) appears in the FOGSI FOCUS table and the 2017 AAFP review. See the editor note: its US approval was later withdrawn, so check current practice before using it.', refs: [{ guidelineId: FF, locator: 'Table 2' }, { guidelineId: A, locator: 'Progesterone' }] },
         { text: 'Progesterone does not reduce preterm birth in twins or triplets, or after PPROM.', refs: [{ guidelineId: F, locator: 'p.5, p.12' }, { guidelineId: FF, locator: 'Table 2' }, { guidelineId: A, locator: 'Progesterone' }] },
         { heading: 'Cerclage', text: 'Best evidence: previous spontaneous preterm birth with a cervix of 25 mm or less, where it reduces preterm birth and perinatal death. No evidence for cerclage after preterm labour without a short cervix. Cerclage is not recommended in multiple pregnancy (twin risk ratio about 2.2).', refs: [{ guidelineId: FF, locator: 'Ch. 4.1' }, { guidelineId: F, locator: 'p.5' }, { guidelineId: A, locator: 'Cerclage' }] },
+        {
+          heading: 'ACOG cerclage guideline (September 2026)',
+          text: 'Taken from published summaries; the ACOG text itself could not be opened.',
+          refs: [{ guidelineId: C12, locator: 'from published summaries' }],
+          update: { date: '2027-01-02', guidelineId: C12 },
+          table: {
+            columns: ['Situation', 'ACOG 2026'],
+            rows: [
+              ['Singleton, previous spontaneous preterm birth, cervix under 25 mm at 16+0–24+0', 'Offer cerclage; vaginal progesterone is an alternative'],
+              ['Cerclage for history alone', 'At 12+0–14+6 weeks; cervical length scans are an accepted alternative'],
+              ['Failed vaginal cerclage with birth before 28 weeks', 'Transabdominal cerclage'],
+              ['Twins', 'None for a short closed cervix; offer for painless second-trimester dilatation without labour or infection'],
+              ['After placement', 'No routine cervical length scans; remove at 36+0–37+6 weeks'],
+              ['Pessary', 'Not recommended'],
+            ],
+          },
+        },
         { heading: 'Rescue (emergency) cerclage', text: 'NICE: consider it from 16+0 to 27+6 weeks. The FOGSI documents disagree: the 2025 algorithms say there is no evidence for emergency cerclage, while FOGSI FOCUS says it should be considered.', refs: [{ guidelineId: N, locator: '"Rescue" cervical cerclage' }, { guidelineId: F, locator: 'p.5' }, { guidelineId: FF, locator: 'Ch. 3.2' }] },
         { text: 'No trial compares cerclage with progesterone directly, and there is no evidence that using both is better than either.', refs: [{ guidelineId: A, locator: 'Cerclage' }] },
         { heading: 'Other measures', text: 'No proven benefit: bed rest, pelvic rest, screening and treating asymptomatic genital infection, empirical antibiotics. May help: stopping smoking, treating symptomatic infection, preventing multiple pregnancy in ART. Low-dose aspirin lowers preterm birth only in women at high risk of pre-eclampsia.', refs: [{ guidelineId: F, locator: 'Table 3' }, { guidelineId: FF, locator: 'Ch. 4.1' }] },
@@ -350,5 +368,5 @@ export const pretermLabour: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Sources read on 27 Nov 2026: FOGSI/TOG Conclave preterm labour algorithms (May 2025) in full, though its tables were garbled in extraction; FOGSI FOCUS "Prevention of Pre-Term Labour" chapters 1 to 4.2 (later chapters on atosiban, antibiotics, steroids, PPROM and delivery could not be extracted); NICE NG25 recommendations. ACOG positions come from the 2017 AAFP review because Practice Bulletin 171 could not be accessed (abstract only). RCOG GTG 74 on antenatal corticosteroids (Wiley) could not be accessed, and the RCOG PPROM guideline was not read. The two FOGSI documents disagree on maintenance tocolysis, nifedipine, fFN cut-off, routine cervical scanning, emergency cerclage and magnesium cut-offs; both views are shown. Not from these sources: the US FDA withdrew approval of 17-hydroxyprogesterone caproate (Makena) in 2023, so its place should be checked by the reviewer. All doses are quoted from the source for clinician and pharmacology review.',
+    '2 Jan 2027 Guideline Watch: ACOG Clinical Practice Guideline 12, Obstetric Cerclage (Sept 2026, replaces Practice Bulletin 142) added from two published summaries; acog.org could not be read, so check wording and strength against the original. Not yet verified. Sources read on 27 Nov 2026: FOGSI/TOG Conclave preterm labour algorithms (May 2025) in full, though its tables were garbled in extraction; FOGSI FOCUS "Prevention of Pre-Term Labour" chapters 1 to 4.2 (later chapters on atosiban, antibiotics, steroids, PPROM and delivery could not be extracted); NICE NG25 recommendations. ACOG positions come from the 2017 AAFP review because Practice Bulletin 171 could not be accessed (abstract only). RCOG GTG 74 on antenatal corticosteroids (Wiley) could not be accessed, and the RCOG PPROM guideline was not read. The two FOGSI documents disagree on maintenance tocolysis, nifedipine, fFN cut-off, routine cervical scanning, emergency cerclage and magnesium cut-offs; both views are shown. Not from these sources: the US FDA withdrew approval of 17-hydroxyprogesterone caproate (Makena) in 2023, so its place should be checked by the reviewer. All doses are quoted from the source for clinician and pharmacology review.',
 };

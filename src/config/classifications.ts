@@ -79,7 +79,7 @@ export const CLASSIFICATIONS: ClassificationInfo[] = [
   { name: 'Endometrial cancer (FIGO 2023)', hint: 'Stages with molecular type', topic: 'endometrial-ovarian-cancer', section: 'ec-staging', group: 'Cancer & pre-cancer', terms: 'uterus staging pole p53' },
   { name: 'Ovarian cancer (FIGO)', hint: 'Ovary, tube, peritoneum', topic: 'endometrial-ovarian-cancer', section: 'ov-staging', group: 'Cancer & pre-cancer', terms: 'staging' },
   { name: 'Endometrial hyperplasia', hint: 'Without atypia or atypical', topic: 'endometrial-hyperplasia', section: 'diagnosis', group: 'Cancer & pre-cancer', terms: 'who 2014 ein' },
-  { name: 'GTN stage and score', hint: 'FIGO / WHO', topic: 'gestational-trophoblastic-disease', section: 'gtn', group: 'Cancer & pre-cancer', terms: 'choriocarcinoma' },
+  { name: 'GTN stage and score', hint: 'FIGO 2026', topic: 'gestational-trophoblastic-disease', section: 'gtn', group: 'Cancer & pre-cancer', terms: 'choriocarcinoma' },
   { name: 'Endometrial cancer type I and II', hint: 'Oestrogen-driven or not', topic: 'endometrial-ovarian-cancer', section: 'ec-staging', heading: 'Type I and type II', group: 'Cancer & pre-cancer', terms: 'bokhman uterine' },
   { name: 'CIN grades 1–3', hint: 'By depth of abnormal cells', topic: 'cervical-screening', section: 'positive', heading: 'CIN grades', group: 'Cancer & pre-cancer', terms: 'cin dysplasia' },
   { name: 'Ovarian tumour markers', hint: 'Germ cell and sex cord types', topic: 'ovarian-cyst-adnexal-mass', section: 'risk-assessment', heading: 'Tumour types and markers', group: 'Cancer & pre-cancer', terms: 'afp hcg inhibin dysgerminoma' },

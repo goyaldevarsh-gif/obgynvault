@@ -11,20 +11,21 @@ const R = 'rcog-gtg-38';
 const E = 'eottd-gtd-2020';
 const F25 = 'figo-gtd-2025';
 const CX = 'charing-cross-mole-guide';
+const F26 = 'figo-gtn-2026';
 
 export const gestationalTrophoblasticDisease: Partial<Topic> = {
   status: 'draft',
   pictureFirst: true,
-  updatedAt: '2026-12-31',
+  updatedAt: '2027-01-02',
   overview:
-    'Suspect molar pregnancy on ultrasound but confirm it on histology of all products of conception. Evacuate by suction curettage (avoid medical evacuation for complete mole), give anti-D to Rh-negative women, and do not repeat evacuation routinely. Follow serum hCG every 1–2 weeks until normal, then as per mole type: partial mole stops after a confirmatory normal value; complete mole continues monthly for about 6 months (RCOG: 6 months from evacuation if normal within 56 days). Use reliable contraception during follow-up; combined pills are acceptable. Diagnose post-molar GTN on an hCG plateau or rise (FIGO 2000), stage with FIGO anatomy and the WHO/FIGO prognostic score: 6 or less is low risk (single-agent methotrexate or actinomycin D), 7 or more is high risk (EMA-CO) and needs referral to a specialist centre.',
+    'Suspect molar pregnancy on ultrasound but confirm it on histology of all products of conception. Evacuate by suction curettage (avoid medical evacuation for complete mole), give anti-D to Rh-negative women, and do not repeat evacuation routinely. Follow serum hCG every 1–2 weeks until normal, then as per mole type: partial mole stops after a confirmatory normal value; complete mole continues monthly for about 6 months (RCOG: 6 months from evacuation if normal within 56 days). Use reliable contraception during follow-up; combined pills are acceptable. Diagnose post-molar GTN on an hCG plateau or rise, stage with the FIGO 2026 anatomical stages and the seven-factor prognostic score: 6 or less is low risk (single-agent methotrexate or actinomycin D), 7 or more is high risk (EMA-CO) and needs referral to a specialist centre.',
   keyPoints: [
     { text: 'Ultrasound detects complete mole well (sensitivity 95%) but partial mole poorly (20%): send all products of conception for histology, which is the definitive diagnosis.', refs: [{ guidelineId: R }, { guidelineId: F, locator: 'p.5' }] },
     { text: 'Suction curettage is the method of choice for complete mole whatever the uterine size; avoid medical evacuation (about 16 times more GTN needing chemotherapy). Ultrasound guidance; blood available if uterus over 16 weeks.', refs: [{ guidelineId: R }, { guidelineId: FI }] },
     { text: 'Anti-D for Rh-negative women after evacuation. Second evacuation is not routine: discuss with a GTD centre (FOGSI: only if residual tissue on scan at 1 week).', refs: [{ guidelineId: R }, { guidelineId: F, locator: 'p.5' }, { guidelineId: FI }] },
     { text: 'hCG follow-up, RCOG: complete mole normal within 56 days → 6 months from evacuation; otherwise 6 months from normalisation. Partial mole → stop after 2 normal samples at least 4 weeks apart.', refs: [{ guidelineId: R, locator: 'hCG follow-up (C)' }] },
-    { text: 'GTN (FIGO 2000): hCG plateau over 4 values across 3 weeks, rise over 3 weekly values across 2 weeks, or histological choriocarcinoma. Histology is not needed.', refs: [{ guidelineId: FI, locator: 'Box 1' }, { guidelineId: R }] },
-    { text: 'WHO/FIGO score 6 or less: low risk, single-agent methotrexate or actinomycin D (cure about 100%). Score 7 or more: high risk, EMA-CO (cure about 94%). Score 13 or more: ultra-high risk.', refs: [{ guidelineId: FI, locator: 'Table 2, Box 3, Table 3' }, { guidelineId: R }] },
+    { text: 'GTN (FIGO 2026): hCG plateau (change under 10%) over 4 values across 3 weeks, rise over 10% across 3 weekly values over 2 weeks, or histology of choriocarcinoma, PSTT or ETT. Histology is not needed if the hCG criteria are met.', refs: [{ guidelineId: F26, locator: 'Table 2' }, { guidelineId: R }], update: { date: '2027-01-02', guidelineId: F26 } },
+    { text: 'FIGO 2026 score (seven factors; previous chemotherapy no longer counts). 0–6: low risk, single-agent methotrexate or actinomycin D (cure about 100%). 7–12: high risk, EMA-CO (cure about 94%). 13 or more: ultra-high risk, induction chemotherapy first.', refs: [{ guidelineId: F26, locator: 'Tables 5, 6' }, { guidelineId: FI, locator: 'Box 3, Table 3' }, { guidelineId: R }], update: { date: '2027-01-02', guidelineId: F26 } },
     { text: 'Avoid pregnancy until follow-up is complete and for 1 year after chemotherapy. Recurrence risk about 1% (FIGO 0.6–2%).', refs: [{ guidelineId: R }, { guidelineId: F, locator: 'pp.6, 8' }, { guidelineId: FI }] },
   ],
   sections: [
@@ -158,8 +159,9 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
       body: [
         {
           heading: 'When to start chemotherapy after a mole',
-          text: 'UK GTD centre indications (Charing Cross). FIGO 2025 diagnoses GTN on plateau, rise or choriocarcinoma only (Box 1).',
-          refs: [{ guidelineId: CX }, { guidelineId: F25, locator: 'Box 1' }],
+          text: 'UK GTD centre indications (Charing Cross). FIGO 2026 diagnoses GTN only on plateau, rise, or histology of choriocarcinoma, PSTT or ETT; a raised hCG at 6 months is not a criterion by itself.',
+          refs: [{ guidelineId: CX }, { guidelineId: F26, locator: 'Table 2' }],
+          update: { date: '2027-01-02', guidelineId: F26 },
           table: {
             columns: ['Indication'],
             rows: [
@@ -173,25 +175,42 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
             ],
           },
         },
-        { text: 'Work-up: chest X-ray (lungs), CT or ultrasound (liver), MRI or CT (brain). FIGO stage: I uterus; II adnexa or vagina; III lungs; IV other sites. Report as stage:score (e.g. II:4).', refs: [{ guidelineId: F, locator: 'p.6' }, { guidelineId: FI, locator: 'Table 1' }] },
+        { heading: 'Imaging', text: 'Pelvic Doppler ultrasound or MRI, and chest X-ray or CT; count only lung lesions of 1 cm or more. If there is such a lesion or choriocarcinoma, add contrast MRI of the brain and CT or MRI of the abdomen and pelvis. PET-CT is not routine. Image as close to starting treatment as possible.', refs: [{ guidelineId: F26, locator: 'Table 3' }], update: { date: '2027-01-02', guidelineId: F26 } },
         {
-          text: 'Modified WHO/FIGO prognostic score (total 6 or less low risk, 7 or more high risk).',
-          refs: [{ guidelineId: FI, locator: 'Table 2' }],
+          heading: 'FIGO 2026 stage',
+          text: 'Report as stage:score (e.g. II:4). Nodes count if 10 mm or more in short axis; surgical node staging is not recommended.',
+          refs: [{ guidelineId: F26, locator: 'Table 4' }],
+          update: { date: '2027-01-02', guidelineId: F26 },
+          table: {
+            columns: ['Stage', 'Spread'],
+            rows: [
+              ['I', 'Uterine body and cervix only'],
+              ['II', 'Adnexa, vagina or broad ligament'],
+              ['III', 'Lungs, or nodes below the diaphragm'],
+              ['IV', 'Any other site, including nodes above the diaphragm'],
+            ],
+          },
+        },
+        {
+          heading: 'FIGO 2026 prognostic score',
+          text: 'Add the seven factors. 0–6 low, 7–12 high, 13 or more ultra-high risk. The uterine tumour is not counted as a metastasis. Previous failed chemotherapy, scored until 2025, has been removed.',
+          refs: [{ guidelineId: F26, locator: 'Tables 5, 6' }],
+          update: { date: '2027-01-02', guidelineId: F26 },
           table: {
             columns: ['Factor', '0', '1', '2', '4'],
             rows: [
               ['Age (years)', 'Under 40', '40 or more', '', ''],
-              ['Antecedent pregnancy', 'Mole', 'Abortion', 'Term', ''],
+              ['Antecedent pregnancy', 'Mole', 'Abortion, miscarriage or ectopic', 'Term', ''],
               ['Interval from pregnancy (months)', 'Under 4', '4–6', '7–12', 'Over 12'],
-              ['Pre-treatment hCG (IU/L)', 'Under 10³', '10³–10⁴', '10⁴–10⁵', 'Over 10⁵'],
-              ['Largest tumour incl. uterus', '', '3–4 cm', '5 cm or more', ''],
-              ['Site of metastases', 'Lung', 'Spleen, kidney', 'GI tract', 'Brain, liver'],
+              ['Pre-treatment hCG (IU/L)', 'Under 1000', '1000 to under 10,000', '10,000 to under 100,000', '100,000 or more'],
+              ['Largest tumour (uterus or metastasis)', 'Under 3 cm', '3–5 cm', 'Over 5 cm', ''],
+              ['Site of metastases', 'Lung, vagina', 'Spleen, kidney', 'GI tract', 'Brain, liver'],
               ['Number of metastases', '', '1–4', '5–8', 'Over 8'],
-              ['Previous failed chemotherapy', '', '', 'Single drug', '2 or more drugs'],
             ],
           },
         },
-        { text: 'Risk groups: 6 or less low risk; 7 or more high risk; 13 or more ultra-high risk with danger of early death within 4 weeks (EOTTD calls 7–12 high and over 12 ultra-high). Placental-site and epithelioid trophoblastic tumours are not scored: hysterectomy is first-line.', refs: [{ guidelineId: FI }, { guidelineId: R }, { guidelineId: E }] },
+        { heading: 'Ultra-high risk', text: 'Score 13 or more carries a danger of early death within 4 weeks. Induction chemotherapy lowers mortality.', refs: [{ guidelineId: F26, locator: 'Table 6' }, { guidelineId: FI }, { guidelineId: E }], update: { date: '2027-01-02', guidelineId: F26 } },
+        { heading: 'PSTT and ETT', text: 'Use the same stages but do not score; hysterectomy is first-line. Contrast MRI of the pelvis is mandatory. Stage I–III has a good prognosis if under 48 months from the last pregnancy and a poor one from 48 months; stage IV is always poor.', refs: [{ guidelineId: F26, locator: 'Table 7' }, { guidelineId: FI }, { guidelineId: R }], update: { date: '2027-01-02', guidelineId: F26 } },
       ],
     },
     {
@@ -202,7 +221,8 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
         { heading: 'High risk: EMA-CO (FIGO)', text: 'Refer to a specialist centre. Ultra-high risk: induction etoposide 100 mg/m² + cisplatin 20 mg/m² on days 1–2, weekly for 1–3 weeks, before EMA-CO.', table: { columns: ['Day', 'Drugs and doses'], rows: [['Day 1', 'Etoposide 100 mg/m² IV over 30 min; actinomycin D 0.5 mg IV; methotrexate 100 mg/m² IV bolus then 200 mg/m² over 12 hours'], ['Day 2', 'Etoposide 100 mg/m²; actinomycin D 0.5 mg; folinic acid 15 mg every 12 hours ×4, starting 24 hours after methotrexate'], ['Day 8', 'Vincristine 1 mg/m² (max 2 mg); cyclophosphamide 600 mg/m²']] }, refs: [{ guidelineId: FI, locator: 'Table 3' }, { guidelineId: E }, { guidelineId: F, locator: 'p.7' }] },
         { heading: 'Low risk (FIGO)', text: 'Methotrexate 50 mg IM on days 1, 3, 5, 7 with folinic acid 15 mg orally 24 hours after each dose (days 2, 4, 6, 8), every 2 weeks. Or methotrexate 0.4 mg/kg (max 25 mg) IV/IM daily for 5 days every 2 weeks. Or actinomycin D 1.25 mg/m² IV pulse every 2 weeks, or 0.5 mg IV daily for 5 days every 2 weeks.', refs: [{ guidelineId: FI, locator: 'Box 3' }] },
         { heading: 'Low risk (FOGSI)', text: 'Methotrexate 1 mg/kg IM on alternate days ×4 with folinic acid 0.1 mg/kg 24 hours after each dose, every 2 weeks; or actinomycin D 9–12 µg/kg IV daily ×5 days every 2 weeks. CBC, renal and liver function before each course; weekly hCG.', refs: [{ guidelineId: F, locator: 'p.7' }] },
-        { heading: 'Start multi-agent directly (FIGO 2025)', text: 'Higher risk of single-agent failure: score 5–6, especially with metastases, or pre-treatment hCG 411,000 IU/L or more without metastases (149,000 or more with metastases or choriocarcinoma). These women should start multi-agent chemotherapy.', refs: [{ guidelineId: F25, locator: '5.4.1' }] },
+        { heading: 'Low risk but score 5–6: consider multi-agent first (FIGO 2026)', text: 'May benefit: post-molar without metastases and hCG 410,000 IU/L or more; post-molar with metastases, or choriocarcinoma without metastases, and hCG 150,000 or more; choriocarcinoma with metastases at any hCG.', refs: [{ guidelineId: F26, locator: 'Risk groups' }], update: { date: '2027-01-02', guidelineId: F26 } },
+        { heading: 'FIGO 2025 wording', text: 'Higher risk of single-agent failure: score 5–6, especially with metastases, or pre-treatment hCG 411,000 IU/L or more without metastases (149,000 or more with metastases or choriocarcinoma). These women should start multi-agent chemotherapy.', refs: [{ guidelineId: F25, locator: '5.4.1' }] },
         { heading: 'Resistance', text: 'Primary resistance: hCG rise or plateau (under 10% fall) during the first 2 cycles. Switch to the other single agent if hCG plateaus or rises or toxicity limits dosing; methotrexate to actinomycin D gives 76–87% response, best when hCG is low. Thresholds for multi-agent therapy vary: EOTTD actinomycin D if hCG 1000 IU/L or less, EMA-CO if over; Charing Cross uses 300 IU/L.', refs: [{ guidelineId: F25, locator: '5.4.1' }, { guidelineId: E }, { guidelineId: CX }] },
         { heading: 'Consolidation after normal hCG', text: 'Sources differ: RCOG 6 weeks; FIGO 2–3 cycles; EOTTD at least 2 cycles (4 weeks) for low risk; FOGSI at least 1, usually 2–3 courses.', refs: [{ guidelineId: R }, { guidelineId: FI }, { guidelineId: E }, { guidelineId: F, locator: 'p.7' }] },
         { heading: 'After treatment', text: 'FIGO: hCG monthly for at least 12 months with contraception. Later pregnancies occur in about 80%; combination chemotherapy brings menopause earlier.', refs: [{ guidelineId: FI }, { guidelineId: R }] },
@@ -227,11 +247,11 @@ export const gestationalTrophoblasticDisease: Partial<Topic> = {
     {
       domain: 'GTN criteria',
       entries: [
-        { guidelineId: FI, text: 'Plateau, rise or choriocarcinoma (FIGO 2000).', locator: 'Box 1' },
+        { guidelineId: F26, text: 'Plateau, rise, or histology of choriocarcinoma, PSTT or ETT (2026).', locator: 'Table 2' },
         { guidelineId: F, text: 'Also hCG over 20,000 at 4 weeks or positive at 16 weeks.', locator: 'p.6' },
       ],
     },
   ],
   editorNote:
-    'Read on 28 Nov 2026. The only Indian source is the ICOG/FOGSI GCPR (drafted 2004–2009), which is old; newer international guidance is shown alongside. RCOG GTG 38 (2020) was read as a reprint in a Ukrainian journal; it has no chemotherapy-indications box in that copy and no methotrexate doses, so the indications list is from the Charing Cross GTD centre guide (undated). FIGO 2025 update added for criteria, multi-agent thresholds and resistance. EOTTD regimen appendices were not in the text read. Not read: ESGO-ISSTD-EORTC-GCIG 2021, FIGO Cancer Report 2025, ACOG, ESMO. Chemotherapy doses are quoted from guidelines for reference; treatment should be given in an oncology or GTD centre.',
+    '2 Jan 2027 Guideline Watch: FIGO 2026 GTN staging and classification (Ngan et al., doi 10.1002/ijgo.71229) read in full from PMC. Diagnosis, imaging, stages, score and risk groups now follow it; the previous-chemotherapy factor is gone and tumour size bands moved to 3–5 cm and over 5 cm. The regimens are unchanged (FIGO 2021/2025). EOTTD, RCOG GTG 38 and FOGSI still use the older score. Not yet verified. Read on 28 Nov 2026. The only Indian source is the ICOG/FOGSI GCPR (drafted 2004–2009), which is old; newer international guidance is shown alongside. RCOG GTG 38 (2020) was read as a reprint in a Ukrainian journal; it has no chemotherapy-indications box in that copy and no methotrexate doses, so the indications list is from the Charing Cross GTD centre guide (undated). FIGO 2025 update added for criteria, multi-agent thresholds and resistance. EOTTD regimen appendices were not in the text read. Not read: ESGO-ISSTD-EORTC-GCIG 2021, FIGO Cancer Report 2025, ACOG, ESMO. Chemotherapy doses are quoted from guidelines for reference; treatment should be given in an oncology or GTD centre.',
 };

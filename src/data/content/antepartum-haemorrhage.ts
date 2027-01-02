@@ -18,7 +18,7 @@ const AF = 'aafp-lpb-2025';
 export const antepartumHaemorrhage: Partial<Topic> = {
   status: 'draft',
   pictureFirst: true,
-  updatedAt: '2026-12-31',
+  updatedAt: '2027-01-02',
   overview:
     'APH is bleeding from the genital tract from 24+0 weeks until birth. Resuscitate the mother first, quantify loss (spotting, minor under 50 mL, major 50–1000 mL, massive over 1000 mL or shock), and never do a digital vaginal examination until placenta praevia is excluded on scan. Take FBC and group and save (crossmatch for major or massive bleeds), Kleihauer and anti-D for Rh-negative women, CTG from 26 weeks, steroids if preterm birth is likely and MgSO4 for neuroprotection when delivery is imminent at early gestations. Deliver immediately if the mother or fetus is compromised. Plan delivery of uncomplicated praevia at 36+0–37+0 weeks (RCOG; FOGSI 2010: at 37 completed weeks), earlier (34+0–36+6) after bleeding; vasa praevia by caesarean at 34–36 weeks.',
   keyPoints: [
@@ -56,15 +56,16 @@ export const antepartumHaemorrhage: Partial<Topic> = {
         {
           heading: 'Birth plan by cause',
           text: 'Where and when to deliver once the cause is known (details in each section below).',
-          refs: [{ guidelineId: FR }, { guidelineId: GG }, { guidelineId: R27a, locator: '§4.8' }, { guidelineId: FF }, { guidelineId: R27b, locator: 'GPP, D' }],
+          refs: [{ guidelineId: FR }, { guidelineId: GG }, { guidelineId: R26, locator: '§6.1 (A)' }, { guidelineId: R27a, locator: '§4.8' }, { guidelineId: FF }, { guidelineId: R27b, locator: 'GPP, D' }],
+          update: { date: '2027-01-02', guidelineId: R26 },
           table: {
             columns: ['Situation', 'Plan'],
             rows: [
               ['Any APH with maternal or fetal compromise', 'Deliver now, usually caesarean, consultant present'],
               ['Abruption, live fetus', 'Emergency caesarean with senior staff'],
               ['Abruption, fetal death, mother stable', 'Consider vaginal birth; check for DIC'],
-              ['Placenta praevia, no bleeding', 'RCOG: 36+0 to 37+0 weeks. FOGSI 2010: caesarean at 37 weeks'],
-              ['Praevia with previous bleed or preterm risk', 'RCOG: consider 34+0 to 36+6 weeks'],
+              ['Placenta praevia, no bleeding', 'RCOG 2026: no later than 37+6 weeks. FOGSI 2010: caesarean at 37 weeks'],
+              ['Praevia with previous bleed or preterm risk', 'RCOG 2018: consider 34+0 to 36+6 weeks'],
               ['Vasa praevia', 'Planned caesarean at 34–36 weeks; if membranes rupture or labour starts, caesarean without delay'],
               ['Stopped bleeding, stable, 37 weeks or more', 'Consider expediting delivery'],
             ],
@@ -89,14 +90,15 @@ export const antepartumHaemorrhage: Partial<Topic> = {
         { heading: 'Optimise', text: 'Correct anaemia to keep Hb above 11 g/dL. Liaise with the transfusion lab; rapid infusers and fluid warmers available. FOGSI 2010: crossmatch at least 4 units, available in theatre. Regional anaesthesia is not contraindicated. RCOG 2026: intraoperative cell salvage is beneficial and safe in praevia, especially if blood is declined.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: FP, locator: 'pp.5–6' }, { guidelineId: R26, locator: '§7.3 (B)' }, { guidelineId: R27a, locator: '§6.3' }, { guidelineId: FF }] },
         {
           text: 'Timing of delivery.',
-          refs: [{ guidelineId: R27a, locator: '§4.8, 7.4' }, { guidelineId: FF }, { guidelineId: FP, locator: 'pp.6, 8–9' }],
+          refs: [{ guidelineId: R26, locator: '§6.1 (A), 10.2 (GPP), Key recommendations' }, { guidelineId: R27a, locator: '§4.8' }, { guidelineId: FF }, { guidelineId: FP, locator: 'pp.6, 8–9' }],
+          update: { date: '2027-01-02', guidelineId: R26 },
           table: {
             columns: ['Situation', 'Timing'],
             rows: [
-              ['Uncomplicated praevia', 'RCOG: 36+0–37+0 weeks. FOGSI 2010: caesarean at 37 completed weeks'],
-              ['Previous bleeding or other preterm risk', 'RCOG: consider 34+0–36+6 weeks'],
+              ['Uncomplicated praevia', 'RCOG 2026: no later than 37+6 weeks. FOGSI 2010: caesarean at 37 completed weeks'],
+              ['Previous bleeding or other preterm risk', 'RCOG 2018: consider 34+0–36+6 weeks'],
               ['Heavy or uncontrolled bleeding, non-reassuring fetal status, maternal instability', 'Deliver now (FOGSI 2024, Grade C)'],
-              ['Placenta accreta spectrum', '35+0–36+6 weeks with a dedicated team (see PAS topic)'],
+              ['Placenta accreta spectrum', 'FOGSI: 35+0–36+6 weeks. RCOG 2026 gives both 35+0–36+6 and 36+1–37+0. Dedicated team (see PAS topic)'],
             ],
           },
         },
@@ -174,5 +176,5 @@ export const antepartumHaemorrhage: Partial<Topic> = {
     },
   ],
   editorNote:
-    '17 Dec 2026 Guideline Watch: RCOG GTG 27a 2026 update (PMC copy, to section 10.1) applied to praevia timing, steroids, tocolysis and cell salvage; other praevia lines still cite 2018. Read on 28 Nov 2026 through a summarising fetch tool. RCOG GTG 63 (APH, 2011) itself was not read; its content comes via NHS GG&C 1036 and Frimley Health guidelines. The FOGSI Focus 2010 is an educational monograph, not a GCPR, and its abruption chapter was cut off. RCOG 27b was read from a pre-publication copy. AAFP 2025 full text is paywalled. No source gave an anti-D dose except FOGSI 2024 (300 µg), and none covered tocolysis in abruption. No MoHFW or WHO source was read.',
+    '2 Jan 2027 Guideline Watch: both timing tables now match RCOG GTG 27a 2026 (praevia no later than 37+6 weeks; PAS timing is inconsistent inside that document, so both windows are shown). Not yet verified. 17 Dec 2026 Guideline Watch: RCOG GTG 27a 2026 update (PMC copy, to section 10.1) applied to praevia timing, steroids, tocolysis and cell salvage; other praevia lines still cite 2018. Read on 28 Nov 2026 through a summarising fetch tool. RCOG GTG 63 (APH, 2011) itself was not read; its content comes via NHS GG&C 1036 and Frimley Health guidelines. The FOGSI Focus 2010 is an educational monograph, not a GCPR, and its abruption chapter was cut off. RCOG 27b was read from a pre-publication copy. AAFP 2025 full text is paywalled. No source gave an anti-D dose except FOGSI 2024 (300 µg), and none covered tocolysis in abruption. No MoHFW or WHO source was read.',
 };

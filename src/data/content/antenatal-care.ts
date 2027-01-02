@@ -19,11 +19,12 @@ const N = 'nice-ng201';
 const W = 'who-anc-2016';
 const US = 'aafp-prenatal-2023';
 const IS = 'isuog-11-14-2023';
+const R77 = 'rcog-gtg-77';
 
 export const antenatalCare: Partial<Topic> = {
   status: 'draft',
   pictureFirst: true,
-  updatedAt: '2026-12-31',
+  updatedAt: '2027-01-02',
   overview:
     'Routine antenatal care aims to keep a low-risk pregnancy healthy and to pick out women who need specialist care. Indian national guidance asks for at least four visits (first within 12 weeks), plus a doctor checkup under PMSMA on the 9th of every month; WHO recommends at least eight contacts and NICE ten for a first pregnancy. At booking, check Hb, blood group and Rh, urine, HIV, syphilis and hepatitis B, and screen for GDM (DIPSI in India). Every woman should get folic acid early, iron-folic acid from the second trimester, calcium, and two doses of Td (or one booster). At each visit check weight, BP, urine protein, fundal height and fetal heart, and teach the danger signs. Indian, WHO, UK and US advice differs on number of visits, scans, supplement doses and fetal movement counting; these differences are shown side by side below.',
   keyPoints: [
@@ -123,6 +124,12 @@ export const antenatalCare: Partial<Topic> = {
               ['Cell-free DNA (high-risk women)', '98%'],
             ],
           },
+        },
+        {
+          heading: 'Cell-free DNA (RCOG 2026)',
+          text: 'Screens for trisomy 21, 18 and 13, as the first test for everyone or after another screen. Usually enough fetal DNA from 9–10 weeks. It is not diagnostic: confirm a high-chance result with an invasive test. NT 3.5 mm or more, or a fetal anomaly: refer to fetal medicine and offer an invasive test instead. Twins: may be offered, but not with a vanished twin.',
+          refs: [{ guidelineId: R77, locator: 'RCOG web summary; author summary' }],
+          update: { date: '2027-01-02', guidelineId: R77 },
         },
       ],
     },
@@ -395,5 +402,5 @@ export const antenatalCare: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Sources read on 27 Nov 2026: MoHFW ANC/SBA guidelines 2010 (about 91% read) and MO handbook 2009, PMSMA guidelines (year not printed), the MoHFW calcium guideline 2014, the ICMR STW (Dec 2025), NICE NG201 (recommendations page and most of the PDF) and the WHO 2016 executive summary. WHO contact timings and some doses come from a Harvard SPH briefing, not the full WHO document. US practice comes from the AAFP 2023 review because ACOG documents are paywalled. No FOGSI or ICOG antenatal document, the NICE week-by-week schedule, the MoHFW 2018 GDM guideline or the MoHFW Td notification was read. Check all numbers against the originals. 18 Dec 2026 (reader report): added the ISUOG 2023 11–14-week scan guideline (window, CRL, NT technique, nasal bone), read from the ISUOG PDF; not yet verified.',
+    '2 Jan 2027 Guideline Watch: RCOG Green-top Guideline 77 on cell-free DNA (19 Nov 2026) added from the RCOG web page and a published summary by its author; the full text (Wiley) was not read, so grades are missing. Not yet verified. Sources read on 27 Nov 2026: MoHFW ANC/SBA guidelines 2010 (about 91% read) and MO handbook 2009, PMSMA guidelines (year not printed), the MoHFW calcium guideline 2014, the ICMR STW (Dec 2025), NICE NG201 (recommendations page and most of the PDF) and the WHO 2016 executive summary. WHO contact timings and some doses come from a Harvard SPH briefing, not the full WHO document. US practice comes from the AAFP 2023 review because ACOG documents are paywalled. No FOGSI or ICOG antenatal document, the NICE week-by-week schedule, the MoHFW 2018 GDM guideline or the MoHFW Td notification was read. Check all numbers against the originals. 18 Dec 2026 (reader report): added the ISUOG 2023 11–14-week scan guideline (window, CRL, NT technique, nasal bone), read from the ISUOG PDF; not yet verified.',
 };

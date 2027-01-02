@@ -8,7 +8,7 @@ import type { Topic } from '@/types/content';
  *  - ACOG/SMFM Obstetric Care Consensus No. 7 (2018), SMFM copy                  -> acog-occ-7
  *  - FIGO 2018 PAS papers (diagnosis, surgery, conservative), manuscripts        -> figo-pas-*
  *  - FIGO 2019 clinical classification, accepted manuscript                       -> figo-pas-classification
- *  - RCOG GTG 27a (2026 update, Jauniaux et al. BJOG), PMC copy read to section 10.1 -> rcog-gtg-27a-2026 (17 Dec 2026)
+ *  - RCOG GTG 27a (2026 update, Jauniaux et al. BJOG), PMC copy read in full -> rcog-gtg-27a-2026 (2 Jan 2027)
  *  NICE was not searched for this topic.
  */
 const F = 'fogsi-pas-gcpr';
@@ -23,18 +23,18 @@ const FG = 'figo-pas-classification';
 export const placentaAccretaSpectrum: Partial<Topic> = {
   status: 'draft',
   pictureFirst: true,
-  updatedAt: '2026-12-17',
+  updatedAt: '2027-01-02',
   overview:
-    'Placenta accreta spectrum (PAS) is a placenta that is abnormally adherent to, or invades through, the uterine wall. Its main driver is a previous caesarean combined with a placenta praevia, so the risk climbs steeply with every repeat caesarean. Every woman with a low-lying placenta or praevia and a uterine scar should be screened by an experienced sonographer and, if PAS is suspected, referred to a specialist centre with a multidisciplinary team and massive-transfusion support. Planned delivery is at 36+1–37+0 weeks in the 2026 RCOG update if there is no bleeding or preterm risk, 35–36 weeks (FOGSI) or 34–35 weeks (ACOG). The usual operation is a caesarean hysterectomy with the placenta left in situ; forcing the placenta off is strongly discouraged. Leaving the placenta to resorb is an option only for carefully selected women in expert centres. Methotrexate is not recommended.',
+    'Placenta accreta spectrum (PAS) is a placenta that is abnormally adherent to, or invades through, the uterine wall. Its main driver is a previous caesarean combined with a placenta praevia, so the risk climbs steeply with every repeat caesarean. Every woman with a low-lying placenta or praevia and a uterine scar should be screened by an experienced sonographer and, if PAS is suspected, referred to a specialist centre with a multidisciplinary team and massive-transfusion support. The 2026 RCOG update gives two windows for planned delivery if there is no bleeding or preterm risk: 36+1–37+0 weeks in its key recommendations and 35+0–36+6 weeks in section 10.2. Others say 35–36 weeks (FOGSI) or 34–35 weeks (ACOG). The usual operation is a caesarean hysterectomy with the placenta left in situ; forcing the placenta off is strongly discouraged. Leaving the placenta to resorb is an option only for carefully selected women in expert centres. Methotrexate is not recommended.',
   keyPoints: [
     { text: 'With placenta praevia, accreta risk is about 3%, 11%, 40%, 61% and 67% after 1, 2, 3, 4 and 5 or more caesareans.', refs: [{ guidelineId: R, locator: '7.1' }, { guidelineId: A, locator: 'Risk factors' }] },
     { text: 'Localise the placenta at the anomaly scan. If it is low-lying or praevia and she has a prior caesarean, look for PAS signs and refer any suspicious scan to a specialist team.', refs: [{ guidelineId: R, locator: '4.2, 7.2.1' }, { guidelineId: FD, locator: 'Recommendations' }, { guidelineId: F }] },
     { text: 'Ultrasound by an experienced operator is the main test (pooled sensitivity about 91%, specificity about 97%). MRI is not essential; it helps with posterior placentas and suspected pelvic extension.', refs: [{ guidelineId: FD, locator: 'Table 1' }, { guidelineId: A, locator: 'Diagnosis' }, { guidelineId: F, locator: 'MRI' }] },
     { text: 'A normal scan does not rule PAS out. Risk factors matter as much as ultrasound signs.', refs: [{ guidelineId: F }, { guidelineId: A, locator: 'Grade 1A' }] },
     { text: 'Deliver in a centre with a multidisciplinary team, ICU, NICU and blood bank able to run massive transfusion. Optimise haemoglobin beforehand.', refs: [{ guidelineId: FS, locator: 'Strong' }, { guidelineId: A, locator: 'Grade 1B' }, { guidelineId: R, locator: '7.3' }, { guidelineId: F, locator: 'Level 1B' }] },
-    { text: 'Planned delivery for PAS: RCOG 2026, 36+1–37+0 weeks if there are no risk factors for preterm birth or antenatal bleeding (was 35+0–36+6 in 2018); FOGSI 35+0–36+6 weeks; ACOG/SMFM 34+0–35+6 weeks and not beyond 36+0.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: 'Key recommendations (GPP)' }, { guidelineId: F, locator: 'Level 1A' }, { guidelineId: A, locator: 'Grade 1A' }] },
-    { text: 'Caesarean hysterectomy with the placenta left in situ, through a hysterotomy that avoids the placenta. Do not try to separate it forcibly. Total hysterectomy is preferred.', refs: [{ guidelineId: FS }, { guidelineId: A, locator: 'Surgical management' }, { guidelineId: R, locator: '8.4.1' }] },
-    { text: 'Methotrexate is not recommended when the placenta is left in situ (RCOG, ACOG, FIGO, FOGSI).', refs: [{ guidelineId: R, locator: '8.5' }, { guidelineId: A }, { guidelineId: FC }, { guidelineId: F }] },
+    { text: 'Planned delivery for PAS without bleeding or preterm risk: RCOG 2026 contradicts itself, with 36+1–37+0 weeks in the key recommendations but 35+0–36+6 weeks in section 10.2, so agree the date with the specialist team. FOGSI 35+0–36+6 weeks; ACOG/SMFM 34+0–35+6 weeks and not beyond 36+0.', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: 'Key recommendations (GPP); §10.2 (GPP)' }, { guidelineId: F, locator: 'Level 1A' }, { guidelineId: A, locator: 'Grade 1A' }] },
+    { text: 'Open the uterus above the placenta and do not try to separate it. Usual operation: caesarean hysterectomy with the placenta left in situ, total preferred. RCOG 2026: uterus-preserving surgery is preferable where possible, but only by expert surgeons.', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: FS }, { guidelineId: A, locator: 'Surgical management' }, { guidelineId: R26, locator: '§11.3 (B, GPP)' }] },
+    { text: 'Methotrexate is not recommended when the placenta is left in situ (RCOG, ACOG, FIGO, FOGSI).', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: '§11.6 (D)' }, { guidelineId: A }, { guidelineId: FC }, { guidelineId: F }] },
   ],
   sections: [
     {
@@ -174,14 +174,15 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       body: [
         {
           text: 'Suspected PAS: from scan to surgery (FOGSI GCPR, RCOG GTG 27a, FIGO, ACOG/SMFM OCC 7).',
-          refs: [{ guidelineId: F }, { guidelineId: R }, { guidelineId: FS }, { guidelineId: A }],
+          refs: [{ guidelineId: F }, { guidelineId: R26, locator: '§10–11' }, { guidelineId: FS }, { guidelineId: A }],
+          update: { date: '2027-01-02', guidelineId: R26 },
           flow: {
             caption: 'Placenta accreta spectrum',
             steps: [
               { title: 'At-risk woman', text: 'Previous caesarean + low-lying placenta: expert TVS with colour Doppler; MRI only if posterior or unclear.', tone: 'start' },
               { title: 'PAS suspected', tone: 'urgent', text: 'Refer to a specialist centre with a multidisciplinary team and massive-transfusion capacity.' },
               { title: 'Before birth', text: 'Hb above 11 g/dL (iron); come in at once with any bleeding; steroids if birth before 37 weeks; plan blood with the lab.' },
-              { title: 'Planned caesarean', text: '35+0–36+6 weeks (RCOG, FOGSI) or 34+0–35+6 (ACOG). Earlier for heavy bleeding or instability.' },
+              { title: 'Planned caesarean', text: '35+0–36+6 weeks (FOGSI), 34+0–35+6 (ACOG); RCOG 2026 gives both 35+0–36+6 and 36+1–37+0. Earlier for heavy bleeding or instability.' },
               { title: 'At surgery', tone: 'decision', branches: [
                 { when: 'Standard', then: 'Midline incision, fundal hysterotomy away from placenta, baby out, placenta left in situ, caesarean hysterectomy' },
                 { when: 'Found unexpectedly', then: 'Do not pull the placenta; wait for team and blood, or close and transfer' },
@@ -192,13 +193,15 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
         },
         {
           text: 'Planned delivery gestation:',
-          refs: [{ guidelineId: R, locator: '5, 7.4' }, { guidelineId: F }, { guidelineId: A }],
+          refs: [{ guidelineId: R26, locator: '§6.1 (A), 10.2 (GPP), Key recommendations' }, { guidelineId: R, locator: '5' }, { guidelineId: F }, { guidelineId: A }],
+          update: { date: '2027-01-02', guidelineId: R26 },
           table: {
             columns: ['Situation', 'Gestation'],
             rows: [
-              ['Uncomplicated praevia (RCOG)', '36+0–37+0 weeks'],
-              ['Praevia with bleeding or other preterm risk (RCOG)', 'Consider 34+0–36+6 weeks'],
-              ['PAS (RCOG, FOGSI)', '35+0–36+6 weeks'],
+              ['Uncomplicated praevia (RCOG 2026)', 'By symptoms; no later than 37+6 weeks'],
+              ['Praevia with bleeding or other preterm risk (RCOG 2018)', 'Consider 34+0–36+6 weeks'],
+              ['PAS (FOGSI)', '35+0–36+6 weeks'],
+              ['PAS, no bleeding or preterm risk (RCOG 2026)', '36+1–37+0 weeks in the key recommendations; 35+0–36+6 weeks in section 10.2'],
               ['PAS, stable (ACOG/SMFM)', '34+0–35+6 weeks; not beyond 36+0'],
             ],
           },
@@ -265,10 +268,10 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       body: [
         { heading: 'Incision', text: 'Consider a midline vertical skin incision for invasive PAS. Place the hysterotomy away from the placenta, usually above its upper edge (often fundal). Map the placental edge with ultrasound beforehand. Lithotomy position is commonly used.', refs: [{ guidelineId: FS, locator: 'Weak' }, { guidelineId: A }, { guidelineId: F }, { guidelineId: R, locator: '6.4' }] },
         { heading: 'Placenta in situ', text: 'After delivering the baby, leave the placenta in place and do not give uterotonics. Caesarean hysterectomy with the placenta in situ is the accepted approach; forced removal is strongly discouraged. Total hysterectomy is preferred over subtotal for increta or percreta with praevia.', refs: [{ guidelineId: FS, locator: 'Strong' }, { guidelineId: A }, { guidelineId: R, locator: '8.4.1' }, { guidelineId: F, locator: 'Grade C' }] },
-        { heading: 'Unexpected PAS', text: 'If a percreta is found at an elective caesarean, delay until the right staff and blood are present, or close and transfer. If accreta is found after the baby is born, leave the placenta and proceed to hysterectomy.', refs: [{ guidelineId: R }] },
-        { heading: 'Bladder', text: 'Ureteric stents are not routine but help when imaging suggests bladder invasion. Cystoscopy may be needed if the bladder is involved.', refs: [{ guidelineId: R, locator: 'Grade C' }, { guidelineId: FS }, { guidelineId: A }] },
+        { heading: 'Unexpected PAS', text: 'If a percreta is found at an elective caesarean, delay until the right staff and blood are present, or close and transfer. If accreta is found after the baby is born, leave the placenta and proceed to hysterectomy. Unsure it is PAS: watch for up to 5 minutes for the placenta to separate by itself, without oxytocic drugs.', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: R }, { guidelineId: R26, locator: '§11.3, 11.5' }] },
+        { heading: 'Bladder', text: 'Ureteric stents are not routine. Involve a urologist if the scan shows major remodelling and vessels between bladder and uterus. Cystoscopy may be needed if the bladder is involved.', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: '§11.3 (C)' }, { guidelineId: FS }, { guidelineId: A }] },
         { heading: 'Tranexamic acid', text: 'FIGO: where available, give tranexamic acid 1 g slow IV before or during surgery. ACOG/SMFM note its use in PAS is unstudied.', refs: [{ guidelineId: FS, locator: 'Strong' }, { guidelineId: A }] },
-        { heading: 'Interventional radiology', text: 'Prophylactic balloon catheters are not routine; evidence is insufficient. Embolisation can help persistent bleeding. Internal iliac ligation is of unclear value.', refs: [{ guidelineId: A }, { guidelineId: FS }, { guidelineId: R, locator: '8.6' }] },
+        { heading: 'Interventional radiology', text: 'Prophylactic balloon catheters are not routine; evidence is insufficient. Aortic balloon occlusion (REBOA) may help women who decline blood. Embolisation can help persistent bleeding. Prophylactic internal iliac ligation does not significantly reduce bleeding.', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: A }, { guidelineId: FS }, { guidelineId: R26, locator: '§11.3; §11.4 (C, GPP)' }] },
         { heading: 'Anaesthesia', text: 'Regional anaesthesia is considered safe and is linked to less haemorrhage than general anaesthesia; discuss conversion to general in case of complications. Involve the woman and her partner in choosing the anaesthetic.', update: { date: '2026-12-17', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: '7.2 (GPP); Key recommendations (C)' }] },
         { text: 'Delayed hysterectomy (FOGSI: 3–7 days; FIGO: for percreta with extensive pelvic invasion) may be considered.', refs: [{ guidelineId: F }, { guidelineId: FS }] },
       ],
@@ -294,9 +297,9 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
           },
         },
         { text: 'Approaches: leaving the placenta in situ, one-step conservative surgery, or the Triple-P procedure. Manual removal of a suspected PAS should be abandoned.', refs: [{ guidelineId: FC }] },
-        { text: 'Suits only women who want to keep fertility, accept long follow-up and are treated in an expert centre. ACOG/SMFM consider it investigational, for carefully selected cases. Not for women who are bleeding heavily.', refs: [{ guidelineId: FC }, { guidelineId: A, locator: 'Grade 2C' }, { guidelineId: R, locator: '8.5' }] },
+        { text: 'Suits only women who want to keep fertility, accept long follow-up and are treated in an expert centre. ACOG/SMFM consider it investigational, for carefully selected cases. Not for women who are bleeding heavily.', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: FC }, { guidelineId: A, locator: 'Grade 2C' }, { guidelineId: R26, locator: '§11.6' }] },
         { text: 'Follow up weekly for 2 months, then monthly, with symptoms, ultrasound, Hb, white count and vaginal swabs. Give prophylactic antibiotics.', refs: [{ guidelineId: FC }] },
-        { text: 'PAS recurs in 22–29% of later pregnancies.', refs: [{ guidelineId: FC }] },
+        { heading: 'Next pregnancy', text: 'After conservative care PAS recurs in 22–29% (FIGO) or 10–30% (RCOG 2026) of later pregnancies, and the uterus ruptures in 3.3%. Tell her, and discuss contraception.', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: FC }, { guidelineId: R26, locator: '§12 (C)' }] },
         { text: 'FOGSI: partial myometrial resection can be considered where invasion is limited, in tertiary centres only. It also describes the Paily aorta clamp, an Indian low-resource technique that still awaits trials.', refs: [{ guidelineId: F, locator: 'Grade C' }] },
       ],
     },
@@ -312,7 +315,7 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
         ],
       },
       body: [
-        { text: 'All four sources advise against methotrexate when the placenta is left in situ.', refs: [{ guidelineId: R, locator: '8.5, Grade C' }, { guidelineId: A }, { guidelineId: FC }, { guidelineId: F }] },
+        { text: 'All four sources advise against methotrexate when the placenta is left in situ. RCOG 2026: unproven benefit, and linked to maternal illness and death.', update: { date: '2027-01-02', guidelineId: R26 }, refs: [{ guidelineId: R26, locator: '§11.6 (D)' }, { guidelineId: A }, { guidelineId: FC }, { guidelineId: F }] },
       ],
     },
   ],
@@ -320,7 +323,7 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
     {
       domain: 'Planned delivery for PAS',
       entries: [
-        { guidelineId: R26, text: '36+1–37+0 weeks if no preterm or bleeding risk (2026).', locator: 'Key recs (GPP)' },
+        { guidelineId: R26, text: '36+1–37+0 weeks in the key recommendations, 35+0–36+6 weeks in section 10.2 (2026).', locator: 'Key recs; §10.2 (GPP)' },
         { guidelineId: F, text: '35+0–36+6 weeks.', locator: 'Level 1A' },
         { guidelineId: A, text: '34+0–35+6 weeks; not beyond 36+0.', locator: 'Grade 1A' },
         { guidelineId: FS, text: 'Planned delivery; 34–38 weeks discussed.' },
@@ -340,7 +343,7 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       entries: [
         { guidelineId: A, text: 'Routine use not recommended.' },
         { guidelineId: FS, text: 'Evidence insufficient for firm recommendation.' },
-        { guidelineId: R, text: 'Needs larger studies before routine use.', locator: '8.6' },
+        { guidelineId: R26, text: 'Insufficient evidence for any routine interventional radiology (2026).', locator: '§11.4 (C)' },
       ],
     },
     {
@@ -348,11 +351,11 @@ export const placentaAccretaSpectrum: Partial<Topic> = {
       entries: [
         { guidelineId: FC, text: 'Option for selected women in expert centres.' },
         { guidelineId: A, text: 'Investigational; carefully selected cases only.', locator: 'Grade 2C' },
-        { guidelineId: R, text: 'Consider if hysterectomy unacceptable; not with major bleeding.', locator: '8.5' },
+        { guidelineId: R26, text: 'Consider if hysterectomy is unacceptable or unsuitable; not with major bleeding (2026).', locator: '§11.6 (D)' },
         { guidelineId: F, text: 'Partial resection for limited invasion, tertiary centres.', locator: 'Grade C' },
       ],
     },
   ],
   editorNote:
-    'Sources read on 27 Nov 2026: the FOGSI–ICOG GCPR in full (file dated March 2024); RCOG GTG 27a (2018) from the NHS England copy, up to section 8.6 (the rest and the Appendix III sign table were not read); ACOG/SMFM OCC 7 (2018) from the SMFM-hosted PDF, where some numbers were garbled in extraction; and four FIGO papers from submitted or accepted manuscripts, not the typeset versions. The FIGO epidemiology paper, NICE, the IOG Ireland 2023 and RANZCOG guidelines were not read. Reaffirmation of OCC 7 was not checked. 17 Dec 2026 Guideline Watch: RCOG published the GTG 27a update (BJOG, June 2026); read from the PMC copy up to section 10.1, so PAS delivery timing comes from the key recommendations (section number not seen) and the later PAS surgical sections (stents, balloons, conservative care) still cite 2018. Changed lines: PAS timing, risk factors, scar pregnancy, MRI, cervical length, steroids, cell salvage, anaesthesia. Check every number against the published versions.',
+    '2 Jan 2027 Guideline Watch: RCOG GTG 27a (2026) has now been read in full from the PMC copy, so the surgical, interventional radiology, conservative and recurrence lines cite it. Its PAS timing is inconsistent: 36+1–37+0 weeks in the key recommendations, 35+0–36+6 weeks in the section 10.2 table. Both are shown; check rcog.org.uk for an erratum. The 34+0–36+6 week window for praevia with bleeding is from 2018 and was not seen in 2026. Not yet verified. Earlier notes: Sources read on 27 Nov 2026: the FOGSI–ICOG GCPR in full (file dated March 2024); RCOG GTG 27a (2018) from the NHS England copy, up to section 8.6 (the rest and the Appendix III sign table were not read); ACOG/SMFM OCC 7 (2018) from the SMFM-hosted PDF, where some numbers were garbled in extraction; and four FIGO papers from submitted or accepted manuscripts, not the typeset versions. The FIGO epidemiology paper, NICE, the IOG Ireland 2023 and RANZCOG guidelines were not read. Reaffirmation of OCC 7 was not checked. 17 Dec 2026 Guideline Watch: RCOG published the GTG 27a update (BJOG, June 2026); read from the PMC copy up to section 10.1, so PAS delivery timing comes from the key recommendations (section number not seen) and the later PAS surgical sections (stents, balloons, conservative care) still cite 2018. Changed lines: PAS timing, risk factors, scar pregnancy, MRI, cervical length, steroids, cell salvage, anaesthesia. Check every number against the published versions.',
 };

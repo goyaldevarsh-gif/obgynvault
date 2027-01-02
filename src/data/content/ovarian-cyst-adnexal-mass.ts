@@ -8,6 +8,7 @@ import type { Topic } from '@/types/content';
  */
 const R62 = 'rcog-gtg-62';
 const N = 'nice-cg122';
+const N12 = 'nice-ng12';
 const AF = 'aafp-adnexal-2023';
 const G514 = 'nhs-ggc-514';
 const G549 = 'nhs-ggc-549';
@@ -15,7 +16,7 @@ const G549 = 'nhs-ggc-549';
 export const ovarianCystAdnexalMass: Partial<Topic> = {
   status: 'draft',
   pictureFirst: true,
-  updatedAt: '2026-12-31',
+  updatedAt: '2027-01-02',
   overview:
     'Assess every adnexal mass with transvaginal ultrasound, a pregnancy test in women of reproductive age, and a risk-of-malignancy assessment (IOTA simple rules or RMI I). Before the menopause, simple cysts under 5 cm need no follow-up, 5–7 cm are rescanned, and over 7 cm need MRI or surgery; CA-125 is not needed for a clear simple cyst, and women under 40 with a complex mass need LDH, AFP and hCG. After the menopause, simple cysts under 3 cm need no follow-up, 3–5 cm are followed with CA-125 and scans, and over 5 cm are referred. A high RMI (200 locally; NICE 250) or any IOTA M feature means gynae-oncology referral. Operate laparoscopically where possible, avoid spillage, and consent for oophorectomy. Torsion is an emergency and surgery should not wait.',
   keyPoints: [
@@ -140,6 +141,22 @@ export const ovarianCystAdnexalMass: Partial<Topic> = {
         },
         { text: 'RMI I is the most effective RMI but less useful before the menopause; RMI II–IV add no benefit.', refs: [{ guidelineId: R62, locator: '5.1' }, { guidelineId: G549 }] },
         { text: 'IOTA simple rules: usable without CA-125; masses that cannot be classified go to a gynaecological ultrasound specialist; any M feature goes to gynae-oncology.', refs: [{ guidelineId: R62, locator: '5.2' }, { guidelineId: 'iota-simple-rules', locator: 'Table 1' }], update: { date: '2026-12-25', guidelineId: R62 }, figure: { src: 'fig-iota-simple-rules.svg', dark: 'fig-iota-simple-rules.dark.svg', alt: 'Ten ultrasound sketches: benign features B1 to B5 (unilocular cyst, solid parts under 7 mm, acoustic shadows, smooth multilocular under 100 mm, no flow) and malignant features M1 to M5 (irregular solid, ascites, 4 or more papillary structures, irregular multilocular solid 100 mm or more, very strong flow)', caption: 'Schematic ultrasound sketches, not real scans.', credit: { text: 'IOTA simple rules (Timmerman et al.); drawn for ObGynVault' } } },
+        {
+          heading: 'Primary care: CA-125 cut-offs by age (NICE 2026)',
+          text: 'For symptoms that suggest ovarian cancer. From 40, measure CA-125 and arrange an urgent ultrasound at or above the cut-off; refer on the suspected cancer pathway if the scan suggests cancer. At 39 or under, do not use CA-125 alone: consider an urgent abdominal and pelvic ultrasound. Ascites, or a pelvic or abdominal mass that is not obviously fibroids: refer directly. Below the cut-off or normal scan: look for other causes and ask her to return if symptoms persist.',
+          refs: [{ guidelineId: N12, locator: '1.5.1, 1.5.6–1.5.11, Table 1' }],
+          update: { date: '2027-01-02', guidelineId: N12 },
+          table: {
+            columns: ['Age', 'CA-125 (IU/mL)'],
+            rows: [
+              ['40–49', '35 or more'],
+              ['50–59', '31 or more'],
+              ['60–69', '24 or more'],
+              ['70–79', '25 or more'],
+              ['80 and over', '31 or more'],
+            ],
+          },
+        },
         { text: 'CA-125 is unreliable before the menopause; a rising level is more worrying than a static one. NICE: measure CA-125 in secondary care for suspected ovarian cancer, ultrasound first, CT if cancer is suggested, and do not use MRI routinely.', refs: [{ guidelineId: R62, locator: '4.2' }, { guidelineId: N, locator: '1.2.1.1' }] },
         { text: 'AAFP high-risk features: size over 10 cm, solid components, high colour flow. Do not screen asymptomatic average-risk women.', refs: [{ guidelineId: AF, locator: 'Abstract; SORT (A)' }] },
         {
@@ -220,5 +237,5 @@ export const ovarianCystAdnexalMass: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Read on 28 Nov 2026 through a summarising fetch tool (exact wording and RCOG grades need checking against the PDFs). RCOG GTG 34 (postmenopausal) could not be opened; its pathway is given through NHS Greater Glasgow & Clyde guideline 549, which is based on it. NICE CG122 primary-care section and RMI appendix, ACOG PB 174 and the AAFP full text (paywalled), IOTA and O-RADS primary papers, and any FOGSI document were not read. No source covered torsion technique or surgery timing in pregnancy.',
+    '2 Jan 2027 Guideline Watch: NICE NG12 (updated 15 April 2026) age-based CA-125 cut-offs added, read from the NICE PDF; not yet verified. Read on 28 Nov 2026 through a summarising fetch tool (exact wording and RCOG grades need checking against the PDFs). RCOG GTG 34 (postmenopausal) could not be opened; its pathway is given through NHS Greater Glasgow & Clyde guideline 549, which is based on it. NICE CG122 primary-care section and RMI appendix, ACOG PB 174 and the AAFP full text (paywalled), IOTA and O-RADS primary papers, and any FOGSI document were not read. No source covered torsion technique or surgery timing in pregnancy.',
 };

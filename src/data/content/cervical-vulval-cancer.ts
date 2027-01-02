@@ -7,13 +7,14 @@ import type { Topic } from '@/types/content';
  */
 const I = 'icmr-cervix-2016';
 const F = 'figo-cervix-2021';
+const F25 = 'figo-cervix-2025';
 const V = 'esgo-vulva-2023';
 const VS = 'figo-vulva-staging-2021';
 
 export const cervicalVulvalCancer: Partial<Topic> = {
   status: 'draft',
   pictureFirst: true,
-  updatedAt: '2026-12-31',
+  updatedAt: '2027-01-02',
   overview:
     'Any suspicious cervical lesion needs a biopsy (cone for suspected microinvasion). Stage cervical cancer with FIGO 2018, which now allows imaging and pathology and adds node stage IIIC; ICMR (2016) still uses FIGO 2009. Early disease (IA–IB2, IIA1) is treated by cone or simple hysterectomy for IA1 and radical hysterectomy with pelvic node dissection, or radiotherapy, for larger tumours, preferably by open surgery after the LACC trial. Locally advanced disease (IB3–IVA) is treated with concurrent chemoradiation: weekly cisplatin 40 mg/m² with pelvic radiotherapy and brachytherapy, completed within 8 weeks. Vulval cancer needs a punch or incision biopsy (not excision), care in a specialised centre, wide excision with clear margins, and groin node assessment (sentinel node for unifocal tumours under 4 cm with clinically negative groins).',
   keyPoints: [
@@ -51,6 +52,8 @@ export const cervicalVulvalCancer: Partial<Topic> = {
           },
         },
         { text: 'Primary surgery is not encouraged for IB3/IIA2 because about 80% then need adjuvant treatment (FIGO); ICMR (FIGO 2009 IB2/IIA2) allows chemoradiation or radical hysterectomy. Neoadjuvant chemotherapy is not recommended outside research or where radiotherapy is unavailable.', refs: [{ guidelineId: F }, { guidelineId: I, locator: 'pp.20, 31' }] },
+        { heading: 'Less radical surgery for low-risk early disease (FIGO 2025)', text: 'IA2 without LVSI and with negative sentinel nodes: simple hysterectomy or trachelectomy with node assessment may be enough. For low-risk tumours under 2 cm, the SHAPE trial found simple hysterectomy no worse than radical (3-year pelvic recurrence 2.52% vs 2.17%) with much less urinary retention.', refs: [{ guidelineId: F25, locator: 'Stage IA2; Stage IB1, IB2, IIA1' }], update: { date: '2027-01-02', guidelineId: F25 } },
+        { heading: 'Added to chemoradiation in locally advanced disease (FIGO 2025)', text: 'Induction chemotherapy, then chemoradiation within 7 days (INTERLACE): 5-year survival 80% vs 72%; para-aortic nodes and lower vaginal spread were excluded. Pembrolizumab with and after chemoradiation in high-risk disease (KEYNOTE-A18): 3-year survival 82.6% vs 74.8%. Extra chemotherapy after chemoradiation (OUTBACK) did not help.', refs: [{ guidelineId: F25, locator: 'Stages IB3 and IIA2; Immunotherapy' }], update: { date: '2027-01-02', guidelineId: F25 } },
         { text: 'Inadvertent simple hysterectomy for invasive cancer: treat as high risk (adjuvant chemoradiation).', refs: [{ guidelineId: I, locator: 'p.21' }] },
       ],
     },
@@ -116,7 +119,7 @@ export const cervicalVulvalCancer: Partial<Topic> = {
       body: [
         { heading: 'Fertility-sparing', text: 'Radical trachelectomy for IA2–IB1 (ICMR: tumour 2 cm or less, negative nodes), with nodes assessed first. Higher miscarriage and preterm birth rates afterwards. Follow-up cytology every 3 months for 2 years, then 6-monthly for 3 years.', refs: [{ guidelineId: F, locator: 'Fertility-sparing, Follow-up' }, { guidelineId: I, locator: 'pp.18, 40' }] },
         { heading: 'In pregnancy', text: 'Before 16–20 weeks, treat without delay. After 20 weeks, delay is acceptable for IA2–IB2 (neoadjuvant chemotherapy possible). Deliver by classical caesarean with radical hysterectomy at a tertiary centre, no later than 34 weeks. ICMR: IA1 can be observed with colposcopy every 3 months.', refs: [{ guidelineId: F, locator: 'Pregnancy' }, { guidelineId: I, locator: 'pp.26–27' }] },
-        { heading: 'Sentinel nodes', text: 'Still regarded as experimental in the FIGO update; possible role in IA–IB2 using dual tracer or ICG. SENTICOL-2: less lymphatic morbidity (31.4% vs 51.5%) with similar recurrence-free survival.', refs: [{ guidelineId: F, locator: 'SLN' }] },
+        { heading: 'Sentinel nodes', text: 'FIGO 2025: increasingly accepted in IA, IB1 and IB2, using dual tracer or ICG; consider pelvic lymphadenectomy if there is LVSI. SENTICOL-2: less lymphatic morbidity (31.4% vs 51.5%) with similar 3-year recurrence-free survival.', refs: [{ guidelineId: F25, locator: 'Role of sentinel lymph node mapping' }], update: { date: '2027-01-02', guidelineId: F25 } },
         { heading: 'Radiotherapy', text: 'Brachytherapy is essential; HDR 5.5–8 Gy per fraction for 3–5 fractions (FIGO) or 6–7.5 Gy for 3–5 fractions (ICMR). Exenteration and interstitial brachytherapy only at experienced centres.', refs: [{ guidelineId: F }, { guidelineId: I, locator: 'pp.25, 42–46' }] },
       ],
     },
@@ -163,5 +166,5 @@ export const cervicalVulvalCancer: Partial<Topic> = {
     },
   ],
   editorNote:
-    'Read on 28 Nov 2026. ICMR cervix consensus (2016) uses FIGO 2009 and reviews literature to 2012; FIGO 2021 update used for current staging. ESGO-ESTRO-ESP 2023 cervical guideline, National Cancer Grid guidelines, FOGSI and NCCN not read. FIGO 2021 vulva chapter and ESGO vulva follow-up not read. Treatment of invasive cancer belongs in a gynae-oncology centre; this summary is for orientation and referral.',
+    '2 Jan 2027 Guideline Watch: the FIGO 2025 cervix chapter (PMC12411820) replaces 2021. Early-stage surgery, sentinel nodes, pregnancy, follow-up and locally advanced treatment were read and the changed lines added; other lines still cite 2021. Drug choices belong to the oncology team. The FIGO 2025 vulva chapter exists and was not compared. Not yet verified. Read on 28 Nov 2026. ICMR cervix consensus (2016) uses FIGO 2009 and reviews literature to 2012; FIGO 2021 update used for current staging. ESGO-ESTRO-ESP 2023 cervical guideline, National Cancer Grid guidelines, FOGSI and NCCN not read. FIGO 2021 vulva chapter and ESGO vulva follow-up not read. Treatment of invasive cancer belongs in a gynae-oncology centre; this summary is for orientation and referral.',
 };

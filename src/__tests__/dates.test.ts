@@ -84,6 +84,9 @@ describe('BPP, GTN, Swede', () => {
     expect(gtnIntervalPoints(13)).toBe(4);
     expect(gtnRisk(6).level).toBe('low');
     expect(gtnRisk(7).level).toBe('high');
+    expect(gtnHcgPoints(100_000)).toBe(4);
+    expect(gtnRisk(12).text).not.toMatch(/ultra/i);
+    expect(gtnRisk(13).text).toMatch(/ultra/i);
     expect(gtnRisk(13).text).toMatch(/Ultra/);
   });
   it('Swede', () => {
